@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Website Utama (Root): Website Resmi Arah Pulang V2.0 -->
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Repo 1: Al-Muttaqin Family Ecosystem (5 Portal) -->
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/al-muttaqin-brothers.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/al-muttaqin-sisters.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/al-muttaqin-mothers.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/al-muttaqin-fathers.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Repo 2: Al Muttaqin Kids (Portal ke-6) -->
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/al-muttaqin-kids/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- Repo 3: Game V1 - Jejak Kisah Kampung Al-Muttaqin -->
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Game-Jejak-Kisah-Kampung-Al-Muttaqin/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Repo 4: Game V2 - Game Al Muttaqin Kids V2 -->
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Game-al-muttaqin-kids-V2/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Repo 5: Game V3 - Game Al Muttaqin Kids V3 -->
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Game-Al-Muttaqin-Kids-V3/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Repo 6: Game V4 - Al-Muttaqin Heartopia 3D -->
+  <url>
+    <loc>https://ahmadizzuddinalqosam.github.io/Game-Al-Muttaqin-Kids-V4/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+</urlset>
