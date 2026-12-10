@@ -902,7 +902,40 @@ footer {
   <!-- TOAST -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy text-paper text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-sand/30"></div>
 
-  <script>
+    <!-- MODAL: PILIH JALUR KONTAK (V19) -->
+  <div id="kontakModal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-paper rounded-2xl max-w-md w-full p-6 sm:p-7 border border-sand shadow-2xl relative">
+      <button type="button" id="closeKontakModal" aria-label="Tutup pilihan kontak" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-navy/10 text-navy flex items-center justify-center hover:bg-navy hover:text-paper transition">&times;</button>
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-emeraldBrand">PILIH JALUR KONTAK</p>
+      <h3 class="font-editorial text-xl font-bold text-navy mt-1 leading-snug">Mau menghubungi lewat mana?</h3>
+      <p id="kmTopicLabel" class="mt-2 text-xs text-charcoal/80 bg-sand/35 border border-sand/60 rounded-lg px-3 py-2 leading-relaxed"></p>
+
+      <div class="mt-4 grid gap-2.5 text-sm font-semibold">
+        <a id="kmOptGmail" href="#" target="_blank" rel="noopener" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-emeraldBrand text-white hover:bg-emeraldBrand/90 transition">
+          <span>Buka di Gmail (Web / App)</span>
+          <span class="text-xs font-normal opacity-90">Paling praktis →</span>
+        </a>
+        <a id="kmOptIg" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-navy text-paper hover:bg-navy/90 transition">
+          <span>DM Instagram @izzuddin29_</span>
+          <span class="text-xs font-normal text-sand">Cepat &amp; santai →</span>
+        </a>
+        <a id="kmOptMailto" href="#" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white text-navy border border-navy/15 hover:border-navy/40 transition">
+          <span>Aplikasi Email Bawaan</span>
+          <span class="text-xs font-normal text-charcoal/65">Apple Mail / Outlook</span>
+        </a>
+        <button type="button" id="kmOptCopy" class="flex items-center justify-between px-4 py-3 rounded-xl bg-sand/30 text-navy border border-sand hover:bg-sand/50 transition text-left">
+          <span id="kmOptCopyText">Salin Alamat Email</span>
+          <span class="text-[11px] font-normal text-charcoal/70">ahmadizzuddinalqosam@gmail.com</span>
+        </button>
+      </div>
+
+      <p class="mt-4 pt-3 border-t border-navy/10 text-[11px] text-charcoal/65 text-center">
+        Respon langsung 1×24 jam · 100% privat · Tanpa spam
+      </p>
+    </div>
+  </div>
+
+<script>
     (function () {
       // ======================================================================
       // KONFIGURASI SUPER-ADAPTIVE CMS (Tempel URL Web App Apps Script di sini
@@ -1476,24 +1509,95 @@ footer {
         catatanModalEl.addEventListener("click", (e) => { if (e.target === catatanModalEl) catatanModalEl.classList.add("hidden"); });
       }
 
-      // Smart Mailto -> Gmail Compose Interceptor (anti gagal di Chrome/PC/HP tanpa aplikasi mail bawaan)
-      document.addEventListener("click", (ev) => {
-        const a = ev.target.closest("a[href^='mailto:']");
-        if (!a) return;
-        ev.preventDefault();
+      // Smart Contact Choice Modal (V19: beri 4 opsi nyaman — Gmail, DM IG, Mail App, Salin Email)
+      const kontakModal = document.getElementById("kontakModal");
+      const closeKontakModalBtn = document.getElementById("closeKontakModal");
+      const kmTopicLabel = document.getElementById("kmTopicLabel");
+      const kmOptGmail = document.getElementById("kmOptGmail");
+      const kmOptMailto = document.getElementById("kmOptMailto");
+      const kmOptCopy = document.getElementById("kmOptCopy");
+      const kmOptCopyText = document.getElementById("kmOptCopyText");
+
+      function parseContactHref(rawHref) {
+        const defaultTo = "ahmadizzuddinalqosam@gmail.com";
+        let to = defaultTo, su = "", body = "";
         try {
-          const raw = a.getAttribute("href") || "";
-          const withoutScheme = raw.replace(/^mailto:/i, "");
-          const qIdx = withoutScheme.indexOf("?");
-          const toAddr = qIdx >= 0 ? withoutScheme.slice(0, qIdx) : withoutScheme;
-          const sp = new URLSearchParams(qIdx >= 0 ? withoutScheme.slice(qIdx + 1) : "");
-          const gp = new URLSearchParams({ view: "cm", fs: "1", to: toAddr });
-          if (sp.get("subject")) gp.set("su", sp.get("subject"));
-          if (sp.get("body")) gp.set("body", sp.get("body"));
-          window.open("https://mail.google.com/mail/?" + gp.toString(), "_blank", "noopener");
-        } catch (_) {
-          window.open("https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam@gmail.com", "_blank", "noopener");
+          if (/^mailto:/i.test(rawHref)) {
+            const rest = rawHref.replace(/^mailto:/i, "");
+            const qIdx = rest.indexOf("?");
+            to = (qIdx >= 0 ? rest.slice(0, qIdx) : rest) || defaultTo;
+            const sp = new URLSearchParams(qIdx >= 0 ? rest.slice(qIdx + 1) : "");
+            su = sp.get("subject") || "";
+            body = sp.get("body") || "";
+          } else if (rawHref.includes("mail.google.com/mail/")) {
+            const u = new URL(rawHref);
+            to = u.searchParams.get("to") || defaultTo;
+            su = u.searchParams.get("su") || u.searchParams.get("subject") || "";
+            body = u.searchParams.get("body") || "";
+          }
+        } catch (_) {}
+        return { to, su, body };
+      }
+
+      function openKontakModal(rawHref) {
+        if (!kontakModal) return;
+        const { to, su, body } = parseContactHref(rawHref);
+        const gp = new URLSearchParams({ view: "cm", fs: "1", to });
+        if (su) gp.set("su", su);
+        if (body) gp.set("body", body);
+        kmOptGmail.href = "https://mail.google.com/mail/?" + gp.toString();
+
+        const mp = new URLSearchParams();
+        if (su) mp.set("subject", su);
+        if (body) mp.set("body", body);
+        const mqs = mp.toString();
+        kmOptMailto.href = "mailto:" + to + (mqs ? "?" + mqs : "");
+
+        kmTopicLabel.textContent = su
+          ? "Keperluan: " + su
+          : "Tujuan: " + to + " (Pemesanan buku, komunitas, atau konsultasi)";
+        kmOptCopyText.textContent = "Salin Alamat Email";
+        kontakModal.classList.remove("hidden");
+      }
+
+      function closeKontakModal() {
+        if (kontakModal) kontakModal.classList.add("hidden");
+      }
+
+      if (closeKontakModalBtn) closeKontakModalBtn.addEventListener("click", closeKontakModal);
+      if (kontakModal) {
+        kontakModal.addEventListener("click", (ev) => {
+          if (ev.target === kontakModal) closeKontakModal();
+        });
+      }
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && kontakModal && !kontakModal.classList.contains("hidden")) {
+          closeKontakModal();
         }
+      });
+      if (kmOptCopy) {
+        kmOptCopy.addEventListener("click", async () => {
+          const email = "ahmadizzuddinalqosam@gmail.com";
+          try {
+            await navigator.clipboard.writeText(email);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          kmOptCopyText.textContent = "✓ Alamat Email Tersalin!";
+          setTimeout(() => { kmOptCopyText.textContent = "Salin Alamat Email"; }, 2500);
+        });
+      }
+
+      document.addEventListener("click", (ev) => {
+        const a = ev.target.closest("a[href^='mailto:'], a[href*='mail.google.com/mail/?view=cm']");
+        if (!a || a.dataset.directContact === "true") return;
+        ev.preventDefault();
+        openKontakModal(a.getAttribute("href") || "");
       });
 
       const copyEmailBtn = document.getElementById("copyEmailBtn");
