@@ -950,6 +950,7 @@ footer {
 
       // Helper konversi otomatis tautan Google Drive menjadi gambar langsung
       function normalizeVisualUrl(rawUrl) {
+        if (rawUrl && /ap-cover-posko\.jpg/i.test(String(rawUrl))) return "./foto-diskusi-kopi.jpg?v=20261211v21";
         if (!rawUrl) return "";
         const u = String(rawUrl).trim();
         const m = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -1057,7 +1058,7 @@ footer {
             RINGKASAN: "Tempat bertukar pikiran tanpa harus terlihat paling pintar atau paling suci. Cocok bagi kamu yang sedang jenuh berlari dan ingin mengurai ulang arah hidup secara jernih.",
             VALUE_DITERJEMAHKAN: "Keresahan yang Jujur & Muara yang Tak Goyah — mendengar utuh, mengurai benang kusut pikiran, dan membiarkanmu menemukan pegangan yang kokoh.",
             SPESIFIKASI: "Forum mikro 2–15 orang (90 menit) serta jalur pengajuan konsultasi pribadi secara tertutup dan rahasia.",
-            URL_VISUAL_COVER: "./ap-cover-posko.jpg?v=20261210v15",
+            URL_VISUAL_COVER: "./foto-diskusi-kopi.jpg?v=20261211v21",
             URL_BUKTI_UTAMA: "mailto:ahmadizzuddinalqosam@gmail.com?subject=Gabung%20Posko%20Pulang%20%2F%20Konsultasi%20Pribadi",
             URL_FOLDER_DRIVE: "https://instagram.com/izzuddin29_",
             LABEL_BUKTI: "Gabung / Ajukan Sesi"
