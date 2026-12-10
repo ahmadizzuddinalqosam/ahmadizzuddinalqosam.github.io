@@ -911,13 +911,17 @@ footer {
       <p id="kmTopicLabel" class="mt-2 text-xs text-charcoal/80 bg-sand/35 border border-sand/60 rounded-lg px-3 py-2 leading-relaxed"></p>
 
       <div class="mt-4 grid gap-2.5 text-sm font-semibold">
-        <a id="kmOptGmail" href="#" target="_blank" rel="noopener" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-emeraldBrand text-white hover:bg-emeraldBrand/90 transition">
-          <span>Buka di Gmail (Web / App)</span>
-          <span class="text-xs font-normal opacity-90">Paling praktis →</span>
+        <a id="kmOptWa" href="https://wa.me/6285171108518" target="_blank" rel="noopener" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-emeraldBrand text-white hover:bg-emeraldBrand/90 transition">
+          <span>Chat via WhatsApp</span>
+          <span class="text-xs font-normal opacity-90">Paling cepat →</span>
         </a>
-        <a id="kmOptIg" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-navy text-paper hover:bg-navy/90 transition">
+        <a id="kmOptGmail" href="#" target="_blank" rel="noopener" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-navy text-paper hover:bg-navy/90 transition">
+          <span>Buka di Gmail (Web / App)</span>
+          <span class="text-xs font-normal text-sand">Email resmi →</span>
+        </a>
+        <a id="kmOptIg" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white text-navy border border-navy/15 hover:border-navy/40 transition">
           <span>DM Instagram @izzuddin29_</span>
-          <span class="text-xs font-normal text-sand">Cepat &amp; santai →</span>
+          <span class="text-xs font-normal text-charcoal/65">Santai di HP →</span>
         </a>
         <a id="kmOptMailto" href="#" data-direct-contact="true" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white text-navy border border-navy/15 hover:border-navy/40 transition">
           <span>Aplikasi Email Bawaan</span>
@@ -1513,6 +1517,7 @@ footer {
       const kontakModal = document.getElementById("kontakModal");
       const closeKontakModalBtn = document.getElementById("closeKontakModal");
       const kmTopicLabel = document.getElementById("kmTopicLabel");
+      const kmOptWa = document.getElementById("kmOptWa");
       const kmOptGmail = document.getElementById("kmOptGmail");
       const kmOptMailto = document.getElementById("kmOptMailto");
       const kmOptCopy = document.getElementById("kmOptCopy");
@@ -1545,6 +1550,10 @@ footer {
         const gp = new URLSearchParams({ view: "cm", fs: "1", to });
         if (su) gp.set("su", su);
         if (body) gp.set("body", body);
+        const waText = su
+          ? "Halo Pak Izzuddin, saya dari website Arah Pulang. Saya ingin menanyakan mengenai: " + su + "."
+          : "Halo Pak Izzuddin, saya dari website Arah Pulang. Saya ingin terhubung mengenai buku, komunitas, atau konsultasi.";
+        if (kmOptWa) kmOptWa.href = "https://wa.me/6285171108518?text=" + encodeURIComponent(waText);
         kmOptGmail.href = "https://mail.google.com/mail/?" + gp.toString();
 
         const mp = new URLSearchParams();
