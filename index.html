@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -109,27 +109,59 @@
   </script>
 
 
-<style id="real-photo-contrast-v2-css">
-
-section#beranda {
-  background-image: linear-gradient(110deg, rgba(11, 19, 43, 0.90) 0%, rgba(11, 19, 43, 0.72) 52%, rgba(11, 19, 43, 0.86) 100%), url('./ap-hero-v2.jpg') !important;
-  background-size: cover !important;
-  background-position: center 45% !important;
-  background-repeat: no-repeat !important;
-  color: #FAF8F5 !important;
-}
-section#beranda h1, section#beranda h2 {
-  color: #FAF8F5 !important;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45) !important;
-}
-section#beranda p:not(.text-sand):not([class*="text-sand"]) {
-  color: #E2E8F0 !important;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35) !important;
-}
-section#beranda .text-sand, section#beranda em {
-  color: #E2C799 !important;
-}
-
+<style id="cinema-poster-v3-css">
+  .font-cinema {
+    font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+  }
+  .cinema-grain {
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+    background-size: 3px 3px;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  section#beranda {
+    background-image:
+      linear-gradient(180deg, rgba(8, 14, 30, 0.86) 0%, rgba(8, 14, 30, 0.34) 38%, rgba(8, 14, 30, 0.42) 60%, rgba(8, 14, 30, 0.94) 100%),
+      url('./ap-hero-v2.jpg') !important;
+    background-size: cover !important;
+    background-position: center 42% !important;
+    background-repeat: no-repeat !important;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Sharp architectural cinema styling across editorial cards */
+  .card-editorial {
+    border-radius: 2px !important;
+    border-color: rgba(27, 42, 74, 0.14) !important;
+    box-shadow: none !important;
+  }
+  .card-editorial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -18px rgba(11, 19, 43, 0.22) !important;
+    border-color: rgba(217, 197, 178, 0.9) !important;
+  }
+  .cinema-btn-primary {
+    border-radius: 1px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .cinema-btn-ghost {
+    border-radius: 1px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .cinema-hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(217, 197, 178, 0.55) 20%, rgba(217, 197, 178, 0.55) 80%, transparent 100%);
+  }
 </style>
 </head>
 <body class="antialiased selection:bg-sand/50 selection:text-navy">
@@ -215,70 +247,67 @@ section#beranda .text-sand, section#beranda em {
   <main id="fullWebsiteView">
 
     <!-- 1. HERO SECTION — MURNI PERGERAKAN & PERSONAL BRAND -->
-    <section id="beranda" class="relative overflow-hidden bg-navy text-paper py-16 sm:py-24">
-      
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-8">
-            <div class="inline-flex items-center gap-2.5 bg-white/10 border border-sand/30 rounded-full px-4 py-1.5 mb-6">
-              <img src="./logo-arah-pulang.png" alt="Lambang Mihrab Kompas" class="w-5 h-5 object-contain" />
-              <span class="text-xs font-semibold tracking-widest uppercase text-sand" id="heroEyebrow">Arah Pulang • Ruang Jeda, Refleksi &amp; Karya</span>
-            </div>
+    <section id="beranda" class="relative overflow-hidden bg-navyDeep text-paper pt-14 pb-10 sm:pt-20 sm:pb-12">
+      <div class="cinema-grain absolute inset-0"></div>
 
-            <h1 class="font-editorial text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-paper" id="heroTitle">
-              Ahmad Izzuddin Al Qosam, S.H.
-              <span class="block text-sand mt-1">ARAH PULANG</span>
-            </h1>
-
-            <p class="font-editorial italic text-lg sm:text-2xl text-sand/95 mt-4" id="heroTagline">
-              “Tajam dalam Nalar, Tenang dalam Pulang.”
-            </p>
-
-            <p class="text-paper/85 text-sm sm:text-base leading-relaxed mt-5 max-w-2xl" id="heroSummary">
-              Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan kepala kita sendiri. Sibuk berlari ke mana-mana, paham banyak hal di luar, tapi asing saat berhadapan dengan diri sendiri. Ruang ini tidak sedang memaksa siapa pun ikut ke satu pintu—silakan tafsirkan arah pulangmu sendiri, sebelum rasa lelah pelan-pelan mengajarkan ke mana seharusnya bersandar.
-            </p>
-
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href="#etalase" class="px-6 py-3 rounded-xl bg-emeraldBrand text-white font-semibold text-sm hover:bg-emeraldBrand/90 transition shadow-sm">
-                Jelajahi Etalase Karya
-              </a>
-              <a href="#pintasan" class="px-6 py-3 rounded-xl bg-paper text-navy font-semibold text-sm hover:bg-sand transition">
-                Beli Buku, Komunitas &amp; Konsultasi
-              </a>
-              <button type="button" id="openTitipanHeroBtn" class="px-5 py-3 rounded-xl border border-sand/40 text-sand font-medium text-sm hover:bg-white/10 transition">
-                Sebuah Titipan Sebelum Membaca
-              </button>
-            </div>
-          </div>
-
-          <!-- Kartu Cermin Paradoks & Statistik Live -->
-          <div class="lg:col-span-4">
-            <div class="rounded-2xl bg-white/10 border border-sand/30 p-6 backdrop-blur-sm space-y-5">
-              <div class="text-center pb-4 border-b border-sand/20">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-sand font-semibold">Catatan di Tengah Jalan</p>
-                <p class="font-editorial text-lg sm:text-xl text-paper mt-3 leading-snug">“Bebas melangkah ke mana saja, tapi anehnya tetap merasa hilang arah.”</p>
-                <p class="text-xs italic text-sand/90 mt-2">Akal untuk Mengurai, Hati untuk Pulang.</p>
-              </div>
-              <div class="grid grid-cols-3 gap-3 text-center">
-                <div class="bg-navyDeep/60 rounded-xl p-3 border border-white/10">
-                  <p id="statTotalKarya" class="font-editorial text-2xl font-bold text-sand">6</p>
-                  <p class="text-[11px] text-paper/75 mt-0.5">Karya &amp; Buku</p>
-                </div>
-                <div class="bg-navyDeep/60 rounded-xl p-3 border border-white/10">
-                  <p id="statTotalPintasan" class="font-editorial text-2xl font-bold text-sand">6</p>
-                  <p class="text-[11px] text-paper/75 mt-0.5">Jalur Akses</p>
-                </div>
-                <div class="bg-navyDeep/60 rounded-xl p-3 border border-white/10">
-                  <p class="font-editorial text-2xl font-bold text-sand">3</p>
-                  <p class="text-[11px] text-paper/75 mt-0.5">Pintu Resmi</p>
-                </div>
-              </div>
-              <p class="text-[11px] text-paper/75 text-center leading-relaxed">
-                Karya buku tidak dibagikan gratis. Minat lanjut diarahkan melalui pemesanan buku, komunitas Posko Pulang, atau konsultasi pribadi.
-              </p>
-            </div>
-          </div>
+      <!-- ZONA 1 (ATAS): KREDIT FILM, TAGLINE PUITIS & JUDUL MONUMENTAL -->
+      <div class="relative z-10 max-w-5xl mx-auto w-full px-5 sm:px-8 text-center">
+        <div class="flex flex-col items-center gap-3">
+          <img src="./logo-arah-pulang.png" alt="Lambang Mihrab Kompas Arah Pulang" class="w-9 h-9 sm:w-10 sm:h-10 object-contain opacity-95 drop-shadow" />
+          <p class="text-[10.5px] sm:text-xs font-medium tracking-[0.38em] uppercase text-sand/90" id="heroEyebrow">
+            Arah Pulang • Ruang Jeda, Refleksi &amp; Karya
+          </p>
         </div>
+
+        <p class="mt-7 sm:mt-9 text-[11px] sm:text-[13px] font-normal tracking-[0.34em] uppercase text-paper/80">
+          Ahmad Izzuddin Al Qosam, S.H.
+        </p>
+
+        <h1 class="font-cinema font-light text-5xl sm:text-7xl lg:text-[6.2rem] tracking-[0.22em] sm:tracking-[0.28em] leading-[1.05] text-[#FAF8F5] mt-3 sm:mt-4 pl-[0.22em] sm:pl-[0.28em]" style="text-shadow: 0 6px 32px rgba(0,0,0,0.48);" id="heroTitle">
+          ARAH PULANG
+        </h1>
+
+        <p class="font-cinema italic font-light text-xl sm:text-3xl tracking-[0.04em] text-[#E8D5B7] mt-4 sm:mt-5" style="text-shadow: 0 2px 18px rgba(0,0,0,0.55);" id="heroTagline">
+          “Tajam dalam Nalar, Tenang dalam Pulang.”
+        </p>
+      </div>
+
+      <!-- ZONA 2 (TENGAH): RUANG NAPAS FOTO SINEMATIK UTUH -->
+      <div class="relative z-10 min-h-[12vh] sm:min-h-[18vh]"></div>
+
+      <!-- ZONA 3 (BAWAH): SINOPSIS EDITORIAL, TOMBOL ARSITEKTURAL & BILLING BLOCK -->
+      <div class="relative z-10 max-w-4xl mx-auto w-full px-5 sm:px-8 text-center">
+        <p class="text-[#EAECEF] text-sm sm:text-[15.5px] leading-[1.85] font-light max-w-2xl mx-auto" style="text-shadow: 0 2px 14px rgba(0,0,0,0.65);" id="heroSummary">
+          Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan kepala kita sendiri. Sibuk berlari ke mana-mana, paham banyak hal di luar, tapi asing saat berhadapan dengan diri sendiri. Ruang ini tidak sedang memaksa siapa pun ikut ke satu pintu—silakan tafsirkan arah pulangmu sendiri, sebelum rasa lelah pelan-pelan mengajarkan ke mana seharusnya bersandar.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a href="#etalase" class="cinema-btn-primary px-7 py-3.5 bg-[#FAF8F5] text-[#0B132B] hover:bg-[#E8D5B7]">
+            Jelajahi Karya
+          </a>
+          <a href="#pintasan" class="cinema-btn-ghost px-7 py-3.5 border border-sand/60 text-[#FAF8F5] hover:bg-sand/15 hover:border-sand">
+            Beli Buku &amp; Konsultasi
+          </a>
+          <button type="button" id="openTitipanHeroBtn" class="cinema-btn-ghost px-5 py-3.5 text-sand/90 hover:text-white underline underline-offset-8 decoration-sand/40">
+            Sebuah Titipan Sebelum Membaca
+          </button>
+        </div>
+
+        <div class="cinema-hairline my-8"></div>
+
+        <!-- THEATRICAL BILLING STRIP -->
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-sand/80 font-light">
+          <span><strong class="font-semibold text-[#FAF8F5]" id="statTotalKarya">6</strong> Karya &amp; Buku</span>
+          <span class="opacity-40">·</span>
+          <span><strong class="font-semibold text-[#FAF8F5]" id="statTotalPintasan">6</strong> Jalur Akses</span>
+          <span class="opacity-40">·</span>
+          <span><strong class="font-semibold text-[#FAF8F5]">3</strong> Pintu Resmi</span>
+          <span class="opacity-40 hidden sm:inline">·</span>
+          <span class="hidden sm:inline">Akal untuk Mengurai, Hati untuk Pulang</span>
+        </div>
+        <p class="mt-3 text-[10.5px] tracking-[0.12em] text-paper/55 font-light">
+          Buku cetak Arah Pulang Press tidak dibagikan gratis — akses resmi melalui pemesanan buku, komunitas Posko Pulang, atau konsultasi.
+        </p>
       </div>
     </section>
 
@@ -478,62 +507,85 @@ section#beranda .text-sand, section#beranda em {
   <!-- FOOTER -->
   
 <!-- EDITORIAL REAL PHOTOGRAPHY GALLERY V2 -->
-<section id="dokumentasi-nyata" style="background:#F7F5F0;padding:68px 20px;border-top:1px solid rgba(148,163,184,0.18);">
-  <div style="max-width:1140px;margin:0 auto;">
-    <div style="max-width:740px;margin:0 auto 38px;text-align:center;">
-      <div style="display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#0F766E;margin-bottom:10px;">RUANG NYATA • ARAH PULANG</div>
-      <h2 style="margin:0 0 12px;font-size:clamp(24px,3.2vw,34px);font-weight:800;line-height:1.22;color:#0F172A;">Jejak Sunyi, Meja Diskusi, dan Jalan Pulang</h2>
-      <p style="margin:0;font-size:15px;line-height:1.68;color:#475569;">Bukan sekadar teori di layar—Arah Pulang lahir dari kebiasaan mencatat ulang kegelisahan, duduk sejajar dalam forum kecil, dan berjalan pelan membaca arah hidup di tengah riuhnya kota.</p>
+<section id="dokumentasi-nyata" class="bg-[#0B132B] text-[#FAF8F5] py-20 sm:py-28 px-5 sm:px-8 border-t border-sand/20">
+  <div class="max-w-6xl mx-auto">
+    <div class="max-w-2xl mx-auto text-center mb-14">
+      <p class="text-[11px] font-medium tracking-[0.34em] uppercase text-sand/85 mb-3">RUANG NYATA · ARAH PULANG</p>
+      <h2 class="font-cinema font-light text-3xl sm:text-5xl tracking-[0.06em] text-[#FAF8F5] leading-tight">Jejak Sunyi, Meja Diskusi, dan Jalan Pulang</h2>
+      <div class="cinema-hairline max-w-xs mx-auto my-6"></div>
+      <p class="text-sm sm:text-[15px] leading-relaxed text-[#CBD5E1] font-light">Bukan sekadar teori di layar—Arah Pulang lahir dari kebiasaan mencatat ulang kegelisahan, duduk sejajar dalam forum kecil, dan berjalan pelan membaca arah hidup di tengah riuhnya kota.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;">
-      
-      <figure style="margin:0;background:#FFFFFF;border:1px solid rgba(148,163,184,0.22);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,0.09);display:flex;flex-direction:column;">
-        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;background:#0f172a;">
-          <img src="./ap-catatan-v2.jpg" alt="Buku catatan terbuka dan pena di atas meja kayu dengan cahaya sore" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.45s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-          <span style="position:absolute;top:12px;left:12px;background:rgba(15,23,42,0.82);backdrop-filter:blur(6px);color:#f8fafc;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.20);">Dapur Gagasan</span>
+
+    <div class="grid md:grid-cols-3 gap-7 sm:gap-8">
+      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
+        <div class="relative aspect-[16/10] overflow-hidden bg-black">
+          <img src="./ap-catatan-v2.jpg" alt="Buku catatan terbuka dan pena di atas meja kayu dengan cahaya sore" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 01 · DAPUR GAGASAN</span>
         </div>
-        <figcaption style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;">
-          <div style="font-size:16px;font-weight:700;color:#0F172A;line-height:1.35;">Catatan Sunyi Sebelum Jadi Buku</div>
-          <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;">Setiap buku dan naskah Arah Pulang dimulai dari pertanyaan yang jarang berani kita ajukan pada diri sendiri saat keramaian mereda.</p>
+        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
+          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Catatan Sunyi Sebelum Jadi Buku</h3>
+          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Setiap buku dan naskah Arah Pulang dimulai dari pertanyaan yang jarang berani kita ajukan pada diri sendiri saat keramaian mereda.</p>
         </figcaption>
       </figure>
-      <figure style="margin:0;background:#FFFFFF;border:1px solid rgba(148,163,184,0.22);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,0.09);display:flex;flex-direction:column;">
-        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;background:#0f172a;">
-          <img src="./ap-diskusi-v2.jpg" alt="Diskusi hangat kelompok kecil di meja kayu dengan buku catatan dan kopi" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.45s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-          <span style="position:absolute;top:12px;left:12px;background:rgba(15,23,42,0.82);backdrop-filter:blur(6px);color:#f8fafc;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.20);">Posko Pulang</span>
+
+      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
+        <div class="relative aspect-[16/10] overflow-hidden bg-black">
+          <img src="./ap-diskusi-v2.jpg" alt="Diskusi hangat kelompok kecil di meja kayu Posko Pulang" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 02 · POSKO PULANG</span>
         </div>
-        <figcaption style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;">
-          <div style="font-size:16px;font-weight:700;color:#0F172A;line-height:1.35;">Meja Diskusi Tanpa Panggung Berjarak</div>
-          <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;">Ruang obrolan tatap muka untuk membongkar kelelahan mental, menertawakan ironi hidup, dan merapikan ulang prioritas.</p>
+        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
+          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Meja Diskusi Tanpa Panggung Berjarak</h3>
+          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Ruang obrolan tatap muka untuk membongkar kelelahan mental, menertawakan ironi hidup, dan merapikan ulang prioritas.</p>
         </figcaption>
       </figure>
-      <figure style="margin:0;background:#FFFFFF;border:1px solid rgba(148,163,184,0.22);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,0.09);display:flex;flex-direction:column;">
-        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;background:#0f172a;">
-          <img src="./ap-jalan-v2.jpg" alt="Trotoar teduh Jakarta di sore hari menjelang senja" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.45s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-          <span style="position:absolute;top:12px;left:12px;background:rgba(15,23,42,0.82);backdrop-filter:blur(6px);color:#f8fafc;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.20);">Refleksi Urban</span>
+
+      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
+        <div class="relative aspect-[16/10] overflow-hidden bg-black">
+          <img src="./ap-jalan-v2.jpg" alt="Suasana senja tenang jalanan kota untuk berhenti sejenak" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 03 · REFLEKSI URBAN</span>
         </div>
-        <figcaption style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;">
-          <div style="font-size:16px;font-weight:700;color:#0F172A;line-height:1.35;">Berhenti Sebentar di Tengah Kota</div>
-          <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;">Karena sering kali kita bukan kurang cepat berlari—kita hanya lupa memastikan ke mana langkah ini sebenarnya hendak pulang.</p>
+        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
+          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Berhenti Sebentar di Tengah Kota</h3>
+          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Karena sering kali kita bukan kurang cepat berlari—kita hanya lupa memastikan ke mana langkah ini sebenarnya hendak pulang.</p>
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<footer class="bg-navyDeep text-paper/80 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <img src="./logo-arah-pulang.png" alt="Logo Arah Pulang" class="w-9 h-9 object-contain" />
-        <div>
-          <p class="font-editorial font-bold text-paper text-sm">Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</p>
-          <p class="text-xs text-sand">Tajam dalam Nalar, Tenang dalam Pulang • Rawa Buaya, Jakarta Barat</p>
-        </div>
+<footer class="bg-[#070D1D] text-paper/75 py-14 border-t border-sand/20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+      <div class="flex flex-col items-center gap-3 mb-7">
+        <img src="./logo-arah-pulang.png" alt="Logo Arah Pulang" class="w-8 h-8 object-contain opacity-90" />
+        <p class="font-cinema text-2xl tracking-[0.26em] uppercase text-[#FAF8F5] font-light pl-[0.26em]">ARAH PULANG</p>
+        <p class="font-cinema italic text-base text-sand/85">“Tajam dalam Nalar, Tenang dalam Pulang.”</p>
       </div>
-      <div class="text-xs text-paper/65 md:text-right space-y-1">
-        <p>Penerbitan Mandiri: Arah Pulang Press (Eksklusif Keluarga Inti) • Dilindungi UU No. 28/2014</p>
-        <p>Super-Adaptive Hub V2.0 • Zero-Server-Cost Architecture</p>
+
+      <div class="cinema-hairline mb-7"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-paper/65">
+        <span><span class="text-sand/70">PENGGAGAS</span> <strong class="font-medium text-paper/90">Ahmad Izzuddin Al Qosam, S.H.</strong></span>
+        <span><span class="text-sand/70">PENERBIT</span> <strong class="font-medium text-paper/90">Arah Pulang Press</strong></span>
+        <span><span class="text-sand/70">KOMUNITAS</span> <strong class="font-medium text-paper/90">Posko Pulang</strong></span>
+        <span><span class="text-sand/70">LAYANAN</span> <strong class="font-medium text-paper/90">Kompas Lembaga</strong></span>
       </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] tracking-[0.16em] uppercase text-sand/80">
+        <a href="mailto:ahmadizzuddinalqosam@gmail.com" class="hover:text-white transition">ahmadizzuddinalqosam@gmail.com</a>
+        <span class="opacity-30">·</span>
+        <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener" class="hover:text-white transition">IG @izzuddin29_</a>
+        <span class="opacity-30">·</span>
+        <a href="https://github.com/ahmadizzuddinalqosam" target="_blank" rel="noopener" class="hover:text-white transition">GitHub</a>
+        <span class="opacity-30">·</span>
+        <a href="https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" target="_blank" rel="noopener" class="hover:text-white transition">Al Muttaqin 5 Pilar</a>
+      </div>
+
+      <p class="mt-7 text-[11px] text-paper/45 tracking-[0.1em]">
+        Rawa Buaya, Jakarta Barat · Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.
+      </p>
     </div>
   </footer>
 
