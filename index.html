@@ -1370,7 +1370,7 @@ footer {
               const code = String(row.KODE_KARYA || "").trim().toUpperCase();
               const cur = String(row.URL_VISUAL_COVER || "").trim();
               const fallbackCover = defaultCoverMap.get(code) || "";
-              if ((!cur || cur.includes("drive.google.com")) && fallbackCover) {
+              if ((!cur || cur.includes("drive.google.com") || /ap-(catatan|diskusi|jalan)-v2\.jpg/i.test(cur)) && fallbackCover) {
                 return Object.assign({}, row, { URL_VISUAL_COVER: fallbackCover });
               }
               return row;
