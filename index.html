@@ -492,7 +492,27 @@ footer {
     </section>
 
     <!-- 6. PROFIL PERSONAL BRAND, PROTOKOL REM AKAL & PESAN TITIPAN BAKU -->
-    <section id="profil" class="py-16 sm:py-20 bg-white border-b border-navy/10">
+        <!-- CATATAN PILIHAN — PROOF OF THINKING (2-MINUTE READS) -->
+    <section id="catatan-pilihan" class="py-16 sm:py-20 bg-paper/70 border-y border-navy/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldBrand">Catatan Pilihan · Ruang Jeda</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1.5 leading-tight">
+              Tiga Catatan Pendek Sebelum Melangkah Lebih Jauh
+            </h2>
+            <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
+              Karena cara paling jujur mengenal seorang penulis bukan dari bio singkatnya, melainkan dari cara ia berpikir. Tiap catatan bisa dibaca tuntas dalam dua menit.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-navy/65 uppercase tracking-wider shrink-0">3 Esai Pendek · Baca Langsung</span>
+        </div>
+
+        <div id="catatanGrid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+<section id="profil" class="py-16 sm:py-20 bg-white border-b border-navy/10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-7 space-y-5">
@@ -571,11 +591,25 @@ footer {
                 </a>
                 <div class="grid grid-cols-2 gap-2 pt-1">
                   <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/10 text-sand text-center hover:bg-white/20 transition">
-                    DM IG @izzuddin29_
+                    DM IG @izzuddin29_ &#8599;
                   </a>
-                  <a href="https://github.com/ahmadizzuddinalqosam" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/10 text-sand text-center hover:bg-white/20 transition">
-                    GitHub Resmi
-                  </a>
+                  <button type="button" id="copyEmailBtn" class="px-3 py-2 rounded-xl bg-white/10 text-paper border border-white/15 text-center hover:bg-white/20 transition">
+                    Salin Alamat Email
+                  </button>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-white/15 grid grid-cols-3 gap-2 text-[11px] text-paper/75 text-center">
+                <div class="bg-white/5 rounded-lg p-2">
+                  <strong class="block text-sand font-semibold">1×24 Jam</strong>
+                  Respon Langsung
+                </div>
+                <div class="bg-white/5 rounded-lg p-2">
+                  <strong class="block text-sand font-semibold">100% Privat</strong>
+                  Konsultasi Rahasia
+                </div>
+                <div class="bg-white/5 rounded-lg p-2">
+                  <strong class="block text-sand font-semibold">Tanpa Spam</strong>
+                  Jalur Resmi
                 </div>
               </div>
             </div>
@@ -612,13 +646,13 @@ footer {
 
       <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
         <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./foto-profil-izzuddin.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam memegang naskah diskusi di tengah forum Talkshow Halqoturrohmah Indonesia 2026" loading="lazy" decoding="async" class="w-full h-full object-cover object-[68%_20%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
+          <img src="./foto-jeda-alam.jpg?v=20261211v16" alt="Ahmad Izzuddin Al Qosam menepi sejenak di hamparan hijau terbuka membaca ulang arah langkah" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_58%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 02 · DI BALIK NASKAH</span>
+          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 02 · JEDA &amp; ARAH</span>
         </div>
         <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Menjaga Alur Nalar &amp; Empati</h3>
-          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Setiap diskusi, buku, dan sesi pendampingan Arah Pulang dirawat dari catatan yang jernih—agar ketajaman logika tetap berpijak pada kejujuran hati.</p>
+          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Menepi Sejenak, Membaca Arah</h3>
+          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Di tengah hidup yang terus menuntut kita berlari lebih cepat, kadang langkah paling waras justru berhenti sebentar—memandang luas ke depan sebelum melangkah lagi.</p>
         </figcaption>
       </figure>
 
@@ -633,6 +667,33 @@ footer {
           <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Di luar panggung formal, banyak gagasan Arah Pulang lahir dari jeda santai di kedai kopi—karena tidak semua kelelahan butuh ceramah, sebagian cuma butuh ruang duduk yang jujur.</p>
         </figcaption>
       </figure>
+    </div>
+
+    <!-- Rekam Jejak Forum & Pendampingan Nyata -->
+    <div class="mt-12 pt-10 border-t border-sand/15">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-sand/80 text-center mb-6">REKAM JEJAK FORUM, PENDAMPINGAN &amp; EKOSISTEM NYATA</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Forum Publik 2026</p>
+          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">Talkshow Halqoturrohmah Indonesia</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Memandu dialog “Dari Hustle Culture Menuju Inner Peace” di HR Coffee, Jakarta Barat.</p>
+        </div>
+        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Dialog Mikro</p>
+          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">Komunitas Posko Pulang</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Ruang ngobrol sejajar 2–15 orang tanpa podium untuk mengurai arah hidup &amp; keputusan.</p>
+        </div>
+        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Tata Kelola B2B</p>
+          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">Pendampingan Kompas Lembaga</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Merapikan SDM, administrasi, dan alur kerja lembaga secara tertib, adil, dan manusiawi.</p>
+        </div>
+        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Karya Digital Live</p>
+          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">6 Portal Ekosistem Keluarga</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Arsitektur 6 portal web aktif &amp; 4 gim edukatif keluarga yang terverifikasi berjalan live.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -749,13 +810,36 @@ footer {
           <p class="text-xs font-bold uppercase tracking-wider text-emeraldBrand">Value yang Diterjemahkan</p>
           <p id="kmValue" class="text-charcoal/90 mt-1 leading-relaxed"></p>
         </div>
+        <div id="kmSampleBox" class="p-3.5 rounded-xl bg-[#FAF8F5] border border-sand/70">
+          <p class="text-xs font-bold uppercase tracking-wider text-emeraldBrand">Cuplikan Rasa &amp; Pokok Bahasan</p>
+          <blockquote id="kmCuplikan" class="font-editorial italic text-xs sm:text-sm text-navy mt-1.5 leading-relaxed border-l-2 border-emeraldBrand pl-3"></blockquote>
+          <ul id="kmPokok" class="mt-2.5 space-y-1 text-xs text-charcoal/85 list-disc list-inside"></ul>
+        </div>
         <div class="p-3.5 rounded-xl bg-paper border border-navy/10">
-          <p class="text-xs font-bold uppercase tracking-wider text-navy">Spesifikasi &amp; Capaian Konkret</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-navy">Spesifikasi &amp; Akses Resmi</p>
           <p id="kmSpec" class="text-charcoal/85 mt-1 leading-relaxed"></p>
+          <p class="text-[11px] text-emeraldBrand font-medium mt-2">Alur cepat: respon email / DM IG @izzuddin29_ maksimal 1×24 jam · konsultasi bersifat tertutup &amp; rahasia.</p>
         </div>
       </div>
 
       <div id="kmLinks" class="mt-5 flex flex-wrap gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BACA CATATAN PILIHAN -->
+  <div id="catatanModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-paper rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-sand shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="closeCatatanModal" aria-label="Tutup catatan" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-navy/10 text-navy flex items-center justify-center hover:bg-navy hover:text-paper transition">&times;</button>
+      <p id="cmMeta" class="text-[11px] font-bold uppercase tracking-[0.18em] text-emeraldBrand"></p>
+      <h3 id="cmTitle" class="font-editorial text-xl sm:text-2xl font-bold text-navy mt-1.5 leading-snug"></h3>
+      <div id="cmBody" class="mt-5 space-y-3.5 text-sm sm:text-[15px] text-charcoal/90 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-navy/10 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-charcoal/70">— Ahmad Izzuddin Al Qosam, S.H. · Arah Pulang</p>
+        <div class="flex flex-wrap gap-2">
+          <a id="cmCta" href="#karya" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white text-xs font-semibold hover:bg-emeraldBrand/90 transition">Lihat Karya Terkait &rarr;</a>
+          <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-navy/20 text-navy text-xs font-semibold hover:bg-white transition">Diskusi via IG &#8599;</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -987,6 +1071,79 @@ footer {
             URL: "https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/",
             TAG: "LIVE WEB"
           }
+        ],
+        resonansi: [
+          {
+            NAMA: "Nurul Qisthina, A.Md.Ak.",
+            PERAN: "Istri & Pendamping Naskah Arah Pulang Press",
+            KUTIPAN: "Tulisan-tulisan di Arah Pulang lahir bukan dari ruang hampa, melainkan dari perenungan jujur yang kami jalani sehari-hari—tajam mengurai masalah, tapi tetap lembut mengajak pulang."
+          },
+          {
+            NAMA: "Abi Zainal Arifin",
+            PERAN: "Pembina Kehormatan Arah Pulang Press",
+            KUTIPAN: "Nalar yang jernih akan selalu menemukan jalannya ketika dipandu ketenangan hati. Semoga ruang ini menjadi pengingat yang teduh bagi siapa pun yang sedang menata ulang langkah."
+          },
+          {
+            NAMA: "Umi Kasih Nursyaibah",
+            PERAN: "Pembina Kehormatan Arah Pulang Press",
+            KUTIPAN: "Bahasa yang tidak menggurui justru lebih mudah sampai ke hati. Di tengah zaman yang serba terburu-buru, tulisan seperti ini terasa seperti ruang jeda yang dibutuhkan banyak orang."
+          },
+          {
+            NAMA: "Syadiah Azzahra, S.Kom.",
+            PERAN: "Kurator Sistem Digital & Arsitektur Informasi",
+            KUTIPAN: "Yang membedakan gagasan ini dari sekadar wacana adalah disiplin sistemnya—refleksi yang dalam diterjemahkan rapi ke dalam buku, portal digital, dan panduan kerja yang nyata."
+          },
+          {
+            NAMA: "Nadia Khaula Azzahra, S.M.",
+            PERAN: "Editor Substansi & Penyelaras Bahasa",
+            KUTIPAN: "Membaca naskah-naskah Arah Pulang seperti diajak duduk berhadapan oleh teman lama yang berani jujur: ironinya kena, logikanya runtut, dan selesai membaca kepala terasa lebih lapang."
+          },
+          {
+            NAMA: "Ahmad Ishomuddin Al Qosam, S.T.",
+            PERAN: "Pengarah Kreatif & Tata Letak",
+            KUTIPAN: "Setiap edisi digarap serius dari isi sampai visualnya—bukan untuk pamer kesempurnaan, tapi sebagai bentuk hormat kepada pembaca yang meluangkan waktu untuk berhenti dan berpikir."
+          }
+        ],
+        catatan: [
+          {
+            ID: "cat-01",
+            LABEL: "REFLEKSI UTAMA · 2 MENIT BACA",
+            JUDUL: "Bebas ke Mana Saja, Tapi Bingung Mau Pulang ke Mana",
+            RINGKAS: "Kita sering merasa paling merdeka karena jadwal penuh dan pilihan tak terbatas—padahal diam-diam justru terpenjara oleh target yang bahkan tidak pernah kita pilih sendiri.",
+            CTA_LABEL: "Lihat Buku PULANG",
+            CTA_HREF: "#karya",
+            ISI: [
+              "Salah satu ironi paling halus hari ini adalah betapa mudahnya kita menyebut diri bebas, sementara kepala tidak pernah benar-benar berhenti bekerja. Bangun pagi langsung mengejar notifikasi, siang berlomba tampak produktif, malam kelelahan tapi tetap gelisah kalau tidak melakukan apa-apa.",
+              "Kita hafal banyak peta menuju hal-hal di luar sana—karier, angka, pengakuan, opini orang lain—namun anehnya sering gagap saat diminta duduk tenang sepuluh menit bersama pikiran sendiri tanpa layar. Kita sibuk berlari cepat, sampai lupa mengecek apakah arah larinya memang masih milik kita.",
+              "Arah Pulang tidak pernah dibuat untuk memaksa semua orang masuk ke satu pintu yang sama. Mulailah dari hal paling sederhana: berani mengakui bahwa capek itu nyata, berhenti pura-pura baik-baik saja, lalu menafsirkan pelan-pelan apa arti pulang buat dirimu sendiri—sebelum rasa lelah yang memaksamu berhenti."
+            ]
+          },
+          {
+            ID: "cat-02",
+            LABEL: "DAYA TAHAN MENTAL · 2 MENIT BACA",
+            JUDUL: "Rasa Tenang Itu Bukan Hadiah dari Menghindar",
+            RINGKAS: "Banyak orang mengejar hidup tenang dengan cara menghindari semua yang tidak enak. Anehnya, makin rajin menghindar, rasa cemasnya justru makin besar.",
+            CTA_LABEL: "Lihat Buku Ketidaknyamanan",
+            CTA_HREF: "#karya",
+            ISI: [
+              "Kita sering keliru menyamakan ketenangan dengan kenyamanan. Begitu ada percakapan sulit, pekerjaan yang bikin ragu, atau keputusan yang menguras energi, refleks pertama kita adalah menunda—berharap besok rasanya akan lebih ringan.",
+              "Masalahnya, hal yang kita hindari tidak pernah benar-benar hilang; ia cuma pindah jadi beban latar di kepala yang menyedot tenaga diam-diam. Dalam praktik keseharian, rasa lega hampir tidak pernah datang dari lari, melainkan dari keberanian menembus dua menit pertama rasa enggan.",
+              "Saat kita melatih diri untuk hadir utuh di tengah ketidaknyamanan kecil setiap hari—tanpa drama, tanpa menunggu suasana hati sempurna—pelan-pelan mental kita berhenti mudah goyah. Di situlah ketenangan yang asli mulai tumbuh."
+            ]
+          },
+          {
+            ID: "cat-03",
+            LABEL: "NALAR & TEKNOLOGI · 2 MENIT BACA",
+            JUDUL: "Alat Makin Canggih, Kenapa Kepala Kita Makin Berisik?",
+            RINGKAS: "Kita bangga memegang teknologi tercanggih di saku, padahal tanpa sadar perhatian, selera, dan cara berpikir kita pelan-pelan sedang disetir algoritma.",
+            CTA_LABEL: "Lihat Kajian AI",
+            CTA_HREF: "#karya",
+            ISI: [
+              "Teknologi dan kecerdasan buatan seharusnya memangkas pekerjaan mekanis supaya manusia punya lebih banyak ruang untuk berpikir jernih. Namun yang sering terjadi justru sebaliknya: alatnya makin cepat, tapi manusia di belakangnya makin tergesa-gesa dan mudah reaktif.",
+              "Bahaya terbesar di era mesin bukan ketika alat menjadi terlalu pintar, melainkan ketika manusia berhenti melatih nalarnya sendiri karena terlalu nyaman menyerahkan semua jawaban pada layar. Kita merasa memegang kendali penuh, padahal ritme perhatian kita didikte linimasa.",
+              "Menjadi penggiat AI secara sadar berarti menempatkan teknologi kembali ke porsinya: sekadar alat bantu kerja yang rapi, sementara kompas nilai, tanggung jawab keputusan, dan kejernihan akal sehat tetap 100% di tangan manusia."
+            ]
+          }
         ]
       };
 
@@ -1193,7 +1350,116 @@ footer {
         renderPintasanFilters();
         renderPintasanGrid();
         renderBioHub();
+        renderCatatan();
         renderResonansi();
+      }
+
+      const KARYA_SAMPLES = {
+        "PRJ-01": {
+          cuplikan: "“Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan kepala kita sendiri—hafal banyak hal di luar, tapi asing saat berhadapan dengan diri sendiri.”",
+          pokok: [
+            "Bab 1: Ilusi Kebebasan & Kelelahan Manusia Modern",
+            "Bab 2: Berhenti Pura-Pura Baik-Baik Saja Tanpa Panggung Ceramah",
+            "Bab 3: Menafsirkan Arah Pulang & Mengenali Sandaran yang Tak Goyah"
+          ]
+        },
+        "PRJ-02": {
+          cuplikan: "“Rasa lega hampir tidak pernah datang dari menghindar; ia lahir dari keberanian menembus dua menit pertama rasa enggan yang selama ini selalu kita tunda.”",
+          pokok: [
+            "Membongkar Jebakan Zona Nyaman yang Diam-Diam Melelahkan",
+            "5 Pilar Latihan Daya Tahan Mental Sehari-Hari",
+            "Peta Kebiasaan 30 Hari: Kecil, Konkret, dan Bisa Dijalankan"
+          ]
+        },
+        "PRJ-03": {
+          cuplikan: "“Banyak lembaga kehabisan napas bukan karena timnya kurang semangat, melainkan karena aturan main, batas peran, dan alur administrasinya dibiarkan kabur.”",
+          pokok: [
+            "Modul Rapi SDM: Batas Peran, Kesepakatan Kerja & SOP Jernih",
+            "Modul Rapi Admin: Alur Operasional & Arsip Tanpa Drama",
+            "Modul Rapi Buku & Web: Dokumentasi Mandiri Berbiaya Ringan"
+          ]
+        },
+        "PRJ-04": {
+          cuplikan: "“Tidak semua keresahan butuh nasihat panjang dari atas podium; sebagian cuma butuh meja duduk yang sejajar dan pertanyaan yang tepat.”",
+          pokok: [
+            "Forum Mikro 2–15 Orang (90 Menit, Terarah & Tanpa Menghakimi)",
+            "Sesi Konsultasi Pribadi 1-on-1 (100% Tertutup & Rahasia)",
+            "Pemetaan Ulang Keputusan, Arah Hidup, atau Kebuntuan Kerja"
+          ]
+        },
+        "PRJ-05": {
+          cuplikan: "“Masalah terbesar era AI bukan saat mesin makin pintar, melainkan saat manusia berhenti melatih nalarnya sendiri karena terlalu nyaman menyerahkan arah pada layar.”",
+          pokok: [
+            "Paradoks Kendali: Siapa Menyetir Siapa di Era Algoritma?",
+            "Pemanfaatan AI Praktis untuk Produktivitas Kerja & Lembaga",
+            "Menjaga Akal Sehat, Etika & Kemanusiaan di Tengah Otomasi"
+          ]
+        },
+        "PRJ-06": {
+          cuplikan: "“Arsitektur portal pendidikan keluarga yang ringan, bebas biaya server bulanan, dan dirancang ramah lintas generasi.”",
+          pokok: [
+            "6 Portal Web Live (Induk, Kids, Brothers, Sisters, Mothers, Fathers)",
+            "4 Permainan Edukatif 3D Interaktif untuk Anak",
+            "Terpisah Mandiri dari Katalog Komersial Arah Pulang Press"
+          ]
+        }
+      };
+
+      function renderCatatan() {
+        const grid = document.getElementById("catatanGrid");
+        if (!grid) return;
+        const list = Array.isArray(state.data.catatan) ? state.data.catatan : DEFAULT_DATA.catatan;
+        grid.innerHTML = list.map((c) => `
+          <article class="card-editorial rounded-2xl p-6 bg-white flex flex-col justify-between gap-4 border border-navy/10">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-emeraldBrand">${c.LABEL}</span>
+              <h3 class="font-editorial text-lg font-bold text-navy mt-2 leading-snug">${c.JUDUL}</h3>
+              <p class="text-xs sm:text-sm text-charcoal/80 mt-2.5 leading-relaxed">${c.RINGKAS}</p>
+            </div>
+            <button type="button" data-cat-id="${c.ID}" class="open-catatan-btn self-start text-xs font-semibold text-emeraldBrand hover:text-navy inline-flex items-center gap-1 pt-2 border-t border-navy/10 w-full justify-between">
+              <span>Baca tuntas (2 menit)</span>
+              <span>&rarr;</span>
+            </button>
+          </article>
+        `).join("");
+
+        const cModal = document.getElementById("catatanModal");
+        grid.querySelectorAll(".open-catatan-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-cat-id");
+            const item = list.find((x) => x.ID === id);
+            if (!item || !cModal) return;
+            document.getElementById("cmMeta").textContent = item.LABEL;
+            document.getElementById("cmTitle").textContent = item.JUDUL;
+            document.getElementById("cmBody").innerHTML = item.ISI.map((p) => `<p>${p}</p>`).join("");
+            const cta = document.getElementById("cmCta");
+            if (cta) {
+              cta.textContent = (item.CTA_LABEL || "Lihat Karya Terkait") + " →";
+              cta.setAttribute("href", item.CTA_HREF || "#karya");
+              cta.onclick = () => cModal.classList.add("hidden");
+            }
+            cModal.classList.remove("hidden");
+          });
+        });
+      }
+
+      const closeCatatanModalBtn = document.getElementById("closeCatatanModal");
+      const catatanModalEl = document.getElementById("catatanModal");
+      if (closeCatatanModalBtn && catatanModalEl) {
+        closeCatatanModalBtn.addEventListener("click", () => catatanModalEl.classList.add("hidden"));
+        catatanModalEl.addEventListener("click", (e) => { if (e.target === catatanModalEl) catatanModalEl.classList.add("hidden"); });
+      }
+
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("ahmadizzuddinalqosam@gmail.com");
+            showToast("Email ahmadizzuddinalqosam@gmail.com berhasil disalin.");
+          } catch (e) {
+            showToast("Email resmi: ahmadizzuddinalqosam@gmail.com");
+          }
+        });
       }
 
       function renderNilai() {
@@ -1281,6 +1547,15 @@ footer {
             document.getElementById("kmDesc").textContent = found.RINGKASAN;
             document.getElementById("kmValue").textContent = found.VALUE_DITERJEMAHKAN || "-";
             document.getElementById("kmSpec").textContent = found.SPESIFIKASI || "-";
+            const sample = KARYA_SAMPLES[String(found.KODE_KARYA || "").trim().toUpperCase()];
+            const sampleBox = document.getElementById("kmSampleBox");
+            if (sample && sampleBox) {
+              sampleBox.classList.remove("hidden");
+              document.getElementById("kmCuplikan").textContent = sample.cuplikan;
+              document.getElementById("kmPokok").innerHTML = sample.pokok.map((pt) => `<li>${pt}</li>`).join("");
+            } else if (sampleBox) {
+              sampleBox.classList.add("hidden");
+            }
 
             let linksHtml = "";
             if (found.URL_BUKTI_UTAMA) {
