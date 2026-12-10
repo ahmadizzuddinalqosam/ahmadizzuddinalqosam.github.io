@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="dns-prefetch" href="https://script.google.com" />
-  <link rel="preload" as="image" href="./ap-hero-v2.jpg?v=20261210v5" fetchpriority="high" />
+  <link rel="preload" as="image" href="./ap-hero-v2.jpg?v=20261210v7" fetchpriority="high" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,7 +69,7 @@
     <link rel="icon" type="image/png" sizes="256x256" href="https://ahmadizzuddinalqosam.github.io/favicon.png">
   <link rel="shortcut icon" href="https://ahmadizzuddinalqosam.github.io/favicon.ico">
   <link rel="apple-touch-icon" href="https://ahmadizzuddinalqosam.github.io/favicon.png">
-  <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/og-image.jpg?v=20261210v5">
+  <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/og-image.jpg?v=20261210v7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="robots" content="index, follow">
@@ -80,7 +80,7 @@
   <meta property="og:title" content="Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang | Tajam dalam Nalar, Tenang dalam Pulang">
   <meta property="og:description" content="Bebas namun hilang arah? Ruang refleksi, buku Arah Pulang Press, komunitas Posko Pulang, dan konsultasi pribadi maupun Kompas Lembaga.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://ahmadizzuddinalqosam.github.io/og-image.jpg?v=20261210v5">
+  <meta name="twitter:image" content="https://ahmadizzuddinalqosam.github.io/og-image.jpg?v=20261210v7">
   <meta name="twitter:title" content="Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang">
   <meta name="twitter:description" content="Tajam dalam Nalar, Tenang dalam Pulang — Buku Arah Pulang Press, Komunitas Posko Pulang, dan Konsultasi Pribadi.">
   <script type="application/ld+json">
@@ -115,13 +115,13 @@
 
 
 
-<link id="v13-cinema-fonts" rel="preconnect" href="https://fonts.googleapis.com">
+<link id="v14-cinema-fonts" rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<style id="v13-total-cinema-editorial">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="v14-surgical-cinema-editorial">
 /* ============================================================================
-   AHMAD IZZUDDIN AL QOSAM — ARAH PULANG V13 TOTAL FULL-PAGE CINEMA EDITORIAL
-   Zero-Line Breathing Architecture (Past Lives x Parasite) — Top to Bottom
+   AHMAD IZZUDDIN AL QOSAM — ARAH PULANG V14 SURGICAL CLEAN CINEMA EDITORIAL
+   Calm Mixed-Case Editorial Serif + Preserved 3-Zone Hero + Zero Section Lines
    ============================================================================ */
 :root {
   --ap-void: #060B18;
@@ -132,16 +132,11 @@
   --ap-surface: #FDFCF8;
   --ap-gold: #C9A465;
   --ap-gold-soft: #E5C992;
-  --ap-emerald: #1D5642;
   --ap-ink: #161E2E;
-  --ap-muted: #525B6B;
   --ap-hairline: rgba(22, 30, 46, 0.11);
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--ap-void) !important;
-}
+html { scroll-behavior: smooth; background-color: var(--ap-void); }
 body {
   background-color: var(--ap-paper) !important;
   color: var(--ap-ink) !important;
@@ -149,20 +144,18 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-h1, h2, h3, .font-editorial, .font-cinema {
-  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif !important;
-  letter-spacing: 0.015em;
+h1, h2, .font-editorial, .font-cinema {
+  font-family: 'Cormorant Garamond', 'Lora', Georgia, serif !important;
+  letter-spacing: -0.01em;
 }
-h1 em, h2 em, blockquote, .italic {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
+h3 {
+  font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700;
 }
-.font-arabic, [dir="rtl"] {
-  font-family: 'Noto Naskh Arabic', 'Amiri', serif !important;
-}
+.font-arabic, [dir="rtl"] { font-family: 'Noto Naskh Arabic', 'Amiri', serif !important; }
 
-/* KILL ALL SECTION DIVIDER LINES & BORDERS */
-section, header, footer, hr,
-.border-y, .border-t, .border-b {
+/* ZERO SECTION DIVIDER LINES (KEEP CARD/BUTTON BORDERS INTACT!) */
+section, footer, hr {
   border-top-width: 0 !important;
   border-bottom-width: 0 !important;
 }
@@ -170,129 +163,73 @@ header {
   background: rgba(247, 244, 236, 0.96) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
-  box-shadow: 0 1px 0 rgba(22, 30, 46, 0.07) !important;
+  border-bottom: 1px solid rgba(22, 30, 46, 0.08) !important;
 }
 
-/* ARCHITECTURAL SHARP GEOMETRY (NO BUBBLY ROUNDED-2XL / ROUNDED-FULL CARDS) */
-.rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md {
-  border-radius: 3px !important;
-}
-.rounded-full:not(img):not([class*="w-2"]):not([class*="w-3"]) {
-  border-radius: 2px !important;
-}
+/* CLEAN ARCHITECTURAL CORNERS */
+.rounded-2xl, .rounded-xl, .rounded-lg { border-radius: 4px !important; }
 
-/* HERO FULL-BLEED CINEMA (92VH) */
+/* 3-ZONE BREATHING CINEMA HERO (EXACT SPACE-BETWEEN PRESERVED) */
+.cinema-grain {
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0);
+  background-size: 3px 3px;
+  opacity: 0.20;
+  pointer-events: none;
+}
 section#beranda {
-  position: relative !important;
   background-image:
-    linear-gradient(180deg, rgba(6, 11, 24, 0.86) 0%, rgba(11, 19, 43, 0.36) 38%, rgba(11, 19, 43, 0.48) 64%, rgba(6, 11, 24, 0.95) 100%),
-    url('./ap-hero-v2.jpg?v=20261210v5') !important;
+    linear-gradient(180deg, rgba(6, 11, 24, 0.84) 0%, rgba(11, 19, 43, 0.34) 38%, rgba(11, 19, 43, 0.44) 62%, rgba(6, 11, 24, 0.95) 100%),
+    url('./ap-hero-v2.jpg?v=20261210v7') !important;
   background-size: cover !important;
-  background-position: center 40% !important;
+  background-position: center 42% !important;
   background-repeat: no-repeat !important;
   min-height: 90vh !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: center !important;
-  color: var(--ap-paper) !important;
+  justify-content: space-between !important;
 }
 
 /* FULL-PAGE ALTERNATING CINEMA RHYTHM (TOP -> MIDDLE -> BOTTOM) */
-section#pergerakan,
-section#etalase {
+section#pergerakan, section#etalase {
   background: var(--ap-paper) !important;
   color: var(--ap-ink) !important;
-  padding-top: 88px !important;
-  padding-bottom: 88px !important;
 }
-section#nilai,
-section#profil {
+section#nilai, section#profil {
   background: var(--ap-parchment) !important;
   color: var(--ap-ink) !important;
-  padding-top: 88px !important;
-  padding-bottom: 88px !important;
 }
-section#pintasan,
-section#dokumentasi-nyata,
-section#resonansi {
+section#pintasan, section#resonansi {
   background: var(--ap-midnight) !important;
   color: var(--ap-paper) !important;
-  padding-top: 88px !important;
-  padding-bottom: 88px !important;
 }
 section#dokumentasi-nyata {
   background: var(--ap-void) !important;
+  color: var(--ap-paper) !important;
 }
-
-/* CARDS ON LIGHT BANDS */
-.card-editorial,
-section#pergerakan .bg-white,
-section#nilai .bg-white,
-section#nilai .bg-paper,
-section#etalase .bg-white,
-section#profil .bg-white,
-section#profil .bg-paper,
-section#bioHubView .bg-white {
+.card-editorial {
   background: var(--ap-surface) !important;
   border: 1px solid var(--ap-hairline) !important;
-  border-radius: 3px !important;
-  box-shadow: 0 2px 14px rgba(11, 19, 43, 0.04) !important;
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+  border-radius: 4px !important;
 }
-.card-editorial:hover,
-section#etalase .bg-white:hover,
-section#pergerakan .bg-white:hover {
-  transform: translateY(-3px) !important;
-  border-color: rgba(201, 164, 101, 0.58) !important;
-  box-shadow: 0 18px 38px rgba(11, 19, 43, 0.10) !important;
-}
-
-/* CARDS ON DARK CINEMA BANDS */
-section#pintasan a,
-section#pintasan .bg-white\/5,
-section#pintasan [class*="bg-"],
-section#dokumentasi-nyata figure,
-section#resonansi [class*="bg-"] {
-  border-radius: 3px !important;
+.card-editorial:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 164, 101, 0.55) !important;
+  box-shadow: 0 16px 34px -10px rgba(11, 19, 43, 0.14) !important;
 }
 section#dokumentasi-nyata figure {
   background: var(--ap-navy-card) !important;
   border: 1px solid rgba(229, 201, 146, 0.18) !important;
+  border-radius: 4px !important;
 }
-section#pintasan .card-editorial,
-section#pintasan a[class*="border"] {
-  background: var(--ap-navy-card) !important;
-  border: 1px solid rgba(229, 201, 146, 0.20) !important;
-}
-section#pintasan a[class*="border"]:hover {
-  border-color: var(--ap-gold-soft) !important;
-  transform: translateY(-3px) !important;
-}
-
-/* BUTTONS & FILTER TABS */
-.filter-btn {
-  border-radius: 2px !important;
-  border: 1px solid var(--ap-hairline) !important;
-  letter-spacing: 0.05em !important;
-}
+.filter-btn { border-radius: 3px !important; }
 .filter-btn.active {
   background-color: var(--ap-midnight) !important;
   color: var(--ap-gold-soft) !important;
   border-color: var(--ap-midnight) !important;
 }
-
-/* FOOTER — DEEP MIDNIGHT VOID, ZERO TOP BORDER */
 footer {
   background: var(--ap-void) !important;
   color: rgba(247, 244, 236, 0.80) !important;
-  padding-top: 72px !important;
-  padding-bottom: 52px !important;
-}
-footer a {
-  color: var(--ap-gold-soft) !important;
-}
-footer a:hover {
-  color: #FFFFFF !important;
 }
 </style>
 </head>
@@ -651,7 +588,7 @@ footer a:hover {
     <div class="grid md:grid-cols-3 gap-7 sm:gap-8">
       <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
         <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./ap-catatan-v2.jpg?v=20261210v5" alt="Buku catatan terbuka dan pena di atas meja kayu dengan cahaya sore" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
+          <img src="./ap-catatan-v2.jpg?v=20261210v7" alt="Buku catatan terbuka dan pena di atas meja kayu dengan cahaya sore" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent"></div>
           <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 01 · DAPUR GAGASAN</span>
         </div>
@@ -663,7 +600,7 @@ footer a:hover {
 
       <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
         <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./ap-diskusi-v2.jpg?v=20261210v5" alt="Diskusi hangat kelompok kecil di meja kayu Posko Pulang" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
+          <img src="./ap-diskusi-v2.jpg?v=20261210v7" alt="Diskusi hangat kelompok kecil di meja kayu Posko Pulang" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent"></div>
           <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 02 · POSKO PULANG</span>
         </div>
@@ -675,7 +612,7 @@ footer a:hover {
 
       <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
         <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./ap-jalan-v2.jpg?v=20261210v5" alt="Suasana senja tenang jalanan kota untuk berhenti sejenak" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
+          <img src="./ap-jalan-v2.jpg?v=20261210v7" alt="Suasana senja tenang jalanan kota untuk berhenti sejenak" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent"></div>
           <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 03 · REFLEKSI URBAN</span>
         </div>
