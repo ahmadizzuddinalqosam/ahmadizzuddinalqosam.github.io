@@ -422,6 +422,54 @@ button, a { touch-action: manipulation; }
   padding: 5px 10px; border-radius: 4px; font-weight: 800;
 }
 </style>
+
+<style id="bl-v15-prof">
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* V15 BEYOND-LIMITS: ARCHIVAL MILLIMETER RULER & VERIFICATION STAMP */
+#ap-ruler {
+  position: fixed; left: 8px; top: 50%; transform: translateY(-50%);
+  height: 180px; width: 16px; z-index: 9400; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-left: 1px solid rgba(154,42,43,0.35); padding-left: 3px;
+}
+#ap-ruler span { display: block; width: 5px; height: 1px; background: rgba(154,42,43,0.45); }
+#ap-ruler span:nth-child(odd) { width: 9px; }
+#ap-ruler-needle {
+  position: absolute; left: -3px; top: 0%; width: 7px; height: 7px; border-radius: 50%;
+  background: #9A2A2B; box-shadow: 0 0 0 3px rgba(154,42,43,0.2);
+  transition: top 0.12s linear;
+}
+#ap-stamp-btn {
+  position: fixed; bottom: 18px; right: 18px; z-index: 9500;
+  background: #0B0C0F; color: #F5F1E8; border: 1.5px solid #9A2A2B;
+  border-radius: 8px; padding: 8px 13px; cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
+  box-shadow: 3px 3px 0 #9A2A2B; touch-action: manipulation;
+}
+#ap-stamp-btn.verified { background: #9A2A2B; color: #FFFFFF; box-shadow: 3px 3px 0 #0B0C0F; }
+body.ap-proof-mode strong, body.ap-proof-mode b {
+  background: rgba(154,42,43,0.14); padding: 0 3px; border-radius: 3px;
+}
+@media (max-width: 760px) {
+  #ap-ruler { display: none; }
+  #ap-stamp-btn { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); right: 12px; }
+}
+
+</style>
 </head>
 <body>
   <div id="readProgress" aria-hidden="true"></div>
@@ -734,6 +782,36 @@ button, a { touch-action: manipulation; }
     });
   });
 })();
+</script>
+
+
+<div id="ap-ruler" aria-hidden="true">
+  <div id="ap-ruler-needle"></div>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+<button id="ap-stamp-btn" type="button" title="Sorot Bukti & Jabatan Terverifikasi">⬡ SOROT BUKTI ARSIP</button>
+
+
+<script id="bl-v15-prof-js">
+
+(function(){
+  var needle = document.getElementById('ap-ruler-needle');
+  if (needle) {
+    window.addEventListener('scroll', function(){
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      needle.style.top = Math.min(100, Math.max(0, (window.scrollY / max) * 100)) + '%';
+    }, {passive:true});
+  }
+  var st = document.getElementById('ap-stamp-btn');
+  if (st) {
+    st.addEventListener('click', function(){
+      var on = document.body.classList.toggle('ap-proof-mode');
+      st.classList.toggle('verified', on);
+      st.textContent = on ? '✓ BUKTI ARSIP DISOROT' : '⬡ SOROT BUKTI ARSIP';
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
