@@ -6,13 +6,13 @@
   <title>Ahmad Izzuddin Al Qosam, S.H. — Profil, Rekam Jejak &amp; Etika | Arah Pulang</title>
   <meta name="description" content="Profil resmi, perjalanan, peran aktif, rekam jejak karya, topik forum, dan prinsip etika Ahmad Izzuddin Al Qosam, S.H. — Founder Arah Pulang, Kepala Bidang Pendidikan Al-Jairy, dan Pembina Al Muttaqin." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#060913" />
+  <meta name="theme-color" content="#F4F0E8" />
   <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/profil.html" />
   <link rel="icon" type="image/png" sizes="256x256" href="https://ahmadizzuddinalqosam.github.io/favicon.png" />
   <link rel="shortcut icon" href="https://ahmadizzuddinalqosam.github.io/favicon.ico" />
   <link rel="apple-touch-icon" href="https://ahmadizzuddinalqosam.github.io/favicon.png" />
 
-  <!-- Open Graph & Social Card -->
+  <!-- Open Graph -->
   <meta property="og:type" content="profile" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:url" content="https://ahmadizzuddinalqosam.github.io/profil.html" />
@@ -20,11 +20,8 @@
   <meta property="og:description" content="Pendidik, Kepala Bidang Pendidikan Al-Jairy, Pembina Al Muttaqin, dan Founder Arah Pulang. Rekam jejak nyata, prinsip etika, dan jalur kolaborasi." />
   <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/foto-profil-izzuddin.jpg?v=20261210v14r" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ahmad Izzuddin Al Qosam, S.H. — Profil &amp; Rekam Jejak" />
-  <meta name="twitter:description" content="Founder Arah Pulang, Kepala Bidang Pendidikan Al-Jairy, dan Pembina Al Muttaqin." />
-  <meta name="twitter:image" content="https://ahmadizzuddinalqosam.github.io/foto-profil-izzuddin.jpg?v=20261210v14r" />
 
-  <!-- Structured Data (Person Schema for Search & AI Verification) -->
+  <!-- Person JSON-LD Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,20 +32,10 @@
     "jobTitle": "Founder Arah Pulang & Kepala Bidang Pendidikan",
     "description": "Pendidik, pengelola bidang pendidikan, penulis independen, dan penggerak ruang dialog berbasis di Jakarta Barat.",
     "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Universitas Islam Negeri Sultan Maulana Hasanuddin Banten"
-      },
-      {
-        "@type": "EducationalOrganization",
-        "name": "MAN 1 Jakarta"
-      }
+      { "@type": "CollegeOrUniversity", "name": "Universitas Islam Negeri Sultan Maulana Hasanuddin Banten" },
+      { "@type": "EducationalOrganization", "name": "MAN 1 Jakarta" }
     ],
-    "worksFor": {
-      "@type": "EducationalOrganization",
-      "name": "Yayasan Pondok Pesantren Modern Al-Jairy",
-      "url": "https://aljairy.sch.id"
-    },
+    "worksFor": { "@type": "EducationalOrganization", "name": "Yayasan Pondok Pesantren Modern Al-Jairy", "url": "https://aljairy.sch.id" },
     "affiliation": [
       { "@type": "Organization", "name": "Arah Pulang" },
       { "@type": "Organization", "name": "Majelis Ta'lim Al Muttaqin", "url": "https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" },
@@ -56,12 +43,7 @@
       { "@type": "Organization", "name": "Organisasi Pemuda Moresco 05" },
       { "@type": "Organization", "name": "Forum Mahasiswa Jakarta (FOSMAJA) UIN SMH Banten" }
     ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Jakarta Barat",
-      "addressRegion": "DKI Jakarta",
-      "addressCountry": "ID"
-    },
+    "address": { "@type": "PostalAddress", "addressLocality": "Jakarta Barat", "addressRegion": "DKI Jakarta", "addressCountry": "ID" },
     "email": "mailto:ahmadizzuddinalqosam@gmail.com",
     "sameAs": [
       "https://ahmadizzuddinalqosam.github.io/",
@@ -71,823 +53,668 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --obsidian: #060913;
-      --obsidian-2: #0C1222;
-      --bone: #F3EFE6;
-      --bone-ink: #12151F;
-      --sand: #E5C992;
-      --crimson: #C83E3B;
-      --emerald: #2E5A44;
+      --paper: #F4F0E8;
+      --ink: #0C0D10;
+      --ink-muted: #52555E;
+      --obsidian: #090A0D;
+      --bone: #EFECE4;
+      --crimson: #9E2A2B;
+      --sand: #D4BEA0;
+      --line-dark: rgba(12, 13, 16, 0.14);
+      --line-light: rgba(239, 236, 228, 0.14);
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; background: var(--paper); color: var(--ink); }
     body {
-      background: var(--obsidian);
-      color: #F2ECE1;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      line-height: 1.7;
     }
-    .font-monolith { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-mono-arch { font-family: 'Space Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
 
-    /* Subtle Analog Film Grain */
-    #p7Grain {
+    .f-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .f-mono { font-family: 'Space Mono', monospace; }
+
+    /* TOP BAR (TWIN OF V30 INDEX) */
+    .top-bar {
       position: fixed;
-      inset: 0;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(20px, 4vw, 48px);
+      mix-blend-mode: difference;
+      color: #F4F0E8;
       pointer-events: none;
-      z-index: 55;
-      opacity: 0.04;
-      background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
-      background-size: 3px 3px;
     }
+    .top-bar > * { pointer-events: auto; }
+    .brand-mark { font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.4vw, 30px);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .top-nav a, .top-nav button { position: relative; padding-bottom: 2px; }
+    .top-nav a::after, .top-nav button::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: currentColor;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .top-nav a:hover::after, .top-nav button:hover::after { width: 100%; }
+    @media (max-width: 720px) { .hide-sm { display: none; } }
 
-    /* Ambient Lantern Spotlight */
-    #p7Spotlight {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 52;
-      background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 35%), rgba(229, 201, 146, 0.07), transparent 62%);
+    /* HERO SPLIT (60% ARCHIVAL PAPER × 40% FULL-BLEED REAL STAGE PHOTO) */
+    .hero-dossier {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line-dark);
     }
+    @media (max-width: 960px) { .hero-dossier { grid-template-columns: 1fr; } }
 
-    /* Pulsing Crimson Dot */
-    .p7-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--crimson);
-      box-shadow: 0 0 0 0 rgba(200, 62, 59, 0.75);
-      animation: p7Pulse 2.1s infinite;
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 96px clamp(24px, 5vw, 72px) 40px;
+      gap: 40px;
     }
-    @keyframes p7Pulse {
-      0% { box-shadow: 0 0 0 0 rgba(200, 62, 59, 0.75); }
-      70% { box-shadow: 0 0 0 9px rgba(200, 62, 59, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(200, 62, 59, 0); }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line-dark);
     }
-
-    /* Monumental Split Display Title */
-    .p7-mega-title {
+    .hero-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 300;
-      font-size: clamp(2.8rem, 6.8vw, 6.4rem);
-      line-height: 0.94;
-      letter-spacing: -0.02em;
+      font-size: clamp(3rem, 6.4vw, 6.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
     }
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--crimson);
+      padding-left: clamp(16px, 4vw, 64px);
+    }
+    .hero-quote {
+      margin-top: 28px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+      line-height: 1.4;
+      color: var(--ink);
+      max-width: 560px;
+      padding-left: 18px;
+      border-left: 2px solid var(--crimson);
+    }
+    .hero-bio {
+      margin-top: 22px;
+      max-width: 560px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.82;
+    }
+    .hero-bio strong { color: var(--ink); font-weight: 600; }
 
-    /* 35mm Archival Portrait Frame */
-    .p7-aperture {
+    .hero-creds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+    }
+    @media (max-width: 640px) { .hero-creds { grid-template-columns: 1fr; } }
+    .cred-lbl { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); }
+    .cred-val { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 500; margin-top: 4px; line-height: 1.2; }
+    .cred-sub { font-family: 'Space Mono', monospace; font-size: 9.5px; color: var(--ink-muted); margin-top: 4px; }
+
+    .hero-right {
       position: relative;
-      border: 1px solid rgba(229, 201, 146, 0.3);
-      background: #0B101D;
-      padding: 10px;
-      box-shadow: 0 36px 90px -22px rgba(0, 0, 0, 0.88);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      min-height: 58vh;
+      overflow: hidden;
+      background: #14171C;
     }
-    .p7-aperture:hover { border-color: rgba(200, 62, 59, 0.7); }
-    .p7-cross {
+    .hero-right img {
       position: absolute;
-      width: 11px;
-      height: 11px;
-      pointer-events: none;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 65% 22%;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .p7-cross::before, .p7-cross::after {
+    .hero-right:hover img { transform: scale(1.03); }
+    .hero-right::after {
       content: "";
       position: absolute;
-      background: rgba(229, 201, 146, 0.72);
-    }
-    .p7-cross::before { top: 5px; left: 0; right: 0; height: 1px; }
-    .p7-cross::after  { left: 5px; top: 0; bottom: 0; width: 1px; }
-    .p7-cross.tl { top: -6px; left: -6px; }
-    .p7-cross.tr { top: -6px; right: -6px; }
-    .p7-cross.bl { bottom: -6px; left: -6px; }
-    .p7-cross.br { bottom: -6px; right: -6px; }
-
-    /* Archival Bone Surface */
-    .p7-bone {
-      background: var(--bone);
-      color: var(--bone-ink);
-    }
-
-    /* Hairline Ledger Row Hover */
-    .p7-ledger-row {
-      border-top: 1px solid rgba(229, 201, 146, 0.16);
-      transition: background 0.3s ease, padding-left 0.3s ease;
-    }
-    .p7-ledger-row:hover {
-      background: rgba(229, 201, 146, 0.045);
-    }
-    .p7-bone-row {
-      border-top: 1px solid rgba(18, 21, 31, 0.15);
-      transition: background 0.3s ease;
-    }
-    .p7-bone-row:hover {
-      background: rgba(18, 21, 31, 0.035);
-    }
-
-    /* Floating Bottom Cinema Chapter Dock */
-    #p7ChapterDock {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 48;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 5px 6px;
-      background: rgba(6, 9, 19, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(229, 201, 146, 0.28);
-      box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.82);
-      max-width: calc(100vw - 24px);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    #p7ChapterDock::-webkit-scrollbar { display: none; }
-    .p7-dock-link {
-      font-family: 'Space Mono', monospace;
-      font-size: 9.5px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(242, 236, 225, 0.72);
-      padding: 6px 10px;
-      white-space: nowrap;
-      transition: all 0.25s ease;
-    }
-    .p7-dock-link:hover,
-    .p7-dock-link.is-active {
-      background: var(--crimson);
-      color: #FAF6EE;
-      font-weight: 700;
-    }
-    #p7DockPct {
-      font-family: 'Space Mono', monospace;
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--sand);
-      padding: 0 9px 0 6px;
-      border-left: 1px solid rgba(229, 201, 146, 0.22);
-      white-space: nowrap;
-    }
-
-    /* Right Architectural Margin Rail */
-    #p7MarginRail {
-      position: fixed;
-      top: 50%;
-      right: 14px;
-      transform: translateY(-50%);
-      z-index: 44;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      inset: auto 0 0 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(9, 10, 13, 0.78), transparent);
       pointer-events: none;
     }
-    @media (min-width: 1280px) { #p7MarginRail { display: flex; } }
-    .p7-rail-text {
-      writing-mode: vertical-rl;
-      font-family: 'Space Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(242, 236, 225, 0.42);
-    }
-    .p7-rail-track {
-      width: 2px;
-      height: 92px;
-      background: rgba(229, 201, 146, 0.18);
-      position: relative;
-    }
-    #p7RailFill {
+    .hero-right figcaption {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 0%;
-      background: var(--crimson);
+      left: 24px; right: 24px; bottom: 24px;
+      z-index: 2;
+      color: #F4F0E8;
+      font-size: 0.82rem;
+      line-height: 1.55;
     }
 
-    .modal-backdrop {
-      background: rgba(6, 9, 19, 0.84);
-      backdrop-filter: blur(8px);
+    /* COMMON BANDS */
+    .band-paper { background: var(--paper); color: var(--ink); padding: clamp(72px, 10vw, 136px) clamp(24px, 5vw, 72px); border-bottom: 1px solid var(--line-dark); }
+    .band-obsidian { background: var(--obsidian); color: var(--bone); padding: clamp(72px, 10vw, 136px) clamp(24px, 5vw, 72px); }
+    .container { max-width: 1320px; margin: 0 auto; }
+
+    .eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--crimson); }
+    .eyebrow.sand { color: var(--sand); }
+    .sec-title { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(2.2rem, 4.8vw, 4rem); line-height: 1.04; letter-spacing: -0.02em; margin-top: 10px; }
+
+    /* CREDIBILITY METRIC STRIP */
+    .metrics-bar {
+      background: var(--obsidian);
+      color: var(--bone);
+      padding: 48px clamp(24px, 5vw, 72px);
     }
+    .metrics-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    @media (max-width: 860px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+    .metric-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 300; color: var(--sand); line-height: 1; }
+    .metric-lbl { font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 10px; }
+    .metric-desc { font-size: 0.84rem; color: rgba(239, 236, 228, 0.65); margin-top: 8px; line-height: 1.6; }
+
+    /* SWISS LEDGER ROWS */
+    .ledger { margin-top: 48px; border-top: 1px solid var(--line-dark); }
+    .ledger.dark { border-top-color: var(--line-light); }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .ledger.dark .ledger-row { border-bottom-color: var(--line-light); }
+    @media (max-width: 780px) { .ledger-row { grid-template-columns: 1fr; gap: 12px; } }
+    .ledger-idx { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); padding-top: 6px; }
+    .ledger.dark .ledger-idx { color: var(--sand); }
+
+    /* 2-COLUMN HAIRLINE GRID (4 ROLES & ETHICS) */
+    .grid-2 {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line-light);
+    }
+    .grid-2.light { border-top-color: var(--line-dark); }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2-cell {
+      padding: 40px 36px 40px 0;
+      border-bottom: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .grid-2-cell:nth-child(even) { padding: 40px 0 40px 36px; border-left: 1px solid var(--line-light); }
+    .grid-2.light .grid-2-cell { border-bottom-color: var(--line-dark); }
+    .grid-2.light .grid-2-cell:nth-child(even) { border-left-color: var(--line-dark); }
+    @media (max-width: 860px) {
+      .grid-2-cell, .grid-2-cell:nth-child(even) { padding: 32px 0; border-left: none !important; }
+    }
+    .role-list { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; color: rgba(239, 236, 228, 0.78); margin-top: 12px; }
+    .role-list strong { color: var(--bone); font-weight: 500; }
+    .ext-link { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sand); border-bottom: 1px solid rgba(212,190,160,0.45); padding-bottom: 3px; display: inline-block; }
+    .ext-link:hover { color: #fff; border-color: #fff; }
+
+    /* HUMAN SIDE SPLIT WITH FULL-BLEED RED BACKPACK PHOTO */
+    .human-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    @media (max-width: 860px) { .human-grid { grid-template-columns: 1fr; } }
+    .human-photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 48%; }
+
+    /* BUTTONS */
+    .btn-ink {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px;
+      background: var(--ink); color: var(--paper);
+      font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      transition: background 0.25s ease;
+    }
+    .btn-ink:hover { background: var(--crimson); }
+    .btn-crimson {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px;
+      background: var(--crimson); color: #fff;
+      font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      transition: background 0.25s ease;
+    }
+    .btn-crimson:hover { background: var(--ink); }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80; background: rgba(9, 10, 13, 0.8);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.is-open { display: flex; }
+    .modal-box { background: var(--paper); color: var(--ink); width: 100%; max-width: 440px; padding: 36px 32px; position: relative; border: 1px solid var(--line-dark); }
+    .modal-close { position: absolute; top: 18px; right: 18px; font-family: 'Space Mono', monospace; font-size: 18px; width: 34px; height: 34px; display: grid; place-items: center; }
+    .modal-opts { display: grid; gap: 10px; margin-top: 22px; }
+    .modal-opt {
+      display: flex; align-items: center; justify-content: space-between; padding: 14px 16px;
+      border: 1px solid var(--line-dark); font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+    .modal-opt.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .modal-opt:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); }
   </style>
 </head>
-<body class="antialiased selection:bg-[#C83E3B] selection:text-white ">
-  
-  
+<body>
 
-  
-
-  <!-- FLOATING BOTTOM CINEMA CHAPTER DOCK -->
-  <nav id="p7ChapterDock" aria-label="Navigasi Bab Profil">
-    <a href="./index.html" class="p7-dock-link" style="border-right:1px solid rgba(229,201,146,0.18);">← Beranda</a>
-    <a href="#dossier" class="p7-dock-link is-active" data-sec="dossier">00 Dossier</a>
-    <a href="#perjalanan" class="p7-dock-link" data-sec="perjalanan">01 Perjalanan</a>
-    <a href="#rekam-jejak" class="p7-dock-link" data-sec="rekam-jejak">02 Peran</a>
-    <a href="#etika" class="p7-dock-link" data-sec="etika">03 Etika</a>
-    <a href="#sisi-manusiawi" class="p7-dock-link" data-sec="sisi-manusiawi">04 Manusiawi</a>
-    <a href="#kolaborasi" class="p7-dock-link" data-sec="kolaborasi">05 Bio Media</a>
-    <span id="p7DockPct">00%</span>
-  </nav>
-
-  <!-- ARCHITECTURAL TOP BAR -->
-  <header class="sticky top-0 z-40 bg-[#060913]/88 backdrop-blur-md border-b border-[#E5C992]/15">
-    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="./index.html" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 border border-[#E5C992]/45 flex items-center justify-center p-1 shrink-0 bg-[#0C1222]">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-full h-full">
-            <path d="M16 54V28C16 18 23 11 32 8C41 11 48 18 48 28V54H16Z" fill="#060913" stroke="#E5C992" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M32 16L41 33L32 49L23 33L32 16Z" fill="#2E5A44" stroke="#E5C992" stroke-width="2" stroke-linejoin="round"/>
-            <line x1="32" y1="22" x2="32" y2="34" stroke="#FAF6EE" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="32" cy="36.5" r="2.2" fill="#C83E3B"/>
-          </svg>
-        </span>
-        <div>
-          <p class="font-monolith text-lg sm:text-xl font-medium text-[#FAF6EE] leading-none group-hover:text-[#E5C992] transition">Ahmad Izzuddin Al Qosam, S.H.</p>
-          <p class="font-mono-arch text-[9px] uppercase tracking-[0.24em] text-[#E5C992]/70 mt-1">DOSSIER &amp; REKAM JEJAK · ARAH PULANG</p>
-        </div>
-      </a>
-
-      <div class="flex items-center gap-3">
-        <a href="./index.html" class="hidden sm:inline-block px-4 py-2 border border-[#E5C992]/30 font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#F2ECE1]/85 hover:border-[#E5C992] hover:text-white transition">
-          ← Beranda Utama
-        </a>
-        <button type="button" data-open-contact="Terhubung dengan Ahmad Izzuddin Al Qosam, S.H." class="px-4 py-2 bg-[#C83E3B] text-white font-mono-arch text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#FAF6EE] hover:text-[#060913] transition">
-          Hubungi Langsung
-        </button>
-      </div>
-    </div>
+  <!-- MINIMALIST TOP BAR -->
+  <header class="top-bar">
+    <a href="./index.html" class="brand-mark">← Arah Pulang</a>
+    <nav class="top-nav">
+      <a href="#perjalanan" class="hide-sm">Perjalanan</a>
+      <a href="#rekam-jejak">Peran</a>
+      <a href="#etika" class="hide-sm">Etika</a>
+      <a href="#kolaborasi">Bio Media</a>
+      <button type="button" data-open-contact="Terhubung dengan Ahmad Izzuddin Al Qosam, S.H.">Kontak</button>
+    </nav>
   </header>
 
-  <!-- 00 · HERO DOSSIER (OBSIDIAN MONOLITH) -->
-  <section id="dossier" class="relative py-16 sm:py-24 px-5 sm:px-8 border-b border-[#E5C992]/15">
-    <div class="max-w-[1400px] mx-auto">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-10 border-b border-[#E5C992]/15 font-mono-arch text-[10px] uppercase tracking-[0.26em] text-[#E5C992]/80">
-        <span class="flex items-center gap-2"><span class="p7-dot"></span> ORANG DI BALIK ARAH PULANG</span>
-        <span>JAKARTA BARAT · TANPA KLAIM BESAR</span>
+  <!-- HERO DOSSIER: 60% ARCHIVAL PAPER × 40% FULL-BLEED REAL PHOTO -->
+  <section class="hero-dossier">
+    <div class="hero-left">
+      <div class="hero-meta">
+        <span>ORANG DI BALIK ARAH PULANG</span>
+        <span>JAKARTA BARAT · 2026</span>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div class="lg:col-span-7 space-y-6">
-          <h1 class="p7-mega-title text-[#FAF6EE] select-none">
-            <span id="p7Word1" class="block">AHMAD IZZUDDIN</span>
-            <span id="p7Word2" class="block italic text-[#E5C992] pl-[4%] sm:pl-[8%]">AL QOSAM, S.H.</span>
-          </h1>
-
-          <blockquote class="font-monolith italic text-xl sm:text-2xl text-[#F2ECE1]/95 leading-snug border-l-2 border-[#C83E3B] pl-5 max-w-2xl">
-            “Sebelum mempercayai sebuah tulisan atau sistem, wajar jika seseorang ingin melihat dulu siapa yang berdiri di baliknya—bukan dari klaim besar, melainkan dari kerja nyata yang sehari-hari ia jalani dan batas etika yang ia jaga.”
-          </blockquote>
-
-          <p class="text-sm sm:text-[15.5px] text-[#CBD5E1]/90 leading-[1.85] font-light max-w-2xl">
-            Pendidik, pengelola bidang pendidikan, penulis independen, dan penggerak ruang dialog berbasis di Jakarta Barat. Berangkat dari pendidikan Sarjana Hukum (<strong class="text-[#FAF6EE] font-medium">S.H.</strong>) di <strong class="text-[#FAF6EE] font-medium">UIN Sultan Maulana Hasanuddin Banten</strong>, ia mencoba memadukan ketajaman membaca struktur aturan dengan bahasa manusiawi yang membumi—agar gagasan, lembaga, dan kehidupan sehari-hari bisa berjalan lebih jernih tanpa drama.
-          </p>
-
-          <!-- Architectural 3-Column Credential Strip -->
-          <div class="grid sm:grid-cols-3 border-t border-b border-[#E5C992]/20 divide-y sm:divide-y-0 sm:divide-x divide-[#E5C992]/20 pt-1">
-            <div class="py-4 sm:pr-5">
-              <p class="font-mono-arch text-[9px] uppercase tracking-[0.24em] text-[#C83E3B]">PENDIDIKAN</p>
-              <p class="font-monolith text-lg text-[#FAF6EE] mt-1">S1 Hukum Keluarga Islam (S.H.)</p>
-              <p class="font-mono-arch text-[10px] text-[#CBD5E1]/70 mt-1">UIN SMH Banten · Lulus 2023</p>
-            </div>
-            <div class="py-4 sm:px-5">
-              <p class="font-mono-arch text-[9px] uppercase tracking-[0.24em] text-[#E5C992]">AMANAH UTAMA</p>
-              <p class="font-monolith text-lg text-[#FAF6EE] mt-1">Kabid Pendidikan &amp; Pembina</p>
-              <p class="font-mono-arch text-[10px] text-[#CBD5E1]/70 mt-1">Al-Jairy · Al Muttaqin · Arah Pulang</p>
-            </div>
-            <div class="py-4 sm:pl-5">
-              <p class="font-mono-arch text-[9px] uppercase tracking-[0.24em] text-[#E5C992]">BASIS AKTIVITAS</p>
-              <p class="font-monolith text-lg text-[#FAF6EE] mt-1">Rawa Buaya, Jakarta Barat</p>
-              <p class="font-mono-arch text-[10px] text-[#CBD5E1]/70 mt-1">Literasi, Tata Kelola &amp; Forum</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right 35mm Archival Portrait Frame -->
-        <div class="lg:col-span-5">
-          <figure class="p7-aperture m-0">
-            <span class="p7-cross tl"></span><span class="p7-cross tr"></span>
-            <span class="p7-cross bl"></span><span class="p7-cross br"></span>
-            <div class="flex items-center justify-between pb-2.5 px-1 font-mono-arch text-[9px] uppercase tracking-[0.22em] text-[#E5C992]/80">
-              <span>PLATE 01 · FORUM PUBLIK</span>
-              <span>HALQOTURROHMAH 2026</span>
-            </div>
-            <div class="relative aspect-[4/3] overflow-hidden bg-black">
-              <img src="./foto-profil-izzuddin.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam, S.H. saat menjadi MC di Talkshow Halqoturrohmah Indonesia 2026" class="w-full h-full object-cover object-[68%_20%]" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
-              <span class="absolute bottom-3 left-3.5 font-mono-arch text-[9px] uppercase tracking-[0.24em] text-[#E5C992]">MC · JAKARTA BARAT</span>
-            </div>
-            <figcaption class="pt-3.5 px-1 text-xs text-[#CBD5E1]/85 leading-relaxed font-light">
-              Saat bertugas sebagai MC di <em>Talkshow Halqoturrohmah Indonesia 2026</em> bertema <em>“Dari Hustle Culture Menuju Inner Peace”</em>—menjaga alur acara tetap hangat, tertib, dan akrab bersama audiens.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CREDIBILITY LEDGER (HIGH-CONTRAST ARCHIVAL BONE) -->
-  <section class="p7-bone py-14 sm:py-16 px-5 sm:px-8 border-b border-[#12151F]/15">
-    <div class="max-w-[1400px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#12151F]/15">
-      <div class="py-4 lg:py-0 lg:pr-8">
-        <p class="font-monolith text-4xl sm:text-5xl font-semibold text-[#060913]">9+ Tahun</p>
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#C83E3B] font-bold mt-2">Pengabdian &amp; Mengajar</p>
-        <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Sejak 2017 di bidang Tahsin Al-Qur'an, pembinaan remaja, komunitas, dan tata kelola pendidikan.</p>
-      </div>
-      <div class="py-4 lg:py-0 lg:px-8">
-        <p class="font-monolith text-4xl sm:text-5xl font-semibold text-[#060913]">4+ Buku</p>
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#2E5A44] font-bold mt-2">Arah Pulang Press</p>
-        <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Edisi cetak terbatas ISO A5 yang ditulis, disunting, dan diterbitkan mandiri bersama keluarga inti.</p>
-      </div>
-      <div class="py-4 lg:py-0 lg:px-8">
-        <p class="font-monolith text-4xl sm:text-5xl font-semibold text-[#060913]">18+ Seri</p>
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#2E5A44] font-bold mt-2">Pustaka &amp; Portal</p>
-        <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Modul pembinaan Al Muttaqin (ISO A5), 6 portal web aktif, dan 4 game edukasi anak bebas iklan.</p>
-      </div>
-      <div class="py-4 lg:py-0 lg:pl-8">
-        <p class="font-monolith text-4xl sm:text-5xl font-semibold text-[#060913]">100%</p>
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#C83E3B] font-bold mt-2">Jernih &amp; Terukur</p>
-        <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Memisahkan peran profesional, pengabdian sosial, dan ruang karya personal secara rapi.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01 · PERJALANAN & CARA BERPIKIR (STICKY MONOLITH) -->
-  <section id="perjalanan" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-[#E5C992]/15">
-    <div class="max-w-[1400px] mx-auto grid lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4 lg:sticky lg:top-24 self-start">
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.3em] text-[#C83E3B]">BAB 01 · PERJALANAN</p>
-        <p class="font-monolith text-[7rem] sm:text-[9rem] leading-none text-[#E5C992]/20 font-light -ml-1 select-none">01</p>
-        <h2 class="font-monolith text-3xl sm:text-4xl text-[#FAF6EE] font-light leading-tight -mt-6">
-          Mengapa Memilih <em class="italic text-[#E5C992]">Jalan Sunyi</em>, Sistem Rapi, dan Ruang Jeda?
-        </h2>
-      </div>
-
-      <div class="lg:col-span-8">
-        <article class="p7-ledger-row py-8 grid sm:grid-cols-12 gap-4">
-          <div class="sm:col-span-3 font-mono-arch text-[10px] uppercase tracking-[0.22em] text-[#E5C992]">01.1 · AKAR NALAR</div>
-          <div class="sm:col-span-9 space-y-3">
-            <h3 class="font-monolith text-2xl sm:text-3xl text-[#FAF6EE]">Akar Menulis, Hukum, dan Organisasi Kampus</h3>
-            <p class="text-sm sm:text-[15.5px] text-[#CBD5E1]/88 leading-[1.85] font-light">
-              Kebiasaan mengolah gagasan sudah tumbuh sejak masa sekolah di <strong class="text-[#FAF6EE]">MAN 1 Jakarta</strong> (Jurnalistik) dan berlanjut saat menempuh studi <strong class="text-[#FAF6EE]">Hukum Keluarga Islam (S.H.)</strong> di <strong class="text-[#FAF6EE]">UIN Sultan Maulana Hasanuddin Banten</strong> (2017–2023). Di bangku kuliah, ikut merintis <strong class="text-[#FAF6EE]">FOSMAJA UIN SMH Banten</strong> serta bergaul di ruang-ruang diskusi buku mengajarkan satu hal penting: <em class="text-[#E5C992]">ketajaman logika tidak otomatis membuat hidup tenang, dan sistem secanggih apa pun tetap akan rapuh jika manusia di dalamnya kelelahan dan kehilangan arah.</em>
-            </p>
-          </div>
-        </article>
-
-        <article class="p7-ledger-row py-8 grid sm:grid-cols-12 gap-4">
-          <div class="sm:col-span-3 font-mono-arch text-[10px] uppercase tracking-[0.22em] text-[#E5C992]">01.2 · LAPANGAN</div>
-          <div class="sm:col-span-9 space-y-3">
-            <h3 class="font-monolith text-2xl sm:text-3xl text-[#FAF6EE]">Belajar Langsung di Lapangan Pendidikan &amp; Masyarakat</h3>
-            <p class="text-sm sm:text-[15.5px] text-[#CBD5E1]/88 leading-[1.85] font-light">
-              Di luar ruang buku, keseharian Izzuddin diuji langsung di lapangan—mengajar Al-Qur'an dan membina remaja di <strong class="text-[#FAF6EE]">Majelis Ta'lim Al Muttaqin</strong> sejak 2017, merawat organisasi pemuda kampung, hingga mengemban amanah pengelolaan mutu pendidikan, SDM, dan sarana prasarana di <strong class="text-[#FAF6EE]">Yayasan Pondok Pesantren Modern Al-Jairy</strong>. Dari pengalaman nyata itulah lahir gagasan <strong class="text-[#FAF6EE]">Kompas Lembaga</strong>: merapikan sistem kerja secara manusiawi, hemat, dan mudah dilanjutkan tim internal.
-            </p>
-          </div>
-        </article>
-
-        <article class="p7-ledger-row py-8 border-b border-[#E5C992]/16 grid sm:grid-cols-12 gap-4">
-          <div class="sm:col-span-3 font-mono-arch text-[10px] uppercase tracking-[0.22em] text-[#E5C992]">01.3 · RUANG JEDA</div>
-          <div class="sm:col-span-9 space-y-3">
-            <h3 class="font-monolith text-2xl sm:text-3xl text-[#FAF6EE]">Menghadirkan Ruang Jeda di Tengah Bisingnya Zaman</h3>
-            <p class="text-sm sm:text-[15.5px] text-[#CBD5E1]/88 leading-[1.85] font-light">
-              Hidup hari ini penuh dengan orang yang merasa bebas, padahal diam-diam dikejar ekspektasi layar dan algoritma. Melalui <strong class="text-[#FAF6EE]">Arah Pulang Press</strong>, forum mikro <strong class="text-[#FAF6EE]">Posko Pulang</strong>, dan kajian kritis <strong class="text-[#FAF6EE]">Penggiat AI</strong>, Izzuddin memilih berdiri sejajar dengan pembaca—bukan di atas podium—untuk menemani orang berhenti sejenak, mengurai kusut di kepala, dan membaca ulang arah hidupnya sendiri dengan jujur.
-            </p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 · EMPAT RUANG PENGABDIAN (ARCHIVAL BONE EDITORIAL GRID) -->
-  <section id="rekam-jejak" class="p7-bone py-20 sm:py-28 px-5 sm:px-8 border-b border-[#12151F]/15">
-    <div class="max-w-[1400px] mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#12151F]/18">
-        <div>
-          <p class="font-mono-arch text-[10px] uppercase tracking-[0.3em] text-[#C83E3B] font-bold">BAB 02 · PERAN AKTIF &amp; REKAM JEJAK NYATA</p>
-          <h2 class="font-monolith text-3xl sm:text-5xl text-[#060913] font-medium mt-2">Empat Ruang Pengabdian Hari Ini</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-[#12151F]/70 max-w-md leading-relaxed">
-          Setiap peran berjalan di jalurnya masing-masing—dengan batas tanggung jawab yang jelas dan jejak karya nyata yang dapat dilihat langsung.
+      <div>
+        <h1 class="hero-title">
+          Ahmad Izzuddin
+          <em>Al Qosam, S.H.</em>
+        </h1>
+        <blockquote class="hero-quote">
+          “Sebelum mempercayai sebuah tulisan atau sistem, wajar jika seseorang ingin melihat dulu siapa yang berdiri di baliknya—bukan dari klaim besar, melainkan dari kerja nyata yang sehari-hari ia jalani dan batas etika yang ia jaga.”
+        </blockquote>
+        <p class="hero-bio">
+          Pendidik, pengelola bidang pendidikan, penulis independen, dan penggerak ruang dialog berbasis di Jakarta Barat. Berangkat dari pendidikan Sarjana Hukum (<strong>S.H.</strong>) di <strong>UIN Sultan Maulana Hasanuddin Banten</strong>, ia memadukan ketajaman membaca struktur aturan dengan bahasa manusiawi yang membumi—agar gagasan, lembaga, dan kehidupan sehari-hari berjalan lebih jernih tanpa drama.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 border-b border-[#12151F]/18 divide-y md:divide-y-0 md:divide-x divide-[#12151F]/18">
-        <!-- Pilar 1 -->
-        <article class="py-10 md:pr-10 flex flex-col justify-between gap-6 border-b border-[#12151F]/18">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[#C83E3B] font-bold">01 · INISIATIF INDEPENDEN</span>
-              <span class="text-[#12151F]/60">2025–SEKARANG</span>
-            </div>
-            <h3 class="font-monolith text-2xl sm:text-3xl font-semibold text-[#060913]">Founder &amp; Penulis Utama — Arah Pulang</h3>
-            <p class="text-sm text-[#12151F]/80 leading-relaxed">
+      <div class="hero-creds">
+        <div>
+          <p class="cred-lbl">Pendidikan</p>
+          <p class="cred-val">S1 Hukum Keluarga Islam (S.H.)</p>
+          <p class="cred-sub">UIN SMH Banten · Lulus 2023</p>
+        </div>
+        <div>
+          <p class="cred-lbl">Amanah Utama</p>
+          <p class="cred-val">Kabid Pendidikan &amp; Pembina</p>
+          <p class="cred-sub">Al-Jairy · Al Muttaqin · Arah Pulang</p>
+        </div>
+        <div>
+          <p class="cred-lbl">Basis Aktivitas</p>
+          <p class="cred-val">Rawa Buaya, Jakarta Barat</p>
+          <p class="cred-sub">Literasi, Tata Kelola &amp; Forum</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-right">
+      <img src="./foto-profil-izzuddin.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam, S.H. saat menjadi MC di Talkshow Halqoturrohmah Indonesia 2026" />
+      <figcaption>
+        <span class="f-mono" style="font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--sand);display:block;margin-bottom:4px;">MC FORUM PUBLIK · HALQOTURROHMAH 2026</span>
+        Saat bertugas sebagai MC di <em>Talkshow Halqoturrohmah Indonesia 2026</em> bertema <em>“Dari Hustle Culture Menuju Inner Peace”</em>.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- CREDIBILITY METRICS (OBSIDIAN STRIP) -->
+  <section class="metrics-bar">
+    <div class="metrics-grid">
+      <div>
+        <p class="metric-num">9+ Tahun</p>
+        <p class="metric-lbl">Pengabdian &amp; Mengajar</p>
+        <p class="metric-desc">Sejak 2017 di bidang Tahsin Al-Qur'an, pembinaan remaja, komunitas, dan tata kelola pendidikan.</p>
+      </div>
+      <div>
+        <p class="metric-num">4+ Buku</p>
+        <p class="metric-lbl">Arah Pulang Press</p>
+        <p class="metric-desc">Edisi cetak terbatas ISO A5 yang ditulis, disunting, dan diterbitkan mandiri bersama keluarga inti.</p>
+      </div>
+      <div>
+        <p class="metric-num">18+ Seri</p>
+        <p class="metric-lbl">Pustaka &amp; Portal</p>
+        <p class="metric-desc">Modul pembinaan Al Muttaqin (ISO A5), 6 portal web aktif, dan 4 game edukasi anak bebas iklan.</p>
+      </div>
+      <div>
+        <p class="metric-num">100%</p>
+        <p class="metric-lbl">Jernih &amp; Terukur</p>
+        <p class="metric-desc">Memisahkan peran profesional, pengabdian sosial, dan ruang karya personal secara rapi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · PERJALANAN & CARA BERPIKIR -->
+  <section id="perjalanan" class="band-paper">
+    <div class="container">
+      <p class="eyebrow">01 · PERJALANAN &amp; CARA BERPIKIR</p>
+      <h2 class="sec-title">Mengapa Memilih <em class="f-serif" style="font-style:italic;color:var(--crimson);">Jalan Sunyi</em>, Sistem Rapi, dan Ruang Jeda?</h2>
+
+      <div class="ledger">
+        <article class="ledger-row">
+          <div class="ledger-idx">01.1 · AKAR NALAR</div>
+          <div>
+            <h3 class="f-serif" style="font-size:1.9rem;font-weight:400;">Akar Menulis, Hukum, dan Organisasi Kampus</h3>
+            <p style="margin-top:12px;color:var(--ink-muted);max-width:740px;">
+              Kebiasaan mengolah gagasan tumbuh sejak masa sekolah di <strong style="color:var(--ink);">MAN 1 Jakarta</strong> (Ketua Divisi Pengembangan Diri Jurnalistik, 2014–2017) dan berlanjut saat menempuh studi <strong style="color:var(--ink);">Hukum Keluarga Islam (S.H.)</strong> di <strong style="color:var(--ink);">UIN Sultan Maulana Hasanuddin Banten</strong> (2017–2023). Di bangku kuliah, ikut merintis <strong style="color:var(--ink);">FOSMAJA UIN SMH Banten</strong> serta bergaul di ruang diskusi buku mengajarkan satu hal: <em>ketajaman logika tidak otomatis membuat hidup tenang, dan sistem secanggih apa pun akan rapuh jika manusia di dalamnya kelelahan dan kehilangan arah.</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-idx">01.2 · LAPANGAN</div>
+          <div>
+            <h3 class="f-serif" style="font-size:1.9rem;font-weight:400;">Belajar Langsung di Lapangan Pendidikan &amp; Masyarakat</h3>
+            <p style="margin-top:12px;color:var(--ink-muted);max-width:740px;">
+              Di luar ruang buku, keseharian Izzuddin diuji langsung di lapangan—mengajar Al-Qur'an dan membina remaja di <strong style="color:var(--ink);">Majelis Ta'lim Al Muttaqin</strong> sejak 2017, merawat organisasi pemuda kampung, hingga mengemban amanah pengelolaan mutu pendidikan, SDM, dan sarana prasarana di <strong style="color:var(--ink);">Yayasan Pondok Pesantren Modern Al-Jairy</strong>. Dari pengalaman nyata itulah lahir gagasan <strong style="color:var(--ink);">Kompas Lembaga</strong>.
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-idx">01.3 · RUANG JEDA</div>
+          <div>
+            <h3 class="f-serif" style="font-size:1.9rem;font-weight:400;">Menghadirkan Ruang Jeda di Tengah Bisingnya Zaman</h3>
+            <p style="margin-top:12px;color:var(--ink-muted);max-width:740px;">
+              Hidup hari ini penuh dengan orang yang merasa bebas, padahal diam-diam dikejar ekspektasi layar dan algoritma. Melalui <strong style="color:var(--ink);">Arah Pulang Press</strong>, forum mikro <strong style="color:var(--ink);">Posko Pulang</strong>, dan kajian kritis <strong style="color:var(--ink);">Penggiat AI</strong>, Izzuddin memilih berdiri sejajar dengan pembaca—bukan di atas podium—untuk menemani orang berhenti sejenak dan membaca ulang arah hidupnya sendiri dengan jujur.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · EMPAT RUANG PENGABDIAN (OBSIDIAN 2×2 HAIRLINE LEDGER) -->
+  <section id="rekam-jejak" class="band-obsidian">
+    <div class="container">
+      <p class="eyebrow sand">02 · PERAN AKTIF &amp; REKAM JEJAK NYATA</p>
+      <h2 class="sec-title">Empat Ruang Pengabdian <em class="f-serif" style="font-style:italic;color:var(--sand);">Hari Ini</em></h2>
+
+      <div class="grid-2">
+        <article class="grid-2-cell">
+          <div>
+            <p class="eyebrow sand">01 · INISIATIF INDEPENDEN · 2025–SEKARANG</p>
+            <h3 class="f-serif" style="font-size:2rem;font-weight:400;margin-top:10px;">Founder &amp; Penulis Utama — Arah Pulang</h3>
+            <p style="margin-top:12px;color:rgba(239,236,228,0.75);font-size:0.93rem;">
               Ruang literasi independen, penerbitan mandiri bersama keluarga inti (<em>Arah Pulang Press</em>), forum mikro <em>Posko Pulang</em>, layanan tata kelola <em>Kompas Lembaga</em>, serta kajian literasi AI (<em>Penggiat AI</em>).
             </p>
-            <ul class="space-y-2 text-xs sm:text-sm text-[#12151F]/80 pt-2 border-t border-[#12151F]/10">
-              <li>— <strong>4+ Buku Cetak Terbatas (ISO A5):</strong> <em>PULANG</em>, <em>Mendobrak Sebuah Pola &amp; Seni Menikmati Ketidaknyamanan</em>, <em>Kompas Lembaga</em>, dan <em>Sebuah Kecerdasan Buatan</em>.</li>
-              <li>— <strong>Posko Pulang &amp; Konsultasi Pribadi:</strong> Ruang dialog mikro 90 menit dan sesi dengar 1-on-1 yang privat dan membumi.</li>
+            <ul class="role-list">
+              <li>— <strong>4+ Buku Cetak Terbatas (ISO A5):</strong> <em>PULANG</em>, <em>Mendobrak Sebuah Pola</em>, <em>Kompas Lembaga</em>, dan <em>Sebuah Kecerdasan Buatan</em>.</li>
+              <li>— <strong>Posko Pulang &amp; Konsultasi Pribadi:</strong> Ruang dialog mikro 90 menit dan sesi dengar 1-on-1.</li>
             </ul>
           </div>
-          <a href="./index.html#v26BookArtifact" class="font-mono-arch text-[10.5px] uppercase tracking-[0.2em] text-[#C83E3B] font-bold hover:underline">Lihat 4 Buku 3D &amp; Etalase →</a>
+          <div><a href="./index.html#buku-3d" class="ext-link">Lihat 4 Buku 3D &amp; Etalase →</a></div>
         </article>
 
-        <!-- Pilar 2 -->
-        <article class="py-10 md:pl-10 flex flex-col justify-between gap-6 border-b border-[#12151F]/18">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[#2E5A44] font-bold">02 · AMANAH PENDIDIKAN</span>
-              <span class="text-[#12151F]/60">2023–SEKARANG</span>
-            </div>
-            <h3 class="font-monolith text-2xl sm:text-3xl font-semibold text-[#060913]">Kepala Bidang Pendidikan — Yayasan Pondok Pesantren Modern Al-Jairy</h3>
-            <p class="text-sm text-[#12151F]/80 leading-relaxed">
+        <article class="grid-2-cell">
+          <div>
+            <p class="eyebrow sand">02 · AMANAH PENDIDIKAN · 2023–SEKARANG</p>
+            <h3 class="f-serif" style="font-size:2rem;font-weight:400;margin-top:10px;">Kepala Bidang Pendidikan — Yayasan Pondok Pesantren Modern Al-Jairy</h3>
+            <p style="margin-top:12px;color:rgba(239,236,228,0.75);font-size:0.93rem;">
               Mengemban amanah pengelolaan dan pengembangan mutu pendidikan lintas unit (KB–TK dan MI) di Jakarta Barat; sebelumnya bertugas sebagai Koordinator Bidang Pembangunan SDM &amp; Sarana Prasarana.
             </p>
-            <ul class="space-y-2 text-xs sm:text-sm text-[#12151F]/80 pt-2 border-t border-[#12151F]/10">
-              <li>— <strong>Pengembangan Mutu &amp; SDM:</strong> Penyelarasan kurikulum lintas unit, penataan peran kerja pendidik, serta penguatan sarana prasarana belajar.</li>
-              <li>— <strong>Tata Kelola Layanan Wali Murid:</strong> Memimpin kepanitiaan Penerimaan Murid Baru (SPMB) dengan sistem administrasi yang lebih tertib dan terukur.</li>
+            <ul class="role-list">
+              <li>— <strong>Mutu &amp; SDM:</strong> Penyelarasan kurikulum lintas unit, penataan peran kerja pendidik, dan sarana belajar.</li>
+              <li>— <strong>Layanan Wali Murid:</strong> Memimpin kepanitiaan Penerimaan Murid Baru (SPMB) secara tertib dan terukur.</li>
             </ul>
           </div>
-          <div class="flex flex-wrap gap-5 font-mono-arch text-[10.5px] uppercase tracking-[0.2em]">
-            <a href="https://aljairy.sch.id" target="_blank" rel="noopener" class="text-[#2E5A44] font-bold hover:underline">aljairy.sch.id ↗</a>
-            <a href="https://www.instagram.com/aljairy.official/" target="_blank" rel="noopener" class="text-[#12151F]/70 hover:text-[#C83E3B] transition">@aljairy.official ↗</a>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <a href="https://aljairy.sch.id" target="_blank" rel="noopener" class="ext-link">aljairy.sch.id ↗</a>
+            <a href="https://www.instagram.com/aljairy.official/" target="_blank" rel="noopener" class="ext-link">@aljairy.official ↗</a>
           </div>
         </article>
 
-        <!-- Pilar 3 -->
-        <article class="py-10 md:pr-10 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[#2E5A44] font-bold">03 · PEMBINAAN &amp; SOSIAL</span>
-              <span class="text-[#12151F]/60">2017–SEKARANG</span>
-            </div>
-            <h3 class="font-monolith text-2xl sm:text-3xl font-semibold text-[#060913]">Pembina Program Tahsin Qur'an &amp; Pembina Remaja — Al Muttaqin</h3>
-            <p class="text-sm text-[#12151F]/80 leading-relaxed">
-              Mengajar Tajwid serta membina Program Tahsin Al-Qur'an dasar hingga lanjutan pada seluruh pilar <strong>Al Muttaqin Family Ecosystem</strong>, sekaligus mendampingi pembinaan generasi muda dan remaja di Majelis Ta'lim Al Muttaqin.
-            </p>
-            <ul class="space-y-2 text-xs sm:text-sm text-[#12151F]/80 pt-2 border-t border-[#12151F]/10">
-              <li>— <strong>6 Portal Web Mandiri:</strong> Mencakup 5 pilar keluarga (Kids, Brothers, Sisters, Mothers, Fathers) tanpa biaya server berlebih.</li>
-              <li>— <strong>18+ Seri Buku Pembinaan (ISO A5) &amp; 4 Game Edukasi Anak:</strong> Modul belajar keluarga siap cetak dan permainan interaktif bebas iklan.</li>
-            </ul>
-          </div>
-          <a href="https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" target="_blank" rel="noopener" class="font-mono-arch text-[10.5px] uppercase tracking-[0.2em] text-[#2E5A44] font-bold hover:underline">Buka Portal Live Al Muttaqin ↗</a>
-        </article>
-
-        <!-- Pilar 4 -->
-        <article class="py-10 md:pl-10 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[#C83E3B] font-bold">04 · ORGANISASI &amp; FORUM</span>
-              <span class="text-[#12151F]/60">LINTAS KOMUNITAS</span>
-            </div>
-            <h3 class="font-monolith text-2xl sm:text-3xl font-semibold text-[#060913]">Jejaring Organisasi &amp; Ruang Dialog Masyarakat</h3>
-            <p class="text-sm text-[#12151F]/80 leading-relaxed">
-              Tumbuh dan belajar bersama berbagai organisasi kepemudaan, mahasiswa, serta forum kajian lintas komunitas—dari tingkat RT hingga ruang dialog publik.
-            </p>
-            <ul class="space-y-2 text-xs sm:text-sm text-[#12151F]/80 pt-2 border-t border-[#12151F]/10">
-              <li>— <strong>Pembina — Organisasi Pemuda Moresco 05</strong> (Rawa Buaya; sebelumnya Ketua Umum 2018–2023) · <a href="https://www.instagram.com/moresco_05/" target="_blank" rel="noopener" class="text-[#C83E3B] font-semibold hover:underline">@moresco_05 ↗</a></li>
-              <li>— <strong>Anggota — Halqoturrohmah Indonesia</strong> (aktif &amp; MC <em>Talkshow Halqoturrohmah 2026</em>) · <a href="https://www.instagram.com/halqoturrohmah_/" target="_blank" rel="noopener" class="text-[#C83E3B] font-semibold hover:underline">@halqoturrohmah_ ↗</a></li>
-              <li>— <strong>Founder — FOSMAJA UIN SMH Banten</strong> (Pendiri &amp; Wakil Ketua Umum 2019–2022) · <a href="https://www.instagram.com/fosmaja_official/" target="_blank" rel="noopener" class="text-[#C83E3B] font-semibold hover:underline">@fosmaja_official ↗</a></li>
-              <li>— <strong>Founder — Tongkrongan Pemuda Pergerakan</strong> &amp; <em>Ngopi &amp; Ngebuku</em> · <a href="https://www.instagram.com/tongkrongan_pemuda_pergerakan/" target="_blank" rel="noopener" class="text-[#C83E3B] font-semibold hover:underline">@tongkrongan_pemuda_pergerakan ↗</a></li>
-            </ul>
-          </div>
-          <button type="button" data-open-contact="Undangan Forum / Kolaborasi Komunitas" class="self-start font-mono-arch text-[10.5px] uppercase tracking-[0.2em] text-[#060913] font-bold underline underline-offset-4 hover:text-[#C83E3B] transition">Undang Diskusi atau Kolaborasi →</button>
-        </article>
-      </div>
-
-      <!-- Education & Craft Strip -->
-      <div class="mt-10 bg-[#060913] text-[#F2ECE1] p-7 sm:p-10 border border-[#E5C992]/25">
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.28em] text-[#E5C992]">JEJAK PENDIDIKAN &amp; AKAR BERKARYA</p>
-        <div class="mt-6 grid sm:grid-cols-3 gap-6 text-xs sm:text-sm divide-y sm:divide-y-0 sm:divide-x divide-[#E5C992]/15">
-          <div class="pt-4 sm:pt-0 sm:pr-6">
-            <p class="font-monolith text-xl text-[#FAF6EE]">Pendidikan Tinggi (2017–2023)</p>
-            <p class="text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">S1 Hukum Keluarga Islam (<strong class="text-[#FAF6EE]">S.H.</strong>), Fakultas Syariah, <strong class="text-[#FAF6EE]">UIN Sultan Maulana Hasanuddin Banten</strong>.</p>
-          </div>
-          <div class="pt-4 sm:pt-0 sm:px-6">
-            <p class="font-monolith text-xl text-[#FAF6EE]">Akar Jurnalistik (2014–2017)</p>
-            <p class="text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Alumni <strong class="text-[#FAF6EE]">MAN 1 Jakarta</strong>; mengasah minat tulis-menulis sebagai Ketua Divisi Pengembangan Diri Jurnalistik MAN 1 Jakarta.</p>
-          </div>
-          <div class="pt-4 sm:pt-0 sm:pl-6">
-            <p class="font-monolith text-xl text-[#FAF6EE]">Fokus Pendampingan</p>
-            <p class="text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Penulisan buku, konsultasi pribadi, serta penataan SDM, administrasi, buku &amp; portal web mandiri (<em>Kompas Lembaga</em>).</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 · KOMPAS ETIKA & REM AKAL (OBSIDIAN SPLIT LEDGER) -->
-  <section id="etika" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-[#E5C992]/15">
-    <div class="max-w-[1400px] mx-auto">
-      <div class="max-w-2xl pb-10">
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.3em] text-[#E5C992]">BAB 03 · KOMPAS ETIKA &amp; REM AKAL</p>
-        <h2 class="font-monolith text-3xl sm:text-5xl text-[#FAF6EE] font-light mt-2">
-          Yang Dipegang Teguh &amp; <em class="italic text-[#C83E3B]">Yang Tidak Dilakukan</em>
-        </h2>
-        <p class="text-sm text-[#CBD5E1]/80 mt-3 leading-relaxed font-light">
-          Kepercayaan lahir bukan hanya dari apa yang kita tawarkan, melainkan dari batas tegas yang kita jaga meski tidak ada yang mengawasi.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 border-t border-b border-[#E5C992]/20 divide-y md:divide-y-0 md:divide-x divide-[#E5C992]/20">
-        <div class="py-10 md:pr-10 space-y-6">
-          <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.26em] text-[#E5C992]">✓ YANG SELALU DIPEGANG</p>
-          <ol class="space-y-5 text-sm text-[#CBD5E1]/90 leading-relaxed font-light">
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">01. Jujur pada Kapasitas</strong>Berbicara dan menulis dari hal yang benar-benar dipelajari, dialami, dan diuji di lapangan.</li>
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">02. Privasi 100% Terjaga</strong>Setiap cerita dalam konsultasi pribadi maupun data lembaga klien diperlakukan sebagai amanah rahasia.</li>
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">03. Pemisahan Peran yang Bersih</strong>Menjaga batas etika ketat antara amanah lembaga pendidikan, pengabdian majelis, dan ruang karya personal.</li>
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">04. Menghargai Karya &amp; Proses</strong>Mendorong budaya membaca tuntas lewat buku cetak dan dialog nyata, bukan konsumsi instan serba gratis tanpa komitmen.</li>
-          </ol>
-        </div>
-
-        <div class="py-10 md:pl-10 space-y-6">
-          <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.26em] text-[#C83E3B]">✕ YANG TIDAK DILAKUKAN</p>
-          <ol class="space-y-5 text-sm text-[#CBD5E1]/90 leading-relaxed font-light">
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">01. Tidak Menggurui</strong>Tidak menempatkan diri sebagai orang paling benar atau paling suci; semua orang sedang belajar pulang.</li>
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">02. Tidak Menjual Janji Instan</strong>Tidak ada formula “berubah dalam 3 hari” atau motivasi kosong yang mengabaikan kenyataan hidup.</li>
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">03. Tidak Memaksa Satu Pintu</strong>Setiap pembaca bebas menafsirkan ruang jedanya sendiri tanpa tekanan komunitas atau kultus figur.</li>
-            <li><strong class="text-[#FAF6EE] font-medium block font-monolith text-xl mb-1">04. Tidak Mengobral Rahasia Orang Lain</strong>Tidak pernah menjadikan masalah pribadi klien atau dinamika internal lembaga lain sebagai konten panggung.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · DI BALIK PERAN PUBLIK (DARKROOM SPREAD WITH RED BACKPACK PHOTO) -->
-  <section id="sisi-manusiawi" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-[#E5C992]/15 bg-[#090D1A]">
-    <div class="max-w-[1400px] mx-auto grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-5">
-        <figure class="p7-aperture m-0">
-          <span class="p7-cross tl"></span><span class="p7-cross tr"></span>
-          <span class="p7-cross bl"></span><span class="p7-cross br"></span>
-          <div class="flex items-center justify-between pb-2.5 px-1 font-mono-arch text-[9px] uppercase tracking-[0.22em] text-[#E5C992]/80">
-            <span>PLATE 02 · RUANG TERBUKA</span>
-            <span class="text-[#C83E3B]">JEDA ALAM</span>
-          </div>
-          <div class="relative aspect-[3/4] overflow-hidden bg-black">
-            <img src="./foto-jeda-alam.jpg?v=20261211v29" alt="Ahmad Izzuddin Al Qosam dengan ransel merah menepi sejenak di hamparan hijau terbuka" class="w-full h-full object-cover object-[50%_48%]" />
-          </div>
-        </figure>
-      </div>
-      <div class="md:col-span-7 space-y-6">
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.3em] text-[#C83E3B]">BAB 04 · DI BALIK PERAN PUBLIK</p>
-        <h2 class="font-monolith text-3xl sm:text-5xl text-[#FAF6EE] font-light leading-tight">
-          Tetap Manusia Biasa, di Rumah Maupun <em class="italic text-[#E5C992]">di Jalan</em>
-        </h2>
-        <p class="text-sm sm:text-[15.5px] text-[#CBD5E1]/90 leading-[1.85] font-light">
-          Di luar meja tulis, forum diskusi, dan tata kelola lembaga, Izzuddin menjalani keseharian sederhana sebagai suami dan ayah di Jakarta Barat. Seluruh karya <em>Arah Pulang Press</em> pun tumbuh dari dukungan penuh keluarga inti—istri, orang tua (Abi &amp; Umi), dan saudara-saudara yang ikut menjadi pembaca kritis pertama sebelum sebuah naskah keluar ke publik.
-        </p>
-        <p class="text-sm sm:text-[15.5px] text-[#CBD5E1]/90 leading-[1.85] font-light">
-          Agar kepala tetap membumi, ia senang menepi sejenak ke ruang terbuka, aktif bersepeda untuk mobilitas kerja dan jarak dekat sebagai bagian dari semangat <a href="https://www.instagram.com/pedaloglek26/" target="_blank" rel="noopener" class="text-[#E5C992] underline underline-offset-4 hover:text-white transition">Komunitas Pedal Oglek</a>, serta menjaga silaturahmi seni tradisi bersama <a href="https://www.instagram.com/laskar_marimas_jakarta/" target="_blank" rel="noopener" class="text-[#E5C992] underline underline-offset-4 hover:text-white transition">Tim Marawis LMJ</a>—akar seni musik Islami yang dulu pernah membawanya melatih di beberapa madrasah dan meraih apresiasi Terbaik I Kategori Seni Musik Islami dari Suku Dinas Kebudayaan Jakarta Barat. Di waktu luang, ia juga senang mengoprek kendaraan harian di komunitas riding &amp; modifikasi hingga menata <em>aquascape</em>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 · TOPIK FORUM & BIO SIAP PAKAI (ARCHIVAL BONE) -->
-  <section id="kolaborasi" class="p7-bone py-20 sm:py-28 px-5 sm:px-8 border-b border-[#12151F]/15">
-    <div class="max-w-[1400px] mx-auto">
-      <div class="max-w-2xl pb-10">
-        <p class="font-mono-arch text-[10px] uppercase tracking-[0.3em] text-[#C83E3B] font-bold">BAB 05 · TOPIK FORUM &amp; BIO SIAP PAKAI</p>
-        <h2 class="font-monolith text-3xl sm:text-5xl text-[#060913] font-medium mt-2">Untuk Apa Biasanya Menghubungi Izzuddin?</h2>
-        <p class="text-sm text-[#12151F]/75 mt-2 leading-relaxed">Dirancang agar panitia acara, pimpinan lembaga, maupun pembaca langsung mendapat kejelasan ruang gerak tanpa perlu menebak-nebak.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#12151F]/18 divide-y sm:divide-y-0 sm:divide-x divide-[#12151F]/18">
-        <div class="py-7 sm:pr-6">
-          <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#C83E3B] font-bold">01 · FORUM &amp; TALKSHOW</p>
-          <p class="font-monolith text-2xl font-semibold text-[#060913] mt-2">MC, Fasilitator &amp; Diskusi</p>
-          <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Terbuka untuk bertugas sebagai MC acara, fasilitator bedah buku, atau berbagi dalam diskusi santai seputar arah hidup, tata kelola, dan literasi AI.</p>
-        </div>
-        <div class="py-7 sm:px-6">
-          <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#2E5A44] font-bold">02 · KOMPAS LEMBAGA</p>
-          <p class="font-monolith text-2xl font-semibold text-[#060913] mt-2">Penataan Lembaga</p>
-          <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Pendampingan Rapi SDM, Rapi Admin, penerbitan buku modul, hingga portal web mandiri sekolah/yayasan/majelis.</p>
-        </div>
-        <div class="py-7 sm:px-6">
-          <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#2E5A44] font-bold">03 · ARAH PULANG PRESS</p>
-          <p class="font-monolith text-2xl font-semibold text-[#060913] mt-2">Pemesanan &amp; Bedah Buku</p>
-          <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Pemesanan edisi cetak terbatas ISO A5 dan sesi bedah buku santai bersama komunitas atau kampus.</p>
-        </div>
-        <div class="py-7 sm:pl-6">
-          <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#C83E3B] font-bold">04 · RUANG PRIVAT</p>
-          <p class="font-monolith text-2xl font-semibold text-[#060913] mt-2">Posko Pulang &amp; Konsultasi</p>
-          <p class="text-xs text-[#12151F]/75 mt-2 leading-relaxed">Sesi dengar 1-on-1 atau forum mikro 90 menit untuk mengurai kusut pikiran dan arah keputusan hidup.</p>
-        </div>
-      </div>
-
-      <!-- 1-CLICK BIO COPY LEDGER -->
-      <div class="mt-12 border border-[#12151F]/20 bg-white/70 p-6 sm:p-9">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 border-b border-[#12151F]/15">
+        <article class="grid-2-cell">
           <div>
-            <p class="font-mono-arch text-[10px] uppercase tracking-[0.26em] text-[#C83E3B] font-bold">BIO SIAP PAKAI · PANITIA, MC &amp; MEDIA</p>
-            <h3 class="font-monolith text-2xl sm:text-3xl font-semibold text-[#060913] mt-1">Salin Bio Resmi dalam 1 Klik</h3>
+            <p class="eyebrow sand">03 · PEMBINAAN &amp; SOSIAL · 2017–SEKARANG</p>
+            <h3 class="f-serif" style="font-size:2rem;font-weight:400;margin-top:10px;">Pembina Program Tahsin Qur'an &amp; Remaja — Al Muttaqin</h3>
+            <p style="margin-top:12px;color:rgba(239,236,228,0.75);font-size:0.93rem;">
+              Mengajar Tajwid serta membina Program Tahsin Al-Qur'an dasar hingga lanjutan pada seluruh pilar <strong>Al Muttaqin Family Ecosystem</strong>, sekaligus mendampingi pembinaan remaja di Majelis Ta'lim Al Muttaqin.
+            </p>
+            <ul class="role-list">
+              <li>— <strong>6 Portal Web Mandiri:</strong> Mencakup 5 pilar keluarga (Kids, Brothers, Sisters, Mothers, Fathers).</li>
+              <li>— <strong>18+ Seri Buku Pembinaan (ISO A5) &amp; 4 Game Edukasi Anak</strong> bebas iklan.</li>
+            </ul>
           </div>
-          <p class="text-xs text-[#12151F]/65">Bebas dipakai untuk poster acara, pengantar MC, atau profil kolaborasi.</p>
+          <div><a href="https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" target="_blank" rel="noopener" class="ext-link">Portal Live Al Muttaqin ↗</a></div>
+        </article>
+
+        <article class="grid-2-cell">
+          <div>
+            <p class="eyebrow sand">04 · ORGANISASI &amp; FORUM LINTAS KOMUNITAS</p>
+            <h3 class="f-serif" style="font-size:2rem;font-weight:400;margin-top:10px;">Jejaring Organisasi &amp; Ruang Dialog Masyarakat</h3>
+            <ul class="role-list" style="margin-top:14px;">
+              <li>— <strong>Pembina — Organisasi Pemuda Moresco 05</strong> (Rawa Buaya; Ketua Umum 2018–2023) · <a href="https://www.instagram.com/moresco_05/" target="_blank" rel="noopener" style="color:var(--sand);">@moresco_05 ↗</a></li>
+              <li>— <strong>Anggota — Halqoturrohmah Indonesia</strong> (aktif &amp; MC <em>Talkshow 2026</em>) · <a href="https://www.instagram.com/halqoturrohmah_/" target="_blank" rel="noopener" style="color:var(--sand);">@halqoturrohmah_ ↗</a></li>
+              <li>— <strong>Founder — FOSMAJA UIN SMH Banten</strong> (Wakil Ketua Umum 2019–2022) · <a href="https://www.instagram.com/fosmaja_official/" target="_blank" rel="noopener" style="color:var(--sand);">@fosmaja_official ↗</a></li>
+              <li>— <strong>Founder — Tongkrongan Pemuda Pergerakan</strong> &amp; <em>Ngopi &amp; Ngebuku</em> · <a href="https://www.instagram.com/tongkrongan_pemuda_pergerakan/" target="_blank" rel="noopener" style="color:var(--sand);">@tongkrongan_pemuda_pergerakan ↗</a></li>
+            </ul>
+          </div>
+          <div><button type="button" data-open-contact="Undangan Forum / Kolaborasi Komunitas" class="ext-link">Undang Diskusi / Forum →</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · KOMPAS ETIKA & REM AKAL -->
+  <section id="etika" class="band-paper">
+    <div class="container">
+      <p class="eyebrow">03 · KOMPAS ETIKA &amp; REM AKAL</p>
+      <h2 class="sec-title">Yang Dipegang Teguh &amp; <em class="f-serif" style="font-style:italic;color:var(--crimson);">Yang Tidak Dilakukan</em></h2>
+
+      <div class="grid-2 light">
+        <div class="grid-2-cell">
+          <div>
+            <p class="eyebrow">✓ YANG SELALU DIPEGANG</p>
+            <div style="display:grid;gap:20px;margin-top:24px;">
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">01. Jujur pada Kapasitas</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Berbicara dan menulis dari hal yang benar-benar dipelajari, dialami, dan diuji di lapangan.</span></div>
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">02. Privasi 100% Terjaga</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Setiap cerita dalam konsultasi pribadi maupun data lembaga klien diperlakukan sebagai amanah rahasia.</span></div>
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">03. Pemisahan Peran yang Bersih</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Menjaga batas etika ketat antara amanah lembaga pendidikan, pengabdian majelis, dan ruang karya personal.</span></div>
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">04. Menghargai Karya &amp; Proses</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Mendorong budaya membaca tuntas lewat buku cetak dan dialog nyata, bukan konsumsi instan serba gratis.</span></div>
+            </div>
+          </div>
         </div>
 
-        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#12151F]/15 pt-6">
-          <div class="pb-6 md:pb-0 md:pr-8 flex flex-col justify-between gap-5">
-            <div>
-              <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#12151F]/65">VERSI RINGKAS (POSTER / MC)</p>
-              <p id="bioShortText" class="text-xs sm:text-sm text-[#12151F]/85 mt-3 leading-relaxed">Ahmad Izzuddin Al Qosam, S.H. adalah Founder Arah Pulang, Kepala Bidang Pendidikan Yayasan Pondok Pesantren Modern Al-Jairy, sekaligus Pembina Tahsin Qur'an dan Remaja di Majelis Ta'lim Al Muttaqin Jakarta Barat. Alumni Hukum Keluarga Islam UIN SMH Banten ini aktif menulis buku independen dan merancang tata kelola lembaga pendidikan.</p>
+        <div class="grid-2-cell">
+          <div>
+            <p class="eyebrow">✕ YANG TIDAK DILAKUKAN</p>
+            <div style="display:grid;gap:20px;margin-top:24px;">
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">01. Tidak Menggurui</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Tidak menempatkan diri sebagai orang paling benar; semua orang sedang belajar pulang.</span></div>
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">02. Tidak Menjual Janji Instan</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Tidak ada formula “berubah dalam 3 hari” atau motivasi kosong yang mengabaikan kenyataan hidup.</span></div>
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">03. Tidak Memaksa Satu Pintu</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Setiap pembaca bebas menafsirkan ruang jedanya sendiri tanpa tekanan komunitas atau kultus figur.</span></div>
+              <div><strong class="f-serif" style="font-size:1.35rem;display:block;">04. Tidak Mengobral Rahasia Orang Lain</strong><span style="color:var(--ink-muted);font-size:0.92rem;">Tidak pernah menjadikan masalah pribadi klien atau dinamika internal lembaga lain sebagai konten panggung.</span></div>
             </div>
-            <button type="button" data-copy-target="bioShortText" class="self-start px-5 py-2.5 bg-[#060913] text-[#FAF6EE] font-mono-arch text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#C83E3B] transition">
-              Salin Bio Ringkas
-            </button>
-          </div>
-
-          <div class="pt-6 md:pt-0 md:pl-8 flex flex-col justify-between gap-5">
-            <div>
-              <p class="font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#12151F]/65">VERSI MENENGAH (UNDANGAN / KOLABORASI)</p>
-              <p id="bioMediumText" class="text-xs sm:text-sm text-[#12151F]/85 mt-3 leading-relaxed">Ahmad Izzuddin Al Qosam, S.H. adalah pendidik, pengelola bidang pendidikan, dan penulis independen berbasis di Jakarta Barat. Berangkat dari pendidikan S1 Hukum Keluarga Islam UIN Sultan Maulana Hasanuddin Banten, ia mengemban amanah sebagai Kepala Bidang Pendidikan di Yayasan Pondok Pesantren Modern Al-Jairy, membina Program Tahsin Al-Qur'an dan Remaja di Majelis Ta'lim Al Muttaqin, serta menggagas ekosistem literasi Arah Pulang (Arah Pulang Press, Kompas Lembaga, dan Posko Pulang). Di luar itu, ia turut aktif di jejaring pemuda dan forum dialog masyarakat seperti Halqoturrohmah Indonesia dan Moresco 05.</p>
-            </div>
-            <button type="button" data-copy-target="bioMediumText" class="self-start px-5 py-2.5 bg-[#C83E3B] text-white font-mono-arch text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#060913] transition">
-              Salin Bio Lengkap
-            </button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MONUMENTAL CLOSING COLOPHON -->
-  <footer class="py-20 sm:py-24 px-5 sm:px-8 bg-[#060913] text-[#F2ECE1]">
-    <div class="max-w-[1400px] mx-auto space-y-12">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#E5C992]/15">
-        <div class="max-w-xl space-y-3">
-          <p class="font-mono-arch text-[10px] uppercase tracking-[0.3em] text-[#C83E3B]">LANGKAH BERIKUTNYA</p>
-          <h2 class="font-monolith text-3xl sm:text-5xl text-[#FAF6EE] font-light leading-tight">
-            Ingin Berdiskusi, Memesan Buku, atau Mengundang Forum?
-          </h2>
-          <p class="text-sm text-[#CBD5E1]/80 leading-relaxed font-light">
-            Pilih jalur komunikasi yang paling nyaman untukmu—WhatsApp, Gmail, DM Instagram, atau salin alamat email. Respon langsung 1×24 jam dan 100% privat.
-          </p>
+  <!-- 04 · DI BALIK PERAN PUBLIK (OBSIDIAN + FULL-BLEED RED BACKPACK PHOTO) -->
+  <section id="sisi-manusiawi" class="band-obsidian">
+    <div class="container human-grid">
+      <img src="./foto-jeda-alam.jpg?v=20261211v30" alt="Ahmad Izzuddin Al Qosam menepi sejenak di hamparan hijau terbuka" class="human-photo" loading="lazy" />
+      <div style="display:grid;gap:22px;">
+        <p class="eyebrow sand">04 · DI BALIK PERAN PUBLIK</p>
+        <h2 class="sec-title">Tetap Manusia Biasa, di Rumah Maupun <em class="f-serif" style="font-style:italic;color:var(--sand);">di Jalan</em></h2>
+        <p style="color:rgba(239,236,228,0.78);font-size:0.96rem;line-height:1.85;font-weight:300;">
+          Di luar meja tulis, forum diskusi, dan tata kelola lembaga, Izzuddin menjalani keseharian sederhana sebagai suami dan ayah di Jakarta Barat. Seluruh karya <em>Arah Pulang Press</em> tumbuh dari dukungan penuh keluarga inti—istri, orang tua (Abi &amp; Umi), dan saudara-saudara yang ikut menjadi pembaca kritis pertama sebelum naskah keluar ke publik.
+        </p>
+        <p style="color:rgba(239,236,228,0.78);font-size:0.96rem;line-height:1.85;font-weight:300;">
+          Agar kepala tetap membumi, ia senang menepi sejenak ke ruang terbuka, aktif bersepeda harian untuk mobilitas kerja dan jarak dekat sebagai bagian dari semangat <a href="https://www.instagram.com/pedaloglek26/" target="_blank" rel="noopener" style="color:var(--sand);border-bottom:1px solid rgba(212,190,160,0.45);">Komunitas Pedal Oglek</a>, serta menjaga silaturahmi seni tradisi bersama <a href="https://www.instagram.com/laskar_marimas_jakarta/" target="_blank" rel="noopener" style="color:var(--sand);border-bottom:1px solid rgba(212,190,160,0.45);">Tim Marawis LMJ</a>—akar seni musik Islami yang dulu pernah membawanya melatih di beberapa madrasah dan meraih apresiasi Terbaik I Kategori Seni Musik Islami dari Suku Dinas Kebudayaan Jakarta Barat. Di waktu luang, ia juga senang mengoprek kendaraan harian di komunitas riding &amp; modifikasi hingga menata <em>aquascape</em>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · TOPIK FORUM & BIO SIAP PAKAI (1-KLIK SALIN) -->
+  <section id="kolaborasi" class="band-paper">
+    <div class="container">
+      <p class="eyebrow">05 · TOPIK FORUM &amp; BIO SIAP PAKAI</p>
+      <h2 class="sec-title">Salin Bio Resmi <em class="f-serif" style="font-style:italic;color:var(--crimson);">dalam 1 Klik</em></h2>
+      <p style="color:var(--ink-muted);margin-top:12px;max-width:600px;font-size:0.95rem;">
+        Dirancang agar panitia acara, MC, pimpinan lembaga, maupun media langsung mendapat kejelasan ruang gerak tanpa menebak-nebak.
+      </p>
+
+      <div class="grid-2 light">
+        <div class="grid-2-cell">
+          <div>
+            <p class="eyebrow">VERSI RINGKAS · POSTER / MC</p>
+            <p id="bioShortText" style="margin-top:16px;color:var(--ink-muted);font-size:0.93rem;line-height:1.8;">Ahmad Izzuddin Al Qosam, S.H. adalah Founder Arah Pulang, Kepala Bidang Pendidikan Yayasan Pondok Pesantren Modern Al-Jairy, sekaligus Pembina Tahsin Qur'an dan Remaja di Majelis Ta'lim Al Muttaqin Jakarta Barat. Alumni Hukum Keluarga Islam UIN SMH Banten ini aktif menulis buku independen dan merancang tata kelola lembaga pendidikan.</p>
+          </div>
+          <div>
+            <button type="button" data-copy-target="bioShortText" class="btn-ink">Salin Bio Ringkas</button>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-3">
-          <button type="button" data-open-contact="Pemesanan Buku Arah Pulang Press" class="px-6 py-3.5 bg-[#E5C992] text-[#060913] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] font-bold hover:bg-[#FAF6EE] transition">
-            Pesan Buku Cetak
-          </button>
-          <button type="button" data-open-contact="Konsultasi Pribadi / Kompas Lembaga / Forum" class="px-6 py-3.5 bg-[#C83E3B] text-white font-mono-arch text-[10.5px] uppercase tracking-[0.2em] font-bold hover:bg-[#FAF6EE] hover:text-[#060913] transition">
-            Konsultasi / Forum
-          </button>
-          <a href="./index.html" class="px-6 py-3.5 border border-[#E5C992]/35 text-[#FAF6EE] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] hover:border-[#E5C992] transition">
-            ← Beranda
-          </a>
+
+        <div class="grid-2-cell">
+          <div>
+            <p class="eyebrow">VERSI MENENGAH · UNDANGAN / KOLABORASI</p>
+            <p id="bioMediumText" style="margin-top:16px;color:var(--ink-muted);font-size:0.93rem;line-height:1.8;">Ahmad Izzuddin Al Qosam, S.H. adalah pendidik, pengelola bidang pendidikan, dan penulis independen berbasis di Jakarta Barat. Berangkat dari pendidikan S1 Hukum Keluarga Islam UIN Sultan Maulana Hasanuddin Banten, ia mengemban amanah sebagai Kepala Bidang Pendidikan di Yayasan Pondok Pesantren Modern Al-Jairy, membina Program Tahsin Al-Qur'an dan Remaja di Majelis Ta'lim Al Muttaqin, serta menggagas ekosistem literasi Arah Pulang (Arah Pulang Press, Kompas Lembaga, dan Posko Pulang). Di luar itu, ia turut aktif di jejaring pemuda dan forum dialog masyarakat seperti Halqoturrohmah Indonesia dan Moresco 05.</p>
+          </div>
+          <div>
+            <button type="button" data-copy-target="bioMediumText" class="btn-crimson">Salin Bio Lengkap</button>
+          </div>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-arch text-[10px] uppercase tracking-[0.2em] text-[#CBD5E1]/65">
-        <p>© 2026 AHMAD IZZUDDIN AL QOSAM, S.H. — ARAH PULANG · JAKARTA BARAT</p>
-        <p class="font-monolith italic text-sm normal-case tracking-normal text-[#E5C992]/80">
+      <!-- CLOSING CTA -->
+      <div style="margin-top:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-top:36px;border-top:1px solid var(--line-dark);">
+        <p class="f-serif" style="font-style:italic;font-size:1.5rem;max-width:520px;">
           “Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.”
         </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;">
+          <button type="button" class="btn-ink" data-open-contact="Terhubung dengan Ahmad Izzuddin Al Qosam, S.H.">Pilih Jalur Kontak →</button>
+          <a href="./index.html" class="btn-crimson">← Kembali ke Beranda</a>
+        </div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- MODAL: PILIH JALUR KONTAK (5 OPSI — WHATSAPP TERATAS) -->
-  <div id="kontakModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-[#0B101D] text-[#FAF6EE] max-w-md w-full p-6 sm:p-8 border border-[#E5C992]/35 shadow-2xl relative">
-      <button type="button" id="closeKontakModal" aria-label="Tutup pilihan kontak" class="absolute top-4 right-4 w-8 h-8 border border-[#E5C992]/30 text-[#E5C992] flex items-center justify-center hover:bg-[#C83E3B] hover:text-white hover:border-[#C83E3B] transition">&times;</button>
-      <p class="font-mono-arch text-[10px] uppercase tracking-[0.26em] text-[#C83E3B] font-bold">PILIH JALUR KONTAK</p>
-      <h3 class="font-monolith text-2xl sm:text-3xl text-[#FAF6EE] mt-1 leading-snug">Mau menghubungi lewat mana?</h3>
-      <p id="kmTopicLabel" class="mt-3 text-xs text-[#E5C992] bg-[#E5C992]/10 border border-[#E5C992]/25 px-3 py-2 leading-relaxed font-mono-arch"></p>
+  <!-- CONTACT MODAL (5 OPTIONS — WHATSAPP FIRST) -->
+  <div id="kontakModal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Pilih Jalur Kontak">
+    <div class="modal-box">
+      <button type="button" id="closeModal" class="modal-close" aria-label="Tutup">&times;</button>
+      <p class="eyebrow">PILIH JALUR KONTAK</p>
+      <h3 class="f-serif" style="font-size:2rem;font-weight:400;margin-top:6px;">Mau menghubungi lewat mana?</h3>
+      <p id="kmTopic" class="f-mono" style="font-size:10px;color:var(--ink-muted);margin-top:10px;padding:10px 12px;border:1px solid var(--line-dark);"></p>
 
-      <div class="mt-5 grid gap-2.5 text-xs font-mono-arch uppercase tracking-[0.12em]">
-        <a id="kmOptWa" href="https://wa.me/6285171108518" target="_blank" rel="noopener" class="flex items-center justify-between px-4 py-3.5 bg-[#2E5A44] text-white font-bold hover:bg-[#3A7056] transition">
-          <span>Chat via WhatsApp</span>
-          <span class="opacity-85">Paling cepat →</span>
+      <div class="modal-opts">
+        <a id="kmWa" href="https://wa.me/6285171108518" target="_blank" rel="noopener" class="modal-opt primary">
+          <span>Chat via WhatsApp</span><span>Paling Cepat →</span>
         </a>
-        <a id="kmOptGmail" href="#" target="_blank" rel="noopener" class="flex items-center justify-between px-4 py-3.5 bg-[#E5C992] text-[#060913] font-bold hover:bg-[#FAF6EE] transition">
-          <span>Buka di Gmail</span>
-          <span>Email resmi →</span>
+        <a id="kmGmail" href="#" target="_blank" rel="noopener" class="modal-opt">
+          <span>Buka di Gmail</span><span>Email Resmi →</span>
         </a>
-        <a id="kmOptIg" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener" class="flex items-center justify-between px-4 py-3.5 border border-[#E5C992]/25 text-[#FAF6EE] hover:border-[#E5C992] transition">
-          <span>DM Instagram @izzuddin29_</span>
-          <span class="text-[#E5C992]">Santai →</span>
+        <a href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener" class="modal-opt">
+          <span>DM Instagram @izzuddin29_</span><span>Santai →</span>
         </a>
-        <a id="kmOptMailto" href="#" class="flex items-center justify-between px-4 py-3.5 border border-[#E5C992]/25 text-[#FAF6EE] hover:border-[#E5C992] transition">
-          <span>Aplikasi Email Bawaan</span>
-          <span class="text-[#CBD5E1]/65">Mail / Outlook</span>
+        <a id="kmMailto" href="#" class="modal-opt">
+          <span>Aplikasi Email Bawaan</span><span>Mail / Outlook</span>
         </a>
-        <button type="button" id="kmOptCopy" class="flex items-center justify-between px-4 py-3.5 border border-[#C83E3B]/45 bg-[#C83E3B]/10 text-[#FAF6EE] hover:bg-[#C83E3B] transition text-left">
-          <span id="kmOptCopyText">Salin Alamat Email</span>
-          <span class="text-[10px] normal-case opacity-80">ahmadizzuddinalqosam@gmail.com</span>
+        <button type="button" id="kmCopy" class="modal-opt" style="width:100%;">
+          <span id="kmCopyTxt">Salin Alamat Email</span><span style="text-transform:none;">ahmadizzuddinalqosam@gmail.com</span>
         </button>
       </div>
-
-      <p class="mt-5 pt-3 border-t border-[#E5C992]/15 font-mono-arch text-[9.5px] uppercase tracking-[0.18em] text-[#CBD5E1]/60 text-center">
-        Respon langsung 1×24 jam · 100% privat · Tanpa spam
-      </p>
     </div>
   </div>
 
   <script>
     (function () {
-      // Ambient spotlight
-      const spot = document.getElementById('p7Spotlight');
-      if (spot && window.matchMedia('(pointer: fine)').matches) {
-        window.addEventListener('mousemove', (e) => {
-          spot.style.setProperty('--mx', e.clientX + 'px');
-          spot.style.setProperty('--my', e.clientY + 'px');
-        }, { passive: true });
-      }
+      const email = 'ahmadizzuddinalqosam@gmail.com';
+      const modal = document.getElementById('kontakModal');
+      const closeBtn = document.getElementById('closeModal');
+      const kmTopic = document.getElementById('kmTopic');
+      const kmWa = document.getElementById('kmWa');
+      const kmGmail = document.getElementById('kmGmail');
+      const kmMailto = document.getElementById('kmMailto');
+      const kmCopy = document.getElementById('kmCopy');
+      const kmCopyTxt = document.getElementById('kmCopyTxt');
 
-      // Scroll-scrubbed title + Floating Dock + Margin Rail
-      const w1 = document.getElementById('p7Word1');
-      const w2 = document.getElementById('p7Word2');
-      const dockLinks = Array.from(document.querySelectorAll('.p7-dock-link[data-sec]'));
-      const dockPct = document.getElementById('p7DockPct');
-      const railFill = document.getElementById('p7RailFill');
-      const secs = dockLinks.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
-
-      function onScroll() {
-        const y = window.scrollY;
-        if (w1 && w2 && y < window.innerHeight) {
-          const s = Math.min(60, y * 0.1);
-          w1.style.transform = `translateX(${(-s).toFixed(1)}px)`;
-          w2.style.transform = `translateX(${s.toFixed(1)}px)`;
-        }
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, Math.round((y / docH) * 100))) : 0;
-        if (dockPct) dockPct.textContent = String(pct).padStart(2, '0') + '%';
-        if (railFill) railFill.style.height = pct + '%';
-
-        const mid = y + window.innerHeight * 0.35;
-        let activeId = 'dossier';
-        for (const sec of secs) {
-          if (sec.offsetTop <= mid) activeId = sec.id;
-        }
-        dockLinks.forEach(a => a.classList.toggle('is-active', a.dataset.sec === activeId));
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      // Contact Modal + Copy Bio
-      const email = "ahmadizzuddinalqosam@gmail.com";
-      const modal = document.getElementById("kontakModal");
-      const closeBtn = document.getElementById("closeKontakModal");
-      const topicEl = document.getElementById("kmTopicLabel");
-      const optWa = document.getElementById("kmOptWa");
-      const optGmail = document.getElementById("kmOptGmail");
-      const optMailto = document.getElementById("kmOptMailto");
-      const optCopy = document.getElementById("kmOptCopy");
-      const optCopyText = document.getElementById("kmOptCopyText");
-
-      async function copyTextSafe(text) {
-        try { await navigator.clipboard.writeText(text); }
+      async function copyText(t) {
+        try { await navigator.clipboard.writeText(t); }
         catch (_) {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
+          const ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
         }
       }
 
-      function openModal(topic) {
-        const su = topic || "Terhubung dengan Ahmad Izzuddin Al Qosam, S.H.";
-        const waText = "Halo Pak Izzuddin, saya membaca halaman profil Arah Pulang. Saya ingin bertanya mengenai: " + su + ".";
-        optWa.href = "https://wa.me/6285171108518?text=" + encodeURIComponent(waText);
-        optGmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + encodeURIComponent(su);
-        optMailto.href = "mailto:" + email + "?subject=" + encodeURIComponent(su);
-        topicEl.textContent = "Keperluan: " + su;
-        optCopyText.textContent = "Salin Alamat Email";
-        modal.classList.remove("hidden");
+      function openContact(topic) {
+        const t = topic || 'Terhubung dengan Ahmad Izzuddin Al Qosam, S.H.';
+        kmTopic.textContent = 'KEPERLUAN: ' + t;
+        kmWa.href = 'https://wa.me/6285171108518?text=' + encodeURIComponent('Halo Pak Izzuddin, saya membaca halaman profil Arah Pulang. Saya ingin bertanya mengenai: ' + t + '.');
+        kmGmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) + '&su=' + encodeURIComponent(t);
+        kmMailto.href = 'mailto:' + email + '?subject=' + encodeURIComponent(t);
+        kmCopyTxt.textContent = 'Salin Alamat Email';
+        modal.classList.add('is-open');
       }
-      function closeModal() { modal.classList.add("hidden"); }
 
-      document.querySelectorAll("[data-open-contact]").forEach(btn => {
-        btn.addEventListener("click", () => openModal(btn.getAttribute("data-open-contact")));
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-contact]');
+        if (btn) openContact(btn.getAttribute('data-open-contact'));
       });
-      closeBtn.addEventListener("click", closeModal);
-      modal.addEventListener("click", (ev) => { if (ev.target === modal) closeModal(); });
-      document.addEventListener("keydown", (ev) => {
-        if (ev.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
-      });
-      optCopy.addEventListener("click", async () => {
-        await copyTextSafe(email);
-        optCopyText.textContent = "✓ Alamat Email Tersalin!";
-        setTimeout(() => { optCopyText.textContent = "Salin Alamat Email"; }, 2500);
+      closeBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('is-open'); });
+      kmCopy.addEventListener('click', async () => {
+        await copyText(email);
+        kmCopyTxt.textContent = '✓ Email Tersalin';
+        setTimeout(() => { kmCopyTxt.textContent = 'Salin Alamat Email'; }, 2400);
       });
 
-      document.querySelectorAll("[data-copy-target]").forEach(btn => {
+      document.querySelectorAll('[data-copy-target]').forEach(btn => {
         const orig = btn.textContent.trim();
-        btn.addEventListener("click", async () => {
-          const t = document.getElementById(btn.getAttribute("data-copy-target"));
-          if (!t) return;
-          await copyTextSafe(t.textContent.trim());
-          btn.textContent = "✓ BIO TERSALIN!";
-          setTimeout(() => { btn.textContent = orig; }, 2500);
+        btn.addEventListener('click', async () => {
+          const el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!el) return;
+          await copyText(el.textContent.trim());
+          btn.textContent = '✓ Bio Tersalin';
+          setTimeout(() => { btn.textContent = orig; }, 2400);
         });
       });
     })();
