@@ -560,9 +560,272 @@ section#dokumentasi-nyata {
 }
 </style>
 
+
+<style id="v25-living-aperture">
+/* ==========================================================================
+   ARAH PULANG V25 — "THE LIVING APERTURE"
+   Extreme Awwwards-grade craft: 35mm shutter preloader, generative canvas
+   gravity field (Pulang vs Bising), magnetic cursor reticle, 3-second
+   tactile hold-to-pause ritual, horizontal ledger values, darkroom lightbox.
+   ========================================================================== */
+
+/* 1. 35MM SHUTTER OPENING PRELOADER */
+#v25Preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: visibility 0.1s linear 0.95s;
+}
+#v25Preloader.is-done {
+  visibility: hidden;
+  pointer-events: none;
+}
+.v25-shutter-top,
+.v25-shutter-bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #04060D;
+  transition: transform 0.9s cubic-bezier(0.83, 0, 0.17, 1);
+  z-index: 1;
+}
+.v25-shutter-top { top: 0; border-bottom: 1px solid rgba(229, 201, 146, 0.25); }
+.v25-shutter-bot { bottom: 0; border-top: 1px solid rgba(229, 201, 146, 0.25); }
+#v25Preloader.is-opening .v25-shutter-top { transform: translateY(-102%); }
+#v25Preloader.is-opening .v25-shutter-bot { transform: translateY(102%); }
+#v25PreloaderCore {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  text-align: center;
+  padding: 1.5rem;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+#v25Preloader.is-opening #v25PreloaderCore {
+  opacity: 0;
+  transform: scale(0.95);
+}
+#v25HorizonBar {
+  width: 0%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E5C992, transparent);
+  margin: 14px auto;
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2. CUSTOM MAGNETIC EDITORIAL CURSOR (FINE POINTER DESKTOP) */
+@media (pointer: fine) {
+  #v25Cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(229, 201, 146, 0.72);
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 85;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #v25CursorLabel {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #060913;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #v25Cursor.is-expanded {
+    width: 78px;
+    height: 78px;
+    background: #FAF6EE;
+    border-color: #FAF6EE;
+  }
+  #v25Cursor.is-expanded #v25CursorLabel {
+    opacity: 1;
+  }
+}
+@media (pointer: coarse) {
+  #v25Cursor { display: none !important; }
+}
+
+/* 3. GENERATIVE HERO CANVAS */
+#v25HeroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.78;
+}
+section#beranda > div {
+  position: relative;
+  z-index: 3;
+}
+
+/* Bising Mode Editorial Glitch Pulse */
+@keyframes v25Tension {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+body.mode-bising #heroTitle {
+  text-shadow: 2px 0 rgba(248, 113, 113, 0.45), -2px 0 rgba(229, 201, 146, 0.45);
+}
+body.mode-bising.v25-flip-flash #heroTitle {
+  animation: v25Tension 0.22s linear 2;
+}
+
+/* 4. INTERACTIVE "TEKAN & TAHAN 3 DETIK" RITUAL SECTION */
+#v25HoldRitual {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #101A34 0%, #050811 72%) !important;
+  color: #FAF6EE !important;
+  border-bottom: 1px solid rgba(229, 201, 146, 0.18);
+  user-select: none;
+  -webkit-user-select: none;
+}
+#v25HoldBtn {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  border-radius: 999px !important;
+  background: rgba(242, 236, 225, 0.03);
+  border: 1px solid rgba(229, 201, 146, 0.28);
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.4s ease;
+  touch-action: none;
+}
+#v25HoldBtn:hover {
+  background: rgba(229, 201, 146, 0.08);
+  box-shadow: 0 0 60px -15px rgba(229, 201, 146, 0.45);
+}
+#v25HoldBtn.is-holding {
+  transform: scale(0.93);
+  background: rgba(229, 201, 146, 0.12);
+  box-shadow: 0 0 90px -10px rgba(229, 201, 146, 0.65);
+}
+#v25HoldRing {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+#v25HoldArc {
+  stroke-dasharray: 616;
+  stroke-dashoffset: 616;
+  transition: stroke-dashoffset 0.06s linear;
+}
+.v25-noise-words {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  padding: 2rem;
+  opacity: 0.12;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+#v25HoldRitual.is-holding-wrap .v25-noise-words {
+  opacity: 0.02;
+  filter: blur(6px);
+}
+
+/* 5. HORIZONTAL ARCHITECTURAL LEDGER FOR #nilaiGrid */
+#nilaiGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--v24-hairline);
+}
+#nilaiGrid > * {
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--v24-hairline) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: clamp(1.4rem, 3vw, 2.25rem) clamp(0.75rem, 2vw, 1.5rem) !important;
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  transition: background-color 0.35s ease, padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@media (min-width: 768px) {
+  #nilaiGrid > * {
+    grid-template-columns: 1.1fr 2fr !important;
+    align-items: baseline;
+    gap: 2.5rem !important;
+  }
+}
+#nilaiGrid > *:hover {
+  transform: none !important;
+  background: rgba(200, 159, 93, 0.11) !important;
+  padding-left: clamp(1.25rem, 3vw, 2.4rem) !important;
+}
+
+/* 6. DARKROOM CINEMA LIGHTBOX FOR REAL PHOTOGRAPHY */
+#v25Lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(4, 6, 13, 0.96);
+  backdrop-filter: blur(18px);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1rem, 4vw, 3.5rem);
+  color: #FAF6EE;
+}
+#v25Lightbox.is-open { display: flex; }
+.v24-exhibit-frame { cursor: zoom-in; }
+</style>
+
 </head>
 
 <body class="antialiased selection:bg-sand/50 selection:text-navy">
+  <!-- V25 35MM SHUTTER PRELOADER -->
+  <div id="v25Preloader" aria-hidden="true">
+    <div class="v25-shutter-top"></div>
+    <div class="v25-shutter-bot"></div>
+    <div id="v25PreloaderCore">
+      <p class="font-mono-arch text-[10px] tracking-[0.36em] uppercase text-[#E5C992]/85">ARAH PULANG · EDISI 2026</p>
+      <p class="font-monolith italic text-2xl sm:text-4xl text-[#FAF6EE] mt-2 font-light">Tarik napas. Berhenti sebentar.</p>
+      <div id="v25HorizonBar"></div>
+      <p id="v25LoadPct" class="font-mono-arch text-[11px] tracking-[0.28em] text-[#E5C992]">00%</p>
+    </div>
+  </div>
+
+  <!-- V25 MAGNETIC EDITORIAL CURSOR -->
+  <div id="v25Cursor" aria-hidden="true"><span id="v25CursorLabel">LIHAT</span></div>
+
   <div id="v24Grain" aria-hidden="true"></div>
   <div id="v24Progress" aria-hidden="true"></div>
 
@@ -673,6 +936,7 @@ section#dokumentasi-nyata {
 
     <!-- 1. V24 MONUMENTAL ASYMMETRIC POSTER HERO -->
     <section id="beranda">
+      <canvas id="v25HeroCanvas" aria-hidden="true"></canvas>
       <!-- Top Architectural Metadata Row -->
       <div class="max-w-[1440px] mx-auto w-full flex flex-wrap items-center justify-between gap-3 font-mono-arch text-[10px] uppercase tracking-[0.26em] text-[#E5C992]/80 border-b border-[#E5C992]/15 pb-4">
         <span id="heroEyebrow">ARAH PULANG · MONOGRAF DIGITAL &amp; RUANG JEDA</span>
@@ -753,6 +1017,42 @@ section#dokumentasi-nyata {
         <span class="v24-marquee-item">Bebas Tapi Terpenjara <em>· Jeda Sebelum Melangkah ·</em></span>
       </div>
     </div>
+
+    <!-- V25 INTERACTIVE ART PIECE — TEKAN & TAHAN 3 DETIK (EXPERIENCE, NOT A TOUR) -->
+    <section id="v25HoldRitual" class="py-20 sm:py-28 px-5 text-center">
+      <div class="v25-noise-words font-mono-arch text-xs sm:text-sm uppercase tracking-[0.28em]" aria-hidden="true">
+        <span>TARGET</span><span>VALIDASI</span><span>NOTIFIKASI</span><span>TERBURU-BURU</span>
+        <span>EKSPEKTASI</span><span>KOMPARASI</span><span>BISING</span><span>LELAH</span>
+      </div>
+
+      <div class="max-w-3xl mx-auto relative z-10">
+        <p class="font-mono-arch text-[10px] uppercase tracking-[0.34em] text-[#E5C992]/85 mb-4">
+          EKSPERIMEN JEDA · INTERAKTIF
+        </p>
+        <h2 class="text-[#FAF6EE] font-light">
+          Berani Berhenti <em class="italic text-[#E5C992]">Tiga Detik</em> Saja?
+        </h2>
+        <p class="text-xs sm:text-sm text-[#CBD5E1]/75 mt-3 max-w-md mx-auto font-light">
+          Tekan dan tahan lingkaran di bawah selama 3 detik untuk meredam kebisingan dan membuka satu cermin acak hari ini.
+        </p>
+
+        <div class="mt-10 flex justify-center">
+          <button type="button" id="v25HoldBtn" data-cursor="TAHAN" aria-label="Tekan dan tahan 3 detik untuk membuka cermin refleksi">
+            <svg id="v25HoldRing" viewBox="0 0 208 208" fill="none" aria-hidden="true">
+              <circle cx="104" cy="104" r="98" stroke="rgba(229,201,146,0.14)" stroke-width="1.5" />
+              <circle id="v25HoldArc" cx="104" cy="104" r="98" stroke="#E5C992" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <span id="v25HoldTimer" class="font-monolith text-4xl text-[#FAF6EE] font-light">3.0s</span>
+            <span id="v25HoldHint" class="font-mono-arch text-[9.5px] uppercase tracking-[0.26em] text-[#E5C992] mt-1.5">TEKAN &amp; TAHAN</span>
+          </button>
+        </div>
+
+        <div id="v25MirrorResult" class="mt-10 min-h-[84px] flex flex-col items-center justify-center transition-all duration-500">
+          <p id="v25MirrorQuote" class="font-monolith italic text-xl sm:text-3xl text-[#E5C992]/95 max-w-2xl leading-snug opacity-0 translate-y-2 transition-all duration-700"></p>
+          <span id="v25MirrorTag" class="font-mono-arch text-[9.5px] uppercase tracking-[0.26em] text-[#F2ECE1]/55 mt-3 opacity-0 transition-opacity duration-700"></span>
+        </div>
+      </div>
+    </section>
 
     <!-- 2. STICKY SPLIT-SCREEN EDITORIAL CHAPTERS (#pergerakan — NO BORING 4-BOX GRID!) -->
     <section id="pergerakan" class="py-20 sm:py-28">
@@ -2464,6 +2764,322 @@ section#dokumentasi-nyata {
       } else {
         reveals.forEach(el => el.classList.add('is-visible'));
       }
+    })();
+  </script>
+
+  <!-- V25 DARKROOM CINEMA LIGHTBOX -->
+  <div id="v25Lightbox" role="dialog" aria-modal="true" aria-label="Penampil Foto Ruang Nyata">
+    <div class="flex items-center justify-between border-b border-[#E5C992]/20 pb-3">
+      <span id="v25LbMeta" class="font-mono-arch text-[10px] uppercase tracking-[0.26em] text-[#E5C992]">STILL 01 / 05</span>
+      <button type="button" id="v25LbClose" class="font-mono-arch text-xs uppercase tracking-[0.22em] px-3 py-1 border border-[#F2ECE1]/25 hover:border-[#E5C992] hover:text-[#E5C992]">TUTUP [ESC]</button>
+    </div>
+    <div class="my-auto py-5 flex flex-col items-center justify-center max-h-[76vh]">
+      <img id="v25LbImg" src="" alt="" class="max-h-[60vh] max-w-full object-contain border border-[#E5C992]/25 shadow-2xl" />
+      <h3 id="v25LbTitle" class="font-monolith text-2xl sm:text-3xl text-[#FAF6EE] mt-5 text-center"></h3>
+      <p id="v25LbDesc" class="text-xs sm:text-sm text-[#CBD5E1]/80 mt-2 max-w-xl text-center font-light"></p>
+    </div>
+    <div class="flex items-center justify-center gap-4 border-t border-[#E5C992]/20 pt-3">
+      <button type="button" id="v25LbPrev" class="font-mono-arch text-[11px] uppercase tracking-[0.22em] px-4 py-2 border border-[#E5C992]/30 hover:bg-[#E5C992] hover:text-[#060913] transition">← Sebelumnya</button>
+      <button type="button" id="v25LbNext" class="font-mono-arch text-[11px] uppercase tracking-[0.22em] px-4 py-2 border border-[#E5C992]/30 hover:bg-[#E5C992] hover:text-[#060913] transition">Berikutnya →</button>
+    </div>
+  </div>
+
+  <!-- V25 LIVING APERTURE ENGINE (PRELOADER + GENERATIVE FIELD + MAGNETIC CURSOR + 3S RITUAL + LIGHTBOX) -->
+  <script>
+    (function () {
+      // 1. 35MM SHUTTER PRELOADER (Fast ~1s, skippable)
+      const pre = document.getElementById('v25Preloader');
+      const bar = document.getElementById('v25HorizonBar');
+      const pctEl = document.getElementById('v25LoadPct');
+      if (pre) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          pre.classList.add('is-opening', 'is-done');
+        } else {
+          let p = 0;
+          if (bar) setTimeout(() => { bar.style.width = '180px'; }, 40);
+          const iv = setInterval(() => {
+            p = Math.min(100, p + Math.floor(14 + Math.random() * 18));
+            if (pctEl) pctEl.textContent = String(p).padStart(2, '0') + '%';
+            if (p >= 100) {
+              clearInterval(iv);
+              setTimeout(() => {
+                pre.classList.add('is-opening');
+                setTimeout(() => pre.classList.add('is-done'), 950);
+              }, 140);
+            }
+          }, 75);
+          pre.addEventListener('click', () => {
+            clearInterval(iv);
+            pre.classList.add('is-opening', 'is-done');
+          });
+        }
+      }
+
+      // 2. MAGNETIC EDITORIAL CURSOR
+      const cur = document.getElementById('v25Cursor');
+      const curLabel = document.getElementById('v25CursorLabel');
+      if (cur && window.matchMedia('(pointer: fine)').matches) {
+        let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+        let tx = cx, ty = cy;
+        window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+        function animCursor() {
+          cx += (tx - cx) * 0.2;
+          cy += (ty - cy) * 0.2;
+          cur.style.left = cx.toFixed(1) + 'px';
+          cur.style.top = cy.toFixed(1) + 'px';
+          requestAnimationFrame(animCursor);
+        }
+        requestAnimationFrame(animCursor);
+
+        document.addEventListener('mouseover', (e) => {
+          const hit = e.target.closest('a, button, .v24-exhibit-frame, .card-editorial');
+          if (hit) {
+            cur.classList.add('is-expanded');
+            if (curLabel) {
+              curLabel.textContent = hit.dataset.cursor
+                || (hit.classList.contains('v24-exhibit-frame') ? 'ZOOM'
+                : hit.id === 'v24ModeToggle' ? 'BALIK'
+                : 'BUKA');
+            }
+          } else {
+            cur.classList.remove('is-expanded');
+          }
+        });
+      }
+
+      // 3. GENERATIVE HERO CANVAS — CALM GRAVITY (PULANG) vs CHAOTIC DRIFT (BISING)
+      const canvas = document.getElementById('v25HeroCanvas');
+      if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0;
+        const pts = [];
+        const COUNT = window.innerWidth < 640 ? 34 : 62;
+        function resize() {
+          W = canvas.width = canvas.offsetWidth;
+          H = canvas.height = canvas.offsetHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        for (let i = 0; i < COUNT; i++) {
+          pts.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: 0.9 + Math.random() * 1.6,
+            a: 0.2 + Math.random() * 0.45
+          });
+        }
+        let mx = W * 0.65, my = H * 0.5;
+        window.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          if (e.clientY <= rect.bottom) { mx = e.clientX - rect.left; my = e.clientY - rect.top; }
+        }, { passive: true });
+
+        function drawField() {
+          ctx.clearRect(0, 0, W, H);
+          const bising = document.body.classList.contains('mode-bising');
+          const cx = W * 0.72, cy = H * 0.52;
+
+          // Subtle architectural meridian arcs
+          ctx.strokeStyle = bising ? 'rgba(248,113,113,0.09)' : 'rgba(229,201,146,0.09)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.min(W, H) * 0.34, 0, Math.PI * 2);
+          ctx.stroke();
+
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            if (bising) {
+              p.vx += (Math.random() - 0.5) * 0.24;
+              p.vy += (Math.random() - 0.5) * 0.24;
+              p.vx *= 0.96; p.vy *= 0.96;
+            } else {
+              // Gentle orbital pull toward calm center
+              const dx = (mx * 0.35 + cx * 0.65) - p.x;
+              const dy = (my * 0.35 + cy * 0.65) - p.y;
+              p.vx += dx * 0.000018;
+              p.vy += dy * 0.000018;
+              p.vx *= 0.992; p.vy *= 0.992;
+            }
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+            if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+            ctx.fillStyle = bising ? `rgba(248,113,113,${p.a})` : `rgba(229,201,146,${p.a})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Connect close neighbors in Pulang mode
+            for (let j = i + 1; j < pts.length; j++) {
+              const q = pts[j];
+              const d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 110) {
+                ctx.strokeStyle = bising
+                  ? `rgba(248,113,113,${(1 - d / 110) * 0.14})`
+                  : `rgba(229,201,146,${(1 - d / 110) * 0.13})`;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(drawField);
+        }
+        requestAnimationFrame(drawField);
+
+        // Flash glitch when toggling Bising mode
+        const mBtn = document.getElementById('v24ModeToggle');
+        if (mBtn) {
+          mBtn.addEventListener('click', () => {
+            document.body.classList.add('v25-flip-flash');
+            setTimeout(() => document.body.classList.remove('v25-flip-flash'), 450);
+          });
+        }
+      }
+
+      // 4. INTERACTIVE 3-SECOND HOLD-TO-PAUSE RITUAL (WITH OPTIONAL SOFT WEB AUDIO CHIME)
+      const holdBtn = document.getElementById('v25HoldBtn');
+      const holdWrap = document.getElementById('v25HoldRitual');
+      const holdArc = document.getElementById('v25HoldArc');
+      const holdTimer = document.getElementById('v25HoldTimer');
+      const holdHint = document.getElementById('v25HoldHint');
+      const mQuote = document.getElementById('v25MirrorQuote');
+      const mTag = document.getElementById('v25MirrorTag');
+
+      const MIRRORS = [
+        { q: '“Yang paling melelahkan bukan pekerjaanmu, melainkan keinginan untuk selalu terlihat selesai di mata orang lain.”', t: 'CERMIN 01 · VALIDASI' },
+        { q: '“Kamu tidak kekurangan waktu. Kamu hanya terlalu sering mengiyakan hal-hal yang bukan arah pulangmu.”', t: 'CERMIN 02 · BATAS DIRI' },
+        { q: '“Nalar yang tajam bisa membongkar banyak hal, tapi ia tetap butuh hati yang tenang agar tahu kapan harus berhenti.”', t: 'CERMIN 03 · REM AKAL' },
+        { q: '“Jika semua rencana hari ini terasa mendesak, mungkin kamu belum pernah benar-benar duduk menentukan mana yang utama.”', t: 'CERMIN 04 · JEDA' },
+        { q: '“Saat semua pegangan yang kamu kejar terasa makin rapuh, di sanalah arah pulang yang hakiki mulai terdengar jelas.”', t: 'CERMIN 05 · MUARA' }
+      ];
+      let mirrorIdx = 0;
+
+      function playSoftChime() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(432, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(528, ctx.currentTime + 1.1);
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.15);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.5);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 1.55);
+        } catch (e) {}
+      }
+
+      if (holdBtn) {
+        const DURATION = 3000;
+        const CIRC = 616;
+        let rafId = null;
+        let startTs = 0;
+        let completed = false;
+
+        function startHold(e) {
+          e.preventDefault();
+          completed = false;
+          startTs = performance.now();
+          holdBtn.classList.add('is-holding');
+          if (holdWrap) holdWrap.classList.add('is-holding-wrap');
+          if (holdHint) holdHint.textContent = 'TERUS TAHAN...';
+
+          function tick(now) {
+            const elapsed = now - startTs;
+            const ratio = Math.min(1, elapsed / DURATION);
+            if (holdArc) holdArc.style.strokeDashoffset = (CIRC * (1 - ratio)).toFixed(1);
+            if (holdTimer) holdTimer.textContent = Math.max(0, (DURATION - elapsed) / 1000).toFixed(1) + 's';
+            if (ratio >= 1) {
+              completed = true;
+              holdBtn.classList.remove('is-holding');
+              if (holdWrap) holdWrap.classList.remove('is-holding-wrap');
+              if (holdTimer) holdTimer.textContent = '✓';
+              if (holdHint) holdHint.textContent = 'TAHAN LAGI UNTUK CERMIN BARU';
+              playSoftChime();
+              const item = MIRRORS[mirrorIdx % MIRRORS.length];
+              mirrorIdx++;
+              if (mQuote) {
+                mQuote.textContent = item.q;
+                mQuote.classList.remove('opacity-0', 'translate-y-2');
+              }
+              if (mTag) {
+                mTag.textContent = item.t;
+                mTag.classList.remove('opacity-0');
+              }
+              return;
+            }
+            rafId = requestAnimationFrame(tick);
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function cancelHold() {
+          if (rafId) cancelAnimationFrame(rafId);
+          holdBtn.classList.remove('is-holding');
+          if (holdWrap) holdWrap.classList.remove('is-holding-wrap');
+          if (!completed) {
+            if (holdArc) holdArc.style.strokeDashoffset = CIRC;
+            if (holdTimer) holdTimer.textContent = '3.0s';
+            if (holdHint) holdHint.textContent = 'TEKAN & TAHAN';
+          }
+        }
+
+        holdBtn.addEventListener('pointerdown', startHold);
+        window.addEventListener('pointerup', cancelHold);
+        holdBtn.addEventListener('pointercancel', cancelHold);
+      }
+
+      // 5. DARKROOM CINEMA LIGHTBOX FOR EXHIBITION STILLS
+      const figs = Array.from(document.querySelectorAll('#dokumentasi-nyata figure.v24-exhibit-frame'));
+      const lb = document.getElementById('v25Lightbox');
+      const lbImg = document.getElementById('v25LbImg');
+      const lbMeta = document.getElementById('v25LbMeta');
+      const lbTitle = document.getElementById('v25LbTitle');
+      const lbDesc = document.getElementById('v25LbDesc');
+      let lbIdx = 0;
+
+      function openLb(idx) {
+        if (!lb || !figs.length) return;
+        lbIdx = (idx + figs.length) % figs.length;
+        const f = figs[lbIdx];
+        const img = f.querySelector('img');
+        const h3 = f.querySelector('h3');
+        const p = f.querySelector('figcaption p');
+        if (lbImg && img) { lbImg.src = img.src; lbImg.alt = img.alt; }
+        if (lbMeta) lbMeta.textContent = `STILL 0${lbIdx + 1} / 0${figs.length} · DOKUMENTASI ASLI`;
+        if (lbTitle && h3) lbTitle.textContent = h3.textContent;
+        if (lbDesc && p) lbDesc.textContent = p.textContent;
+        lb.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLb() {
+        if (!lb) return;
+        lb.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+      figs.forEach((f, i) => f.addEventListener('click', () => openLb(i)));
+      const lbClose = document.getElementById('v25LbClose');
+      const lbPrev = document.getElementById('v25LbPrev');
+      const lbNext = document.getElementById('v25LbNext');
+      if (lbClose) lbClose.addEventListener('click', closeLb);
+      if (lbPrev) lbPrev.addEventListener('click', () => openLb(lbIdx - 1));
+      if (lbNext) lbNext.addEventListener('click', () => openLb(lbIdx + 1));
+      if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb || !lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') openLb(lbIdx + 1);
+      });
     })();
   </script>
 </body>
