@@ -1324,6 +1324,188 @@ footer#v27Footer:hover .v27-colophon-giant {
 }
 </style>
 
+
+<style id="v29-red-pack-monolith">
+/* ==========================================================================
+   ARAH PULANG V29 — "THE RED PACK MONOLITH" (PEAK AVANT-GARDE EDITION)
+   - Immediate Real Founder Presence (Red Backpack Photo in 35mm Hero Aperture)
+   - Signature Palette: Obsidian (#060913) × Archival Bone (#F3EFE6) × Backpack Crimson (#C83E3B) × Sand (#E5C992)
+   - Velocity-Responsive Bone-Paper Manifesto Ticker + Architectural Margin Rail
+   - 35mm Contact-Sheet Crosshairs & Analog Light-Leak Interaction
+   ========================================================================== */
+:root {
+  --v29-crimson: #C83E3B;
+  --v29-crimson-soft: rgba(200, 62, 59, 0.22);
+  --v29-bone: #F3EFE6;
+  --v29-obsidian: #060913;
+}
+
+/* Pulsing Crimson Live Founder Dot */
+.v29-pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--v29-crimson);
+  box-shadow: 0 0 0 0 rgba(200, 62, 59, 0.75);
+  animation: v29Pulse 2.1s infinite;
+  vertical-align: middle;
+}
+@keyframes v29Pulse {
+  0% { box-shadow: 0 0 0 0 rgba(200, 62, 59, 0.75); }
+  70% { box-shadow: 0 0 0 9px rgba(200, 62, 59, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 62, 59, 0); }
+}
+
+/* 35mm Contact-Sheet Red Backpack Hero Aperture */
+.v29-real-aperture {
+  position: relative;
+  border: 1px solid rgba(229, 201, 146, 0.32);
+  background: #0B101D;
+  padding: 10px;
+  box-shadow: 0 40px 100px -24px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(200, 62, 59, 0.14);
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+.v29-real-aperture:hover {
+  border-color: rgba(200, 62, 59, 0.72);
+}
+.v29-real-aperture-inner {
+  position: relative;
+  overflow: hidden;
+  background: #0B101D;
+}
+.v29-real-aperture-inner img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+  filter: contrast(1.04) saturate(1.06);
+}
+.v29-real-aperture:hover .v29-real-aperture-inner img {
+  transform: scale(1.045);
+  filter: contrast(1.07) saturate(1.1);
+}
+/* Subtle 35mm analog light-leak on hover */
+.v29-light-leak {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--hx, 75%) var(--hy, 25%), rgba(200, 62, 59, 0.18), transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+}
+/* 4 Corner Registration Crosshairs */
+.v29-cross {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 6;
+}
+.v29-cross::before, .v29-cross::after {
+  content: "";
+  position: absolute;
+  background: rgba(229, 201, 146, 0.75);
+}
+.v29-cross::before { top: 5px; left: 0; right: 0; height: 1px; }
+.v29-cross::after  { left: 5px; top: 0; bottom: 0; width: 1px; }
+.v29-cross.tl { top: -6px; left: -6px; }
+.v29-cross.tr { top: -6px; right: -6px; }
+.v29-cross.bl { bottom: -6px; left: -6px; }
+.v29-cross.br { bottom: -6px; right: -6px; }
+
+/* Fixed Right-Edge Architectural Margin Rail (Desktop) */
+#v29MarginRail {
+  position: fixed;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  z-index: 44;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+@media (min-width: 1280px) {
+  #v29MarginRail { display: flex; }
+}
+.v29-rail-text {
+  writing-mode: vertical-rl;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(242, 236, 225, 0.42);
+}
+.v29-rail-track {
+  width: 2px;
+  height: 92px;
+  background: rgba(229, 201, 146, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+#v29RailFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--v29-crimson);
+  transition: height 0.12s linear;
+}
+
+/* High-Contrast Archival Bone Kinetic Manifesto Ticker */
+.v29-ticker-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--v29-bone);
+  color: var(--v29-obsidian);
+  border-top: 1px solid rgba(6, 9, 19, 0.18);
+  border-bottom: 1px solid rgba(6, 9, 19, 0.18);
+  padding: 15px 0;
+  z-index: 12;
+}
+.v29-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: v29Marquee 32s linear infinite;
+  will-change: transform;
+}
+.v29-ticker-wrap:hover .v29-ticker-track {
+  animation-play-state: paused;
+}
+.v29-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.v29-ticker-slash {
+  color: var(--v29-crimson);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+}
+@keyframes v29Marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Crimson Signature Accents on Active Dock & Book Tabs */
+.v28-dock-link.is-active {
+  background: var(--v29-crimson) !important;
+  color: #FAF6EE !important;
+}
+.v28-book-tab.is-active {
+  border-color: var(--v29-crimson) !important;
+  box-shadow: inset 3px 0 0 var(--v29-crimson);
+}
+</style>
+
 </head>
 
 <body class="antialiased selection:bg-sand/50 selection:text-navy">
@@ -1344,12 +1526,18 @@ footer#v27Footer:hover .v27-colophon-giant {
 
   <div id="v24Grain" aria-hidden="true"></div>
   <div id="v28Spotlight" aria-hidden="true"></div>
+  <aside id="v29MarginRail" aria-hidden="true">
+    <span class="v29-rail-text">ARAH PULANG · 2026</span>
+    <div class="v29-rail-track"><div id="v29RailFill"></div></div>
+    <span class="v29-rail-text" style="color: #C83E3B;">REAL HUMAN</span>
+  </aside>
   <nav id="v28ChapterDock" aria-label="Navigasi Cepat Bab">
     <a href="#beranda" class="v28-dock-link is-active" data-sec="beranda">00 Jeda</a>
     <a href="#v26BookArtifact" class="v28-dock-link" data-sec="v26BookArtifact">01 4 Buku 3D</a>
     <a href="#pergerakan" class="v28-dock-link" data-sec="pergerakan">02 Arah</a>
     <a href="#etalase" class="v28-dock-link" data-sec="etalase">03 Karya</a>
     <a href="#dokumentasi-nyata" class="v28-dock-link" data-sec="dokumentasi-nyata">04 Pameran</a>
+    <a href="./profil.html" class="v28-dock-link" style="border-left:1px solid rgba(229,201,146,0.18);">Profil ↗</a>
     <span id="v28DockPct">00%</span>
   </nav>
   <div id="v24Progress" aria-hidden="true"></div>
@@ -1503,20 +1691,48 @@ footer#v27Footer:hover .v27-colophon-giant {
           </div>
         </div>
 
-        <!-- Right Interactive Cinema Aperture (Real Photo) -->
-        <div class="lg:col-span-5 relative">
-          <div id="v24HeroAperture" class="v24-hero-aperture aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] w-full">
-            <img id="v24HeroImg" src="./ap-hero-v2.jpg?v=20261210v7" alt="Ruang Jeda Arah Pulang" class="w-full h-full object-cover object-center" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-[#060913]/25"></div>
-            <div class="absolute top-4 left-4 right-4 flex items-center justify-between font-mono-arch text-[9.5px] uppercase tracking-[0.24em] text-[#FAF6EE]/80">
-              <span>PLATE 00</span>
-              <span id="v24ApertureState">HEARTH · QUIET</span>
+        <!-- Right Interactive 35mm Contact-Sheet Aperture (REAL FOUNDER RED BACKPACK PHOTO) -->
+        <div class="lg:col-span-5 relative z-10">
+          <div id="v24HeroAperture" class="v29-real-aperture w-full" data-cursor="PROFIL ASLI">
+            <span class="v29-cross tl"></span>
+            <span class="v29-cross tr"></span>
+            <span class="v29-cross bl"></span>
+            <span class="v29-cross br"></span>
+
+            <!-- Top 35mm Contact-Sheet Metadata Bar -->
+            <div class="flex items-center justify-between gap-2 pb-2.5 px-1 font-mono-arch text-[9px] uppercase tracking-[0.22em] text-[#F2ECE1]/80">
+              <span class="flex items-center gap-2">
+                <span class="v29-pulse-dot"></span>
+                <span>ORANG NYATA · BUKAN AVATAR AI</span>
+              </span>
+              <span id="v24ApertureState" class="text-[#E5C992]">06°09'S 106°43'E</span>
             </div>
-            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
-              <p class="font-monolith italic text-lg text-[#FAF6EE]/95 leading-snug max-w-[260px]" id="v24ApertureQuote">
-                “Berhenti sebentar bukan tanda kalah.”
-              </p>
-              <span class="font-mono-arch text-[9px] uppercase tracking-[0.2em] text-[#E5C992] shrink-0">SCROLL ↓</span>
+
+            <!-- Crisp Full-Clarity Portrait Frame of Real Red Backpack Photo -->
+            <div class="v29-real-aperture-inner aspect-[3/4] sm:aspect-[4/4] lg:aspect-[3/4] w-full">
+              <img id="v24HeroImg" src="./foto-jeda-alam.jpg?v=20261211v29" alt="Ahmad Izzuddin Al Qosam, S.H. dengan ransel merah berdiri menepi di hamparan hijau — Arah Pulang" class="w-full h-full object-cover object-[50%_48%]" />
+              <div class="v29-light-leak" id="v29LightLeak"></div>
+              <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#060913]/92 via-[#060913]/38 to-transparent pointer-events-none"></div>
+
+              <!-- Subtle top-left film code -->
+              <span class="absolute top-3 left-3 px-2 py-0.5 bg-[#060913]/70 backdrop-blur-sm border border-[#E5C992]/30 font-mono-arch text-[8.5px] uppercase tracking-[0.24em] text-[#FAF6EE]">
+                FRAME 00A · RANSEL MERAH
+              </span>
+
+              <!-- Bottom Overlay Identity & Direct Link to Profil -->
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <p class="font-mono-arch text-[9px] uppercase tracking-[0.24em] text-[#C83E3B] font-bold">
+                    FOUNDER · PENULIS · JAKARTA BARAT
+                  </p>
+                  <p class="font-monolith italic text-lg sm:text-xl text-[#FAF6EE] leading-snug mt-0.5" id="v24ApertureQuote">
+                    “Berhenti sebentar bukan tanda kalah.”
+                  </p>
+                </div>
+                <a href="./profil.html" class="self-start sm:self-end shrink-0 px-3 py-2 bg-[#F3EFE6] text-[#060913] font-mono-arch text-[9px] uppercase tracking-[0.18em] font-bold hover:bg-[#C83E3B] hover:text-white transition">
+                  Profil Penuh ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -1534,6 +1750,32 @@ footer#v27Footer:hover .v27-colophon-giant {
         <span class="text-[#F2ECE1]/55 tracking-[0.14em] normal-case">Buku cetak Arah Pulang Press tidak dibagikan gratis — pesan buku, Posko Pulang, atau konsultasi.</span>
       </div>
     </section>
+    <!-- V29 HIGH-CONTRAST ARCHIVAL BONE KINETIC MANIFESTO TICKER -->
+    <div class="v29-ticker-wrap" aria-label="Manifesto Singkat Arah Pulang">
+      <div class="v29-ticker-track" id="v29TickerTrack">
+        <div class="v29-ticker-item">
+          <span>Berlari cepat tidak pernah menggantikan arah</span>
+          <span class="v29-ticker-slash">✦ 01</span>
+          <span class="italic">Ahmad Izzuddin Al Qosam, S.H.</span>
+          <span class="v29-ticker-slash">✦ 02</span>
+          <span>Bukan panggung menggurui — ruang jeda nyata</span>
+          <span class="v29-ticker-slash">✦ 03</span>
+          <span class="italic">4 Buku Cetak A5 · Arah Pulang Press</span>
+          <span class="v29-ticker-slash">✦ 04</span>
+        </div>
+        <div class="v29-ticker-item" aria-hidden="true">
+          <span>Berlari cepat tidak pernah menggantikan arah</span>
+          <span class="v29-ticker-slash">✦ 01</span>
+          <span class="italic">Ahmad Izzuddin Al Qosam, S.H.</span>
+          <span class="v29-ticker-slash">✦ 02</span>
+          <span>Bukan panggung menggurui — ruang jeda nyata</span>
+          <span class="v29-ticker-slash">✦ 03</span>
+          <span class="italic">4 Buku Cetak A5 · Arah Pulang Press</span>
+          <span class="v29-ticker-slash">✦ 04</span>
+        </div>
+      </div>
+    </div>
+
 
     <!-- KINETIC EDITORIAL TYPE RIBBON -->
     <div class="v24-marquee-wrap" aria-hidden="true">
@@ -3939,6 +4181,40 @@ footer#v27Footer:hover .v27-colophon-giant {
           glares.forEach(g => { g.style.setProperty('--glare-x', gx); g.style.setProperty('--glare-y', gy); });
         }, { passive: true });
       }
+    })();
+  </script>
+
+  <!-- V29 RED PACK MONOLITH ENGINE -->
+  <script>
+    (function () {
+      const aperture = document.getElementById('v24HeroAperture');
+      const leak = document.getElementById('v29LightLeak');
+      if (aperture && window.matchMedia('(pointer: fine)').matches) {
+        aperture.addEventListener('mousemove', (e) => {
+          const r = aperture.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width;
+          const ny = (e.clientY - r.top) / r.height;
+          const rx = ((0.5 - ny) * 6).toFixed(2);
+          const ry = ((nx - 0.5) * 6).toFixed(2);
+          aperture.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          if (leak) {
+            leak.style.setProperty('--hx', (nx * 100).toFixed(1) + '%');
+            leak.style.setProperty('--hy', (ny * 100).toFixed(1) + '%');
+          }
+        }, { passive: true });
+        aperture.addEventListener('mouseleave', () => {
+          aperture.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      const railFill = document.getElementById('v29RailFill');
+      function updateRail() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (railFill) railFill.style.height = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateRail, { passive: true });
+      updateRail();
     })();
   </script>
 </body>
