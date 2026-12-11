@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -231,250 +232,412 @@ footer {
   background: var(--ap-void) !important;
   color: rgba(247, 244, 236, 0.80) !important;
 }
+</style>
 
-/* === V23 "THE QUIET PAUSE" — EDITORIAL CINEMA & LIVING COMPASS LAYER === */
-#apProgressLine {
+<style id="v24-monolith-pause">
+/* ==========================================================================
+   ARAH PULANG V24 — "MONOLITH & PAUSE" AVANT-GARDE EDITORIAL ARCHITECTURE
+   Inspired by Awwwards SOTY craft: radical scale, dual-reality flip,
+   sticky chapter monoliths, museum contact-sheet photography, <2s mobile.
+   ========================================================================== */
+:root {
+  --v24-obsidian: #060913;
+  --v24-ink: #0B101D;
+  --v24-paper: #F2ECE1;
+  --v24-paper-alt: #EAE2D3;
+  --v24-brass: #C89F5D;
+  --v24-brass-soft: #E5C992;
+  --v24-pine: #1E4434;
+  --v24-hairline: rgba(11, 16, 29, 0.14);
+  --v24-hairline-dark: rgba(242, 236, 225, 0.16);
+}
+
+/* Dual-Reality Mode: BISING (Nocturnal Tension) vs PULANG (Warm Editorial) */
+body.mode-bising {
+  --v24-paper: #080C17;
+  --v24-paper-alt: #0D1324;
+  --v24-ink: #F2ECE1;
+  --v24-hairline: rgba(242, 236, 225, 0.14);
+}
+body.mode-bising .v24-surface-paper,
+body.mode-bising section#pergerakan,
+body.mode-bising section#etalase,
+body.mode-bising section#catatan-pilihan,
+body.mode-bising section#nilai,
+body.mode-bising section#profil {
+  background: var(--v24-paper) !important;
+  color: var(--v24-ink) !important;
+}
+body.mode-bising .text-navy,
+body.mode-bising .text-charcoal,
+body.mode-bising .text-charcoal\/80,
+body.mode-bising .text-charcoal\/85,
+body.mode-bising .text-charcoal\/75 {
+  color: rgba(242, 236, 225, 0.88) !important;
+}
+body.mode-bising .card-editorial,
+body.mode-bising #profil .bg-paper,
+body.mode-bising #profil .bg-white {
+  background: #10172B !important;
+  border-color: rgba(229, 201, 146, 0.2) !important;
+  color: #F2ECE1 !important;
+}
+body.mode-bising #karyaSearchInput {
+  background: #10172B !important;
+  color: #F2ECE1 !important;
+  border-color: rgba(229, 201, 146, 0.28) !important;
+}
+
+body {
+  background-color: var(--v24-paper) !important;
+  color: var(--v24-ink) !important;
+  transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.55s ease;
+}
+.font-mono-arch {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace !important;
+}
+.font-monolith {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+
+/* Razor-sharp architectural geometry across the entire site */
+.rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md {
+  border-radius: 2px !important;
+}
+
+/* Subtle global film grain */
+#v24Grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Top Gold Progress Hairline */
+#v24Progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, #C9A465 0%, #E8D5B7 60%, #2E5A44 100%);
-  z-index: 60;
+  background: linear-gradient(90deg, var(--v24-brass), #FAF8F5);
+  z-index: 70;
   pointer-events: none;
-  transition: width 0.08s linear;
 }
 
-/* Floating Living Compass Meridian (Desktop Right Edge) */
-#apCompassRail {
+/* Architectural Floating Top Bar */
+header#v24Header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(6, 9, 19, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(229, 201, 146, 0.16) !important;
+  color: #F2ECE1 !important;
+}
+
+/* Fullscreen Curtain Menu Overlay */
+#v24CurtainMenu {
   position: fixed;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 38;
-  display: none;
+  inset: 0;
+  z-index: 65;
+  background: #060913;
+  color: #F2ECE1;
+  transform: translateY(-100%);
+  transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 7px;
-  border-radius: 999px;
-  background: rgba(11, 19, 43, 0.58);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(217, 197, 178, 0.22);
-  box-shadow: 0 12px 28px -12px rgba(6, 11, 24, 0.45);
+  justify-content: space-between;
+  padding: 2rem clamp(1.25rem, 5vw, 4.5rem);
+  overflow-y: auto;
 }
-@media (min-width: 1280px) {
-  #apCompassRail { display: flex; }
+#v24CurtainMenu.is-open {
+  transform: translateY(0%);
 }
-#apCompassNeedle {
-  width: 24px;
-  height: 24px;
-  color: #E8D5B7;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+.v24-curtain-link {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 6vw, 4.8rem);
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: rgba(242, 236, 225, 0.82);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(229, 201, 146, 0.14);
+  transition: color 0.3s ease, padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.ap-rail-pip {
+.v24-curtain-link:hover {
+  color: var(--v24-brass-soft);
+  padding-left: 1.1rem;
+  font-style: italic;
+}
+
+/* MONUMENTAL ASYMMETRIC POSTER HERO (OVERRIDES V22 CENTERED HERO) */
+section#beranda {
+  background: #060913 !important;
+  background-image: none !important;
+  min-height: 94svh !important;
   position: relative;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4.5vw, 4rem) clamp(2rem, 4vw, 3.2rem) !important;
+}
+.v24-hero-aperture {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(229, 201, 146, 0.25);
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.85);
+}
+.v24-hero-aperture img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+  will-change: transform;
+}
+body.mode-bising .v24-hero-aperture img {
+  filter: grayscale(85%) contrast(1.18);
+}
+
+/* Giant Editorial Display Words */
+.v24-mega-word {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(3.6rem, 12.2vw, 11.4rem) !important;
+  line-height: 0.84 !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.03em !important;
+  color: #FAF6EE;
+}
+
+/* Infinite Kinetic Editorial Marquee */
+@keyframes v24Marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.v24-marquee-wrap {
+  overflow: hidden;
+  background: #0B101D;
+  border-top: 1px solid rgba(229, 201, 146, 0.18);
+  border-bottom: 1px solid rgba(229, 201, 146, 0.18);
+  padding: 1.15rem 0;
+}
+.v24-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: v24Marquee 34s linear infinite;
+}
+.v24-marquee-wrap:hover .v24-marquee-track {
+  animation-play-state: paused;
+}
+.v24-marquee-item {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(242, 236, 225, 0.88);
+  padding: 0 1.8rem;
+  white-space: nowrap;
+}
+.v24-marquee-item em {
+  color: var(--v24-brass-soft);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* Sticky Split-Screen Chapter Monolith (#pergerakan) */
+#pergerakan {
+  background: var(--v24-paper) !important;
+}
+.v24-chapter-row {
+  border-top: 1px solid var(--v24-hairline);
+  padding: clamp(2.5rem, 5.5vw, 4.8rem) 0;
+  transition: opacity 0.45s ease;
+}
+.v24-chapter-row:last-child {
+  border-bottom: 1px solid var(--v24-hairline);
+}
+#v24BigChapterNum {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(6.5rem, 15vw, 13rem);
+  line-height: 0.82;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+/* Monumental Section Headings */
+main#fullWebsiteView section h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(2.15rem, 4.6vw, 3.9rem) !important;
+  line-height: 1.04 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Museum Plate Styling for CMS Cards */
+.card-editorial {
+  background: #FAF6EE !important;
+  border: 1px solid var(--v24-hairline) !important;
+  border-radius: 2px !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease !important;
+}
+.card-editorial:hover {
+  transform: translateY(-5px) !important;
+  border-color: var(--v24-brass) !important;
+  box-shadow: 0 24px 48px -22px rgba(6, 9, 19, 0.28) !important;
+}
+
+/* Dual-Mode Pill Switch */
+.v24-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border: 1px solid rgba(229, 201, 146, 0.35);
+  background: rgba(242, 236, 225, 0.06);
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E5C992;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.v24-mode-pill:hover {
+  background: rgba(229, 201, 146, 0.16);
+  border-color: #E5C992;
+}
+.v24-mode-dot {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: rgba(247, 245, 240, 0.32);
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #E5C992;
+  transition: transform 0.3s ease, background-color 0.3s ease;
 }
-.ap-rail-pip:hover,
-.ap-rail-pip.is-active {
-  background: #E8D5B7;
-  transform: scale(1.45);
-  box-shadow: 0 0 0 4px rgba(232, 213, 183, 0.18);
-}
-.ap-rail-pip::after {
-  content: attr(data-label);
-  position: absolute;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%) translateX(4px);
-  opacity: 0;
-  pointer-events: none;
-  white-space: nowrap;
-  font-size: 9.5px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #FAF8F5;
-  background: rgba(11, 19, 43, 0.92);
-  border: 1px solid rgba(217, 197, 178, 0.25);
-  padding: 4px 8px;
-  border-radius: 3px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.ap-rail-pip:hover::after {
-  opacity: 1;
-  transform: translateY(-50%) translateX(0);
+body.mode-bising .v24-mode-dot {
+  background: #F87171;
+  transform: scale(1.25);
 }
 
-/* Monumental Editorial Display Rhythm */
-main#fullWebsiteView section h2 {
-  font-size: clamp(1.95rem, 3.6vw, 3.15rem) !important;
-  line-height: 1.12 !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.015em !important;
+/* Museum Exhibition Gallery (#dokumentasi-nyata) */
+section#dokumentasi-nyata {
+  background: #060913 !important;
 }
-
-/* Quiet Pause Threshold Band */
-#jeda-manifesto {
+.v24-exhibit-frame {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #152342 0%, #091024 72%, #070D1D 100%) !important;
-  color: #FAF8F5 !important;
+  background: #0C1224;
+  border: 1px solid rgba(229, 201, 146, 0.18);
 }
-@keyframes apPulseSlow {
-  0%, 100% { transform: scale(1); opacity: 0.26; }
-  50% { transform: scale(1.06); opacity: 0.44; }
+.v24-exhibit-frame img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
 }
-.ap-orbit-pulse {
-  animation: apPulseSlow 7s ease-in-out infinite;
-  transform-origin: center;
+.v24-exhibit-frame:hover img {
+  transform: scale(1.045);
 }
 
-/* Editorial Stage Cards with Oversized Watermark Numerals */
-#pergerakan article.card-editorial {
-  position: relative;
-  overflow: hidden;
-  padding-top: 2.1rem !important;
-}
-#pergerakan article.card-editorial::before {
-  content: attr(data-stage);
-  position: absolute;
-  top: -8px;
-  right: 14px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 4.75rem;
-  font-weight: 300;
-  line-height: 1;
-  color: rgba(27, 42, 74, 0.065);
-  pointer-events: none;
-  transition: color 0.35s ease, transform 0.35s ease;
-}
-#pergerakan article.card-editorial:hover::before {
-  color: rgba(201, 164, 101, 0.24);
-  transform: translateY(-3px);
-}
-
-/* Tactile Editorial Card Top Accent Bar */
-.card-editorial {
-  position: relative;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease !important;
-}
-.card-editorial::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #C9A465, #2E5A44);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.card-editorial:hover::after {
-  transform: scaleX(1);
-}
-
-/* Cinema Still Corner Reticles */
-section#dokumentasi-nyata figure {
-  position: relative;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease !important;
-}
-section#dokumentasi-nyata figure:hover {
-  transform: translateY(-4px);
-  border-color: rgba(232, 213, 183, 0.48) !important;
-}
-
-/* Smooth Editorial Scroll Reveals */
-.ap-reveal {
+/* Editorial Reveal */
+.v24-reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transform: translateY(26px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.ap-reveal.is-visible {
+.v24-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .ap-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .ap-orbit-pulse { animation: none !important; }
+  .v24-marquee-track { animation: none !important; }
+  .v24-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
-
 </style>
+
 </head>
+
 <body class="antialiased selection:bg-sand/50 selection:text-navy">
-  <!-- V23 TOP GOLD PROGRESS HAIRLINE -->
-  <div id="apProgressLine" aria-hidden="true"></div>
+  <div id="v24Grain" aria-hidden="true"></div>
+  <div id="v24Progress" aria-hidden="true"></div>
 
-  <!-- V23 LIVING COMPASS MERIDIAN (DESKTOP SIGNATURE) -->
-  <aside id="apCompassRail" aria-label="Navigasi Bab Arah Pulang">
-    <svg id="apCompassNeedle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9.5" stroke-opacity="0.38" />
-      <path d="M12 3.5L14.2 12L12 20.5L9.8 12L12 3.5Z" fill="currentColor" fill-opacity="0.18" />
-      <circle cx="12" cy="12" r="1.4" fill="currentColor" />
-    </svg>
-    <a href="#beranda" class="ap-rail-pip is-active" data-target="beranda" data-label="01 · Jeda" aria-label="Beranda"></a>
-    <a href="#pergerakan" class="ap-rail-pip" data-target="pergerakan" data-label="02 · Arah" aria-label="Cara Pandang"></a>
-    <a href="#etalase" class="ap-rail-pip" data-target="etalase" data-label="03 · Karya" aria-label="Etalase Karya"></a>
-    <a href="#dokumentasi-nyata" class="ap-rail-pip" data-target="dokumentasi-nyata" data-label="04 · Pulang" aria-label="Ruang Nyata"></a>
-  </aside>
+  <!-- DYNAMIC ANNOUNCEMENT BAR (CMS PROFIL_MASTER) -->
+  <div id="topAnnouncement" class="hidden bg-emeraldBrand text-paper text-center text-xs sm:text-sm font-medium py-2 px-4"></div>
 
-
-  <!-- DYNAMIC ANNOUNCEMENT BAR (Auto-show dari Google Sheets CMS PROFIL_MASTER) -->
-  <div id="topAnnouncement" class="hidden bg-emeraldBrand text-paper text-center text-xs sm:text-sm font-medium py-2 px-4 border-b border-sand/40"></div>
-
-  <!-- STICKY NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="#beranda" class="flex items-center gap-3 min-w-0">
-        <img src="./logo-arah-pulang.png?v=20261210" alt="Logo Mihrab-Kompas Arah Pulang" class="w-9 h-9 object-contain shrink-0" />
-        <div class="leading-tight truncate">
-          <p class="font-editorial font-bold text-navy text-sm sm:text-[15px] whitespace-nowrap">Ahmad Izzuddin Al Qosam, S.H.</p>
-          <p class="text-[11px] uppercase tracking-[0.16em] text-emeraldBrand font-semibold">Arah Pulang</p>
+  <!-- V24 ARCHITECTURAL FLOATING BAR (NON-MAINSTREAM) -->
+  <header id="v24Header">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#beranda" class="flex items-center gap-3 min-w-0 group">
+        <img src="./logo-arah-pulang.png?v=20261210" alt="Logo Arah Pulang" class="w-8 h-8 object-contain shrink-0 opacity-95" />
+        <div class="leading-none truncate">
+          <p class="font-monolith text-base sm:text-lg tracking-[0.04em] text-[#FAF6EE] whitespace-nowrap">Ahmad Izzuddin Al Qosam, S.H.</p>
+          <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.26em] text-[#E5C992]/85 mt-0.5">06°09'S 106°43'E · ARAH PULANG</p>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-charcoal/85 whitespace-nowrap" id="desktopNav">
-        <a href="#pergerakan" class="hover:text-navy transition">Pergerakan</a>
-        <a href="#nilai" class="hover:text-navy transition">5 Nilai Inti</a>
-        <a href="#etalase" class="hover:text-navy transition">Etalase Karya</a>
-        <a href="#pintasan" class="hover:text-navy transition">Jalur Akses</a>
-        <a href="#profil" class="hover:text-navy transition">Profil &amp; Rem Akal</a>
-      </nav>
+      <!-- Hidden desktopNav kept for semantic/compatibility hooks -->
+      <nav id="desktopNav" class="hidden" aria-hidden="true"></nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="openCmsModalBtn" title="Pengaturan Admin" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emeraldBrand/10 text-emeraldBrand border border-emeraldBrand/25 hover:bg-emeraldBrand hover:text-white transition">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- DUAL-REALITY MOOD FLIP (BISING vs PULANG) -->
+        <button type="button" id="v24ModeToggle" class="v24-mode-pill" title="Balikkan suasana antara Bising dan Pulang">
+          <span class="v24-mode-dot"></span>
+          <span id="v24ModeLabel">MODE: PULANG</span>
+        </button>
+
+        <button type="button" id="openCmsModalBtn" title="Pengaturan Admin" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-mono-arch uppercase tracking-widest bg-emeraldBrand/20 text-[#E5C992] border border-[#E5C992]/30 hover:bg-emeraldBrand hover:text-white transition">
           <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emeraldBrand"></span>
           <span class="hidden sm:inline">Admin</span>
         </button>
-        <button type="button" id="toggleBioHubBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-navy/25 text-navy hover:bg-navy hover:text-paper transition">
-          Tampilan Ringkas
+
+        <button type="button" id="toggleBioHubBtn" class="hidden sm:inline-flex px-3 py-1.5 font-mono-arch text-[10px] uppercase tracking-[0.18em] border border-[#F2ECE1]/25 text-[#F2ECE1]/85 hover:border-[#E5C992] hover:text-[#E5C992] transition">
+          Bio Ringkas
         </button>
-        <button type="button" id="mobileMenuBtn" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-lg border border-navy/15 text-navy hover:bg-sand/30">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+
+        <button type="button" id="mobileMenuBtn" aria-label="Buka indeks halaman" class="inline-flex items-center gap-2 px-3.5 py-1.5 font-mono-arch text-[10px] uppercase tracking-[0.22em] bg-[#FAF6EE] text-[#060913] hover:bg-[#E5C992] transition font-bold">
+          <span>INDEX</span>
+          <span id="v24MenuGlyph">[+]</span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Dropdown -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-navy/10 bg-paper px-4 py-3 space-y-2 text-sm font-medium text-navy">
-      <a href="#pergerakan" class="block py-1.5 mobile-nav-link">Arsitektur Pergerakan</a>
-      <a href="#nilai" class="block py-1.5 mobile-nav-link">5 Nilai Inti &amp; Penerjemahan</a>
-      <a href="#etalase" class="block py-1.5 mobile-nav-link">Etalase Visual Karya</a>
-      <a href="#pintasan" class="block py-1.5 mobile-nav-link">Jalur Akses &amp; Layanan</a>
-      <a href="#profil" class="block py-1.5 mobile-nav-link">Profil, Rem Akal &amp; Dialog</a>
-    </div>
+    <!-- Compatibility container for V22 mobileMenu listener -->
+    <div id="mobileMenu" class="hidden"></div>
   </header>
 
-  <!-- ONE-PAGE BIO HUB MODE (Tampilan Ringkas Mobile untuk IG @izzuddin29_) -->
+  <!-- V24 FULL-SCREEN MONUMENTAL CURTAIN INDEX -->
+  <div id="v24CurtainMenu" aria-hidden="true">
+    <div class="flex items-center justify-between border-b border-[#E5C992]/20 pb-4">
+      <span class="font-mono-arch text-[10px] uppercase tracking-[0.28em] text-[#E5C992]">ARAH PULANG · EDISI 2026</span>
+      <button type="button" id="v24CloseCurtain" class="font-mono-arch text-xs uppercase tracking-[0.22em] text-[#F2ECE1] hover:text-[#E5C992] px-3 py-1 border border-[#F2ECE1]/25">
+        TUTUP [×]
+      </button>
+    </div>
+
+    <nav class="my-auto py-8 max-w-5xl w-full mx-auto">
+      <a href="#beranda" class="v24-curtain-link mobile-nav-link"><span>Beranda · Ruang Jeda</span><span class="font-mono-arch text-xs text-[#E5C992]/75">00</span></a>
+      <a href="#pergerakan" class="v24-curtain-link mobile-nav-link"><span>Empat Tahap Pulang</span><span class="font-mono-arch text-xs text-[#E5C992]/75">01</span></a>
+      <a href="#nilai" class="v24-curtain-link mobile-nav-link"><span>Lima Nilai &amp; Bukti</span><span class="font-mono-arch text-xs text-[#E5C992]/75">02</span></a>
+      <a href="#etalase" class="v24-curtain-link mobile-nav-link"><span>Etalase Buku &amp; Karya</span><span class="font-mono-arch text-xs text-[#E5C992]/75">03</span></a>
+      <a href="#pintasan" class="v24-curtain-link mobile-nav-link"><span>Tiga Pintu Resmi</span><span class="font-mono-arch text-xs text-[#E5C992]/75">04</span></a>
+      <a href="#dokumentasi-nyata" class="v24-curtain-link mobile-nav-link"><span>Pameran Ruang Nyata</span><span class="font-mono-arch text-xs text-[#E5C992]/75">05</span></a>
+      <a href="./profil.html" class="v24-curtain-link"><span>Profil &amp; Rekam Jejak ↗</span><span class="font-mono-arch text-xs text-[#E5C992]/75">BIO</span></a>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5C992]/20 pt-5 font-mono-arch text-[10px] uppercase tracking-[0.22em] text-[#F2ECE1]/65">
+      <span>Jakarta Barat · Indonesia</span>
+      <div class="flex items-center gap-4">
+        <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" class="hover:text-[#E5C992]">IG @izzuddin29_</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com" target="_blank" rel="noopener" class="hover:text-[#E5C992]">Email Resmi</a>
+      </div>
+    </div>
+  </div>
+
+<!-- ONE-PAGE BIO HUB MODE (Tampilan Ringkas Mobile untuk IG @izzuddin29_) -->
   <section id="bioHubView" class="hidden min-h-[82vh] py-10 px-4">
     <div class="max-w-md mx-auto bg-white rounded-2xl border border-navy/10 shadow-sm p-6 sm:p-8 text-center">
       <img src="./logo-arah-pulang.png?v=20261210" alt="Logo Arah Pulang" class="w-16 h-16 mx-auto object-contain mb-4" />
@@ -503,226 +666,256 @@ section#dokumentasi-nyata figure:hover {
     </div>
   </section>
 
+  
+
   <!-- FULL SUPER-ADAPTIVE HUB VIEW -->
   <main id="fullWebsiteView">
 
-    <!-- 1. HERO SECTION — MURNI PERGERAKAN & PERSONAL BRAND -->
-    <section id="beranda" class="relative overflow-hidden bg-navyDeep text-paper pt-14 pb-10 sm:pt-20 sm:pb-12">
-      <div class="cinema-grain absolute inset-0"></div>
-      <svg class="ap-orbit-pulse pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] sm:w-[760px] sm:h-[760px] text-sand/20 z-0" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 6" />
-        <circle cx="200" cy="200" r="132" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.65" />
-        <line x1="200" y1="8" x2="200" y2="392" stroke="currentColor" stroke-width="0.4" stroke-opacity="0.4" />
-        <line x1="8" y1="200" x2="392" y2="200" stroke="currentColor" stroke-width="0.4" stroke-opacity="0.4" />
-      </svg>
+    <!-- 1. V24 MONUMENTAL ASYMMETRIC POSTER HERO -->
+    <section id="beranda">
+      <!-- Top Architectural Metadata Row -->
+      <div class="max-w-[1440px] mx-auto w-full flex flex-wrap items-center justify-between gap-3 font-mono-arch text-[10px] uppercase tracking-[0.26em] text-[#E5C992]/80 border-b border-[#E5C992]/15 pb-4">
+        <span id="heroEyebrow">ARAH PULANG · MONOGRAF DIGITAL &amp; RUANG JEDA</span>
+        <span>EDISI 2026 · TANPA PODIUM</span>
+      </div>
 
-      <!-- ZONA 1 (ATAS): KREDIT FILM, TAGLINE PUITIS & JUDUL MONUMENTAL -->
-      <div class="relative z-10 max-w-5xl mx-auto w-full px-5 sm:px-8 text-center">
-        <div class="flex flex-col items-center gap-3">
-          <img src="./logo-arah-pulang.png?v=20261210" alt="Lambang Mihrab Kompas Arah Pulang" class="w-9 h-9 sm:w-10 sm:h-10 object-contain opacity-95 drop-shadow" />
-          <p class="text-[10.5px] sm:text-xs font-medium tracking-[0.38em] uppercase text-sand/90" id="heroEyebrow">
-            Arah Pulang • Ruang Jeda, Refleksi &amp; Karya
+      <!-- Center Asymmetric Poster Stage -->
+      <div class="max-w-[1440px] mx-auto w-full my-auto py-8 sm:py-10 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Left Monumental Display Typography -->
+        <div class="lg:col-span-7 relative z-10">
+          <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.32em] text-[#F2ECE1]/65 mb-4">
+            Ahmad Izzuddin Al Qosam, S.H.
           </p>
-        </div>
-
-        <p class="mt-7 sm:mt-9 text-[11px] sm:text-[13px] font-normal tracking-[0.34em] uppercase text-paper/80">
-          Ahmad Izzuddin Al Qosam, S.H.
-        </p>
-
-        <h1 class="font-cinema font-light text-5xl sm:text-7xl lg:text-[6.2rem] tracking-[0.22em] sm:tracking-[0.28em] leading-[1.05] text-[#FAF8F5] mt-3 sm:mt-4 pl-[0.22em] sm:pl-[0.28em]" style="text-shadow: 0 6px 32px rgba(0,0,0,0.48);" id="heroTitle">
-          ARAH PULANG
-        </h1>
-
-        <p class="font-cinema italic font-light text-xl sm:text-3xl tracking-[0.04em] text-[#E8D5B7] mt-4 sm:mt-5" style="text-shadow: 0 2px 18px rgba(0,0,0,0.55);" id="heroTagline">
-          “Tajam dalam Nalar, Tenang dalam Pulang.”
-        </p>
-      </div>
-
-      <!-- ZONA 2 (TENGAH): RUANG NAPAS FOTO SINEMATIK UTUH -->
-      <div class="relative z-10 min-h-[12vh] sm:min-h-[18vh]"></div>
-
-      <!-- ZONA 3 (BAWAH): SINOPSIS EDITORIAL, TOMBOL ARSITEKTURAL & BILLING BLOCK -->
-      <div class="relative z-10 max-w-4xl mx-auto w-full px-5 sm:px-8 text-center">
-        <p class="text-[#EAECEF] text-sm sm:text-[15.5px] leading-[1.85] font-light max-w-2xl mx-auto" style="text-shadow: 0 2px 14px rgba(0,0,0,0.65);" id="heroSummary">
-          Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan kepala kita sendiri. Sibuk berlari ke mana-mana, paham banyak hal di luar, tapi asing saat berhadapan dengan diri sendiri. Ruang ini tidak sedang memaksa siapa pun ikut ke satu pintu—silakan tafsirkan arah pulangmu sendiri, sebelum rasa lelah pelan-pelan mengajarkan ke mana seharusnya bersandar.
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <a href="#etalase" class="cinema-btn-primary px-7 py-3.5 bg-[#FAF8F5] text-[#0B132B] hover:bg-[#E8D5B7]">
-            Jelajahi Karya
-          </a>
-          <a href="#pintasan" class="cinema-btn-ghost px-7 py-3.5 border border-sand/60 text-[#FAF8F5] hover:bg-sand/15 hover:border-sand">
-            Beli Buku &amp; Konsultasi
-          </a>
-          <button type="button" id="openTitipanHeroBtn" class="cinema-btn-ghost px-5 py-3.5 text-sand/90 hover:text-white underline underline-offset-8 decoration-sand/40">
-            Sebuah Titipan Sebelum Membaca
-          </button>
-        </div>
-
-        <div class="cinema-hairline my-8"></div>
-
-        <!-- THEATRICAL BILLING STRIP -->
-        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-sand/80 font-light">
-          <span><strong class="font-semibold text-[#FAF8F5]" id="statTotalKarya">6</strong> Karya &amp; Buku</span>
-          <span class="opacity-40">·</span>
-          <span><strong class="font-semibold text-[#FAF8F5]" id="statTotalPintasan">6</strong> Jalur Akses</span>
-          <span class="opacity-40">·</span>
-          <span><strong class="font-semibold text-[#FAF8F5]">3</strong> Pintu Resmi</span>
-          <span class="opacity-40 hidden sm:inline">·</span>
-          <span class="hidden sm:inline">Akal untuk Mengurai, Hati untuk Pulang</span>
-        </div>
-        <p class="mt-3 text-[10.5px] tracking-[0.12em] text-paper/55 font-light">
-          Buku cetak Arah Pulang Press tidak dibagikan gratis — akses resmi melalui pemesanan buku, komunitas Posko Pulang, atau konsultasi.
-        </p>
-      </div>
-    </section>
-
-    <!-- V23 THRESHOLD BAND — THE QUIET PAUSE -->
-    <section id="jeda-manifesto" class="py-16 sm:py-24 px-5 sm:px-8 text-center">
-      <div class="max-w-4xl mx-auto relative z-10 ap-reveal">
-        <div class="inline-flex items-center gap-3 text-[10px] sm:text-[11px] tracking-[0.34em] uppercase text-sand/80 mb-6">
-          <span class="w-8 h-px bg-sand/45"></span>
-          <span>Jeda Tiga Detik</span>
-          <span class="w-8 h-px bg-sand/45"></span>
-        </div>
-        <blockquote class="font-cinema italic font-light text-[#FAF8F5] leading-[1.22] tracking-[0.01em]" style="font-size: clamp(1.75rem, 4vw, 3.25rem);">
-          “Kita sibuk mempercepat langkah — tanpa pernah berhenti bertanya apakah arahnya masih benar.”
-        </blockquote>
-        <p class="mt-6 text-xs sm:text-sm tracking-[0.14em] uppercase text-sand/70 font-light">
-          Berhenti sebentar bukan tanda kalah · Itu cara paling jujur membaca peta
-        </p>
-      </div>
-    </section>
-
-    <!-- 2. CARA PANDANG ARAH PULANG (4 TAHAP REFLEKTIF & IRONIS) -->
-    <section id="pergerakan" class="py-16 sm:py-20 bg-paper">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-emeraldBrand">Fondasi 01 • Cara Pandang Arah Pulang</p>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-2">
-            Empat Tahap Sebelum Mengerti Arti Pulang
-          </h2>
-          <p class="text-sm sm:text-base text-charcoal/80 mt-3 leading-relaxed">
-            Tidak ada paksaan, tidak ada panggung ceramah. Arah Pulang dimulai dari pengakuan jujur atas ironi hidup yang sering kita tutup-tutupi sendiri.
+          <h1 id="heroTitle" class="v24-mega-word select-none">
+            <span class="block">ARAH</span>
+            <span class="block italic text-[#E5C992] pl-[8%] sm:pl-[14%]">PULANG</span>
+          </h1>
+          <p id="heroTagline" class="font-monolith italic text-2xl sm:text-3xl text-[#F2ECE1]/90 mt-6 tracking-[0.01em]">
+            “Tajam dalam Nalar, Tenang dalam Pulang.”
           </p>
+          <p id="heroSummary" class="mt-5 text-sm sm:text-[15.5px] leading-[1.85] text-[#CBD5E1]/90 max-w-xl font-light">
+            Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan kepala kita sendiri. Ruang ini tidak sedang memaksa siapa pun ikut ke satu pintu—silakan tafsirkan arah pulangmu sendiri, sebelum rasa lelah pelan-pelan mengajarkan ke mana seharusnya bersandar.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#etalase" class="px-6 py-3.5 bg-[#FAF6EE] text-[#060913] font-mono-arch text-[11px] uppercase tracking-[0.2em] font-bold hover:bg-[#E5C992] transition">
+              Jelajahi Karya ↓
+            </a>
+            <a href="#pintasan" class="px-6 py-3.5 border border-[#E5C992]/55 text-[#FAF6EE] font-mono-arch text-[11px] uppercase tracking-[0.2em] hover:bg-[#E5C992]/15 transition">
+              Pesan Buku &amp; Konsultasi
+            </a>
+            <button type="button" id="openTitipanHeroBtn" class="px-4 py-3.5 font-mono-arch text-[10.5px] uppercase tracking-[0.18em] text-[#E5C992]/90 underline underline-offset-8 decoration-[#E5C992]/40 hover:text-white transition">
+              Titipan Sebelum Membaca
+            </button>
+          </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-          <article class="card-editorial rounded-2xl p-6" data-stage="01">
-            <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 1 • Keresahan</span>
-            <h3 class="font-editorial text-lg font-bold text-navy mt-3">Bebas, Tapi Terpenjara</h3>
-            <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-              Kita merayakan kebebasan memilih, sambil diam-diam patuh pada validasi, jadwal padat, dan ketakutan yang tidak pernah benar-benar kita pertanyakan.
-            </p>
-          </article>
+        <!-- Right Interactive Cinema Aperture (Real Photo) -->
+        <div class="lg:col-span-5 relative">
+          <div id="v24HeroAperture" class="v24-hero-aperture aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] w-full">
+            <img id="v24HeroImg" src="./ap-hero-v2.jpg?v=20261210v7" alt="Ruang Jeda Arah Pulang" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-[#060913]/25"></div>
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between font-mono-arch text-[9.5px] uppercase tracking-[0.24em] text-[#FAF6EE]/80">
+              <span>PLATE 00</span>
+              <span id="v24ApertureState">HEARTH · QUIET</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
+              <p class="font-monolith italic text-lg text-[#FAF6EE]/95 leading-snug max-w-[260px]" id="v24ApertureQuote">
+                “Berhenti sebentar bukan tanda kalah.”
+              </p>
+              <span class="font-mono-arch text-[9px] uppercase tracking-[0.2em] text-[#E5C992] shrink-0">SCROLL ↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <article class="card-editorial rounded-2xl p-6" data-stage="02">
-            <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 2 • Ruang Tafsir</span>
-            <h3 class="font-editorial text-lg font-bold text-navy mt-3">Definisi Milik Sendiri</h3>
-            <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-              Tidak ada definisi tunggal yang dipaksakan. Setiap orang berhak memaknai arah pulangnya masing-masing—entah ke jeda, keluarga, atau kejujuran diri.
-            </p>
-          </article>
+      <!-- Bottom Theatrical Ledger Strip -->
+      <div class="max-w-[1440px] mx-auto w-full pt-4 border-t border-[#E5C992]/15 flex flex-wrap items-center justify-between gap-3 font-mono-arch text-[10px] uppercase tracking-[0.22em] text-[#E5C992]/80">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <span><strong class="text-[#FAF6EE]" id="statTotalKarya">6</strong> KARYA &amp; BUKU</span>
+          <span class="opacity-35">/</span>
+          <span><strong class="text-[#FAF6EE]" id="statTotalPintasan">6</strong> JALUR AKSES</span>
+          <span class="opacity-35">/</span>
+          <span><strong class="text-[#FAF6EE]">3</strong> PINTU RESMI</span>
+        </div>
+        <span class="text-[#F2ECE1]/55 tracking-[0.14em] normal-case">Buku cetak Arah Pulang Press tidak dibagikan gratis — pesan buku, Posko Pulang, atau konsultasi.</span>
+      </div>
+    </section>
 
-          <article class="card-editorial rounded-2xl p-6" data-stage="03">
-            <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 3 • Cermin Diri</span>
-            <h3 class="font-editorial text-lg font-bold text-navy mt-3">Mengenali Ilusi Sendiri</h3>
-            <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-              Kita piawai mengomentari dunia, tapi gagap membaca isi kepala sendiri. Nalar dipakai untuk mengurai keruwetan, bukan untuk merasa paling benar.
-            </p>
-          </article>
+    <!-- KINETIC EDITORIAL TYPE RIBBON -->
+    <div class="v24-marquee-wrap" aria-hidden="true">
+      <div class="v24-marquee-track">
+        <span class="v24-marquee-item">Tajam dalam Nalar <em>· Tenang dalam Pulang ·</em></span>
+        <span class="v24-marquee-item">Akal untuk Mengurai <em>· Hati untuk Pulang ·</em></span>
+        <span class="v24-marquee-item">Bebas Tapi Terpenjara <em>· Jeda Sebelum Melangkah ·</em></span>
+        <span class="v24-marquee-item">Tajam dalam Nalar <em>· Tenang dalam Pulang ·</em></span>
+        <span class="v24-marquee-item">Akal untuk Mengurai <em>· Hati untuk Pulang ·</em></span>
+        <span class="v24-marquee-item">Bebas Tapi Terpenjara <em>· Jeda Sebelum Melangkah ·</em></span>
+      </div>
+    </div>
 
-          <article class="card-editorial rounded-2xl p-6" data-stage="04">
-            <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 4 • Muara</span>
-            <h3 class="font-editorial text-lg font-bold text-navy mt-3">Sandaran yang Tak Goyah</h3>
-            <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-              Saat pencarian ke mana-mana akhirnya membuat lelah dan semua pegangan terasa rapuh, di sanalah pulang yang hakiki pelan-pelan menampakkan diri.
+    <!-- 2. STICKY SPLIT-SCREEN EDITORIAL CHAPTERS (#pergerakan — NO BORING 4-BOX GRID!) -->
+    <section id="pergerakan" class="py-20 sm:py-28">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <!-- Left Sticky Monumental Chapter Index -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.28em] text-emeraldBrand">BAB 01 · CARA PANDANG</p>
+            <h2 class="mt-3 text-navy">
+              Empat Tahap Sebelum Mengerti Arti <em class="italic text-emeraldBrand">Pulang</em>
+            </h2>
+            <p class="text-sm sm:text-base text-charcoal/80 mt-5 leading-relaxed max-w-md">
+              Tidak ada panggung ceramah, tidak ada paksaan. Arah Pulang dimulai dari pengakuan jujur atas ironi hidup yang sering kita tutup-tutupi sendiri.
             </p>
-          </article>
+
+            <!-- Live Giant Chapter Numeral + Abstract Rotating Compass -->
+            <div class="mt-10 pt-8 border-t border-navy/15 flex items-end justify-between">
+              <div>
+                <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.26em] text-charcoal/55 mb-2">TAHAP AKTIF</p>
+                <div id="v24BigChapterNum" class="text-navy">01</div>
+              </div>
+              <svg id="v24ChapterCompass" class="w-24 h-24 text-navy/35 transition-transform duration-700" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 4" />
+                <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="0.8" />
+                <path d="M50 8L55 50L50 92L45 50L50 8Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="0.8" />
+                <circle cx="50" cy="50" r="3" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Unboxed Editorial Book Spreads -->
+          <div class="lg:col-span-7">
+            <article class="v24-chapter-row v24-reveal" data-chapter="01">
+              <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.26em] text-emeraldBrand mb-3">
+                <span>TAHAP 01 · KERESAHAN</span>
+                <span>IRONIS</span>
+              </div>
+              <h3 class="font-monolith text-3xl sm:text-5xl font-normal text-navy leading-[1.08]">
+                Bebas, Tapi <em class="italic">Terpenjara</em>
+              </h3>
+              <p class="text-base sm:text-lg text-charcoal/80 mt-4 leading-[1.8] max-w-2xl">
+                Kita merayakan kebebasan memilih, sambil diam-diam patuh pada validasi, jadwal padat, dan ketakutan yang tidak pernah benar-benar kita pertanyakan.
+              </p>
+            </article>
+
+            <article class="v24-chapter-row v24-reveal" data-chapter="02">
+              <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.26em] text-emeraldBrand mb-3">
+                <span>TAHAP 02 · RUANG TAFSIR</span>
+                <span>OTONOM</span>
+              </div>
+              <h3 class="font-monolith text-3xl sm:text-5xl font-normal text-navy leading-[1.08]">
+                Definisi <em class="italic">Milik Sendiri</em>
+              </h3>
+              <p class="text-base sm:text-lg text-charcoal/80 mt-4 leading-[1.8] max-w-2xl">
+                Tidak ada definisi tunggal yang dipaksakan. Setiap orang berhak memaknai arah pulangnya masing-masing—entah ke jeda, keluarga, atau kejujuran diri.
+              </p>
+            </article>
+
+            <article class="v24-chapter-row v24-reveal" data-chapter="03">
+              <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.26em] text-emeraldBrand mb-3">
+                <span>TAHAP 03 · CERMIN DIRI</span>
+                <span>NALAR</span>
+              </div>
+              <h3 class="font-monolith text-3xl sm:text-5xl font-normal text-navy leading-[1.08]">
+                Mengenali <em class="italic">Ilusi Sendiri</em>
+              </h3>
+              <p class="text-base sm:text-lg text-charcoal/80 mt-4 leading-[1.8] max-w-2xl">
+                Kita piawai mengomentari dunia, tapi gagap membaca isi kepala sendiri. Nalar dipakai untuk mengurai keruwetan, bukan untuk merasa paling benar.
+              </p>
+            </article>
+
+            <article class="v24-chapter-row v24-reveal" data-chapter="04">
+              <div class="flex items-center justify-between font-mono-arch text-[10px] uppercase tracking-[0.26em] text-emeraldBrand mb-3">
+                <span>TAHAP 04 · MUARA</span>
+                <span>PULANG</span>
+              </div>
+              <h3 class="font-monolith text-3xl sm:text-5xl font-normal text-navy leading-[1.08]">
+                Sandaran yang <em class="italic">Tak Goyah</em>
+              </h3>
+              <p class="text-base sm:text-lg text-charcoal/80 mt-4 leading-[1.8] max-w-2xl">
+                Saat pencarian ke mana-mana akhirnya membuat lelah dan semua pegangan terasa rapuh, di sanalah pulang yang hakiki pelan-pelan menampakkan diri.
+              </p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. LIMA NILAI INTI (BRAND VALUE) & BUKTI PENERJEMAHAN NYATA -->
-    <section id="nilai" class="py-16 sm:py-20 bg-white border-y border-navy/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-emeraldBrand">Fondasi 02 • Brand Value</p>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-2">
-            5 Nilai Utama &amp; Bukti Penerjemahannya
-          </h2>
-          <p class="text-sm sm:text-base text-charcoal/80 mt-2 leading-relaxed">
+    <!-- 3. LIMA NILAI INTI (BRAND VALUE) -->
+    <section id="nilai" class="py-20 sm:py-28 border-y border-navy/10">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-6 items-end mb-12">
+          <div class="lg:col-span-7">
+            <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.28em] text-emeraldBrand">BAB 02 · BRAND VALUE</p>
+            <h2 class="text-navy mt-2">
+              Lima Nilai Utama &amp; <em class="italic">Bukti Nyatanya</em>
+            </h2>
+          </div>
+          <p class="lg:col-span-5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
             Nilai bukan sekadar slogan di atas kertas—setiap prinsip di bawah ini terhubung langsung ke bukti karya yang sudah dan sedang diwujudkan.
           </p>
         </div>
-
-        <div id="nilaiGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10"></div>
+        <div id="nilaiGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
     <!-- 4. ETALASE VISUAL KARYA SUPER-ADAPTIVE -->
-    <section id="etalase" class="py-16 sm:py-20 bg-paper">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <section id="etalase" class="py-20 sm:py-28">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-navy/15">
           <div class="max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-[0.18em] text-emeraldBrand">Karya & Ruang Gerak • Arah Pulang</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-2">
-              Karya, Penerbitan &amp; Pencapaian Nyata
+            <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.28em] text-emeraldBrand">BAB 03 · ARSIP &amp; PENERBITAN</p>
+            <h2 class="text-navy mt-2">
+              Karya, Buku &amp; <em class="italic">Ruang Gerak</em>
             </h2>
-            <p class="text-sm sm:text-base text-charcoal/80 mt-2">
-              Seluruh buku Arah Pulang Press tidak dibagikan gratis. Jika tertarik mendalami karya lebih jauh, silakan pilih jalur pembelian buku, bergabung di komunitas Posko Pulang, atau ajukan konsultasi pribadi.
+            <p class="text-sm sm:text-base text-charcoal/80 mt-3 leading-relaxed">
+              Seluruh buku Arah Pulang Press tidak dibagikan gratis. Jika tertarik mendalami karya lebih jauh, pilih jalur pemesanan buku, bergabung di Posko Pulang, atau ajukan konsultasi.
             </p>
           </div>
-
-          <div class="w-full lg:w-72">
-            <input type="search" id="karyaSearchInput" placeholder="Cari judul karya, tema, atau nilai..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-navy/20 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-emeraldBrand" />
+          <div class="w-full lg:w-80">
+            <input type="search" id="karyaSearchInput" placeholder="Cari judul karya, tema, atau nilai..." class="w-full px-4 py-3 bg-[#FAF6EE] border border-navy/25 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-emeraldBrand" />
           </div>
         </div>
-
-        <div id="karyaFilters" class="flex flex-wrap gap-2 mt-6"></div>
-
-        <div id="karyaGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div>
+        <div id="karyaFilters" class="flex flex-wrap gap-2 mt-7"></div>
+        <div id="karyaGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-9"></div>
       </div>
     </section>
 
-    <!-- 5. PUSAT PINTASAN TERHUBUNG (SHORTCUT HUB KE BUKTI KONKRET UTAMA) -->
-    <section id="pintasan" class="py-16 sm:py-20 bg-navy text-paper">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <!-- 5. PUSAT PINTASAN TERHUBUNG -->
+    <section id="pintasan" class="py-20 sm:py-28 bg-[#060913] text-paper">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E5C992]/15">
           <div class="max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-[0.18em] text-sand">Jalur Resmi • Tanpa Paksaan</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-paper mt-2">
-              Tiga Pintu Resmi &amp; Portal Aktif
+            <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.28em] text-[#E5C992]">BAB 04 · JALUR RESMI</p>
+            <h2 class="text-[#FAF6EE] mt-2">
+              Tiga Pintu Resmi &amp; <em class="italic text-[#E5C992]">Portal Aktif</em>
             </h2>
-            <p class="text-sm sm:text-base text-paper/80 mt-2">
-              Tertarik melangkah lebih jauh? Pilih sesuai kebutuhanmu: pesan buku cetak resmi, duduk bareng di komunitas Posko Pulang, atau ajukan sesi konsultasi pribadi maupun lembaga.
+            <p class="text-sm sm:text-base text-[#CBD5E1]/85 mt-3">
+              Pilih sesuai kebutuhanmu: pesan buku cetak resmi, duduk bareng di komunitas Posko Pulang, atau ajukan sesi konsultasi pribadi maupun Kompas Lembaga.
             </p>
           </div>
           <div id="pintasanFilters" class="flex flex-wrap gap-2"></div>
         </div>
-
-        <div id="pintasanGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10"></div>
+        <div id="pintasanGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10"></div>
       </div>
     </section>
 
-    <!-- 6. PROFIL PERSONAL BRAND, PROTOKOL REM AKAL & PESAN TITIPAN BAKU -->
-        <!-- CATATAN PILIHAN — PROOF OF THINKING (2-MINUTE READS) -->
-    <section id="catatan-pilihan" class="py-16 sm:py-20 bg-paper/70 border-y border-navy/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <!-- 6. CATATAN PILIHAN — PROOF OF THINKING -->
+    <section id="catatan-pilihan" class="py-20 sm:py-28">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 pb-6 border-b border-navy/15">
           <div class="max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldBrand">Catatan Pilihan · Ruang Jeda</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1.5 leading-tight">
-              Tiga Catatan Pendek Sebelum Melangkah Lebih Jauh
+            <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.28em] text-emeraldBrand">BAB 05 · ESAI PENDEK</p>
+            <h2 class="text-navy mt-2">
+              Tiga Catatan Sebelum <em class="italic">Melangkah</em>
             </h2>
-            <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
-              Karena cara paling jujur mengenal seorang penulis bukan dari bio singkatnya, melainkan dari cara ia berpikir. Tiap catatan bisa dibaca tuntas dalam dua menit.
+            <p class="text-sm sm:text-base text-charcoal/80 mt-3">
+              Cara paling jujur mengenal seorang penulis bukan dari bio singkatnya, melainkan dari cara ia berpikir. Tiap catatan bisa dibaca tuntas dalam dua menit.
             </p>
           </div>
-          <span class="text-xs font-semibold text-navy/65 uppercase tracking-wider shrink-0">3 Esai Pendek · Baca Langsung</span>
+          <span class="font-mono-arch text-[10px] uppercase tracking-[0.24em] text-navy/60 shrink-0">3 ESAI · 2 MENIT BACA</span>
         </div>
-
-        <div id="catatanGrid" class="grid md:grid-cols-3 gap-6"></div>
+        <div id="catatanGrid" class="grid md:grid-cols-3 gap-7"></div>
       </div>
     </section>
 
@@ -842,109 +1035,120 @@ section#dokumentasi-nyata figure:hover {
 
   <!-- FOOTER -->
   
-<!-- EDITORIAL REAL PHOTOGRAPHY GALLERY V2 -->
-<section id="dokumentasi-nyata" class="bg-[#0B132B] text-[#FAF8F5] py-20 sm:py-28 px-5 sm:px-8 border-t border-sand/20">
-  <div class="max-w-6xl mx-auto">
-    <div class="max-w-2xl mx-auto text-center mb-14">
-      <p class="text-[11px] font-medium tracking-[0.34em] uppercase text-sand/85 mb-3">RUANG NYATA · ARAH PULANG</p>
-      <h2 class="font-cinema font-light text-3xl sm:text-5xl tracking-[0.06em] text-[#FAF8F5] leading-tight">Jejak Sunyi, Meja Diskusi, dan Jalan Pulang</h2>
-      <div class="cinema-hairline max-w-xs mx-auto my-6"></div>
-      <p class="text-sm sm:text-[15px] leading-relaxed text-[#CBD5E1] font-light">Bukan sekadar teori di layar—Arah Pulang lahir dari kebiasaan mencatat ulang kegelisahan, duduk sejajar dalam forum kecil, dan berjalan pelan membaca arah hidup di tengah riuhnya kota.</p>
+
+
+<!-- V24 ASYMMETRIC MUSEUM EXHIBITION GALLERY (NON-MAINSTREAM CONTACT SHEET) -->
+<section id="dokumentasi-nyata" class="bg-[#060913] text-[#FAF6EE] py-24 sm:py-32 px-5 sm:px-8">
+  <div class="max-w-[1360px] mx-auto">
+    <div class="grid lg:grid-cols-12 gap-8 items-end mb-16 pb-8 border-b border-[#E5C992]/18">
+      <div class="lg:col-span-7">
+        <p class="font-mono-arch text-[10.5px] tracking-[0.3em] uppercase text-[#E5C992] mb-3">BAB 06 · PAMERAN RUANG NYATA</p>
+        <h2 class="text-[#FAF6EE]">
+          Jejak Sunyi, Meja Diskusi &amp; <em class="italic text-[#E5C992]">Jalan Pulang</em>
+        </h2>
+      </div>
+      <p class="lg:col-span-5 text-sm sm:text-[15px] leading-relaxed text-[#CBD5E1]/85 font-light">
+        Bukan sekadar teori di layar—Arah Pulang lahir dari kebiasaan mencatat ulang kegelisahan, duduk sejajar dalam forum kecil, dan berjalan pelan membaca arah hidup di tengah riuhnya kota.
+      </p>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-7 sm:gap-8">
-      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
-        <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./foto-talkshow-panggung.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam memandu Talkshow Halqoturrohmah Indonesia 2026 bertema Dari Hustle Culture Menuju Inner Peace di HR Coffee Jakarta Barat" loading="lazy" decoding="async" class="w-full h-full object-cover object-[60%_25%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 01 · FORUM DIALOG 2026</span>
+    <!-- ROW 1: DRAMATIC ASYMMETRIC 8/4 CINEMA SPREAD -->
+    <div class="grid lg:grid-cols-12 gap-7 sm:gap-9 items-stretch">
+      <figure class="lg:col-span-8 m-0 v24-exhibit-frame flex flex-col v24-reveal">
+        <div class="relative aspect-[16/9] overflow-hidden bg-black">
+          <img src="./foto-talkshow-panggung.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam memandu Talkshow Halqoturrohmah Indonesia 2026" loading="lazy" decoding="async" class="w-full h-full object-cover object-[60%_25%]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
+          <div class="absolute top-4 left-4 right-4 flex justify-between font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]/90">
+            <span>STILL 01 · FORUM PUBLIK</span>
+            <span>35MM · 00:01:14</span>
+          </div>
         </div>
-        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Dari Hustle Culture Menuju Inner Peace</h3>
-          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Memandu dan menghidupkan percakapan publik di Talkshow Halqoturrohmah Indonesia 2026, Jakarta Barat—membongkar tekanan zaman tanpa nada menggurui.</p>
+        <figcaption class="p-7 sm:p-8 flex flex-col justify-between flex-1">
+          <h3 class="font-monolith text-3xl sm:text-4xl font-normal text-[#FAF6EE] leading-tight">Dari Hustle Culture Menuju Inner Peace</h3>
+          <p class="text-sm text-[#CBD5E1]/85 mt-3 leading-relaxed font-light max-w-2xl">Memandu dan menghidupkan percakapan publik di Talkshow Halqoturrohmah Indonesia 2026, Jakarta Barat—membongkar tekanan zaman tanpa nada menggurui.</p>
         </figcaption>
       </figure>
 
-      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
-        <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./foto-jeda-alam.jpg?v=20261211v16" alt="Ahmad Izzuddin Al Qosam menepi sejenak di hamparan hijau terbuka membaca ulang arah langkah" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_58%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 02 · JEDA &amp; ARAH</span>
+      <figure class="lg:col-span-4 m-0 v24-exhibit-frame flex flex-col v24-reveal">
+        <div class="relative aspect-[4/5] lg:aspect-auto lg:flex-1 min-h-[300px] overflow-hidden bg-black">
+          <img src="./foto-jeda-alam.jpg?v=20261211v16" alt="Menepi sejenak di hamparan hijau terbuka" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_58%]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
+          <span class="absolute top-4 left-4 font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]/90">STILL 02 · JEDA</span>
         </div>
-        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Menepi Sejenak, Membaca Arah</h3>
-          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Di tengah hidup yang terus menuntut kita berlari lebih cepat, kadang langkah paling waras justru berhenti sebentar—memandang luas ke depan sebelum melangkah lagi.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
-        <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./foto-ruang-kopi.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam duduk santai di ruang jeda HR Coffee Jakarta Barat" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_88%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 03 · RUANG JEDA</span>
-        </div>
-        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Duduk Sejajar Tanpa Podium</h3>
-          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Di luar panggung formal, banyak gagasan Arah Pulang lahir dari jeda santai di kedai kopi—karena tidak semua kelelahan butuh ceramah, sebagian cuma butuh ruang duduk yang jujur.</p>
+        <figcaption class="p-6 sm:p-7">
+          <h3 class="font-monolith text-2xl sm:text-3xl font-normal text-[#FAF6EE] leading-snug">Menepi Sejenak, Membaca Arah</h3>
+          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2.5 leading-relaxed font-light">Kadang langkah paling waras di tengah riuhnya target justru berhenti sebentar dan memandang luas ke depan.</p>
         </figcaption>
       </figure>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-7 sm:gap-8 mt-7 sm:mt-8">
-      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
-        <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./foto-diskusi-kopi.jpg?v=20261211v17" alt="Ahmad Izzuddin Al Qosam berdiskusi hangat bersama teman-teman di meja kopi malam hari" loading="lazy" decoding="async" class="w-full h-full object-cover object-[65%_42%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 04 · OBROLAN AKAR RUMPUT</span>
+    <!-- ROW 2: STAGGERED MUSEUM TRIPTYCH -->
+    <div class="grid md:grid-cols-3 gap-7 sm:gap-9 mt-9 items-start">
+      <figure class="m-0 v24-exhibit-frame v24-reveal">
+        <div class="relative aspect-[4/3] overflow-hidden bg-black">
+          <img src="./foto-ruang-kopi.jpg?v=20261210v14r" alt="Duduk santai di ruang jeda HR Coffee Jakarta Barat" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_88%]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 font-mono-arch text-[9.5px] tracking-[0.24em] uppercase text-[#E5C992]">STILL 03 · RUANG JEDA</span>
         </div>
-        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Meja Kayu, Gelas Kopi, dan Percakapan Jujur</h3>
-          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Sebelum gagasan masuk ke halaman buku, ia diuji dulu di meja-meja kecil—mendengar keresahan nyata tanpa jarak, tanpa panggung, dan tanpa basa-basi.</p>
+        <figcaption class="p-6">
+          <h3 class="font-monolith text-2xl font-normal text-[#FAF6EE]">Duduk Sejajar Tanpa Podium</h3>
+          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Tidak semua kelelahan butuh ceramah—sebagian cuma butuh ruang duduk yang jujur.</p>
         </figcaption>
       </figure>
 
-      <figure class="group m-0 bg-[#101B38] border border-sand/20 overflow-hidden flex flex-col">
-        <div class="relative aspect-[16/10] overflow-hidden bg-black">
-          <img src="./foto-ruang-refleksi.jpg?v=20261211v17" alt="Sudut ruang malam bertuliskan Dunia ini tempat Adam dipenjara, Jangan harap bisa selalu bahagia" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_20%] opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-700 ease-out" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 text-[10px] tracking-[0.28em] uppercase text-sand/90 font-medium">STILL 05 · DINDING REFLEKSI</span>
+      <figure class="m-0 v24-exhibit-frame md:mt-14 v24-reveal">
+        <div class="relative aspect-[4/3] overflow-hidden bg-black">
+          <img src="./foto-diskusi-kopi.jpg?v=20261211v17" alt="Berdiskusi hangat di meja kopi malam hari" loading="lazy" decoding="async" class="w-full h-full object-cover object-[65%_42%]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 font-mono-arch text-[9.5px] tracking-[0.24em] uppercase text-[#E5C992]">STILL 04 · AKAR RUMPUT</span>
         </div>
-        <figcaption class="p-6 flex flex-col gap-2.5 flex-1">
-          <h3 class="font-cinema text-2xl font-normal tracking-[0.02em] text-[#FAF8F5] leading-snug">Menerima Ketidaknyamanan Tanpa Menyerah</h3>
-          <p class="text-[13.5px] leading-relaxed text-[#CBD5E1]/85 font-light">Sudut ruang malam dengan satu pengingat yang selalu relevan: hidup memang bukan ruang bebas resah, tapi kita selalu punya pilihan untuk tetap jernih di dalamnya.</p>
+        <figcaption class="p-6">
+          <h3 class="font-monolith text-2xl font-normal text-[#FAF6EE]">Meja Kayu &amp; Percakapan Jujur</h3>
+          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Sebelum gagasan masuk ke halaman buku, ia diuji dulu di meja-meja kecil tanpa basa-basi.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="m-0 v24-exhibit-frame v24-reveal">
+        <div class="relative aspect-[4/3] overflow-hidden bg-black">
+          <img src="./foto-ruang-refleksi.jpg?v=20261211v17" alt="Dinding refleksi menerima ketidaknyamanan" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_20%]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 font-mono-arch text-[9.5px] tracking-[0.24em] uppercase text-[#E5C992]">STILL 05 · REFLEKSI</span>
+        </div>
+        <figcaption class="p-6">
+          <h3 class="font-monolith text-2xl font-normal text-[#FAF6EE]">Menerima Ketidaknyamanan</h3>
+          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Hidup memang bukan ruang bebas resah, tapi kita selalu punya pilihan untuk tetap jernih di dalamnya.</p>
         </figcaption>
       </figure>
     </div>
 
     <!-- Rekam Jejak Forum & Pendampingan Nyata -->
-    <div class="mt-12 pt-10 border-t border-sand/15">
-      <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-sand/80 text-center mb-6">REKAM JEJAK FORUM, PENDAMPINGAN &amp; EKOSISTEM NYATA</p>
+    <div class="mt-16 pt-10 border-t border-[#E5C992]/15">
+      <p class="font-mono-arch text-[10px] uppercase tracking-[0.28em] text-[#E5C992]/80 text-center mb-7">REKAM JEJAK FORUM, PENDAMPINGAN &amp; EKOSISTEM NYATA</p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
-          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Forum Publik 2026</p>
-          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">Talkshow Halqoturrohmah Indonesia</p>
-          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Memandu dialog “Dari Hustle Culture Menuju Inner Peace” di HR Coffee, Jakarta Barat.</p>
+        <div class="bg-[#0C1224] border border-[#E5C992]/15 p-5">
+          <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.2em] text-[#E5C992]">Forum Publik 2026</p>
+          <p class="font-monolith text-xl text-[#FAF6EE] mt-1.5">Talkshow Halqoturrohmah</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1.5 leading-relaxed">Memandu dialog “Dari Hustle Culture Menuju Inner Peace” di HR Coffee, Jakarta Barat.</p>
         </div>
-        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
-          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Dialog Mikro</p>
-          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">Komunitas Posko Pulang</p>
-          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Ruang ngobrol sejajar 2–15 orang tanpa podium untuk mengurai arah hidup &amp; keputusan.</p>
+        <div class="bg-[#0C1224] border border-[#E5C992]/15 p-5">
+          <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.2em] text-[#E5C992]">Dialog Mikro</p>
+          <p class="font-monolith text-xl text-[#FAF6EE] mt-1.5">Komunitas Posko Pulang</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1.5 leading-relaxed">Ruang ngobrol sejajar 2–15 orang tanpa podium untuk mengurai arah hidup &amp; keputusan.</p>
         </div>
-        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
-          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Tata Kelola B2B</p>
-          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">Pendampingan Kompas Lembaga</p>
-          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Merapikan SDM, administrasi, dan alur kerja lembaga secara tertib, adil, dan manusiawi.</p>
+        <div class="bg-[#0C1224] border border-[#E5C992]/15 p-5">
+          <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.2em] text-[#E5C992]">Tata Kelola B2B</p>
+          <p class="font-monolith text-xl text-[#FAF6EE] mt-1.5">Kompas Lembaga</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1.5 leading-relaxed">Merapikan SDM, administrasi, dan alur kerja lembaga secara tertib, adil, dan manusiawi.</p>
         </div>
-        <div class="bg-[#101B38]/85 border border-sand/15 p-4">
-          <p class="text-[10px] uppercase tracking-[0.2em] text-sand/90 font-semibold">Karya Digital Live</p>
-          <p class="font-editorial text-sm font-semibold text-[#FAF8F5] mt-1">6 Portal Ekosistem Keluarga</p>
-          <p class="text-xs text-[#CBD5E1]/75 mt-1 leading-relaxed">Arsitektur 6 portal web aktif &amp; 4 gim edukatif keluarga yang terverifikasi berjalan live.</p>
+        <div class="bg-[#0C1224] border border-[#E5C992]/15 p-5">
+          <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.2em] text-[#E5C992]">Karya Digital Live</p>
+          <p class="font-monolith text-xl text-[#FAF6EE] mt-1.5">6 Portal Ekosistem</p>
+          <p class="text-xs text-[#CBD5E1]/75 mt-1.5 leading-relaxed">Arsitektur 6 portal web aktif &amp; 4 gim edukatif keluarga yang terverifikasi berjalan live.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 
 <!-- RUANG RESONANSI & RETENSI PEMBACA (CMS-READY, ANTI-FABRIKASI) -->
 <section id="resonansi" class="bg-[#0B132B] text-paper py-16 sm:py-20 border-t border-sand/15">
@@ -2145,49 +2349,108 @@ section#dokumentasi-nyata figure:hover {
 
   </script>
 
-  <!-- V23 LIVING COMPASS & EDITORIAL REVEAL ENGINE (ZERO-DEPENDENCY, <2KB) -->
+  <!-- V24 MONOLITH & PAUSE INTERACTION ENGINE -->
   <script>
     (function () {
-      const progressLine = document.getElementById('apProgressLine');
-      const needle = document.getElementById('apCompassNeedle');
-      const pips = Array.from(document.querySelectorAll('.ap-rail-pip'));
-      const chapters = ['beranda', 'pergerakan', 'etalase', 'dokumentasi-nyata']
-        .map(id => document.getElementById(id))
-        .filter(Boolean);
+      // 1. Curtain Index Menu
+      const curtain = document.getElementById('v24CurtainMenu');
+      const openBtn = document.getElementById('mobileMenuBtn');
+      const closeBtn = document.getElementById('v24CloseCurtain');
+      const glyph = document.getElementById('v24MenuGlyph');
+      function setCurtain(open) {
+        if (!curtain) return;
+        curtain.classList.toggle('is-open', open);
+        curtain.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (glyph) glyph.textContent = open ? '[×]' : '[+]';
+      }
+      if (openBtn) openBtn.addEventListener('click', () => setCurtain(!curtain.classList.contains('is-open')));
+      if (closeBtn) closeBtn.addEventListener('click', () => setCurtain(false));
+      document.querySelectorAll('#v24CurtainMenu a').forEach(a => a.addEventListener('click', () => setCurtain(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setCurtain(false); });
 
-      let ticking = false;
-      function updateCompass() {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
-        if (progressLine) progressLine.style.width = (pct * 100).toFixed(2) + '%';
-        if (needle) needle.style.transform = 'rotate(' + (pct * 180 - 20).toFixed(1) + 'deg)';
-
-        let activeId = chapters[0] ? chapters[0].id : 'beranda';
-        const offset = window.scrollY + window.innerHeight * 0.38;
-        for (const sec of chapters) {
-          if (sec.offsetTop <= offset) activeId = sec.id;
-        }
-        pips.forEach(p => p.classList.toggle('is-active', p.dataset.target === activeId));
-        ticking = false;
+      // 2. Dual-Reality Mode Flip: PULANG vs BISING (Lando Norris-inspired brand contrast)
+      const modeBtn = document.getElementById('v24ModeToggle');
+      const modeLabel = document.getElementById('v24ModeLabel');
+      const apState = document.getElementById('v24ApertureState');
+      const apQuote = document.getElementById('v24ApertureQuote');
+      const heroTag = document.getElementById('heroTagline');
+      if (modeBtn) {
+        modeBtn.addEventListener('click', () => {
+          const isBising = document.body.classList.toggle('mode-bising');
+          if (modeLabel) modeLabel.textContent = isBising ? 'MODE: BISING' : 'MODE: PULANG';
+          if (apState) apState.textContent = isBising ? 'NOISE · HUSTLE' : 'HEARTH · QUIET';
+          if (apQuote) apQuote.textContent = isBising
+            ? '“Kita berlari paling cepat, tapi lupa ke mana sebenarnya mau pulang.”'
+            : '“Berhenti sebentar bukan tanda kalah.”';
+          if (heroTag) heroTag.textContent = isBising
+            ? '“Merasa bebas, padahal diam-diam terpenjara kepala sendiri.”'
+            : '“Tajam dalam Nalar, Tenang dalam Pulang.”';
+        });
       }
 
-      window.addEventListener('scroll', function () {
+      // 3. Subtle Pointer Parallax on Hero Aperture (Desktop)
+      const aperture = document.getElementById('v24HeroAperture');
+      const heroImg = document.getElementById('v24HeroImg');
+      if (aperture && heroImg && window.matchMedia('(pointer: fine)').matches) {
+        aperture.addEventListener('mousemove', (e) => {
+          const r = aperture.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 14;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * 14;
+          heroImg.style.transform = `scale(1.06) translate(${(-x).toFixed(1)}px, ${(-y).toFixed(1)}px)`;
+        });
+        aperture.addEventListener('mouseleave', () => {
+          heroImg.style.transform = 'scale(1) translate(0, 0)';
+        });
+      }
+
+      // 4. Scroll Progress + Sticky Chapter Numeral & Compass Rotation
+      const progressBar = document.getElementById('v24Progress');
+      const bigNum = document.getElementById('v24BigChapterNum');
+      const compass = document.getElementById('v24ChapterCompass');
+      const chapterRows = Array.from(document.querySelectorAll('.v24-chapter-row'));
+
+      let ticking = false;
+      function onScroll() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        if (progressBar) progressBar.style.width = (pct * 100).toFixed(2) + '%';
+
+        const mid = window.innerHeight * 0.45;
+        let current = '01';
+        let idx = 0;
+        chapterRows.forEach((row, i) => {
+          const rect = row.getBoundingClientRect();
+          if (rect.top <= mid) {
+            current = row.dataset.chapter || ('0' + (i + 1));
+            idx = i;
+          }
+        });
+        if (bigNum && bigNum.textContent !== current) {
+          bigNum.style.opacity = '0.35';
+          bigNum.style.transform = 'translateY(6px)';
+          setTimeout(() => {
+            bigNum.textContent = current;
+            bigNum.style.opacity = '1';
+            bigNum.style.transform = 'translateY(0)';
+          }, 120);
+        }
+        if (compass) {
+          compass.style.transform = `rotate(${idx * 45 + pct * 90}deg)`;
+        }
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
         if (!ticking) {
-          window.requestAnimationFrame(updateCompass);
+          window.requestAnimationFrame(onScroll);
           ticking = true;
         }
       }, { passive: true });
-      updateCompass();
+      onScroll();
 
-      // Progressive editorial reveal with IntersectionObserver
-      const targets = document.querySelectorAll(
-        '#jeda-manifesto .ap-reveal, #pergerakan article, #dokumentasi-nyata figure, #resonansi > div'
-      );
+      // 5. Progressive Reveal
+      const reveals = document.querySelectorAll('.v24-reveal');
       if ('IntersectionObserver' in window) {
-        targets.forEach((el, idx) => {
-          el.classList.add('ap-reveal');
-          el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
-        });
         const io = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -2195,12 +2458,11 @@ section#dokumentasi-nyata figure:hover {
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        targets.forEach(el => io.observe(el));
-        // Safety fallback so nothing ever stays hidden
-        setTimeout(() => targets.forEach(el => el.classList.add('is-visible')), 1800);
+        }, { threshold: 0.12 });
+        reveals.forEach(el => io.observe(el));
+        setTimeout(() => reveals.forEach(el => el.classList.add('is-visible')), 1800);
       } else {
-        targets.forEach(el => el.classList.add('is-visible'));
+        reveals.forEach(el => el.classList.add('is-visible'));
       }
     })();
   </script>
