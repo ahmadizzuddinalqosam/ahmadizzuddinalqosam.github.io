@@ -231,9 +231,200 @@ footer {
   background: var(--ap-void) !important;
   color: rgba(247, 244, 236, 0.80) !important;
 }
+
+/* === V23 "THE QUIET PAUSE" — EDITORIAL CINEMA & LIVING COMPASS LAYER === */
+#apProgressLine {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #C9A465 0%, #E8D5B7 60%, #2E5A44 100%);
+  z-index: 60;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Floating Living Compass Meridian (Desktop Right Edge) */
+#apCompassRail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 38;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 7px;
+  border-radius: 999px;
+  background: rgba(11, 19, 43, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 197, 178, 0.22);
+  box-shadow: 0 12px 28px -12px rgba(6, 11, 24, 0.45);
+}
+@media (min-width: 1280px) {
+  #apCompassRail { display: flex; }
+}
+#apCompassNeedle {
+  width: 24px;
+  height: 24px;
+  color: #E8D5B7;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ap-rail-pip {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(247, 245, 240, 0.32);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ap-rail-pip:hover,
+.ap-rail-pip.is-active {
+  background: #E8D5B7;
+  transform: scale(1.45);
+  box-shadow: 0 0 0 4px rgba(232, 213, 183, 0.18);
+}
+.ap-rail-pip::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #FAF8F5;
+  background: rgba(11, 19, 43, 0.92);
+  border: 1px solid rgba(217, 197, 178, 0.25);
+  padding: 4px 8px;
+  border-radius: 3px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.ap-rail-pip:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Monumental Editorial Display Rhythm */
+main#fullWebsiteView section h2 {
+  font-size: clamp(1.95rem, 3.6vw, 3.15rem) !important;
+  line-height: 1.12 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Quiet Pause Threshold Band */
+#jeda-manifesto {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #152342 0%, #091024 72%, #070D1D 100%) !important;
+  color: #FAF8F5 !important;
+}
+@keyframes apPulseSlow {
+  0%, 100% { transform: scale(1); opacity: 0.26; }
+  50% { transform: scale(1.06); opacity: 0.44; }
+}
+.ap-orbit-pulse {
+  animation: apPulseSlow 7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Editorial Stage Cards with Oversized Watermark Numerals */
+#pergerakan article.card-editorial {
+  position: relative;
+  overflow: hidden;
+  padding-top: 2.1rem !important;
+}
+#pergerakan article.card-editorial::before {
+  content: attr(data-stage);
+  position: absolute;
+  top: -8px;
+  right: 14px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 4.75rem;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(27, 42, 74, 0.065);
+  pointer-events: none;
+  transition: color 0.35s ease, transform 0.35s ease;
+}
+#pergerakan article.card-editorial:hover::before {
+  color: rgba(201, 164, 101, 0.24);
+  transform: translateY(-3px);
+}
+
+/* Tactile Editorial Card Top Accent Bar */
+.card-editorial {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease !important;
+}
+.card-editorial::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #C9A465, #2E5A44);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-editorial:hover::after {
+  transform: scaleX(1);
+}
+
+/* Cinema Still Corner Reticles */
+section#dokumentasi-nyata figure {
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease !important;
+}
+section#dokumentasi-nyata figure:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 213, 183, 0.48) !important;
+}
+
+/* Smooth Editorial Scroll Reveals */
+.ap-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.ap-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ap-orbit-pulse { animation: none !important; }
+}
+
 </style>
 </head>
 <body class="antialiased selection:bg-sand/50 selection:text-navy">
+  <!-- V23 TOP GOLD PROGRESS HAIRLINE -->
+  <div id="apProgressLine" aria-hidden="true"></div>
+
+  <!-- V23 LIVING COMPASS MERIDIAN (DESKTOP SIGNATURE) -->
+  <aside id="apCompassRail" aria-label="Navigasi Bab Arah Pulang">
+    <svg id="apCompassNeedle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" stroke-opacity="0.38" />
+      <path d="M12 3.5L14.2 12L12 20.5L9.8 12L12 3.5Z" fill="currentColor" fill-opacity="0.18" />
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+    </svg>
+    <a href="#beranda" class="ap-rail-pip is-active" data-target="beranda" data-label="01 · Jeda" aria-label="Beranda"></a>
+    <a href="#pergerakan" class="ap-rail-pip" data-target="pergerakan" data-label="02 · Arah" aria-label="Cara Pandang"></a>
+    <a href="#etalase" class="ap-rail-pip" data-target="etalase" data-label="03 · Karya" aria-label="Etalase Karya"></a>
+    <a href="#dokumentasi-nyata" class="ap-rail-pip" data-target="dokumentasi-nyata" data-label="04 · Pulang" aria-label="Ruang Nyata"></a>
+  </aside>
+
 
   <!-- DYNAMIC ANNOUNCEMENT BAR (Auto-show dari Google Sheets CMS PROFIL_MASTER) -->
   <div id="topAnnouncement" class="hidden bg-emeraldBrand text-paper text-center text-xs sm:text-sm font-medium py-2 px-4 border-b border-sand/40"></div>
@@ -318,6 +509,12 @@ footer {
     <!-- 1. HERO SECTION — MURNI PERGERAKAN & PERSONAL BRAND -->
     <section id="beranda" class="relative overflow-hidden bg-navyDeep text-paper pt-14 pb-10 sm:pt-20 sm:pb-12">
       <div class="cinema-grain absolute inset-0"></div>
+      <svg class="ap-orbit-pulse pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] sm:w-[760px] sm:h-[760px] text-sand/20 z-0" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 6" />
+        <circle cx="200" cy="200" r="132" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.65" />
+        <line x1="200" y1="8" x2="200" y2="392" stroke="currentColor" stroke-width="0.4" stroke-opacity="0.4" />
+        <line x1="8" y1="200" x2="392" y2="200" stroke="currentColor" stroke-width="0.4" stroke-opacity="0.4" />
+      </svg>
 
       <!-- ZONA 1 (ATAS): KREDIT FILM, TAGLINE PUITIS & JUDUL MONUMENTAL -->
       <div class="relative z-10 max-w-5xl mx-auto w-full px-5 sm:px-8 text-center">
@@ -380,6 +577,23 @@ footer {
       </div>
     </section>
 
+    <!-- V23 THRESHOLD BAND — THE QUIET PAUSE -->
+    <section id="jeda-manifesto" class="py-16 sm:py-24 px-5 sm:px-8 text-center">
+      <div class="max-w-4xl mx-auto relative z-10 ap-reveal">
+        <div class="inline-flex items-center gap-3 text-[10px] sm:text-[11px] tracking-[0.34em] uppercase text-sand/80 mb-6">
+          <span class="w-8 h-px bg-sand/45"></span>
+          <span>Jeda Tiga Detik</span>
+          <span class="w-8 h-px bg-sand/45"></span>
+        </div>
+        <blockquote class="font-cinema italic font-light text-[#FAF8F5] leading-[1.22] tracking-[0.01em]" style="font-size: clamp(1.75rem, 4vw, 3.25rem);">
+          “Kita sibuk mempercepat langkah — tanpa pernah berhenti bertanya apakah arahnya masih benar.”
+        </blockquote>
+        <p class="mt-6 text-xs sm:text-sm tracking-[0.14em] uppercase text-sand/70 font-light">
+          Berhenti sebentar bukan tanda kalah · Itu cara paling jujur membaca peta
+        </p>
+      </div>
+    </section>
+
     <!-- 2. CARA PANDANG ARAH PULANG (4 TAHAP REFLEKTIF & IRONIS) -->
     <section id="pergerakan" class="py-16 sm:py-20 bg-paper">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -394,7 +608,7 @@ footer {
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-          <article class="card-editorial rounded-2xl p-6">
+          <article class="card-editorial rounded-2xl p-6" data-stage="01">
             <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 1 • Keresahan</span>
             <h3 class="font-editorial text-lg font-bold text-navy mt-3">Bebas, Tapi Terpenjara</h3>
             <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
@@ -402,7 +616,7 @@ footer {
             </p>
           </article>
 
-          <article class="card-editorial rounded-2xl p-6">
+          <article class="card-editorial rounded-2xl p-6" data-stage="02">
             <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 2 • Ruang Tafsir</span>
             <h3 class="font-editorial text-lg font-bold text-navy mt-3">Definisi Milik Sendiri</h3>
             <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
@@ -410,7 +624,7 @@ footer {
             </p>
           </article>
 
-          <article class="card-editorial rounded-2xl p-6">
+          <article class="card-editorial rounded-2xl p-6" data-stage="03">
             <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 3 • Cermin Diri</span>
             <h3 class="font-editorial text-lg font-bold text-navy mt-3">Mengenali Ilusi Sendiri</h3>
             <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
@@ -418,7 +632,7 @@ footer {
             </p>
           </article>
 
-          <article class="card-editorial rounded-2xl p-6">
+          <article class="card-editorial rounded-2xl p-6" data-stage="04">
             <span class="text-xs font-bold text-emeraldBrand bg-emeraldBrand/10 px-2.5 py-1 rounded-md">Tahap 4 • Muara</span>
             <h3 class="font-editorial text-lg font-bold text-navy mt-3">Sandaran yang Tak Goyah</h3>
             <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">
@@ -1929,6 +2143,66 @@ footer {
         }
       } catch (e) {}
 
+  </script>
+
+  <!-- V23 LIVING COMPASS & EDITORIAL REVEAL ENGINE (ZERO-DEPENDENCY, <2KB) -->
+  <script>
+    (function () {
+      const progressLine = document.getElementById('apProgressLine');
+      const needle = document.getElementById('apCompassNeedle');
+      const pips = Array.from(document.querySelectorAll('.ap-rail-pip'));
+      const chapters = ['beranda', 'pergerakan', 'etalase', 'dokumentasi-nyata']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      let ticking = false;
+      function updateCompass() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        if (progressLine) progressLine.style.width = (pct * 100).toFixed(2) + '%';
+        if (needle) needle.style.transform = 'rotate(' + (pct * 180 - 20).toFixed(1) + 'deg)';
+
+        let activeId = chapters[0] ? chapters[0].id : 'beranda';
+        const offset = window.scrollY + window.innerHeight * 0.38;
+        for (const sec of chapters) {
+          if (sec.offsetTop <= offset) activeId = sec.id;
+        }
+        pips.forEach(p => p.classList.toggle('is-active', p.dataset.target === activeId));
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateCompass);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateCompass();
+
+      // Progressive editorial reveal with IntersectionObserver
+      const targets = document.querySelectorAll(
+        '#jeda-manifesto .ap-reveal, #pergerakan article, #dokumentasi-nyata figure, #resonansi > div'
+      );
+      if ('IntersectionObserver' in window) {
+        targets.forEach((el, idx) => {
+          el.classList.add('ap-reveal');
+          el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
+        });
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        targets.forEach(el => io.observe(el));
+        // Safety fallback so nothing ever stays hidden
+        setTimeout(() => targets.forEach(el => el.classList.add('is-visible')), 1800);
+      } else {
+        targets.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
   </script>
 </body>
 </html>
