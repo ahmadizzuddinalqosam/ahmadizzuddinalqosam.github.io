@@ -808,6 +808,199 @@ body.mode-bising.v25-flip-flash #heroTitle {
 .v24-exhibit-frame { cursor: zoom-in; }
 </style>
 
+
+<style id="v26-extreme-monograph">
+/* ==========================================================================
+   ARAH PULANG V26 — "THE MONOGRAPH" (EXTREME AVANT-GARDE EDITION)
+   Breaks remaining conventional grids: 3D-tilt book centerpiece, giant
+   full-width hover strips (#pintasan), print-monograph columns (#catatan),
+   drag-to-scrub velocity-skew horizontal cinema reel (#dokumentasi-nyata),
+   and zero-file Web Audio ambient room sound toggle.
+   ========================================================================== */
+
+/* Ambient Sound Toggle Pill */
+.v26-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(242, 236, 225, 0.22);
+  background: transparent;
+  font-family: 'Space Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 236, 225, 0.78);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.v26-audio-pill:hover,
+.v26-audio-pill.is-on {
+  border-color: #E5C992;
+  color: #E5C992;
+  background: rgba(229, 201, 146, 0.1);
+}
+.v26-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.v26-eq span {
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+@keyframes v26EqBar {
+  0%, 100% { height: 3px; }
+  50% { height: 10px; }
+}
+.v26-audio-pill.is-on .v26-eq span:nth-child(1) { animation: v26EqBar 0.9s ease-in-out infinite; }
+.v26-audio-pill.is-on .v26-eq span:nth-child(2) { animation: v26EqBar 0.65s ease-in-out infinite 0.15s; }
+.v26-audio-pill.is-on .v26-eq span:nth-child(3) { animation: v26EqBar 1.1s ease-in-out infinite 0.3s; }
+
+/* V26 FULL-BLEED 3D BOOK ARTIFACT CENTERPIECE */
+#v26BookArtifact {
+  position: relative;
+  overflow: hidden;
+  background: #080C17 !important;
+  color: #FAF6EE !important;
+  border-bottom: 1px solid rgba(229, 201, 146, 0.18);
+}
+.v26-giant-bg-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(8rem, 24vw, 24rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  color: rgba(229, 201, 146, 0.045);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+#v26BookStage {
+  perspective: 1200px;
+}
+#v26BookCard {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  border: 1px solid rgba(229, 201, 146, 0.28);
+  box-shadow: 0 40px 100px -25px rgba(0, 0, 0, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+#v26BookCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.35) 100%);
+  pointer-events: none;
+}
+
+/* KILL 3-COLUMN CARDS ON #pintasanGrid -> FULL-WIDTH GIANT HOVER STRIPS! */
+#pintasanGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-top: 1px solid rgba(229, 201, 146, 0.2);
+}
+#pintasanGrid > * {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(229, 201, 146, 0.18) !important;
+  border-radius: 0 !important;
+  padding: clamp(1.35rem, 2.8vw, 2.2rem) clamp(0.75rem, 2vw, 1.5rem) !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), padding-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@media (min-width: 768px) {
+  #pintasanGrid > * {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 2rem !important;
+  }
+}
+#pintasanGrid > *:hover {
+  background: rgba(229, 201, 146, 0.12) !important;
+  padding-left: clamp(1.5rem, 3.5vw, 3rem) !important;
+  transform: none !important;
+}
+#pintasanGrid > * h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(1.55rem, 2.8vw, 2.4rem) !important;
+  font-weight: 400 !important;
+  color: #FAF6EE !important;
+  line-height: 1.1 !important;
+}
+
+/* KILL BOXY CARDS ON #catatanGrid -> PRINT MONOGRAPH HAIRLINE COLUMNS! */
+#catatanGrid {
+  gap: 0 !important;
+  border-top: 1px solid var(--v24-hairline);
+  border-bottom: 1px solid var(--v24-hairline);
+}
+#catatanGrid > * {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: clamp(1.6rem, 3.2vw, 2.8rem) clamp(1rem, 2.5vw, 2.2rem) !important;
+  border-bottom: 1px solid var(--v24-hairline) !important;
+  transition: background-color 0.35s ease !important;
+}
+@media (min-width: 768px) {
+  #catatanGrid > * {
+    border-bottom: none !important;
+    border-right: 1px solid var(--v24-hairline) !important;
+  }
+  #catatanGrid > *:last-child {
+    border-right: none !important;
+  }
+}
+#catatanGrid > *:hover {
+  transform: none !important;
+  background: rgba(200, 159, 93, 0.09) !important;
+}
+
+/* DRAG-TO-SCRUB VELOCITY-SKEW HORIZONTAL CINEMA REEL (#v26ReelTrack) */
+.v26-reel-shell {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  padding-bottom: 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+.v26-reel-shell::-webkit-scrollbar { display: none; }
+.v26-reel-shell.is-dragging { cursor: grabbing; user-select: none; }
+.v26-reel-track {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: max-content;
+  padding: 0.5rem 0 1.5rem;
+}
+.v26-reel-slide {
+  width: clamp(300px, 76vw, 560px);
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  will-change: transform;
+}
+.v26-reel-slide.is-wide {
+  width: clamp(320px, 82vw, 720px);
+}
+</style>
+
 </head>
 
 <body class="antialiased selection:bg-sand/50 selection:text-navy">
@@ -848,6 +1041,10 @@ body.mode-bising.v25-flip-flash #heroTitle {
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- DUAL-REALITY MOOD FLIP (BISING vs PULANG) -->
+        <button type="button" id="v26AudioToggle" class="v26-audio-pill hidden md:inline-flex" data-cursor="SUARA" title="Aktifkan suara ruang tenang (Web Audio)">
+          <span class="v26-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="v26AudioLabel">SUARA: OFF</span>
+        </button>
         <button type="button" id="v24ModeToggle" class="v24-mode-pill" title="Balikkan suasana antara Bising dan Pulang">
           <span class="v24-mode-dot"></span>
           <span id="v24ModeLabel">MODE: PULANG</span>
@@ -1050,6 +1247,45 @@ body.mode-bising.v25-flip-flash #heroTitle {
         <div id="v25MirrorResult" class="mt-10 min-h-[84px] flex flex-col items-center justify-center transition-all duration-500">
           <p id="v25MirrorQuote" class="font-monolith italic text-xl sm:text-3xl text-[#E5C992]/95 max-w-2xl leading-snug opacity-0 translate-y-2 transition-all duration-700"></p>
           <span id="v25MirrorTag" class="font-mono-arch text-[9.5px] uppercase tracking-[0.26em] text-[#F2ECE1]/55 mt-3 opacity-0 transition-opacity duration-700"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- V26 FULL-BLEED 3D BOOK ARTIFACT CENTERPIECE (VISUALISASI EDISI CETAK) -->
+    <section id="v26BookArtifact" class="py-24 sm:py-32 px-5 sm:px-8">
+      <div class="v26-giant-bg-word" aria-hidden="true">PULANG</div>
+      <div class="max-w-[1360px] mx-auto relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div id="v26BookStage" class="lg:col-span-7">
+          <div id="v26BookCard" data-cursor="3D TILT">
+            <img src="./foto-buku-pulang-meja.jpg?v=20261211" alt="Visualisasi Edisi Cetak Terbatas buku PULANG karya Ahmad Izzuddin Al Qosam, S.H. di atas meja kayu bersama kopi dan pena" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover" />
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono-arch text-[9px] uppercase tracking-[0.22em] text-[#FAF6EE]/85">
+              <span>ARAH PULANG PRESS · ISO A5</span>
+              <span>VISUALISASI EDISI CETAK TERBATAS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <p class="font-mono-arch text-[10px] uppercase tracking-[0.32em] text-[#E5C992]">
+            ARTIFAK UTAMA · SERI REFLEKSI 01
+          </p>
+          <h2 class="text-[#FAF6EE] font-light">
+            Buku yang Ditulis Bukan untuk <em class="italic text-[#E5C992]">Menggurui</em>
+          </h2>
+          <p class="text-sm sm:text-[15.5px] leading-[1.85] text-[#CBD5E1]/85 font-light">
+            <em>PULANG</em> disusun sebagai teman duduk yang jujur—membongkar ilusi sibuk dan lelahnya pencarian arah. Diterbitkan mandiri secara terbatas bersama keluarga inti (<strong>Arah Pulang Press</strong>), tidak dibagikan dalam bentuk PDF gratis agar setiap halamannya benar-benar dihargai dan dibaca tuntas.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="#pintasan" class="px-6 py-3.5 bg-[#E5C992] text-[#060913] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] font-bold hover:bg-[#FAF6EE] transition">
+              Pesan Edisi Cetak ↗
+            </a>
+            <a href="#etalase" class="px-5 py-3.5 border border-[#E5C992]/40 text-[#FAF6EE] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] hover:border-[#E5C992] transition">
+              Lihat Semua Judul
+            </a>
+          </div>
+          <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.18em] text-[#F2ECE1]/45 pt-2">
+            *Gambar di samping merupakan pratinjau visualisasi edisi cetak terbatas.
+          </p>
         </div>
       </div>
     </section>
@@ -1337,88 +1573,92 @@ body.mode-bising.v25-flip-flash #heroTitle {
   
 
 
-<!-- V24 ASYMMETRIC MUSEUM EXHIBITION GALLERY (NON-MAINSTREAM CONTACT SHEET) -->
+<!-- V26 DRAG-TO-SCRUB HORIZONTAL CINEMA REEL (VELOCITY SKEW + DARKROOM LIGHTBOX) -->
 <section id="dokumentasi-nyata" class="bg-[#060913] text-[#FAF6EE] py-24 sm:py-32 px-5 sm:px-8">
   <div class="max-w-[1360px] mx-auto">
-    <div class="grid lg:grid-cols-12 gap-8 items-end mb-16 pb-8 border-b border-[#E5C992]/18">
+    <div class="grid lg:grid-cols-12 gap-8 items-end mb-10 pb-8 border-b border-[#E5C992]/18">
       <div class="lg:col-span-7">
         <p class="font-mono-arch text-[10.5px] tracking-[0.3em] uppercase text-[#E5C992] mb-3">BAB 06 · PAMERAN RUANG NYATA</p>
         <h2 class="text-[#FAF6EE]">
           Jejak Sunyi, Meja Diskusi &amp; <em class="italic text-[#E5C992]">Jalan Pulang</em>
         </h2>
       </div>
-      <p class="lg:col-span-5 text-sm sm:text-[15px] leading-relaxed text-[#CBD5E1]/85 font-light">
-        Bukan sekadar teori di layar—Arah Pulang lahir dari kebiasaan mencatat ulang kegelisahan, duduk sejajar dalam forum kecil, dan berjalan pelan membaca arah hidup di tengah riuhnya kota.
-      </p>
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <p class="text-sm sm:text-[15px] leading-relaxed text-[#CBD5E1]/85 font-light">
+          Geser mendatar (*drag*) atau klik foto mana pun untuk masuk ke ruang gelap layar penuh—semua dokumentasi asli tanpa polesan studio.
+        </p>
+        <div class="flex items-center gap-3 font-mono-arch text-[10px] uppercase tracking-[0.24em] text-[#E5C992]">
+          <button type="button" id="v26ReelPrev" class="px-3 py-1.5 border border-[#E5C992]/35 hover:bg-[#E5C992] hover:text-[#060913] transition">← GESER</button>
+          <button type="button" id="v26ReelNext" class="px-3 py-1.5 border border-[#E5C992]/35 hover:bg-[#E5C992] hover:text-[#060913] transition">GESER →</button>
+          <span class="text-[#F2ECE1]/50 ml-1">5 STILL · 35MM DOC</span>
+        </div>
+      </div>
     </div>
 
-    <!-- ROW 1: DRAMATIC ASYMMETRIC 8/4 CINEMA SPREAD -->
-    <div class="grid lg:grid-cols-12 gap-7 sm:gap-9 items-stretch">
-      <figure class="lg:col-span-8 m-0 v24-exhibit-frame flex flex-col v24-reveal">
-        <div class="relative aspect-[16/9] overflow-hidden bg-black">
-          <img src="./foto-talkshow-panggung.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam memandu Talkshow Halqoturrohmah Indonesia 2026" loading="lazy" decoding="async" class="w-full h-full object-cover object-[60%_25%]" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
-          <div class="absolute top-4 left-4 right-4 flex justify-between font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]/90">
-            <span>STILL 01 · FORUM PUBLIK</span>
-            <span>35MM · 00:01:14</span>
+    <div id="v26ReelShell" class="v26-reel-shell" data-cursor="GESER">
+      <div id="v26ReelTrack" class="v26-reel-track">
+        <figure class="m-0 v24-exhibit-frame v26-reel-slide is-wide flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-black">
+            <img src="./foto-talkshow-panggung.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam memandu Talkshow Halqoturrohmah Indonesia 2026" loading="lazy" decoding="async" class="w-full h-full object-cover object-[60%_25%] pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 right-4 flex justify-between font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]">
+              <span>STILL 01 / 05 · FORUM PUBLIK</span><span>35MM · 00:01:14</span>
+            </div>
           </div>
-        </div>
-        <figcaption class="p-7 sm:p-8 flex flex-col justify-between flex-1">
-          <h3 class="font-monolith text-3xl sm:text-4xl font-normal text-[#FAF6EE] leading-tight">Dari Hustle Culture Menuju Inner Peace</h3>
-          <p class="text-sm text-[#CBD5E1]/85 mt-3 leading-relaxed font-light max-w-2xl">Memandu dan menghidupkan percakapan publik di Talkshow Halqoturrohmah Indonesia 2026, Jakarta Barat—membongkar tekanan zaman tanpa nada menggurui.</p>
-        </figcaption>
-      </figure>
+          <figcaption class="p-6 sm:p-7">
+            <h3 class="font-monolith text-3xl text-[#FAF6EE] leading-tight">Dari Hustle Culture Menuju Inner Peace</h3>
+            <p class="text-sm text-[#CBD5E1]/80 mt-2.5 leading-relaxed font-light">Memandu dan menghidupkan percakapan publik di Talkshow Halqoturrohmah Indonesia 2026, Jakarta Barat.</p>
+          </figcaption>
+        </figure>
 
-      <figure class="lg:col-span-4 m-0 v24-exhibit-frame flex flex-col v24-reveal">
-        <div class="relative aspect-[4/5] lg:aspect-auto lg:flex-1 min-h-[300px] overflow-hidden bg-black">
-          <img src="./foto-jeda-alam.jpg?v=20261211v16" alt="Menepi sejenak di hamparan hijau terbuka" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_58%]" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
-          <span class="absolute top-4 left-4 font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]/90">STILL 02 · JEDA</span>
-        </div>
-        <figcaption class="p-6 sm:p-7">
-          <h3 class="font-monolith text-2xl sm:text-3xl font-normal text-[#FAF6EE] leading-snug">Menepi Sejenak, Membaca Arah</h3>
-          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2.5 leading-relaxed font-light">Kadang langkah paling waras di tengah riuhnya target justru berhenti sebentar dan memandang luas ke depan.</p>
-        </figcaption>
-      </figure>
-    </div>
+        <figure class="m-0 v24-exhibit-frame v26-reel-slide flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-black">
+            <img src="./foto-jeda-alam.jpg?v=20261211v16" alt="Menepi sejenak di hamparan hijau terbuka" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_58%] pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]">STILL 02 / 05 · JEDA &amp; ARAH</span>
+          </div>
+          <figcaption class="p-6 sm:p-7">
+            <h3 class="font-monolith text-3xl text-[#FAF6EE] leading-tight">Menepi Sejenak, Membaca Arah</h3>
+            <p class="text-sm text-[#CBD5E1]/80 mt-2.5 leading-relaxed font-light">Kadang langkah paling waras di tengah riuhnya target justru berhenti sebentar dan memandang luas ke depan.</p>
+          </figcaption>
+        </figure>
 
-    <!-- ROW 2: STAGGERED MUSEUM TRIPTYCH -->
-    <div class="grid md:grid-cols-3 gap-7 sm:gap-9 mt-9 items-start">
-      <figure class="m-0 v24-exhibit-frame v24-reveal">
-        <div class="relative aspect-[4/3] overflow-hidden bg-black">
-          <img src="./foto-ruang-kopi.jpg?v=20261210v14r" alt="Duduk santai di ruang jeda HR Coffee Jakarta Barat" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_88%]" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 font-mono-arch text-[9.5px] tracking-[0.24em] uppercase text-[#E5C992]">STILL 03 · RUANG JEDA</span>
-        </div>
-        <figcaption class="p-6">
-          <h3 class="font-monolith text-2xl font-normal text-[#FAF6EE]">Duduk Sejajar Tanpa Podium</h3>
-          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Tidak semua kelelahan butuh ceramah—sebagian cuma butuh ruang duduk yang jujur.</p>
-        </figcaption>
-      </figure>
+        <figure class="m-0 v24-exhibit-frame v26-reel-slide flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-black">
+            <img src="./foto-ruang-kopi.jpg?v=20261210v14r" alt="Duduk santai di ruang jeda HR Coffee Jakarta Barat" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_88%] pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]">STILL 03 / 05 · RUANG JEDA</span>
+          </div>
+          <figcaption class="p-6 sm:p-7">
+            <h3 class="font-monolith text-3xl text-[#FAF6EE] leading-tight">Duduk Sejajar Tanpa Podium</h3>
+            <p class="text-sm text-[#CBD5E1]/80 mt-2.5 leading-relaxed font-light">Tidak semua kelelahan butuh ceramah—sebagian cuma butuh ruang duduk yang jujur.</p>
+          </figcaption>
+        </figure>
 
-      <figure class="m-0 v24-exhibit-frame md:mt-14 v24-reveal">
-        <div class="relative aspect-[4/3] overflow-hidden bg-black">
-          <img src="./foto-diskusi-kopi.jpg?v=20261211v17" alt="Berdiskusi hangat di meja kopi malam hari" loading="lazy" decoding="async" class="w-full h-full object-cover object-[65%_42%]" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 font-mono-arch text-[9.5px] tracking-[0.24em] uppercase text-[#E5C992]">STILL 04 · AKAR RUMPUT</span>
-        </div>
-        <figcaption class="p-6">
-          <h3 class="font-monolith text-2xl font-normal text-[#FAF6EE]">Meja Kayu &amp; Percakapan Jujur</h3>
-          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Sebelum gagasan masuk ke halaman buku, ia diuji dulu di meja-meja kecil tanpa basa-basi.</p>
-        </figcaption>
-      </figure>
+        <figure class="m-0 v24-exhibit-frame v26-reel-slide flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-black">
+            <img src="./foto-diskusi-kopi.jpg?v=20261211v17" alt="Berdiskusi hangat di meja kopi malam hari" loading="lazy" decoding="async" class="w-full h-full object-cover object-[65%_42%] pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]">STILL 04 / 05 · AKAR RUMPUT</span>
+          </div>
+          <figcaption class="p-6 sm:p-7">
+            <h3 class="font-monolith text-3xl text-[#FAF6EE] leading-tight">Meja Kayu &amp; Percakapan Jujur</h3>
+            <p class="text-sm text-[#CBD5E1]/80 mt-2.5 leading-relaxed font-light">Sebelum gagasan masuk ke halaman buku, ia diuji dulu di meja-meja kecil tanpa basa-basi.</p>
+          </figcaption>
+        </figure>
 
-      <figure class="m-0 v24-exhibit-frame v24-reveal">
-        <div class="relative aspect-[4/3] overflow-hidden bg-black">
-          <img src="./foto-ruang-refleksi.jpg?v=20261211v17" alt="Dinding refleksi menerima ketidaknyamanan" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_20%]" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
-          <span class="absolute bottom-3 left-4 font-mono-arch text-[9.5px] tracking-[0.24em] uppercase text-[#E5C992]">STILL 05 · REFLEKSI</span>
-        </div>
-        <figcaption class="p-6">
-          <h3 class="font-monolith text-2xl font-normal text-[#FAF6EE]">Menerima Ketidaknyamanan</h3>
-          <p class="text-[13.5px] text-[#CBD5E1]/80 mt-2 leading-relaxed font-light">Hidup memang bukan ruang bebas resah, tapi kita selalu punya pilihan untuk tetap jernih di dalamnya.</p>
-        </figcaption>
-      </figure>
+        <figure class="m-0 v24-exhibit-frame v26-reel-slide flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-black">
+            <img src="./foto-ruang-refleksi.jpg?v=20261211v17" alt="Dinding refleksi menerima ketidaknyamanan" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_20%] pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/90 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 font-mono-arch text-[9.5px] tracking-[0.26em] uppercase text-[#E5C992]">STILL 05 / 05 · REFLEKSI</span>
+          </div>
+          <figcaption class="p-6 sm:p-7">
+            <h3 class="font-monolith text-3xl text-[#FAF6EE] leading-tight">Menerima Ketidaknyamanan</h3>
+            <p class="text-sm text-[#CBD5E1]/80 mt-2.5 leading-relaxed font-light">Hidup memang bukan ruang bebas resah, tapi kita selalu punya pilihan untuk tetap jernih di dalamnya.</p>
+          </figcaption>
+        </figure>
+      </div>
     </div>
 
     <!-- Rekam Jejak Forum & Pendampingan Nyata -->
@@ -3080,6 +3320,94 @@ body.mode-bising.v25-flip-flash #heroTitle {
         if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
         if (e.key === 'ArrowRight') openLb(lbIdx + 1);
       });
+    })();
+  </script>
+
+  <!-- V26 EXTREME MONOGRAPH ENGINE (3D BOOK TILT + DRAG REEL + AMBIENT SOUND) -->
+  <script>
+    (function () {
+      // 1. 3D Book Artifact Tilt
+      const stage = document.getElementById('v26BookStage');
+      const card = document.getElementById('v26BookCard');
+      if (stage && card && window.matchMedia('(pointer: fine)').matches) {
+        stage.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const rx = (((e.clientY - r.top) / r.height) - 0.5) * -12;
+          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 14;
+          card.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(1.02)`;
+        });
+        stage.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      }
+
+      // 2. Drag-to-Scrub Horizontal Cinema Reel with Velocity Skew
+      const shell = document.getElementById('v26ReelShell');
+      const slides = Array.from(document.querySelectorAll('.v26-reel-slide'));
+      const prevBtn = document.getElementById('v26ReelPrev');
+      const nextBtn = document.getElementById('v26ReelNext');
+      if (shell) {
+        let isDown = false, startX = 0, scrollStart = 0, lastX = 0, skewTimer = null;
+        shell.addEventListener('pointerdown', (e) => {
+          isDown = true;
+          startX = lastX = e.pageX;
+          scrollStart = shell.scrollLeft;
+          shell.classList.add('is-dragging');
+        });
+        window.addEventListener('pointerup', () => {
+          isDown = false;
+          shell.classList.remove('is-dragging');
+          slides.forEach(s => { s.style.transform = 'skewX(0deg)'; });
+        });
+        shell.addEventListener('pointermove', (e) => {
+          if (!isDown) return;
+          const walk = (e.pageX - startX) * 1.35;
+          const vel = Math.max(-7, Math.min(7, (e.pageX - lastX) * 0.25));
+          lastX = e.pageX;
+          shell.scrollLeft = scrollStart - walk;
+          slides.forEach(s => { s.style.transform = `skewX(${(-vel).toFixed(1)}deg)`; });
+          clearTimeout(skewTimer);
+          skewTimer = setTimeout(() => slides.forEach(s => { s.style.transform = 'skewX(0deg)'; }), 120);
+        });
+        if (prevBtn) prevBtn.addEventListener('click', () => shell.scrollBy({ left: -460, behavior: 'smooth' }));
+        if (nextBtn) nextBtn.addEventListener('click', () => shell.scrollBy({ left: 460, behavior: 'smooth' }));
+      }
+
+      // 3. Zero-File Web Audio Ambient Room Sound (Warm Filtered Pink/Brown Hum)
+      const audioBtn = document.getElementById('v26AudioToggle');
+      const audioLabel = document.getElementById('v26AudioLabel');
+      let audioCtx = null, masterGain = null, isPlaying = false;
+      function toggleAmbient() {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.0001;
+            masterGain.connect(audioCtx.destination);
+
+            // Warm meditative 108Hz + 162Hz low-pass drone
+            [108, 162].forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = freq;
+              g.gain.value = i === 0 ? 0.035 : 0.018;
+              osc.connect(g); g.connect(masterGain);
+              osc.start();
+            });
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          isPlaying = !isPlaying;
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.linearRampToValueAtTime(isPlaying ? 0.9 : 0.0001, now + 0.6);
+          if (audioBtn) audioBtn.classList.toggle('is-on', isPlaying);
+          if (audioLabel) audioLabel.textContent = isPlaying ? 'SUARA: ON' : 'SUARA: OFF';
+        } catch (e) {}
+      }
+      if (audioBtn) audioBtn.addEventListener('click', toggleAmbient);
     })();
   </script>
 </body>
