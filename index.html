@@ -669,9 +669,128 @@
       .nilai-text { grid-column: 1 / -1; }
       .hide-sm { display: none; }
     }
-  </style>
+  
+/* === V33: 100X DNA SUPER EKSTREM — MEJA PULANG (100% DAYLIGHT) === */
+#readProgress {
+  position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+  background: var(--crimson); z-index: 120; pointer-events: none;
+  transition: width 0.08s linear;
+}
+/* Riuh Noise Ticker: Hidden in Hening, Alive in Riuh */
+.riuh-ticker {
+  display: none; overflow: hidden; white-space: nowrap;
+  background: var(--stone); border-bottom: 1.5px solid var(--ink);
+  padding: 7px 0; font-family: var(--mono); font-size: 11px;
+  font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--crimson); position: relative; z-index: 55;
+}
+html[data-mode="riuh"] .riuh-ticker { display: block; }
+.riuh-track {
+  display: inline-flex; gap: 36px; padding-left: 100%;
+  animation: riuhScroll 22s linear infinite;
+}
+@keyframes riuhScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+html[data-mode="riuh"] body::before {
+  opacity: 0.65;
+  background-image:
+    linear-gradient(to right, rgba(194,54,39,0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20,20,20,0.05) 1px, transparent 1px);
+  background-size: 12.5% 100%, 100% 36px;
+}
+html[data-mode="riuh"] .hero-title { letter-spacing: -0.04em; }
+
+/* Monumental Editorial Scale & Coordinate Stamp */
+.hero-title {
+  font-size: clamp(2.85rem, 6.8vw, 5.9rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.025em !important;
+}
+.coord-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 0 0; margin-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+}
+.coord-live { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 600; }
+.coord-pulse {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+  box-shadow: 0 0 0 0 rgba(29,75,56,0.45); animation: coordPulse 2.2s infinite;
+}
+@keyframes coordPulse {
+  0% { box-shadow: 0 0 0 0 rgba(29,75,56,0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(29,75,56,0); }
+  100% { box-shadow: 0 0 0 0 rgba(29,75,56,0); }
+}
+
+/* 3D Sidu A5 Mika-Sleeved Book Stage — Magnetic Tilt + Dynamic Specular Mika Sheen */
+.book-canvas {
+  position: relative;
+  perspective: 1400px !important;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EFE8DA 74%, #E6DDD0 100%) !important;
+  border: 1.5px solid var(--ink) !important;
+  box-shadow: inset 0 0 0 6px var(--bg), 8px 8px 0 rgba(20,20,20,0.08) !important;
+}
+.book-canvas:active { cursor: grabbing; }
+.v5-edition-stamp {
+  position: absolute; top: 14px; left: 14px; z-index: 8;
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 5px 10px; border: 1.5px solid var(--ink);
+  background: #FFFDF8; color: var(--ink);
+}
+.v5-tilt-hint {
+  position: absolute; bottom: 12px; right: 14px; z-index: 8;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted); pointer-events: none;
+}
+#book3D {
+  transform-style: preserve-3d !important;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+#book3D.is-tilting { transition: transform 0.12s ease-out !important; }
+.book-face::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(
+    var(--glare-angle, 122deg),
+    rgba(255,255,255,0) 18%,
+    rgba(255,255,255,0.28) 44%,
+    rgba(255,255,255,0.06) 56%,
+    rgba(255,255,255,0) 78%
+  );
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.24);
+  mix-blend-mode: screen;
+}
+.angle-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 6px;
+}
+.angle-btn {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 11px; border: 1.5px solid var(--ink);
+  background: var(--paper); color: var(--ink); border-radius: 4px;
+  transition: all 0.16s var(--ease);
+}
+.angle-btn:hover, .angle-btn.on { background: var(--ink); color: #FFFDF8; }
+
+/* Subtle Editorial Scroll Reveal */
+.v33-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.v33-reveal.in { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .v33-reveal { opacity: 1; transform: none; }
+  .riuh-track { animation: none; }
+}
+
+</style>
 </head>
 <body>
+  <div id="readProgress" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand-mark" href="#beranda">
@@ -684,6 +803,20 @@
       <button type="button" class="pill-btn accent" data-open-contact="Sapaan & Jalur Resmi — Arah Pulang">Kontak</button>
     </nav>
   </header>
+  <div class="riuh-ticker" aria-hidden="true">
+    <div class="riuh-track">
+      <span>TARGET TANPA HENTI</span><span>·</span>
+      <span>NOTIFIKASI 99+</span><span>·</span>
+      <span>BERLARI CEPAT TAPI LUPA ARAH</span><span>·</span>
+      <span>VALIDASI LUAR</span><span>·</span>
+      <span>SIBUK ≠ BERMAKNA</span><span>·</span>
+      <span>TAHAN 3 DETIK UNTUK KEMBALI HENING</span><span>·</span>
+      <span>TARGET TANPA HENTI</span><span>·</span>
+      <span>NOTIFIKASI 99+</span><span>·</span>
+      <span>BERLARI CEPAT TAPI LUPA ARAH</span>
+    </div>
+  </div>
+
 
   <main>
     <section class="hero" id="beranda">
@@ -747,13 +880,15 @@
         </div>
 
         <div class="book-stage-grid">
-          <div class="book-canvas">
+          <div class="book-canvas" id="bookStageCanvas">
+          <span class="v5-edition-stamp">COVER V5 TERKUNCI · ISO A5 MIKA BENING</span>
+          <span class="v5-tilt-hint">GESER KURSOR / SENTUH UNTUK MIRINGKAN 3D</span>
             <div class="book-3d" id="book3D" role="button" tabindex="0" aria-label="Putar sampul depan dan belakang buku">
               <div class="book-face book-front">
-                <img id="bookFrontImg" src="./buku-pulang-front-v4.jpg?v=20261211" alt="Sampul Depan Buku PULANG" />
+                <img id="bookFrontImg" src="./buku-pulang-front-v5.jpg?v=20261212v5" alt="Sampul Depan Buku PULANG" />
               </div>
               <div class="book-face book-back">
-                <img id="bookBackImg" src="./buku-pulang-back-v4.jpg?v=20261211" alt="Sampul Belakang Buku PULANG" />
+                <img id="bookBackImg" src="./buku-pulang-back-v5.jpg?v=20261212v5" alt="Sampul Belakang Buku PULANG" />
               </div>
             </div>
             <div class="book-controls">
@@ -885,8 +1020,8 @@
           title: 'PULANG',
           quote: '“Banyak orang tahu persis ke mana harus bergegas, namun terdiam ketika ditanya: sebenarnya sedang mencari apa?”',
           desc: 'Mengurai ilusi kebebasan dan kelelahan batin manusia modern secara jernih—tanpa panggung ceramah. Dicetak terbatas ukuran ISO A5 berjilid rapi dengan sampul mika bening.',
-          front: './buku-pulang-front-v4.jpg?v=20261211',
-          back: './buku-pulang-back-v4.jpg?v=20261211',
+          front: './buku-pulang-front-v5.jpg?v=20261212v5',
+          back: './buku-pulang-back-v5.jpg?v=20261212v5',
           topic: 'Pemesanan Buku PULANG — Arah Pulang Press'
         },
         {
@@ -894,8 +1029,8 @@
           title: 'Mendobrak Sebuah Pola',
           quote: '“Zona nyaman jarang terasa seperti penjara — sampai kita sadar tidak ada lagi ruang untuk bertumbuh di dalamnya.”',
           desc: 'Membedah cara kerja pola pikir, rutinitas, dan validasi luar yang diam-diam membelenggu—menjadikan ketidaknyamanan sebagai kompas jujur untuk pendewasaan nalar.',
-          front: './buku-pola-front-v4.jpg?v=20261211',
-          back: './buku-pola-back-v4.jpg?v=20261211',
+          front: './buku-pola-front-v5.jpg?v=20261212v5',
+          back: './buku-pola-back-v5.jpg?v=20261212v5',
           topic: 'Pemesanan Buku Mendobrak Sebuah Pola — Arah Pulang Press'
         },
         {
@@ -903,8 +1038,8 @@
           title: 'Sebuah Kecerdasan Buatan',
           quote: '“Kita begitu takjub pada mesin yang menjawab dalam satu detik, hingga lupa melatih diri sendiri untuk bertanya dengan benar.”',
           desc: 'Catatan kritis dan praktis bagi penggiat AI agar teknologi tetap menjadi alat bantu yang memperluas kejernihan berpikir—bukan menggantikan arah dan kesadaran manusianya.',
-          front: './buku-ai-front-v4.jpg?v=20261211',
-          back: './buku-ai-back-v4.jpg?v=20261211',
+          front: './buku-ai-front-v5.jpg?v=20261212v5',
+          back: './buku-ai-back-v5.jpg?v=20261212v5',
           topic: 'Pemesanan Buku Sebuah Kecerdasan Buatan — Arah Pulang Press'
         },
         {
@@ -912,8 +1047,8 @@
           title: 'Kompas Lembaga',
           quote: '“Banyak niat baik runtuh bukan karena kurang semangat, melainkan karena tidak punya sistem yang mampu menopangnya saat lelah.”',
           desc: 'Panduan praktis merapikan SDM, administrasi, dan sistem kerja digital tanpa biaya server bulanan—disusun dari pengalaman nyata membangun ekosistem dari nol.',
-          front: './buku-kompas-front-v4.jpg?v=20261211',
-          back: './buku-kompas-back-v4.jpg?v=20261211',
+          front: './buku-kompas-front-v5.jpg?v=20261212v5',
+          back: './buku-kompas-back-v5.jpg?v=20261212v5',
           topic: 'Pemesanan Buku & Konsultasi Kompas Lembaga'
         }
       ];
@@ -927,11 +1062,11 @@
       ];
 
       const FALLBACK_KARYA = [
-        { KODE_KARYA: 'PRJ-01', KATEGORI: 'Buku Arah Pulang Press', JUDUL: 'PULANG: Dari Riuh Kepala Menuju Tenang di Hati', STATUS: 'Pemesanan & Daftar Tunggu', RINGKASAN: 'Buku induk Arah Pulang beserta 9 modul turunan (Forum Mikro Posko Pulang & Jurnal 30 Hari).', DAFTAR_TURUNAN: 'Edisi Cetak ISO A5 · Jurnal 30 Hari · Pemantik Forum Mikro', img: './buku-pulang-front-v4.jpg?v=20261211' },
-        { KODE_KARYA: 'PRJ-02', KATEGORI: 'Buku Arah Pulang Press', JUDUL: 'Seni Menikmati Ketidaknyamanan', STATUS: 'Siap Cetak · Pesan Resmi', RINGKASAN: 'Edisi V4 bersama 11 modul turunan dan aplikasi reflektif 30-Day Friction Breaker.', DAFTAR_TURUNAN: 'Buku Cetak ISO A5 · 11 Modul Latihan · 30-Day Friction Breaker', img: './buku-pola-front-v4.jpg?v=20261211' },
-        { KODE_KARYA: 'PRJ-03', KATEGORI: 'Buku & Konsultasi Lembaga', JUDUL: 'Kompas Lembaga', STATUS: 'Buku Cetak & Sesi Konsultasi', RINGKASAN: 'Sistem tata kelola terpadu (Rapi SDM, Rapi Admin, Rapi Buku & Web Zero-Server-Cost).', DAFTAR_TURUNAN: 'Buku Cetak V6 · 6 Modul Sistem · Pendampingan Terstruktur', img: './buku-kompas-front-v4.jpg?v=20261211' },
+        { KODE_KARYA: 'PRJ-01', KATEGORI: 'Buku Arah Pulang Press', JUDUL: 'PULANG: Dari Riuh Kepala Menuju Tenang di Hati', STATUS: 'Pemesanan & Daftar Tunggu', RINGKASAN: 'Buku induk Arah Pulang beserta 9 modul turunan (Forum Mikro Posko Pulang & Jurnal 30 Hari).', DAFTAR_TURUNAN: 'Edisi Cetak ISO A5 · Jurnal 30 Hari · Pemantik Forum Mikro', img: './buku-pulang-front-v5.jpg?v=20261212v5' },
+        { KODE_KARYA: 'PRJ-02', KATEGORI: 'Buku Arah Pulang Press', JUDUL: 'Seni Menikmati Ketidaknyamanan', STATUS: 'Siap Cetak · Pesan Resmi', RINGKASAN: 'Edisi V4 bersama 11 modul turunan dan aplikasi reflektif 30-Day Friction Breaker.', DAFTAR_TURUNAN: 'Buku Cetak ISO A5 · 11 Modul Latihan · 30-Day Friction Breaker', img: './buku-pola-front-v5.jpg?v=20261212v5' },
+        { KODE_KARYA: 'PRJ-03', KATEGORI: 'Buku & Konsultasi Lembaga', JUDUL: 'Kompas Lembaga', STATUS: 'Buku Cetak & Sesi Konsultasi', RINGKASAN: 'Sistem tata kelola terpadu (Rapi SDM, Rapi Admin, Rapi Buku & Web Zero-Server-Cost).', DAFTAR_TURUNAN: 'Buku Cetak V6 · 6 Modul Sistem · Pendampingan Terstruktur', img: './buku-kompas-front-v5.jpg?v=20261212v5' },
         { KODE_KARYA: 'PRJ-04', KATEGORI: 'Komunitas & Konsultasi', JUDUL: 'Posko Pulang & Ruang Dialog', STATUS: 'Pendaftaran Dibuka', RINGKASAN: 'Forum diskusi kecil yang setara dan sesi obrolan terarah tanpa panggung menghakimi.', DAFTAR_TURUNAN: 'Blueprint Posko Pulang · Buku Saku Pemantik · Sesi Diskusi Rutin', img: './foto-diskusi-kopi.jpg?v=20261210' },
-        { KODE_KARYA: 'PRJ-05', KATEGORI: 'Kajian Kritis & AI', JUDUL: 'Sebuah Kecerdasan Buatan (Penggiat AI)', STATUS: 'Kajian, Buku & Diskusi', RINGKASAN: 'Repositori 6 jalur literasi AI agar manusia tetap memegang kendali arah dan nalarnya.', DAFTAR_TURUNAN: 'Buku Cetak ISO A5 · 6 Jalur Materi Praktis · Otomatisasi Zero-Cost', img: './buku-ai-front-v4.jpg?v=20261211' },
+        { KODE_KARYA: 'PRJ-05', KATEGORI: 'Kajian Kritis & AI', JUDUL: 'Sebuah Kecerdasan Buatan (Penggiat AI)', STATUS: 'Kajian, Buku & Diskusi', RINGKASAN: 'Repositori 6 jalur literasi AI agar manusia tetap memegang kendali arah dan nalarnya.', DAFTAR_TURUNAN: 'Buku Cetak ISO A5 · 6 Jalur Materi Praktis · Otomatisasi Zero-Cost', img: './buku-ai-front-v5.jpg?v=20261212v5' },
         { KODE_KARYA: 'PRJ-06', KATEGORI: 'Portal Ekosistem Terpisah', JUDUL: 'Al Muttaqin Family Ecosystem', STATUS: '6 Portal Aktif di GitHub Pages', RINGKASAN: 'Ekosistem pembinaan lintas 5 segmen usia (Kids, Brothers, Sisters, Moms, Fathers) lengkap dengan 4 game edukasi 3D.', DAFTAR_TURUNAN: 'Portal Induk · Kids · Brothers · Sisters · Mothers · Fathers', img: './foto-ruang-kopi.jpg?v=20261210', url: 'https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/', label: 'Buka Portal Ekosistem' }
       ];
 
@@ -945,11 +1080,11 @@
       ];
 
       const COVER_MAP = {
-        'PRJ-01': './buku-pulang-front-v4.jpg?v=20261211',
-        'PRJ-02': './buku-pola-front-v4.jpg?v=20261211',
-        'PRJ-03': './buku-kompas-front-v4.jpg?v=20261211',
+        'PRJ-01': './buku-pulang-front-v5.jpg?v=20261212v5',
+        'PRJ-02': './buku-pola-front-v5.jpg?v=20261212v5',
+        'PRJ-03': './buku-kompas-front-v5.jpg?v=20261212v5',
         'PRJ-04': './foto-diskusi-kopi.jpg?v=20261210',
-        'PRJ-05': './buku-ai-front-v4.jpg?v=20261211',
+        'PRJ-05': './buku-ai-front-v5.jpg?v=20261212v5',
         'PRJ-06': './foto-ruang-kopi.jpg?v=20261210'
       };
 
@@ -1152,5 +1287,76 @@
         .catch(() => {});
     })();
   </script>
+
+  <script>
+    (() => {
+      // 1. Reading progress hairline
+      const bar = document.getElementById('readProgress');
+      const updateBar = () => {
+        if (!bar) return;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+      };
+      window.addEventListener('scroll', updateBar, { passive: true });
+      updateBar();
+
+      // 2. Live WIB clock in masthead
+      const clk = document.getElementById('jktClock');
+      const updateClk = () => {
+        if (!clk) return;
+        try {
+          const t = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          clk.textContent = 'WIB ' + t + ' · MEJA PULANG V33';
+        } catch (e) {}
+      };
+      updateClk();
+      setInterval(updateClk, 1000);
+
+      // 3. Magnetic 3D Tilt + Dynamic Mika Plastic Glare on Book Stage
+      const stage = document.getElementById('bookStageCanvas');
+      const book = document.getElementById('book3D');
+      if (stage && book) {
+        const applyTilt = (clientX, clientY) => {
+          const r = stage.getBoundingClientRect();
+          const nx = ((clientX - r.left) / r.width - 0.5) * 2; // -1 to 1
+          const ny = ((clientY - r.top) / r.height - 0.5) * 2;
+          const isBack = book.classList.contains('flipped');
+          const baseY = isBack ? 180 : -16;
+          const rx = (-ny * 11).toFixed(2);
+          const ry = (baseY + nx * 16).toFixed(2);
+          book.classList.add('is-tilting');
+          book.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+          const angle = Math.round(118 + nx * 38 - ny * 18);
+          book.style.setProperty('--glare-angle', angle + 'deg');
+        };
+        const resetTilt = () => {
+          book.classList.remove('is-tilting');
+          book.style.transform = '';
+        };
+        stage.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY));
+        stage.addEventListener('mouseleave', resetTilt);
+        stage.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        stage.addEventListener('touchend', resetTilt);
+      }
+
+      // 4. Crisp Editorial Scroll Reveal
+      const secs = document.querySelectorAll('section');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08 });
+        secs.forEach((s, i) => {
+          if (i === 0) return;
+          s.classList.add('v33-reveal');
+          io.observe(s);
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>
