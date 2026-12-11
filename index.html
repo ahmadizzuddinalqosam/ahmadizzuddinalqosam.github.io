@@ -915,6 +915,68 @@ button, a { touch-action: manipulation; }
 body.mode-riuh #spv3-margin-chap { background: #9A2A2B; color: #FFF; border-color: #FFF; }
 @media (max-width: 640px) { #spv3-margin-chap { left: 10px; bottom: 10px; font-size: 9.5px; padding: 5px 9px; } }
 </style>
+
+<style id="bl-v36-ap">
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* V36 BEYOND-LIMITS: GALLERY THRESHOLD SHUTTER + MUSEUM SPOTLIGHT + 4-4-4 BREATHING RING */
+#ap-shutter {
+  position: fixed; inset: 0; z-index: 99999;
+  background: #08090B; color: #F4EFE6;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  cursor: pointer; transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1);
+}
+#ap-shutter.gone { opacity: 0; transform: translateY(-18px); pointer-events: none; }
+.ap-sh-coord { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.24em; color: #C95B48; }
+.ap-sh-title { font-family: Georgia, serif; font-size: clamp(26px, 5vw, 44px); font-weight: 400; letter-spacing: 0.08em; }
+.ap-sh-line { width: 48px; height: 1px; background: rgba(244,239,230,0.35); margin-top: 4px; }
+
+/* Museum spotlight following cursor inside dark book vault */
+#buku, .vault-dark, .books-stage { position: relative; }
+#ap-spot {
+  position: fixed; width: 420px; height: 420px; border-radius: 50%;
+  pointer-events: none; z-index: 5; opacity: 0;
+  background: radial-gradient(circle, rgba(214,165,92,0.14) 0%, rgba(154,42,43,0.05) 40%, transparent 72%);
+  transform: translate(-50%, -50%); transition: opacity 0.35s ease;
+}
+body.ap-spot-on #ap-spot { opacity: 1; }
+
+/* 4-4-4 Quiet Breathing Ritual Button (bottom-left minimal pill) */
+#ap-breath-btn {
+  position: fixed; bottom: 18px; left: 18px; z-index: 9500;
+  display: inline-flex; align-items: center; gap: 9px;
+  background: rgba(10,11,13,0.88); color: #F4EFE6;
+  border: 1px solid rgba(244,239,230,0.22); border-radius: 999px;
+  padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  cursor: pointer; backdrop-filter: blur(8px); touch-action: manipulation;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+#ap-breath-btn:hover { border-color: #C95B48; transform: translateY(-1px); }
+.ap-b-ring {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.5px solid #C95B48; background: rgba(201,91,72,0.25);
+  transition: transform 4s ease-in-out, background 0.4s ease;
+}
+#ap-breath-btn.inhale .ap-b-ring { transform: scale(1.65); background: rgba(201,91,72,0.75); }
+#ap-breath-btn.hold .ap-b-ring { transform: scale(1.65); background: #F4EFE6; }
+#ap-breath-btn.exhale .ap-b-ring { transform: scale(0.85); background: rgba(201,91,72,0.2); }
+@media (max-width: 600px) {
+  #ap-breath-btn { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 12px; padding: 7px 12px; font-size: 10.5px; }
+}
+
+</style>
 </head>
 <body>
   <div id="readProgress" aria-hidden="true"></div>
@@ -1508,6 +1570,53 @@ body.mode-riuh #spv3-margin-chap { background: #9A2A2B; color: #FFF; border-colo
   window.addEventListener('scroll', upd, { passive: true });
   upd();
 })();
+</script>
+
+
+<div id="ap-shutter" aria-hidden="true" onclick="this.classList.add('gone')">
+  <div class="ap-sh-coord">06°09'S · 106°43'E · RAWA BUAYA</div>
+  <div class="ap-sh-title">BERHENTI SEJENAK.</div>
+  <div class="ap-sh-line"></div>
+</div>
+<div id="ap-spot" aria-hidden="true"></div>
+<button id="ap-breath-btn" type="button" aria-label="Ritual Napas Hening 4-4-4">
+  <span class="ap-b-ring"></span><span id="ap-breath-lbl">JEDA 1 NAPAS</span>
+</button>
+
+
+<script id="bl-v36-ap-js">
+
+(function(){
+  var sh = document.getElementById('ap-shutter');
+  if (sh) {
+    setTimeout(function(){ sh.classList.add('gone'); setTimeout(function(){ sh.style.display='none'; }, 700); }, 850);
+  }
+  var spot = document.getElementById('ap-spot');
+  if (spot && window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('pointermove', function(e){
+      spot.style.left = e.clientX + 'px';
+      spot.style.top = e.clientY + 'px';
+      document.body.classList.add('ap-spot-on');
+    }, {passive:true});
+  }
+  var btn = document.getElementById('ap-breath-btn');
+  var lbl = document.getElementById('ap-breath-lbl');
+  var active = false, timers = [];
+  if (btn && lbl) {
+    btn.addEventListener('click', function(){
+      timers.forEach(clearTimeout); timers = [];
+      if (active) {
+        active = false; btn.className = ''; lbl.textContent = 'JEDA 1 NAPAS'; return;
+      }
+      active = true;
+      btn.className = 'inhale'; lbl.textContent = 'TARIK NAPAS (4d)';
+      timers.push(setTimeout(function(){ btn.className = 'hold'; lbl.textContent = 'TAHAN TENANG (4d)'; }, 4000));
+      timers.push(setTimeout(function(){ btn.className = 'exhale'; lbl.textContent = 'HEMBUSKAN (4d)'; }, 8000));
+      timers.push(setTimeout(function(){ active = false; btn.className = ''; lbl.textContent = 'PULANG · TENANG'; }, 12000));
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
