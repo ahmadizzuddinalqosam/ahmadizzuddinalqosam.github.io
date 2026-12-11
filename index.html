@@ -1001,6 +1001,136 @@ body.mode-bising.v25-flip-flash #heroTitle {
 }
 </style>
 
+
+<style id="v27-total-monolith">
+/* ==========================================================================
+   ARAH PULANG V27 — "OBSIDIAN MONOLITH" (100% END-TO-END REBUILD)
+   Zero legacy boxy sections left. Every pixel from preloader to colossal
+   footer wordmark speaks one unmistakable avant-garde editorial language.
+   ========================================================================== */
+
+/* INTERACTIVE 3D FLIPPABLE PHYSICAL BOOK (EXACT PRINT PDF FRONT + BACK) */
+.v27-book-scene {
+  perspective: 1600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+.v27-book-3d {
+  position: relative;
+  width: clamp(240px, 64vw, 355px);
+  aspect-ratio: 148 / 210;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateY(-14deg) rotateX(4deg);
+  cursor: pointer;
+}
+.v27-book-3d.is-flipped {
+  transform: rotateY(168deg) rotateX(4deg) !important;
+}
+.v27-book-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid rgba(229, 201, 146, 0.32);
+  box-shadow: 0 38px 90px -20px rgba(0, 0, 0, 0.92);
+}
+.v27-book-front {
+  transform: translateZ(12px);
+}
+.v27-book-back {
+  transform: rotateY(180deg) translateZ(12px);
+}
+.v27-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  background: linear-gradient(90deg, #060913 0%, #16233E 50%, #090E1C 100%);
+  transform: rotateY(-90deg) translateZ(12px);
+  border-top: 1px solid rgba(229, 201, 146, 0.25);
+  border-bottom: 1px solid rgba(229, 201, 146, 0.25);
+}
+.v27-book-pages {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  right: 0;
+  width: 22px;
+  background: repeating-linear-gradient(90deg, #EDE6D6 0px, #EDE6D6 1.5px, #D4CBB8 1.5px, #D4CBB8 3px);
+  transform: rotateY(90deg) translateZ(calc(100% - 11px));
+}
+.v27-book-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,0.16) 0%, transparent 42%, rgba(0,0,0,0.28) 100%);
+  pointer-events: none;
+}
+
+/* TOTAL UNIFICATION OF #etalase CMS CARDS (MUSEUM EXHIBITION PLATES) */
+#karyaGrid > * {
+  background: #FAF6EE !important;
+  border: 1px solid var(--v24-hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease !important;
+}
+body.mode-bising #karyaGrid > * {
+  background: #0D1324 !important;
+  border-color: rgba(229, 201, 146, 0.22) !important;
+}
+#karyaGrid > *:hover {
+  transform: translateY(-6px) !important;
+  border-color: #C89F5D !important;
+  box-shadow: 0 28px 60px -28px rgba(6, 9, 19, 0.42) !important;
+}
+
+/* TOTAL UNIFICATION OF #profil (ZERO LEGACY BOXES -> EDITORIAL DOSSIER) */
+section#profil {
+  background: var(--v24-paper-alt) !important;
+  border-top: 1px solid var(--v24-hairline) !important;
+}
+.v27-rem-col {
+  border-top: 1px solid var(--v24-hairline);
+  padding: 1.5rem 0;
+}
+@media (min-width: 640px) {
+  .v27-rem-col {
+    border-top: none;
+    border-right: 1px solid var(--v24-hairline);
+    padding: 0.5rem 1.5rem 0.5rem 0;
+  }
+  .v27-rem-col:last-child { border-right: none; padding-right: 0; }
+}
+
+/* COLOSSAL EDGE-TO-EDGE FOOTER WORDMARK */
+footer#v27Footer {
+  background: #04060D !important;
+  color: rgba(242, 236, 225, 0.78) !important;
+  border-top: 1px solid rgba(229, 201, 146, 0.2) !important;
+  overflow: hidden;
+}
+.v27-colophon-giant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.2rem, 13.8vw, 13.5rem);
+  line-height: 0.85;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: rgba(242, 236, 225, 0.08);
+  text-align: center;
+  user-select: none;
+  white-space: nowrap;
+  transition: color 0.6s ease;
+}
+footer#v27Footer:hover .v27-colophon-giant {
+  color: rgba(229, 201, 146, 0.16);
+}
+</style>
+
 </head>
 
 <body class="antialiased selection:bg-sand/50 selection:text-navy">
@@ -1251,31 +1381,57 @@ body.mode-bising.v25-flip-flash #heroTitle {
       </div>
     </section>
 
-    <!-- V26 FULL-BLEED 3D BOOK ARTIFACT CENTERPIECE (VISUALISASI EDISI CETAK) -->
+    <!-- V27 INTERACTIVE 3D FLIPPABLE PHYSICAL BOOK (100% EXACT PRINT PDF FRONT & BACK) -->
     <section id="v26BookArtifact" class="py-24 sm:py-32 px-5 sm:px-8">
       <div class="v26-giant-bg-word" aria-hidden="true">PULANG</div>
-      <div class="max-w-[1360px] mx-auto relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div id="v26BookStage" class="lg:col-span-7">
-          <div id="v26BookCard" data-cursor="3D TILT">
-            <img src="./foto-buku-pulang-meja.jpg?v=20261211" alt="Visualisasi Edisi Cetak Terbatas buku PULANG karya Ahmad Izzuddin Al Qosam, S.H. di atas meja kayu bersama kopi dan pena" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover" />
-            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono-arch text-[9px] uppercase tracking-[0.22em] text-[#FAF6EE]/85">
-              <span>ARAH PULANG PRESS · ISO A5</span>
-              <span>VISUALISASI EDISI CETAK TERBATAS</span>
+      <div class="max-w-[1360px] mx-auto relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Interactive 3D Book Stage -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="v27-book-scene w-full" id="v27BookScene">
+            <div class="v27-book-3d" id="v27Book3D" data-cursor="PUTAR 3D" title="Klik untuk memutar sampul depan dan belakang">
+              <div class="v27-book-face v27-book-front">
+                <img src="./pulang-cover-front-real.jpg?v=20261211" alt="Sampul Depan Resmi Buku PULANG karya Ahmad Izzuddin Al Qosam, S.H." class="w-full h-full object-cover" />
+                <div class="v27-book-sheen"></div>
+              </div>
+              <div class="v27-book-face v27-book-back">
+                <img src="./pulang-cover-back-real.jpg?v=20261211" alt="Sampul Belakang Resmi Buku PULANG lengkap dengan sinopsis dan QR Portal" class="w-full h-full object-cover" />
+                <div class="v27-book-sheen"></div>
+              </div>
+              <div class="v27-book-spine"></div>
+              <div class="v27-book-pages"></div>
             </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" id="v27FlipBookBtn" class="px-5 py-2.5 border border-[#E5C992]/45 text-[#E5C992] font-mono-arch text-[10px] uppercase tracking-[0.24em] hover:bg-[#E5C992] hover:text-[#060913] transition">
+              Putar Sampul Belakang 180° ↻
+            </button>
+            <span class="font-mono-arch text-[9.5px] uppercase tracking-[0.2em] text-[#F2ECE1]/45">
+              100% SAMPUL CETAK RESMI · ISO A5
+            </span>
           </div>
         </div>
 
-        <div class="lg:col-span-5 space-y-5">
-          <p class="font-mono-arch text-[10px] uppercase tracking-[0.32em] text-[#E5C992]">
-            ARTIFAK UTAMA · SERI REFLEKSI 01
+        <!-- Editorial Monograph Specification -->
+        <div class="lg:col-span-6 space-y-6">
+          <p class="font-mono-arch text-[10px] uppercase tracking-[0.34em] text-[#E5C992]">
+            ARTIFAK 01 · SERI REFLEKSI UTAMA · ARAH PULANG PRESS
           </p>
           <h2 class="text-[#FAF6EE] font-light">
             Buku yang Ditulis Bukan untuk <em class="italic text-[#E5C992]">Menggurui</em>
           </h2>
+          <blockquote class="font-monolith italic text-xl sm:text-2xl text-[#E5C992]/90 border-l border-[#E5C992]/45 pl-5 leading-snug">
+            “Banyak orang tahu persis ke mana harus bergegas, namun terdiam ketika ditanya: sebenarnya sedang mencari apa?”
+          </blockquote>
           <p class="text-sm sm:text-[15.5px] leading-[1.85] text-[#CBD5E1]/85 font-light">
-            <em>PULANG</em> disusun sebagai teman duduk yang jujur—membongkar ilusi sibuk dan lelahnya pencarian arah. Diterbitkan mandiri secara terbatas bersama keluarga inti (<strong>Arah Pulang Press</strong>), tidak dibagikan dalam bentuk PDF gratis agar setiap halamannya benar-benar dihargai dan dibaca tuntas.
+            Klik buku di samping untuk memutarnya dan membaca langsung sampul belakang asli edisi cetak <strong>PULANG</strong>. Diterbitkan mandiri secara terbatas bersama keluarga inti (<strong>Arah Pulang Press</strong>), tanpa PDF gratis—agar setiap halamannya benar-benar dibaca sebagai ruang jeda, bukan sekadar file yang menumpuk di folder.
           </p>
-          <div class="pt-2 flex flex-wrap gap-3">
+          <div class="grid grid-cols-3 gap-4 py-4 border-y border-[#E5C992]/18 font-mono-arch text-[10px] uppercase tracking-[0.18em]">
+            <div><span class="block text-[#E5C992] text-sm font-bold">ISO A5</span><span class="text-[#F2ECE1]/55">Edisi Mandiri</span></div>
+            <div><span class="block text-[#E5C992] text-sm font-bold">TERBATAS</span><span class="text-[#F2ECE1]/55">Cetak Fisik</span></div>
+            <div><span class="block text-[#E5C992] text-sm font-bold">NON-PDF</span><span class="text-[#F2ECE1]/55">Tanpa Gratis</span></div>
+          </div>
+          <div class="pt-1 flex flex-wrap gap-3">
             <a href="#pintasan" class="px-6 py-3.5 bg-[#E5C992] text-[#060913] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] font-bold hover:bg-[#FAF6EE] transition">
               Pesan Edisi Cetak ↗
             </a>
@@ -1283,9 +1439,6 @@ body.mode-bising.v25-flip-flash #heroTitle {
               Lihat Semua Judul
             </a>
           </div>
-          <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.18em] text-[#F2ECE1]/45 pt-2">
-            *Gambar di samping merupakan pratinjau visualisasi edisi cetak terbatas.
-          </p>
         </div>
       </div>
     </section>
@@ -1455,113 +1608,99 @@ body.mode-bising.v25-flip-flash #heroTitle {
       </div>
     </section>
 
-<section id="profil" class="py-16 sm:py-20 bg-white border-b border-navy/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-7 space-y-5">
-            <p class="text-xs font-bold uppercase tracking-[0.18em] text-emeraldBrand">Personal Brand &amp; Penjagaan Kemurnian</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-navy">
-              Tentang Ahmad Izzuddin Al Qosam, S.H.
+<section id="profil" class="py-24 sm:py-32">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8">
+        <!-- Dossier Header -->
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start pb-16 border-b border-navy/15">
+          <div class="lg:col-span-7 space-y-6">
+            <p class="font-mono-arch text-[10.5px] uppercase tracking-[0.3em] text-emeraldBrand">BAB 05B · PENGGAWAS &amp; REM AKAL</p>
+            <h2 class="text-navy">
+              Ahmad Izzuddin <em class="italic text-emeraldBrand">Al Qosam, S.H.</em>
             </h2>
-            <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+            <p class="text-base sm:text-lg text-charcoal/85 leading-[1.85] max-w-2xl">
               Lahir di Jakarta dengan latar belakang ilmu hukum, Izzuddin memandang ketajaman logika sekadar alat baca peta—bukan jaminan seseorang tahu ke mana harus pulang. Melalui penerbitan mandiri <strong>Arah Pulang Press</strong> (bersama keluarga inti), komunitas dialog <strong>Posko Pulang</strong>, ruang konsultasi pribadi &amp; <strong>Kompas Lembaga</strong>, serta kajian kritis <strong>Penggiat AI</strong>, ia menulis dan berdiskusi tanpa podium.
             </p>
-
-            <div class="pt-1">
-              <a href="./profil.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy text-paper text-xs sm:text-sm font-semibold hover:bg-emeraldBrand transition shadow-sm">
-                <span>Baca Profil &amp; Rekam Jejak Lengkap</span>
-                <span aria-hidden="true">→</span>
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <a href="./profil.html" class="px-6 py-3.5 bg-[#060913] text-[#FAF6EE] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] hover:bg-emeraldBrand transition">
+                Baca Profil &amp; Rekam Jejak Lengkap →
               </a>
-            </div>
-
-            <!-- SOP Rem Akal 3 Langkah -->
-            <div class="rounded-2xl bg-paper border border-navy/12 p-6">
-              <p class="text-xs font-bold uppercase tracking-wider text-emeraldBrand">Guardrail Pribadi • SOP Rem Akal</p>
-              <h3 class="font-editorial text-lg font-bold text-navy mt-1">Tiga Rem Saat Kepala Merasa Paling Benar</h3>
-              <div class="grid sm:grid-cols-3 gap-3 mt-4 text-xs sm:text-sm">
-                <div class="bg-white rounded-xl p-3.5 border border-navy/10">
-                  <p class="font-bold text-navy">1. Jeda 48 Jam</p>
-                  <p class="text-charcoal/75 mt-1">Menepi dari kebisingan layar dan menunda reaksi sok cepat saat kepala sedang penuh.</p>
-                </div>
-                <div class="bg-white rounded-xl p-3.5 border border-navy/10">
-                  <p class="font-bold text-navy">2. Sadar Batas Kendali</p>
-                  <p class="text-charcoal/75 mt-1">Memisahkan dengan tegas mana yang memang wilayah usaha kita dan mana yang di luar kuasa kita.</p>
-                </div>
-                <div class="bg-white rounded-xl p-3.5 border border-navy/10">
-                  <p class="font-bold text-navy">3. Kembali ke Dasar</p>
-                  <p class="text-charcoal/75 mt-1">Turun dari segala peran besar, kembali menjadi manusia biasa, suami, ayah, dan pembelajar.</p>
-                </div>
-              </div>
+              <button type="button" id="openTitipanProfilBtn" class="font-mono-arch text-[10.5px] uppercase tracking-[0.18em] text-emeraldBrand underline underline-offset-8 hover:text-navy transition">
+                Baca Naskah Titipan Lengkap ↗
+              </button>
             </div>
           </div>
 
-          <div class="lg:col-span-5 space-y-5">
-            <!-- Potret Asli Penulis & Penggagas -->
-            <figure class="m-0 overflow-hidden bg-[#0B132B] border border-navy/15 shadow-sm" style="border-radius: 4px;">
-              <div class="relative aspect-[16/10] overflow-hidden bg-[#0B132B]">
+          <div class="lg:col-span-5">
+            <figure class="m-0 overflow-hidden bg-[#060913] border border-navy/20">
+              <div class="relative aspect-[16/10] overflow-hidden">
                 <img src="./foto-profil-izzuddin.jpg?v=20261210v14r" alt="Ahmad Izzuddin Al Qosam, S.H. saat memandu Talkshow Halqoturrohmah Indonesia 2026 di Jakarta Barat" loading="lazy" decoding="async" class="w-full h-full object-cover object-[68%_20%]" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0B132B]/85 via-transparent to-transparent"></div>
-                <div class="absolute bottom-3 left-4 right-4">
-                  <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E5C992]">Penggagas Arah Pulang</p>
-                  <p class="font-editorial text-sm text-[#FAF8F5] mt-0.5 leading-snug">Ahmad Izzuddin Al Qosam, S.H. · Talkshow Halqoturrohmah 2026, Jakarta Barat</p>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="font-mono-arch text-[9.5px] uppercase tracking-[0.24em] text-[#E5C992]">PENGGAWAS ARAH PULANG</p>
+                    <p class="font-monolith text-lg text-[#FAF6EE] leading-snug">Talkshow Halqoturrohmah 2026 · Jakarta Barat</p>
+                  </div>
                 </div>
               </div>
             </figure>
+          </div>
+        </div>
 
-            <!-- Kotak Pesan Pembuka Baku -->
-            <div class="rounded-2xl bg-paper border-2 border-sand p-6">
-              <p class="text-xs font-bold uppercase tracking-[0.16em] text-emeraldBrand">Amanah Berbagi &amp; Pintu Kritik</p>
-              <h3 class="font-editorial text-lg font-bold text-navy mt-1">Sebuah Titipan Sebelum Membaca</h3>
-              <blockquote class="font-editorial italic text-sm text-charcoal/90 mt-3 leading-relaxed border-l-2 border-emeraldBrand pl-3.5">
-                “Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.”
-              </blockquote>
-              <p class="text-xs text-charcoal/75 mt-3 leading-relaxed">
-                Setiap karya yang lahir dari ruang ini terbuka selebar-lebarnya terhadap koreksi yang jujur agar kita sama-sama bertumbuh menemukan arah pulang yang tepat.
-              </p>
-              <button type="button" id="openTitipanProfilBtn" class="mt-3 text-xs font-semibold text-emeraldBrand underline hover:text-navy">
-                Baca naskah titipan lengkap &rarr;
-              </button>
+        <!-- SOP REM AKAL — UNBOXED ARCHITECTURAL 3-COLUMN LEDGER -->
+        <div class="py-14 border-b border-navy/15">
+          <div class="flex flex-wrap items-baseline justify-between gap-3 mb-8">
+            <p class="font-mono-arch text-[10px] uppercase tracking-[0.28em] text-emeraldBrand">GUARDRAIL PRIBADI · SOP REM AKAL</p>
+            <p class="font-monolith italic text-xl sm:text-2xl text-navy">Tiga Rem Saat Kepala Merasa Paling Benar</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-8">
+            <div class="v27-rem-col">
+              <span class="font-monolith text-4xl text-navy/30 font-light">01</span>
+              <h3 class="font-monolith text-2xl text-navy font-normal mt-2">Jeda 48 Jam</h3>
+              <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">Menepi dari kebisingan layar dan menunda reaksi sok cepat saat kepala sedang penuh.</p>
             </div>
+            <div class="v27-rem-col">
+              <span class="font-monolith text-4xl text-navy/30 font-light">02</span>
+              <h3 class="font-monolith text-2xl text-navy font-normal mt-2">Sadar Batas Kendali</h3>
+              <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">Memisahkan dengan tegas mana yang memang wilayah usaha kita dan mana yang di luar kuasa kita.</p>
+            </div>
+            <div class="v27-rem-col">
+              <span class="font-monolith text-4xl text-navy/30 font-light">03</span>
+              <h3 class="font-monolith text-2xl text-navy font-normal mt-2">Kembali ke Dasar</h3>
+              <p class="text-sm text-charcoal/80 mt-2 leading-relaxed">Turun dari segala peran besar, kembali menjadi manusia biasa, suami, ayah, dan pembelajar.</p>
+            </div>
+          </div>
+        </div>
 
-            <!-- Tiga Jalur Akses Resmi -->
-            <div class="rounded-2xl bg-navy text-paper p-6 space-y-3">
-              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-sand">Pesan Buku • Komunitas • Konsultasi</p>
-              <p class="text-sm text-paper/85 leading-relaxed">
-                Karya buku tidak dibaca gratis. Jika ada keresahan yang cocok dan ingin melangkah lebih jauh, pilih pintu yang paling relevan buatmu:
-              </p>
-              <div class="flex flex-col gap-2 pt-1 text-xs font-semibold">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Pemesanan%20Buku%20Arah%20Pulang%20Press" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emeraldBrand text-white text-center hover:bg-emeraldBrand/90 transition">
-                  1. Pesan / Beli Buku Arah Pulang Press
-                </a>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Gabung%20Komunitas%20Posko%20Pulang" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-paper text-navy text-center hover:bg-sand transition">
-                  2. Gabung Komunitas Posko Pulang
-                </a>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Pengajuan%20Konsultasi%20Pribadi%20%E2%80%94%20Arah%20Pulang" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-white/15 text-sand border border-sand/30 text-center hover:bg-white/25 transition">
-                  3. Ajukan Konsultasi Pribadi / Lembaga
-                </a>
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                  <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/10 text-sand text-center hover:bg-white/20 transition">
-                    DM IG @izzuddin29_ &#8599;
-                  </a>
-                  <button type="button" id="copyEmailBtn" class="px-3 py-2 rounded-xl bg-white/10 text-paper border border-white/15 text-center hover:bg-white/20 transition">
-                    Salin Alamat Email
-                  </button>
-                </div>
-              </div>
-              <div class="pt-3 border-t border-white/15 grid grid-cols-3 gap-2 text-[11px] text-paper/75 text-center">
-                <div class="bg-white/5 rounded-lg p-2">
-                  <strong class="block text-sand font-semibold">1×24 Jam</strong>
-                  Respon Langsung
-                </div>
-                <div class="bg-white/5 rounded-lg p-2">
-                  <strong class="block text-sand font-semibold">100% Privat</strong>
-                  Konsultasi Rahasia
-                </div>
-                <div class="bg-white/5 rounded-lg p-2">
-                  <strong class="block text-sand font-semibold">Tanpa Spam</strong>
-                  Jalur Resmi
-                </div>
-              </div>
+        <!-- UNBOXED TITIPAN PULL-QUOTE + 3 PINTU KONTAK RESMI -->
+        <div class="pt-14 grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-6">
+            <p class="font-mono-arch text-[10px] uppercase tracking-[0.26em] text-emeraldBrand mb-4">AMANAH BERBAGI &amp; PINTU KRITIK</p>
+            <blockquote class="font-monolith italic text-3xl sm:text-4xl text-navy leading-[1.2]">
+              “Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.”
+            </blockquote>
+            <p class="text-sm text-charcoal/75 mt-5 leading-relaxed max-w-lg">
+              Setiap karya yang lahir dari ruang ini terbuka selebar-lebarnya terhadap koreksi yang jujur agar kita sama-sama bertumbuh menemukan arah pulang yang tepat.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-navy/15 pt-8 lg:pt-0 lg:pl-10 space-y-3">
+            <p class="font-mono-arch text-[10px] uppercase tracking-[0.26em] text-emeraldBrand mb-3">JALUR RESMI · 1×24 JAM · 100% PRIVAT</p>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Pemesanan%20Buku%20Arah%20Pulang%20Press" target="_blank" rel="noopener" class="flex items-center justify-between py-3.5 border-b border-navy/15 font-monolith text-2xl text-navy hover:text-emeraldBrand hover:pl-3 transition-all">
+              <span>01 · Pesan Buku Arah Pulang Press</span><span class="font-mono-arch text-xs">↗</span>
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Gabung%20Komunitas%20Posko%20Pulang" target="_blank" rel="noopener" class="flex items-center justify-between py-3.5 border-b border-navy/15 font-monolith text-2xl text-navy hover:text-emeraldBrand hover:pl-3 transition-all">
+              <span>02 · Gabung Komunitas Posko Pulang</span><span class="font-mono-arch text-xs">↗</span>
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Pengajuan%20Konsultasi%20Pribadi%20%E2%80%94%20Arah%20Pulang" target="_blank" rel="noopener" class="flex items-center justify-between py-3.5 border-b border-navy/15 font-monolith text-2xl text-navy hover:text-emeraldBrand hover:pl-3 transition-all">
+              <span>03 · Ajukan Konsultasi Pribadi / Lembaga</span><span class="font-mono-arch text-xs">↗</span>
+            </a>
+            <div class="pt-4 flex flex-wrap items-center gap-3">
+              <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-navy/25 font-mono-arch text-[10px] uppercase tracking-[0.2em] text-navy hover:bg-navy hover:text-paper transition">
+                DM IG @izzuddin29_ ↗
+              </a>
+              <button type="button" id="copyEmailBtn" class="px-4 py-2.5 border border-navy/25 font-mono-arch text-[10px] uppercase tracking-[0.2em] text-navy hover:bg-navy hover:text-paper transition">
+                Salin Alamat Email
+              </button>
             </div>
           </div>
         </div>
@@ -1690,40 +1829,29 @@ body.mode-bising.v25-flip-flash #heroTitle {
   </div>
 </section>
 
-<!-- RUANG RESONANSI & RETENSI PEMBACA (CMS-READY, ANTI-FABRIKASI) -->
-<section id="resonansi" class="bg-[#0B132B] text-paper py-16 sm:py-20 border-t border-sand/15">
-  <div class="max-w-5xl mx-auto px-5 sm:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-sand/85">Jejak Pembaca &amp; Pintu Retensi</p>
-      <h2 class="font-cinema text-3xl sm:text-4xl font-normal text-[#FAF8F5] mt-2 leading-tight">
-        Belum Siap Memesan Hari Ini? Simpan Arah Pulangnya.
-      </h2>
-      <p class="text-sm text-[#CBD5E1]/85 mt-3 leading-relaxed font-light">
-        Tidak ada paksaan untuk langsung membeli apa pun. Jika ada satu kalimat di ruang ini yang sempat membuatmu berhenti sejenak, kamu bisa tetap terhubung, mengirim resonansi bacaan, atau meneruskan halaman ini kepada orang yang sedang membutuhkannya.
-      </p>
-    </div>
+<!-- V27 QUIET-CLOSE RESONANSI & COLOSSAL ARCHITECTURAL COLOPHON -->
+<section id="resonansi" class="bg-[#060913] text-[#FAF6EE] py-24 sm:py-32 px-5 sm:px-8 border-t border-[#E5C992]/18">
+  <div class="max-w-[1360px] mx-auto">
+    <div id="resonansiGrid" class="hidden grid md:grid-cols-3 gap-6 mb-14"></div>
 
-    <!-- Dynamic CMS Reader Reflections (Auto-muncul jika tab RESONANSI/TESTIMONI diisi di Google Sheets CMS) -->
-    <div id="resonansiGrid" class="hidden grid md:grid-cols-3 gap-5 mb-10"></div>
-
-    <div class="bg-[#101B38] border border-sand/25 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="max-w-xl">
-        <p class="text-[10px] uppercase tracking-[0.24em] text-sand font-semibold">Titipan Catatan Berkala · Tanpa Spam</p>
-        <p class="font-editorial text-lg sm:text-xl text-[#FAF8F5] mt-1.5 leading-snug">
-          “Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.”
-        </p>
-        <p class="text-xs text-[#CBD5E1]/80 mt-2 leading-relaxed">
-          Kirimkan kesan membaca, kritik jujur, atau ikuti kabar cetak buku terbaru Arah Pulang Press melalui jalur resmi di samping.
+    <div class="grid lg:grid-cols-12 gap-10 items-end">
+      <div class="lg:col-span-7">
+        <p class="font-mono-arch text-[10px] uppercase tracking-[0.32em] text-[#E5C992] mb-4">PENUTUP · JEJAK PEMBACA</p>
+        <h2 class="text-[#FAF6EE] font-light">
+          Belum Siap Memesan Hari Ini? <em class="italic text-[#E5C992]">Simpan Arah Pulangnya.</em>
+        </h2>
+        <p class="text-sm sm:text-base text-[#CBD5E1]/80 mt-5 leading-relaxed max-w-xl font-light">
+          Jika ada satu kalimat di ruang ini yang sempat membuatmu berhenti sejenak, kamu bisa tetap terhubung, mengirim resonansi bacaan, atau meneruskan halaman ini kepada orang yang sedang membutuhkannya.
         </p>
       </div>
-      <div class="flex flex-wrap gap-2.5 shrink-0">
-        <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" data-track="retention_ig" class="cinema-btn-primary px-4 py-3 bg-sand text-[#0B132B] hover:bg-white inline-flex items-center gap-1.5">
-          Ikuti @izzuddin29_ &#8599;
+      <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+        <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" data-track="retention_ig" class="px-5 py-3.5 bg-[#E5C992] text-[#060913] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] font-bold hover:bg-[#FAF6EE] transition">
+          Ikuti @izzuddin29_ ↗
         </a>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Resonansi%20Pembaca%20%E2%80%94%20Arah%20Pulang&body=Assalamu%27alaikum%20Pak%20Izzuddin%2C%0A%0ASetelah%20membaca%20ruang%20Arah%20Pulang%2C%20bagian%20yang%20paling%20mengena%20bagi%20saya%20adalah%3A%0A%0A%28Opsional%20-%20Inisial%20%26%20Kota%20jika%20berkenan%20ditampilkan%20di%20Jejak%20Pembaca%29%3A%20" target="_blank" rel="noopener" data-track="retention_resonansi_email" class="cinema-btn-ghost px-4 py-3 border border-sand/45 text-[#FAF8F5] hover:bg-white/10 inline-flex items-center gap-1.5">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com&su=Resonansi%20Pembaca%20%E2%80%94%20Arah%20Pulang" target="_blank" rel="noopener" data-track="retention_resonansi_email" class="px-5 py-3.5 border border-[#E5C992]/45 text-[#FAF6EE] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] hover:border-[#E5C992] transition">
           Kirim Resonansi
         </a>
-        <button type="button" id="shareSiteBtn" data-track="retention_share" class="cinema-btn-ghost px-4 py-3 border border-white/25 text-sand hover:border-sand hover:text-white inline-flex items-center gap-1.5">
+        <button type="button" id="shareSiteBtn" data-track="retention_share" class="px-5 py-3.5 border border-[#F2ECE1]/25 text-[#E5C992] font-mono-arch text-[10.5px] uppercase tracking-[0.2em] hover:border-[#E5C992] transition">
           Bagikan Halaman
         </button>
       </div>
@@ -1731,38 +1859,28 @@ body.mode-bising.v25-flip-flash #heroTitle {
   </div>
 </section>
 
-<footer class="bg-[#070D1D] text-paper/75 py-14 border-t border-sand/20">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
-      <div class="flex flex-col items-center gap-3 mb-7">
-        <img src="./logo-arah-pulang.png?v=20261210" alt="Logo Arah Pulang" class="w-8 h-8 object-contain opacity-90" />
-        <p class="font-cinema text-2xl tracking-[0.26em] uppercase text-[#FAF8F5] font-light pl-[0.26em]">ARAH PULANG</p>
-        <p class="font-cinema italic text-base text-sand/85">“Tajam dalam Nalar, Tenang dalam Pulang.”</p>
+<footer id="v27Footer" class="pt-16 pb-8 px-5 sm:px-8">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-[#E5C992]/15 font-mono-arch text-[10px] uppercase tracking-[0.24em] text-[#E5C992]/75">
+      <span>AHMAD IZZUDDIN AL QOSAM, S.H.</span>
+      <span>JAKARTA BARAT · 06°09'S 106°43'E</span>
+      <div class="flex items-center gap-5">
+        <a href="./profil.html" class="hover:text-white transition">Profil</a>
+        <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a>
+        <a href="https://github.com/ahmadizzuddinalqosam" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
       </div>
-
-      <div class="cinema-hairline mb-7"></div>
-
-      <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-paper/65">
-        <span><span class="text-sand/70">PENGGAGAS</span> <strong class="font-medium text-paper/90">Ahmad Izzuddin Al Qosam, S.H.</strong></span>
-        <span><span class="text-sand/70">PENERBIT</span> <strong class="font-medium text-paper/90">Arah Pulang Press</strong></span>
-        <span><span class="text-sand/70">KOMUNITAS</span> <strong class="font-medium text-paper/90">Posko Pulang</strong></span>
-        <span><span class="text-sand/70">LAYANAN</span> <strong class="font-medium text-paper/90">Kompas Lembaga</strong></span>
-      </div>
-
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] tracking-[0.16em] uppercase text-sand/80">
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmadizzuddinalqosam%40gmail.com" target="_blank" rel="noopener" class="hover:text-white transition">ahmadizzuddinalqosam@gmail.com</a>
-        <span class="opacity-30">·</span>
-        <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener" class="hover:text-white transition">IG @izzuddin29_</a>
-        <span class="opacity-30">·</span>
-        <a href="https://github.com/ahmadizzuddinalqosam" target="_blank" rel="noopener" class="hover:text-white transition">GitHub</a>
-        <span class="opacity-30">·</span>
-        <a href="https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" target="_blank" rel="noopener" class="hover:text-white transition">Al Muttaqin 5 Pilar</a>
-      </div>
-
-      <p class="mt-7 text-[11px] text-paper/45 tracking-[0.1em]">
-        Rawa Buaya, Jakarta Barat · Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.
-      </p>
     </div>
-  </footer>
+
+    <div class="py-8 sm:py-12">
+      <p class="v27-colophon-giant">ARAH PULANG</p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-[#E5C992]/12 font-mono-arch text-[9.5px] uppercase tracking-[0.2em] text-[#F2ECE1]/45">
+      <span>© 2026 ARAH PULANG PRESS · EDISI MANDIRI INDEPENDEN</span>
+      <span>TAJAM DALAM NALAR · TENANG DALAM PULANG</span>
+    </div>
+  </div>
+</footer>
 
   <!-- MODAL: SEBUAH TITIPAN SEBELUM MEMBACA -->
   <div id="titipanModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
@@ -3408,6 +3526,42 @@ body.mode-bising.v25-flip-flash #heroTitle {
         } catch (e) {}
       }
       if (audioBtn) audioBtn.addEventListener('click', toggleAmbient);
+    })();
+  </script>
+
+  <!-- V27 3D FLIPPABLE REAL BOOK ENGINE -->
+  <script>
+    (function () {
+      const book = document.getElementById('v27Book3D');
+      const flipBtn = document.getElementById('v27FlipBookBtn');
+      const scene = document.getElementById('v27BookScene');
+      if (!book) return;
+
+      function toggleFlip() {
+        const flipped = book.classList.toggle('is-flipped');
+        if (flipBtn) {
+          flipBtn.textContent = flipped
+            ? 'Kembali ke Sampul Depan 180° ↺'
+            : 'Putar Sampul Belakang 180° ↻';
+        }
+      }
+      book.addEventListener('click', toggleFlip);
+      if (flipBtn) flipBtn.addEventListener('click', toggleFlip);
+
+      if (scene && window.matchMedia('(pointer: fine)').matches) {
+        scene.addEventListener('mousemove', (e) => {
+          if (book.classList.contains('is-flipped')) return;
+          const r = scene.getBoundingClientRect();
+          const ry = -14 + (((e.clientX - r.left) / r.width) - 0.5) * 28;
+          const rx = 4 + (((e.clientY - r.top) / r.height) - 0.5) * -18;
+          book.style.transform = `rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg)`;
+        });
+        scene.addEventListener('mouseleave', () => {
+          if (!book.classList.contains('is-flipped')) {
+            book.style.transform = 'rotateY(-14deg) rotateX(4deg)';
+          }
+        });
+      }
     })();
   </script>
 </body>
