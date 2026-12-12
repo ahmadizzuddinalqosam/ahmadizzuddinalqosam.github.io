@@ -38,7 +38,7 @@
 
   <style>
     /* =========================================================================
-       POSKO PULANG V1.0 — THE QUIET WAYSTATION (6-LAYER ZERO-AVERAGE)
+       POSKO PULANG — THE QUIET DUSK WAYSTATION (4 JIWA KEABADIAN) — THE QUIET WAYSTATION (6-LAYER ZERO-AVERAGE)
        Choreographed Polarity: Obsidian Dusk -> Warm Cotton Letter -> Obsidian Quiet
        Zero Mode Toggle | 100% Scoped Dynamic Tokens | WCAG AA/AAA Guaranteed
        ========================================================================= */
@@ -495,6 +495,84 @@
       .brand { font-size: 10px; letter-spacing: 0.1em; }
       .hero-cta-row .btn-primary, .hero-cta-row .btn-outline { width: 100%; }
     }
+  
+    /* V3.1: 4 Jiwa Keabadian — Quiet Dusk Waystation Soul (Hopper Lantern x Tai-an) */
+    .pp-lantern {
+      display: inline-flex; align-items: center; gap: 9px;
+      margin-bottom: 14px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(223, 176, 98, 0.11); border: 1px solid rgba(223, 176, 98, 0.30);
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: #DFB062;
+    }
+    .pp-lantern-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #DFB062;
+      box-shadow: 0 0 8px rgba(223, 176, 98, 0.75);
+    }
+
+    /* Jiwa 2: Co-Authorship Kartu Titip Keresahan (Dusk Lantern Canvas PNG) */
+    .pp-coauthor {
+      margin-top: 38px; padding: clamp(22px, 3vw, 32px);
+      background: #121418; color: #F3EEE5;
+      border: 1px solid rgba(243, 238, 229, 0.18); border-radius: 14px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 820px) { .pp-coauthor { grid-template-columns: 1fr; } }
+    .pp-co-kicker {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #DFB062; margin-bottom: 6px;
+    }
+    .pp-co-title {
+      font-family: var(--font-serif); font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 500; color: #F3EEE5; line-height: 1.18; margin-bottom: 8px;
+    }
+    .pp-co-desc { font-size: 0.92rem; color: #D4CEC2; margin-bottom: 14px; line-height: 1.6; }
+    .pp-textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: #090A0C; border: 1px solid rgba(243, 238, 229, 0.22);
+      color: #F3EEE5; font-family: var(--font-serif); font-size: 1.12rem;
+      line-height: 1.48; min-height: 82px; resize: vertical;
+    }
+    .pp-textarea:focus { outline: 2px solid #DFB062; border-color: #DFB062; }
+    .pp-co-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    .pp-btn-lantern {
+      padding: 10px 18px; border-radius: 999px; background: #DFB062; color: #090A0C !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pp-btn-lantern:hover { background: #E9C179; }
+    .pp-btn-still {
+      padding: 10px 16px; border-radius: 999px;
+      border: 1px solid rgba(243, 238, 229, 0.28); color: #F3EEE5 !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pp-btn-still.is-playing { background: #B83232; border-color: #B83232; color: #FFFFFF !important; }
+    .pp-card-preview {
+      background: #090A0C; border: 1px solid rgba(223, 176, 98, 0.42);
+      border-radius: 10px; padding: 24px 22px; min-height: 205px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: inset 0 0 0 6px #121418;
+    }
+    .pp-portal-strip {
+      margin-top: 22px; padding: 16px 20px; border-radius: 10px;
+      background: rgba(243, 238, 229, 0.04); border: 1px solid rgba(243, 238, 229, 0.14);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: 0.9rem; color: #D4CEC2;
+    }
+    .pp-portal-strip strong { color: #F3EEE5; }
+    .pp-portal-strip a {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #DFB062;
+      border-bottom: 1px solid #DFB062; padding-bottom: 2px; white-space: nowrap;
+    }
+    .pp-hidden-seal {
+      max-width: 720px; margin: 26px auto 0; padding: 16px 20px;
+      border-radius: 10px; border: 1px dashed rgba(223, 176, 98, 0.36);
+      background: rgba(243, 238, 229, 0.03); text-align: center;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .pp-hidden-seal.is-revealed { opacity: 1; transform: translateY(0); }
+
   </style>
 </head>
 <body id="top">
@@ -524,6 +602,7 @@
       </div>
       <div class="wrap hero-inner">
         <span class="eyebrow">Ruang Singgah · Gerakan Arah Pulang</span>
+        <div class="pp-lantern"><span class="pp-lantern-dot"></span><span id="ppLanternText">Lampu Posko Menyala · Ruang singgah tanpa panggung</span></div>
         <h1 class="hero-title">Posko <em>Pulang.</em></h1>
         <p class="hero-lead">
           Sebelum sibuk mencari jawaban ke mana-mana, kita sering hanya butuh satu meja yang tidak menuntut kita berpura-pura baik-baik saja. Posko Pulang adalah ruang jeda untuk menyamakan keresahan, membedah buku, dan berpikir jernih tanpa kebisingan.
@@ -659,6 +738,35 @@
             </div>
           </div>
         </div>
+      
+        <!-- JIWA 2: SELESAI BERSAMA PENGUNJUNG (KARTU TITIP KERESAHAN — DUSK LANTERN PNG) -->
+        <div class="pp-coauthor" id="titip-keresahan">
+          <div>
+            <div class="pp-co-kicker">Selesai Bersama Pengunjung · Meja Singgah Pribadi</div>
+            <h3 class="pp-co-title">Letakkan Satu Beban yang Tidak Perlu Anda Bawa Pulang</h3>
+            <p class="pp-co-desc">Tulis satu kalimat jujur untuk diri Anda sendiri—100% privat di browser tanpa server. Simpan sebagai kartu senja (PNG) atau nyalakan suara ambien hening sejenak.</p>
+            <textarea class="pp-textarea" id="ppInput" maxlength="180" aria-label="Tulis satu kalimat jujur">Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat di hadapan semua orang.</textarea>
+            <div class="pp-co-actions">
+              <button type="button" class="pp-btn-lantern" id="ppDlBtn">Unduh Kartu Senja (PNG)</button>
+              <button type="button" class="pp-btn-still" id="ppStillBtn" aria-pressed="false">Suara Ambien Senja (60 dtk)</button>
+            </div>
+          </div>
+          <div class="pp-card-preview" aria-label="Pratinjau kartu senja">
+            <div style="font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.16em; color:#DFB062;">◇ POSKO PULANG · CATATAN SENJA</div>
+            <div id="ppPreview" style="font-family:var(--font-serif); font-size:1.25rem; font-style:italic; color:#F3EEE5; line-height:1.48; margin:16px 0;">“Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat di hadapan semua orang.”</div>
+            <div style="font-family:var(--font-mono); font-size:9px; letter-spacing:0.12em; color:#A39C90; border-top:1px solid rgba(243,238,229,0.14); padding-top:8px; display:flex; justify-content:space-between;">
+              <span>POSKO PULANG · ARAH PULANG</span>
+              <span id="ppDate">2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORTAL LINTAS-INDRA (ANTI-BUNTUNG) -->
+        <div class="pp-portal-strip">
+          <span><strong>Portal Lintas-Indra (Anti-Buntung):</strong> Belum siap duduk 90 menit hari ini? Masuk dulu ke ruang suara <em>Enam Pintu Sunyi</em> pendamping buku <em>PULANG</em>—tanpa iklan dan tanpa keharusan bicara.</span>
+          <a href="./pintu-pulang.html">Masuk Enam Pintu Sunyi &rarr;</a>
+        </div>
+
       </div>
     </section>
   </main>
@@ -685,6 +793,12 @@
         <span>Rawa Buaya, Jakarta Barat · Tajam dalam Nalar, Tenang dalam Pulang</span>
       </div>
     </div>
+  
+      <div class="pp-hidden-seal" id="ppHiddenSeal" aria-live="polite">
+        <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.2em; color:#DFB062; margin-bottom:5px;">◇ · ◈ · ◆ · PINTU SINGGAH TERBUKA</div>
+        <div style="font-family:var(--font-serif); font-size:1.08rem; font-style:italic; color:#F3EEE5;">“Kalau Anda sampai di baris paling bawah ini sambil tetap diam, itu sudah cukup. Tidak ada yang perlu Anda buktikan hari ini.”</div>
+      </div>
+
   </footer>
 
   <!-- MULTI-OPTION CONTACT MODAL -->
@@ -888,6 +1002,116 @@
           }
         });
       }
+    
+      // V3.1 Jiwa 1: Lantern Temporal Status
+      (function initPpLantern() {
+        const h = new Date().getHours();
+        const el = document.getElementById('ppLanternText');
+        if (!el) return;
+        if (h >= 4 && h < 11) el.textContent = 'Pagi di Posko · Duduk sebentar sebelum hari menuntut terlalu banyak.';
+        else if (h >= 11 && h < 15) el.textContent = 'Siang di Posko · Menepi sejenak dari bising bukan tanda lemah.';
+        else if (h >= 15 && h < 18) el.textContent = 'Senja di Posko · Lampu mulai menyala, waktunya menurunkan beban.';
+        else el.textContent = 'Malam di Posko · Lampu singgah menyala untuk siapa pun yang lelah berpura-pura.';
+      })();
+
+      // V3.1 Jiwa 2: Co-Authorship Dusk Lantern PNG + WebAudio Ambient Stillness
+      const ppIn = document.getElementById('ppInput');
+      const ppPrev = document.getElementById('ppPreview');
+      const ppDate = document.getElementById('ppDate');
+      const ppDl = document.getElementById('ppDlBtn');
+      const ppToday = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+      if (ppDate) ppDate.textContent = ppToday;
+      if (ppIn && ppPrev) {
+        ppIn.addEventListener('input', () => {
+          const v = ppIn.value.trim() || 'Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat.';
+          ppPrev.textContent = '“' + v + '”';
+        });
+      }
+      if (ppDl) {
+        ppDl.addEventListener('click', () => {
+          const text = (ppIn && ppIn.value.trim()) || 'Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat.';
+          const canvas = document.createElement('canvas');
+          canvas.width = 1080; canvas.height = 1350;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#090A0C'; ctx.fillRect(0, 0, 1080, 1350);
+          ctx.strokeStyle = '#121418'; ctx.lineWidth = 36; ctx.strokeRect(18, 18, 1044, 1314);
+          ctx.strokeStyle = 'rgba(223,176,98,0.55)'; ctx.lineWidth = 2; ctx.strokeRect(56, 56, 968, 1238);
+          ctx.fillStyle = '#DFB062'; ctx.font = '600 24px monospace';
+          ctx.fillText('◇  POSKO PULANG · CATATAN SENJA', 110, 150);
+          ctx.fillStyle = '#F3EEE5'; ctx.font = 'italic 54px Georgia, serif';
+          const words = ('“' + text + '”').split(' ');
+          let line = '', y = 440;
+          for (let i = 0; i < words.length; i++) {
+            const test = line + words[i] + ' ';
+            if (ctx.measureText(test).width > 860 && i > 0) {
+              ctx.fillText(line.trim(), 110, y); line = words[i] + ' '; y += 78;
+            } else { line = test; }
+          }
+          ctx.fillText(line.trim(), 110, y);
+          ctx.strokeStyle = 'rgba(243,238,229,0.18)'; ctx.beginPath(); ctx.moveTo(110, 1140); ctx.lineTo(970, 1140); ctx.stroke();
+          ctx.fillStyle = '#A39C90'; ctx.font = '600 22px monospace';
+          ctx.fillText('POSKO PULANG · ARAH PULANG', 110, 1200);
+          ctx.fillText(ppToday, 760, 1200);
+          const a = document.createElement('a');
+          a.download = 'kartu-senja-posko-pulang.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        });
+      }
+
+      // Optional Brian Eno WebAudio Dusk Stillness (0 KB, off by default)
+      const ppStill = document.getElementById('ppStillBtn');
+      let ppCtx = null, ppNodes = [], ppTmr = null, ppSec = 60;
+      function stopPpStill() {
+        if (ppTmr) { clearInterval(ppTmr); ppTmr = null; }
+        ppNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
+        ppNodes = [];
+        if (ppCtx) { try { ppCtx.close(); } catch (e) {} ppCtx = null; }
+        if (ppStill) {
+          ppStill.classList.remove('is-playing');
+          ppStill.setAttribute('aria-pressed', 'false');
+          ppStill.textContent = 'Suara Ambien Senja (60 dtk)';
+        }
+      }
+      if (ppStill) {
+        ppStill.addEventListener('click', () => {
+          if (ppStill.classList.contains('is-playing')) { stopPpStill(); return; }
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            ppCtx = new AC();
+            const g = ppCtx.createGain();
+            g.gain.setValueAtTime(0.0001, ppCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.032, ppCtx.currentTime + 2.4);
+            g.connect(ppCtx.destination);
+            [146.83, 220.0, 293.66].forEach(f => {
+              const o = ppCtx.createOscillator();
+              o.type = 'sine'; o.frequency.value = f; o.connect(g); o.start(); ppNodes.push(o);
+            });
+            ppNodes.push(g);
+          } catch (e) {}
+          ppSec = 60;
+          ppStill.classList.add('is-playing');
+          ppStill.setAttribute('aria-pressed', 'true');
+          ppStill.textContent = 'Hening Senja · ' + ppSec + ' dtk (Hentikan)';
+          ppTmr = setInterval(() => {
+            ppSec--;
+            if (ppSec <= 0) { stopPpStill(); return; }
+            ppStill.textContent = 'Hening Senja · ' + ppSec + ' dtk (Hentikan)';
+          }, 1000);
+        });
+      }
+
+      // V3.1 Jiwa 3: Hidden Craft 94%+ Scroll
+      const ppSeal = document.getElementById('ppHiddenSeal');
+      if (ppSeal) {
+        const checkPp = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (docH > 0 && (window.scrollY / docH) >= 0.94) ppSeal.classList.add('is-revealed');
+        };
+        window.addEventListener('scroll', checkPp, { passive: true });
+        checkPp();
+      }
+
     })();
   </script>
 </body>
