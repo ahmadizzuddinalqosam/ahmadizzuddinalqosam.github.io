@@ -58,7 +58,7 @@
 
   <style>
     /* =========================================================================
-       PROFIL V19 — 100% DAYLIGHT ARCHIVAL MONOGRAPH × TOPOLOGY MAP × PORTAL LINTAS-INDRA (V3.0)
+       PROFIL V20 — 4 JIWA KEABADIAN — 100% DAYLIGHT ARCHIVAL MONOGRAPH × TOPOLOGY MAP × PORTAL LINTAS-INDRA (V3.0)
        ========================================================================= */
     :root {
       --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -475,6 +475,41 @@
 
   
     .btn-primary, .btn-contact-nav { color: #FFFFFF !important; }
+  
+    /* V20: 4 Jiwa Keabadian (Temporal Dossier, Co-Authorship MC Intro, Hidden Craft) */
+    .mc-coauthor {
+      margin-top: 20px; padding: 18px 20px; border-radius: 12px;
+      background: #FFFFFF; border: 1px solid var(--line-strong);
+      border-left: 3px solid #9E2626;
+    }
+    .mc-coauthor-label {
+      display: block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #9E2626; margin-bottom: 8px;
+    }
+    .mc-coauthor-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .mc-coauthor-input {
+      flex: 1 1 240px; padding: 10px 13px; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink);
+      font-family: var(--font-sans); font-size: 0.92rem;
+    }
+    .mc-coauthor-btn {
+      padding: 10px 16px; border-radius: 999px; background: #9E2626; color: #FFFFFF !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .mc-coauthor-btn:hover { background: #7D1C1C; }
+    .mc-coauthor-out {
+      font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.55;
+      color: var(--ink); background: #FAF7F2; padding: 12px 14px; border-radius: 8px;
+    }
+    .hidden-craft-profil {
+      max-width: 720px; margin: 24px auto 0; padding: 16px 20px;
+      border-radius: 10px; background: #FFFFFF; border: 1px dashed rgba(140, 90, 43, 0.45);
+      text-align: center; opacity: 0; transform: translateY(8px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .hidden-craft-profil.is-revealed { opacity: 1; transform: translateY(0); }
+
   </style>
 </head>
 <body>
@@ -517,7 +552,7 @@
               Pendidik, pengelola bidang pendidikan, penulis independen, dan penggerak ruang dialog berbasis di Jakarta Barat. Berangkat dari studi <strong data-proof>S1 Hukum Keluarga Islam (S.H.)</strong> di <strong data-proof>UIN Sultan Maulana Hasanuddin Banten</strong> (2017–2023) serta akar jurnalistik sejak <strong data-proof>MAN 1 Jakarta</strong>, ia memadukan ketajaman membaca struktur aturan dengan bahasa manusiawi yang membumi.
             </p>
             <div class="hero-actions">
-              <a class="btn-primary" href="https://drive.google.com/file/d/1fHjpUKX4tcAg-9mmxq-9REOCZqZBmUrG/view?usp=drivesdk" target="_blank" rel="noopener">CV Resmi (Des 2026) ↗</a>
+              <a class="btn-primary" href="https://drive.google.com/file/d/19GVVPWDL6Ai3mj--qlkIHGgFwJlVLBYu/view?usp=drivesdk" target="_blank" rel="noopener">Unduh CV Resmi (PDF) ↗</a>
               <a class="btn-outline" href="#bio">Salin Bio 1-Klik</a>
               <button class="btn-outline" type="button" id="openContactHero">Hubungi Langsung</button>
             </div>
@@ -661,7 +696,7 @@
               </ul>
               <div class="ledger-links">
                 <a class="ext-link" href="./index.html#meja-buku">Lihat 4 Buku 3D →</a>
-                <a class="ext-link" href="https://drive.google.com/file/d/1fHjpUKX4tcAg-9mmxq-9REOCZqZBmUrG/view?usp=drivesdk" target="_blank" rel="noopener">CV Resmi (Des 2026) ↗</a>
+                <a class="ext-link" href="https://drive.google.com/file/d/19GVVPWDL6Ai3mj--qlkIHGgFwJlVLBYu/view?usp=drivesdk" target="_blank" rel="noopener">Unduh CV Resmi (PDF) ↗</a>
               </div>
             </div>
           </article>
@@ -805,7 +840,19 @@
             <div><button class="btn-primary" type="button" data-copy="bioLong">Salin Bio Lengkap</button></div>
           </div>
         </div>
+      
+    
+        <!-- JIWA 2: CO-AUTHORSHIP PANITIA / MC (100% CLIENT-SIDE) -->
+        <div class="mc-coauthor">
+          <label class="mc-coauthor-label" for="mcEventInput">Co-Authorship Panitia &amp; MC · Buat Naskah Pengantar Otomatis</label>
+          <div class="mc-coauthor-row">
+            <input type="text" id="mcEventInput" class="mc-coauthor-input" placeholder="Tulis nama acara/forum Anda (mis. Diskusi Literasi Pemuda Jakarta)..." />
+            <button type="button" id="copyMcIntroBtn" class="mc-coauthor-btn">Salin Naskah MC</button>
+          </div>
+          <div class="mc-coauthor-out" id="mcIntroOut">“Hadir bersama kita hari ini, Ahmad Izzuddin Al Qosam, S.H. — Founder Arah Pulang, Kepala Bidang Pendidikan Yayasan Pondok Pesantren Modern Al-Jairy, dan Pembina Tahsin Majelis Ta'lim Al Muttaqin. Mari kita simak gagasan beliau dengan tenang dan jernih.”</div>
+        </div>
       </div>
+
     </section>
   </main>
 
@@ -814,6 +861,12 @@
       <span>© 2026 Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</span>
       <a href="./index.html">← Kembali ke Beranda</a>
     </div>
+  
+      <div class="hidden-craft-profil" id="hiddenCraftProfil" aria-live="polite">
+        <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.18em; color:#8C5A2B; margin-bottom:5px;">◇ · ◈ · ◆ · ARSIP TUNTAS DIBACA</div>
+        <div style="font-family:var(--font-serif); font-size:1.05rem; font-style:italic; color:var(--ink);">“Anda baru saja menuntaskan seluruh lampiran arsip ini. Bila ada kerja nyata yang ingin kita rapikan bersama, pintu dialog selalu terbuka.”</div>
+      </div>
+
   </footer>
 
   <!-- MODAL KONTAK 5-OPSI -->
@@ -955,6 +1008,46 @@
       }
       topoPills.forEach(btn => btn.addEventListener('click', () => setTopo(btn.dataset.filter)));
       topoTracks.forEach(tr => tr.addEventListener('click', () => setTopo(tr.dataset.track)));
+
+    
+      // V20 Jiwa 1: Temporal Daylight Warmth (Zero Dark Mode)
+      (function initProfilTime() {
+        const h = new Date().getHours();
+        const bg = (h >= 4 && h < 11) ? '#FAF8F4' : (h >= 11 && h < 15) ? '#FAF7F2' : (h >= 15 && h < 18) ? '#F8F4EC' : '#F6F1E7';
+        document.documentElement.style.setProperty('--bg', bg);
+      })();
+
+      // V20 Jiwa 2: Co-Authorship MC Intro Generator
+      const mcIn = document.getElementById('mcEventInput');
+      const mcOut = document.getElementById('mcIntroOut');
+      const mcBtn = document.getElementById('copyMcIntroBtn');
+      function buildMcText(evName) {
+        const ev = (evName || '').trim();
+        const prefix = ev ? 'Hadir bersama kita dalam ' + ev + ', ' : 'Hadir bersama kita hari ini, ';
+        return prefix + "Ahmad Izzuddin Al Qosam, S.H. — Founder Arah Pulang, Kepala Bidang Pendidikan Yayasan Pondok Pesantren Modern Al-Jairy, dan Pembina Tahsin Majelis Ta'lim Al Muttaqin. Mari kita simak gagasan beliau dengan tenang dan jernih.";
+      }
+      if (mcIn && mcOut) {
+        mcIn.addEventListener('input', () => { mcOut.textContent = '“' + buildMcText(mcIn.value) + '”'; });
+      }
+      if (mcBtn && mcOut) {
+        mcBtn.addEventListener('click', () => {
+          const txt = buildMcText(mcIn ? mcIn.value : '');
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+          mcBtn.textContent = 'Tersalin ✓';
+          setTimeout(() => { mcBtn.textContent = 'Salin Naskah MC'; }, 1800);
+        });
+      }
+
+      // V20 Jiwa 3: Hidden Craft 94%+ Scroll Reveal
+      const hcP = document.getElementById('hiddenCraftProfil');
+      if (hcP) {
+        const checkP = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (docH > 0 && (window.scrollY / docH) >= 0.94) hcP.classList.add('is-revealed');
+        };
+        window.addEventListener('scroll', checkP, { passive: true });
+        checkP();
+      }
 
     })();
   </script>
