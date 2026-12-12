@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Posko Pulang — Ruang Jeda &amp; Dialog Nalar | Ahmad Izzuddin Al Qosam, S.H.</title>
+  <meta name="description" content="Posko Pulang adalah ruang singgah, bedah buku cetak, dan dialog reflektif dari gerakan Arah Pulang oleh Ahmad Izzuddin Al Qosam, S.H. di Jakarta Barat." />
+  <meta property="og:title" content="Posko Pulang — Ruang Jeda & Dialog Nalar (Arah Pulang)" />
+  <meta property="og:description" content="Sebelum mencari jawaban ke mana-mana, kita butuh satu ruang yang tidak menuntut kita berpura-pura baik-baik saja." />
+  <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/foto-ruang-kopi.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090A0C" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/posko-pulang.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Posko Pulang — Arah Pulang",
+    "url": "https://ahmadizzuddinalqosam.github.io/posko-pulang.html",
+    "image": "https://ahmadizzuddinalqosam.github.io/foto-ruang-kopi.jpg",
+    "description": "Ruang singgah reflektif, bedah buku cetak Arah Pulang Press, dan dialog nalar jernih tanpa panggung ceramah atau paksaan seragam.",
+    "founder": {
+      "@type": "Person",
+      "name": "Ahmad Izzuddin Al Qosam, S.H.",
+      "url": "https://ahmadizzuddinalqosam.github.io/profil.html"
+    },
+    "sameAs": [
+      "https://ahmadizzuddinalqosam.github.io/",
+      "https://www.instagram.com/izzuddin29_/"
+    ]
+  }
+  </script>
+
+  <style>
+    /* =========================================================================
+       POSKO PULANG V1.0 — THE QUIET WAYSTATION (6-LAYER ZERO-AVERAGE)
+       Choreographed Polarity: Obsidian Dusk -> Warm Cotton Letter -> Obsidian Quiet
+       Zero Mode Toggle | 100% Scoped Dynamic Tokens | WCAG AA/AAA Guaranteed
+       ========================================================================= */
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1180px;
+      --pad-x: clamp(18px, 4.2vw, 56px);
+
+      /* Default Act: Obsidian Dusk */
+      --bg: #090A0C;
+      --surface: #121418;
+      --surface-2: #1A1D23;
+      --ink: #F3EEE5;
+      --ink-2: #D4CEC2;
+      --muted: #A39C90;
+      --accent: #E25B5B;
+      --accent-btn: #B83232;
+      --accent-btn-hover: #CC3D3D;
+      --accent-ink: #FFFFFF;
+      --gold: #DFB062;
+      --line: rgba(243, 238, 229, 0.14);
+      --line-strong: rgba(243, 238, 229, 0.30);
+    }
+
+    /* Scoped Warm Cotton Letter Act */
+    .act-letter {
+      --bg: #F3EDE2;
+      --surface: #FAF6EE;
+      --surface-2: #EAE1D2;
+      --ink: #141311;
+      --ink-2: #2F2C27;
+      --muted: #5A544B;
+      --accent: #9E2626;
+      --accent-btn: #9E2626;
+      --accent-btn-hover: #7E1C1C;
+      --accent-ink: #FFFFFF;
+      --gold: #8A5D12;
+      --line: rgba(20, 19, 17, 0.14);
+      --line-strong: rgba(20, 19, 17, 0.30);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: #090A0C;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      min-height: 100vh;
+      background: #090A0C;
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: clip;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .read-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--accent); z-index: 160; pointer-events: none;
+    }
+
+    /* Adaptive Topbar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 120;
+      background: rgba(9, 10, 12, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+      color: #F3EEE5;
+      transition: background-color 0.32s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease);
+    }
+    .topbar.is-light {
+      background: rgba(243, 237, 226, 0.93);
+      border-bottom-color: rgba(20, 19, 17, 0.14);
+      color: #141311;
+    }
+    .topbar-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 13px var(--pad-x);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: #DFB062; flex-shrink: 0; }
+    .topbar.is-light .brand-dot { background: #8A5D12; }
+    .nav-links {
+      display: flex; align-items: center; gap: 22px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .nav-links a { opacity: 0.78; transition: opacity 0.2s var(--ease); }
+    .nav-links a:hover { opacity: 1; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-pill-link {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 8px 12px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.78;
+      min-height: 36px; display: inline-flex; align-items: center;
+      transition: opacity 0.2s var(--ease);
+    }
+    .nav-pill-link:hover { opacity: 1; }
+    .btn-nav-cta {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 9px 15px; border-radius: 999px; min-height: 38px;
+      background: #B83232; color: #FFFFFF;
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .btn-nav-cta:hover { background: #CC3D3D; transform: translateY(-1px); }
+
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+    .sec { padding: clamp(72px, 10vw, 132px) 0; position: relative; }
+
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 24px; min-height: 48px; border-radius: 999px;
+      background: var(--accent-btn); color: var(--accent-ink);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background-color 0.22s var(--ease), transform 0.22s var(--ease);
+    }
+    .btn-primary:hover { background: var(--accent-btn-hover); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 22px; min-height: 48px; border-radius: 999px;
+      border: 1px solid var(--line-strong); color: var(--ink);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+    }
+    .btn-outline:hover { border-color: var(--ink); background: rgba(128, 128, 128, 0.08); }
+
+    /* =========================================================================
+       ACT 1: CINEMATIC STILLNESS HERO (REAL PHOTO)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; align-items: flex-end;
+      padding: clamp(128px, 16vw, 180px) 0 clamp(68px, 9vw, 112px);
+      background-color: #090A0C;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+      filter: brightness(0.42) contrast(1.06) saturate(0.86);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(9, 10, 12, 0.52) 0%, rgba(9, 10, 12, 0.35) 38%, rgba(9, 10, 12, 0.94) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 780px; }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(46px, 7.6vw, 96px);
+      font-weight: 500; line-height: 0.96; letter-spacing: -0.025em;
+      color: #F3EEE5; margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: #DFB062; font-weight: 400; }
+    .hero-lead {
+      font-size: clamp(16.5px, 1.5vw, 19.5px);
+      line-height: 1.74; color: #E2DCD2;
+      max-width: 54ch; margin-bottom: 34px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* =========================================================================
+       ACT 2: WARM COTTON LETTER — 3 TAHAP ALAMI & KONTRAK SUNYI
+       ========================================================================= */
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.8vw, 60px);
+      font-weight: 500; line-height: 1.04; letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .arc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 40px);
+      margin-top: clamp(32px, 4.5vw, 52px);
+      padding-top: clamp(28px, 4vw, 42px);
+      border-top: 1px solid var(--line-strong);
+    }
+    .arc-step-num {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .arc-step-title {
+      font-family: var(--font-serif); font-size: 29px; font-weight: 600;
+      line-height: 1.12; color: var(--ink); margin-bottom: 12px;
+    }
+    .arc-step-body { font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+
+    /* Kontrak Sunyi (2-Column Honest Contract) */
+    .contract-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 36px);
+      margin-top: clamp(48px, 6vw, 76px);
+    }
+    .contract-col {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: clamp(24px, 3.5vw, 36px);
+    }
+    .contract-col.is-not {
+      background: #141311; color: #F3EEE5; border-color: #141311;
+    }
+    .contract-label {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .contract-col.is-not .contract-label { color: #E25B5B; }
+    .contract-heading {
+      font-family: var(--font-serif); font-size: 30px; font-weight: 600;
+      line-height: 1.12; margin-bottom: 18px;
+    }
+    .contract-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .contract-list li {
+      position: relative; padding-left: 22px; font-size: 15px; line-height: 1.62;
+    }
+    .contract-col.is-not .contract-list li { color: #D4CEC2; }
+    .contract-list li::before {
+      content: '✓'; position: absolute; left: 0; top: 0;
+      font-family: var(--font-mono); font-weight: 700; color: var(--gold);
+    }
+    .contract-col.is-not .contract-list li::before { content: '×'; color: #E25B5B; }
+
+    /* =========================================================================
+       ACT 3: SIGNATURE MECHANIC — PINTU JEDA 3 DETIK & CHECK-IN KERESAHAN
+       ========================================================================= */
+    .threshold-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(26px, 4.5vw, 52px);
+    }
+    .threshold-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(26px, 4.5vw, 56px);
+      align-items: start;
+    }
+    .breath-widget {
+      padding: 22px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .breath-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .breath-btn {
+      width: 100%; position: relative; overflow: hidden;
+      padding: 15px 18px; min-height: 52px; border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #090A0C; color: #F3EEE5;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      user-select: none; -webkit-user-select: none;
+    }
+    .breath-fill {
+      position: absolute; inset: 0; width: 0%;
+      background: rgba(223, 176, 98, 0.24);
+      pointer-events: none;
+    }
+    .breath-label { position: relative; z-index: 2; }
+    .breath-note { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+
+    .mood-list { display: flex; flex-direction: column; gap: 10px; }
+    .mood-btn {
+      width: 100%; text-align: left;
+      padding: 15px 18px; min-height: 54px; border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0D0F13; color: var(--ink);
+      font-size: 14.5px; line-height: 1.5;
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+    .mood-btn:hover { border-color: var(--line-strong); }
+    .mood-btn.is-active {
+      border-color: var(--gold);
+      background: rgba(223, 176, 98, 0.10);
+      color: #FFFFFF;
+    }
+
+    .letter-reply {
+      background: #F3EDE2; color: #141311;
+      border-radius: 14px;
+      padding: clamp(24px, 3.5vw, 36px);
+    }
+    .letter-reply-meta {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #8A5D12;
+      margin-bottom: 14px;
+    }
+    .letter-reply-title {
+      font-family: var(--font-serif); font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600; line-height: 1.12; color: #141311; margin-bottom: 14px;
+    }
+    .letter-reply-body {
+      font-size: 15px; color: #2F2C27; line-height: 1.72; margin-bottom: 24px;
+    }
+    .letter-actions { display: flex; flex-direction: column; gap: 10px; }
+    .letter-wa {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 18px; min-height: 48px; border-radius: 999px;
+      background: #9E2626; color: #FFFFFF;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background-color 0.2s var(--ease);
+    }
+    .letter-wa:hover { background: #7E1C1C; }
+    .letter-alt {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; min-height: 44px; border-radius: 999px;
+      border: 1px solid rgba(20, 19, 17, 0.28); color: #141311;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: border-color 0.2s var(--ease);
+    }
+    .letter-alt:hover { border-color: #141311; }
+
+    /* Photo Stillness Strip */
+    .still-photo-card {
+      margin-top: clamp(44px, 6vw, 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+      padding-top: clamp(40px, 5vw, 64px);
+      border-top: 1px solid var(--line);
+    }
+    .still-photo-frame {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+    }
+    .still-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Footer & Modal */
+    .footer {
+      background: #090A0C; color: #F3EEE5;
+      border-top: 1px solid rgba(243, 238, 229, 0.14);
+      padding: clamp(56px, 7vw, 84px) 0 40px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 32px; align-items: end;
+      padding-bottom: 34px; border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+    }
+    .footer-title {
+      font-family: var(--font-serif); font-size: clamp(30px, 4vw, 46px);
+      font-weight: 500; line-height: 1.08; margin-bottom: 10px;
+    }
+    .footer-sub { font-size: 14.5px; color: #A39C90; max-width: 46ch; }
+    .footer-links {
+      display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: flex-end;
+      font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #D4CEC2;
+    }
+    .footer-links a:hover { color: #FFFFFF; }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-top: 22px;
+      font-family: var(--font-mono); font-size: 11px; color: #8E877B; letter-spacing: 0.06em;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(9, 10, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 460px;
+      background: #121418; color: #F3EEE5;
+      border: 1px solid rgba(243, 238, 229, 0.22);
+      border-radius: 16px; padding: 26px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    }
+    .modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-eyebrow {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #DFB062; margin-bottom: 6px;
+    }
+    .modal-title { font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.1; }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(243, 238, 229, 0.22);
+      color: #F3EEE5; font-size: 18px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .modal-list { display: flex; flex-direction: column; gap: 10px; }
+    .modal-opt {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; min-height: 50px; border-radius: 10px;
+      border: 1px solid rgba(243, 238, 229, 0.16);
+      background: #191C22; color: #F3EEE5;
+      font-size: 14px; font-weight: 500; text-align: left;
+      transition: border-color 0.2s var(--ease);
+    }
+    .modal-opt:hover { border-color: rgba(243, 238, 229, 0.4); }
+    .modal-opt.is-primary { background: #B83232; border-color: #B83232; color: #FFFFFF; font-weight: 600; }
+    .modal-opt.is-primary:hover { background: #CC3D3D; }
+    .modal-opt small { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.82; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    @media (max-width: 960px) {
+      .arc-grid, .contract-grid, .threshold-grid, .still-photo-card, .footer-grid { grid-template-columns: 1fr; }
+      .footer-links { justify-content: flex-start; }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .topbar-inner { padding: 11px var(--pad-x); }
+      .nav-pill-link { padding: 7px 10px; font-size: 10.5px; }
+      .btn-nav-cta { padding: 8px 13px; font-size: 10.5px; }
+    }
+    @media (max-width: 400px) {
+      .brand { font-size: 10px; letter-spacing: 0.1em; }
+      .hero-cta-row .btn-primary, .hero-cta-row .btn-outline { width: 100%; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="read-bar" id="readBar" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-dot" aria-hidden="true"></span>ARAH PULANG / POSKO</a>
+      <nav class="nav-links" aria-label="Navigasi Posko Pulang">
+        <a href="#tiga-tahap">3 Tahap</a>
+        <a href="#kontrak-sunyi">Etika Ruang</a>
+        <a href="#pintu-jeda">Pintu Masuk</a>
+        <a href="./kompas-lembaga.html">Kompas Lembaga</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-pill-link" href="./profil.html">Profil</a>
+        <button class="btn-nav-cta" type="button" data-open-contact="Gabung Posko Pulang">Singgah</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACT 1: CINEMATIC STILLNESS HERO -->
+    <section class="hero" data-nav-theme="dark">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="./foto-ruang-kopi.jpg" alt="" loading="eager" />
+      </div>
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Ruang Singgah · Gerakan Arah Pulang</span>
+        <h1 class="hero-title">Posko <em>Pulang.</em></h1>
+        <p class="hero-lead">
+          Sebelum sibuk mencari jawaban ke mana-mana, kita sering hanya butuh satu meja yang tidak menuntut kita berpura-pura baik-baik saja. Posko Pulang adalah ruang jeda untuk menyamakan keresahan, membedah buku, dan berpikir jernih tanpa kebisingan.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="#pintu-jeda">Masuk Lewat Pintu Jeda</a>
+          <a class="btn-outline" href="./index.html#meja-buku">Lihat 4 Buku Cetak</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: WARM COTTON LETTER — 3 TAHAP ALAMI & KONTRAK SUNYI -->
+    <section class="sec act-letter" id="tiga-tahap" data-nav-theme="light">
+      <div class="wrap">
+        <span class="eyebrow">Ritme Ruang Ini</span>
+        <h2 class="sec-title">Tidak ada paksaan seragam. Hanya tiga tahap yang alami.</h2>
+
+        <div class="arc-grid">
+          <article>
+            <div class="arc-step-num">TAHAP 01</div>
+            <h3 class="arc-step-title">Samakan Keresahan</h3>
+            <p class="arc-step-body">Kita mulai dari fakta yang jarang diakui: merasa paling bebas padahal dikendalikan target, berlari cepat namun lupa tujuan, dan tahu banyak hal di luar sambil asing pada diri sendiri.</p>
+          </article>
+          <article>
+            <div class="arc-step-num">TAHAP 02</div>
+            <h3 class="arc-step-title">Definisikan Arahmu</h3>
+            <p class="arc-step-body">Tidak ada jawaban paket instan. Setiap orang diberi ruang bernapas untuk menimbang ulang cara berpikirnya, membaca buku secara utuh, dan menemukan arah pulangnya sendiri.</p>
+          </article>
+          <article>
+            <div class="arc-step-num">TAHAP 03</div>
+            <h3 class="arc-step-title">Isyarat Sandaran Hakiki</h3>
+            <p class="arc-step-body">Saat pencarian panjang ke berbagai arah mulai terasa melelahkan dan tak kunjung selesai, ruang ini meninggalkan isyarat tenang menuju satu sandaran hakiki yang tak pernah goyah.</p>
+          </article>
+        </div>
+
+        <!-- KONTRAK SUNYI -->
+        <div class="contract-grid" id="kontrak-sunyi">
+          <div class="contract-col">
+            <div class="contract-label">YANG ADA DI POSKO PULANG</div>
+            <h3 class="contract-heading">Ruang dengar yang jernih.</h3>
+            <ul class="contract-list">
+              <li>Diskusi jujur seputar refleksi diri, pola pikir, dan kedaulatan nalar di era serba cepat.</li>
+              <li>Bedah empat buku cetak Arah Pulang Press secara langsung maupun berkala bersama pembaca lain.</li>
+              <li>Kebebasan untuk sekadar menyimak dalam diam tanpa pernah ditodong berbicara.</li>
+              <li>Jalur kolaborasi nyata bila suatu saat ingin merapikan lembaga melalui Kompas Lembaga.</li>
+            </ul>
+          </div>
+
+          <div class="contract-col is-not">
+            <div class="contract-label">YANG TIDAK ADA DI SINI</div>
+            <h3 class="contract-heading">Bukan panggung ceramah.</h3>
+            <ul class="contract-list">
+              <li>Tidak ada nada menggurui, menghakimi, atau memaksa orang lain berubah seketika.</li>
+              <li>Tidak ada teriakan motivasi kosong atau janji manis "hidup berubah dalam tujuh hari".</li>
+              <li>Tidak ada spam promosi harian yang membuat grup pesan terasa seperti pasar.</li>
+              <li>Tidak ada tautan baca gratis atau salinan ilegal—empat buku Arah Pulang hanya beredar lewat edisi cetak resmi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: PINTU JEDA 3 DETIK & CHECK-IN KERESAHAN -->
+    <section class="sec" id="pintu-jeda" data-nav-theme="dark">
+      <div class="wrap">
+        <div class="threshold-box">
+          <span class="eyebrow">Pintu Masuk Posko Pulang</span>
+          <h2 class="sec-title" style="margin-bottom: 12px;">Berhenti tiga detik sebelum mengetuk.</h2>
+          <p style="font-size: 15.5px; color: var(--ink-2); max-width: 58ch; margin-bottom: 32px;">
+            Tidak perlu mengisi formulir panjang. Pilih satu kalimat yang paling dekat dengan kepalamu hari ini agar sapaan awalmu terasa manusiawi.
+          </p>
+
+          <div class="threshold-grid">
+            <div>
+              <div class="breath-widget">
+                <div class="breath-head">
+                  <span>JEDA OPSIONAL · 3 DETIK</span>
+                  <span id="breathStatus">SIAP</span>
+                </div>
+                <button type="button" class="breath-btn" id="breathBtn">
+                  <span class="breath-fill" id="breathFill" aria-hidden="true"></span>
+                  <span class="breath-label" id="breathLabel">Tahan 3 Detik untuk Menurunkan Tempo</span>
+                </button>
+                <p class="breath-note" id="breathNote">Tekan dan tahan tombol di atas sejenak—atau langsung pilih keresahanmu di bawah tanpa paksaan.</p>
+              </div>
+
+              <div class="mood-list" role="radiogroup" aria-label="Pilih keresahan paling dekat hari ini">
+                <button type="button" class="mood-btn is-active" data-mood="lari">
+                  “Saya sibuk berlari memenuhi target, tapi diam-diam lupa sebenarnya sedang mengejar apa.”
+                </button>
+                <button type="button" class="mood-btn" data-mood="bebas">
+                  “Saya merasa punya banyak pilihan bebas, tapi kok rasanya tetap dikendalikan ekspektasi orang lain.”
+                </button>
+                <button type="button" class="mood-btn" data-mood="asing">
+                  “Saya tahu banyak hal tentang dunia luar dan teknologi, tapi justru makin asing dengan diri sendiri.”
+                </button>
+                <button type="button" class="mood-btn" data-mood="buku">
+                  “Saya ingin memesan buku cetak Arah Pulang Press sekaligus ikut ruang bedah pembacanya.”
+                </button>
+              </div>
+            </div>
+
+            <div class="letter-reply" aria-live="polite">
+              <div class="letter-reply-meta">CATATAN SINGGAH UNTUKMU</div>
+              <h3 class="letter-reply-title" id="replyTitle">Kecepatan tidak pernah menggantikan arah.</h3>
+              <p class="letter-reply-body" id="replyBody">
+                Kamu tidak sendirian merasakan itu. Di Posko Pulang, kita tidak buru-buru mencari obat mujarab—kita hanya duduk sebentar, menaruh target di samping kursi, dan memeriksa ulang kompas kepala kita sendiri.
+              </p>
+              <div class="letter-actions">
+                <a class="letter-wa" id="poskoWaLink" href="https://wa.me/6285171108518?text=Halo%20Mas%20Izzuddin%2C%20saya%20ingin%20singgah%20di%20Posko%20Pulang." target="_blank" rel="noopener noreferrer">Ketuk Pintu via WhatsApp</a>
+                <button type="button" class="letter-alt" data-open-contact="Gabung Posko Pulang">Pilih Jalur Lain (Email / Instagram)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL PHOTO STILLNESS STRIP -->
+          <div class="still-photo-card">
+            <div class="still-photo-frame">
+              <img src="./foto-diskusi-kopi.jpg" alt="Suasana obrolan santai dan diskusi Arah Pulang" loading="lazy" />
+            </div>
+            <div>
+              <span class="eyebrow">Bukan Sekadar Layar</span>
+              <h3 style="font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 40px); font-weight: 500; line-height: 1.1; margin-bottom: 14px;">
+                Tiga pintu resmi untuk melangkah lebih jauh.
+              </h3>
+              <p style="font-size: 15px; color: var(--ink-2); line-height: 1.7; margin-bottom: 22px;">
+                Seluruh karya Arah Pulang selalu diarahkan ke pertemuan yang nyata: memiliki edisi cetak bukunya, singgah di Posko Pulang, atau merapikan institusi bersama Kompas Lembaga.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a class="btn-outline" href="./index.html#meja-buku">Pesan 4 Buku Cetak</a>
+                <a class="btn-outline" href="./kompas-lembaga.html">Buka Kompas Lembaga</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-nav-theme="dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Pintunya selalu tenang, tidak pernah memaksa.</h2>
+          <p class="footer-sub">Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px; align-items:flex-end;">
+          <button class="btn-primary" type="button" data-open-contact="Sapaan Posko Pulang">Buka Pintu Kontak</button>
+          <nav class="footer-links" aria-label="Tautan Ekosistem Arah Pulang">
+            <a href="./index.html">Beranda Arah Pulang</a>
+            <a href="./profil.html">Profil Resmi</a>
+            <a href="./kompas-lembaga.html">Kompas Lembaga</a>
+            <a href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang &amp; Posko Pulang</span>
+        <span>Rawa Buaya, Jakarta Barat · Tajam dalam Nalar, Tenang dalam Pulang</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MULTI-OPTION CONTACT MODAL -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow" id="modalContext">POSKO PULANG</div>
+          <h2 class="modal-title" id="modalTitle">Pilih Jalur Komunikasi</h2>
+        </div>
+        <button class="modal-close" type="button" id="closeModalBtn" aria-label="Tutup jendela kontak">&times;</button>
+      </div>
+      <div class="modal-list">
+        <a class="modal-opt is-primary" id="modalWa" href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">
+          <span>Chat WhatsApp Langsung</span><small>Tercepat</small>
+        </a>
+        <a class="modal-opt" id="modalGmail" href="https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com" target="_blank" rel="noopener noreferrer">
+          <span>Kirim via Gmail Web</span><small>Resmi</small>
+        </a>
+        <button class="modal-opt" type="button" id="modalCopyEmail">
+          <span>Salin Alamat Email</span><small id="copyEmailStatus">Salin</small>
+        </button>
+        <a class="modal-opt" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener noreferrer">
+          <span>DM Instagram @izzuddin29_</span><small>Sosial</small>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WA_BASE = 'https://wa.me/6285171108518?text=';
+      var EMAIL = 'ahmadizzuddinalqosam@gmail.com';
+      var GMAIL_BASE = 'https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(EMAIL) + '&su=';
+
+      /* 1. Reading Hairline & Adaptive Topbar */
+      var readBar = document.getElementById('readBar');
+      var topbar = document.getElementById('topbar');
+      var themeSections = Array.prototype.slice.call(document.querySelectorAll('[data-nav-theme]'));
+
+      function updateScrollUI() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (readBar) readBar.style.width = pct + '%';
+
+        var checkY = window.scrollY + 64;
+        var isLight = false;
+        for (var i = 0; i < themeSections.length; i++) {
+          var el = themeSections[i];
+          if (checkY >= el.offsetTop && checkY < el.offsetTop + el.offsetHeight) {
+            isLight = el.getAttribute('data-nav-theme') === 'light';
+            break;
+          }
+        }
+        if (topbar) topbar.classList.toggle('is-light', isLight);
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* 2. 3-Second Hold Breath Threshold */
+      var breathBtn = document.getElementById('breathBtn');
+      var breathFill = document.getElementById('breathFill');
+      var breathLabel = document.getElementById('breathLabel');
+      var breathStatus = document.getElementById('breathStatus');
+      var breathNote = document.getElementById('breathNote');
+      var holdTimer = null;
+      var holdStart = 0;
+      var HOLD_MS = 3000;
+
+      function resetHold(completed) {
+        if (holdTimer) { cancelAnimationFrame(holdTimer); holdTimer = null; }
+        if (completed) {
+          breathFill.style.width = '100%';
+          breathStatus.textContent = 'TENANG ✓';
+          breathLabel.textContent = 'Tiga Detik Selesai — Silakan Lanjut';
+          breathNote.textContent = 'Tempo sudah turun sedikit. Pilih keresahan di bawah yang paling jujur menggambarkan harimu.';
+        } else {
+          breathFill.style.width = '0%';
+          breathStatus.textContent = 'SIAP';
+          breathLabel.textContent = 'Tahan 3 Detik untuk Menurunkan Tempo';
+        }
+      }
+
+      function tickHold() {
+        var elapsed = Date.now() - holdStart;
+        var ratio = Math.min(1, elapsed / HOLD_MS);
+        breathFill.style.width = (ratio * 100).toFixed(1) + '%';
+        breathStatus.textContent = Math.max(0, Math.ceil((HOLD_MS - elapsed) / 1000)) + ' DETIK';
+        if (ratio >= 1) {
+          resetHold(true);
+        } else {
+          holdTimer = requestAnimationFrame(tickHold);
+        }
+      }
+
+      function startHold(e) {
+        if (e) e.preventDefault();
+        holdStart = Date.now();
+        breathLabel.textContent = 'Tarik Napas Perlahan...';
+        holdTimer = requestAnimationFrame(tickHold);
+      }
+
+      if (breathBtn) {
+        breathBtn.addEventListener('pointerdown', startHold);
+        breathBtn.addEventListener('pointerup', function () { if (holdTimer) resetHold(false); });
+        breathBtn.addEventListener('pointerleave', function () { if (holdTimer) resetHold(false); });
+        breathBtn.addEventListener('pointercancel', function () { if (holdTimer) resetHold(false); });
+      }
+
+      /* 3. Interactive Keresahan Check-In */
+      var MOODS = {
+        lari: {
+          title: 'Kecepatan tidak pernah menggantikan arah.',
+          body: 'Kamu tidak sendirian merasakan itu. Di Posko Pulang, kita tidak buru-buru mencari obat mujarab—kita hanya duduk sebentar, menaruh target di samping kursi, dan memeriksa ulang kompas kepala kita sendiri.',
+          wa: 'Halo Mas Izzuddin, saya ingin singgah di Posko Pulang. Belakangan saya merasa terlalu sibuk berlari mengejar target sampai lupa arahnya.'
+        },
+        bebas: {
+          title: 'Kebebasan semu itu melelahkan.',
+          body: 'Sering kali yang kita sebut pilihan bebas hanyalah ulangan dari ekspektasi sekitar yang belum pernah kita uji ulang. Di sini kita membongkar pola itu pelan-pelan tanpa dihakimi.',
+          wa: 'Halo Mas Izzuddin, saya ingin gabung Posko Pulang. Saya sedang ingin menata ulang pola pikir dari ekspektasi luar yang terasa mengikat.'
+        },
+        asing: {
+          title: 'Mesin makin cepat, manusia perlu kembali berdaulat.',
+          body: 'Kita hidup di zaman yang berisik oleh informasi tapi miskin jeda untuk mengenal diri sendiri. Posko Pulang menyediakan ruang baca dan obrolan agar nalar tetap memegang kendali.',
+          wa: 'Halo Mas Izzuddin, saya ingin ikut ruang dialog Posko Pulang. Saya merasa perlu jeda untuk kembali mengenali diri dan menajamkan nalar.'
+        },
+        buku: {
+          title: 'Mulai dari kertas nyata, lanjutkan di ruang dialog.',
+          body: 'Empat buku Arah Pulang Press (PULANG, Mendobrak Sebuah Pola, Sebuah Kecerdasan Buatan, dan Kompas Lembaga) tersedia dalam edisi cetak terbatas dan menjadi bahan obrolan utama di Posko Pulang.',
+          wa: 'Halo Mas Izzuddin, saya ingin memesan buku cetak Arah Pulang Press sekaligus bergabung ke komunitas Posko Pulang.'
+        }
+      };
+
+      var moodBtns = Array.prototype.slice.call(document.querySelectorAll('.mood-btn'));
+      var replyTitle = document.getElementById('replyTitle');
+      var replyBody = document.getElementById('replyBody');
+      var poskoWaLink = document.getElementById('poskoWaLink');
+
+      function selectMood(key) {
+        var data = MOODS[key] || MOODS.lari;
+        moodBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-mood') === key);
+        });
+        if (replyTitle) replyTitle.textContent = data.title;
+        if (replyBody) replyBody.textContent = data.body;
+        if (poskoWaLink) poskoWaLink.href = WA_BASE + encodeURIComponent(data.wa);
+      }
+
+      moodBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          selectMood(b.getAttribute('data-mood'));
+        });
+      });
+      selectMood('lari');
+
+      /* 4. Multi-Option Contact Modal */
+      var modal = document.getElementById('contactModal');
+      var modalContext = document.getElementById('modalContext');
+      var modalWa = document.getElementById('modalWa');
+      var modalGmail = document.getElementById('modalGmail');
+      var modalCopyEmail = document.getElementById('modalCopyEmail');
+      var copyEmailStatus = document.getElementById('copyEmailStatus');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openContact(topic) {
+        var label = topic || 'Gabung Posko Pulang';
+        var msg = 'Halo Mas Izzuddin, saya menghubungi dari halaman Posko Pulang terkait: ' + label + '.';
+        if (modalContext) modalContext.textContent = label.toUpperCase();
+        if (modalWa) modalWa.href = WA_BASE + encodeURIComponent(msg);
+        if (modalGmail) modalGmail.href = GMAIL_BASE + encodeURIComponent(label) + '&body=' + encodeURIComponent(msg);
+        if (modal) modal.classList.add('is-open');
+      }
+      function closeContact() {
+        if (modal) modal.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('[data-open-contact]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openContact(el.getAttribute('data-open-contact'));
+        });
+      });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeContact);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeContact();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeContact();
+      });
+      if (modalCopyEmail) {
+        modalCopyEmail.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(function () {
+              copyEmailStatus.textContent = 'Tersalin ✓';
+              setTimeout(function () { copyEmailStatus.textContent = 'Salin'; }, 2000);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
