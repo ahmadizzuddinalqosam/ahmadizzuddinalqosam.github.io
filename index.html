@@ -9,7 +9,7 @@
   <meta property="og:description" content="Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan bising yang tak pernah selesai." />
   <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/foto-jeda-alam.jpg" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#090A0C" />
+  <meta name="theme-color" content="#FAF7F2" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +34,7 @@
 
   <style>
     /* =========================================================================
-       ARAH PULANG V39 — 10-BENCHMARK SYNTHESIS (ZERO OVERRIDE, ZERO MODE TOGGLE)
+       ARAH PULANG V40 — 100% DAYLIGHT SANCTUARY × PORTAL LINTAS-INDRA (PROMPT MAHA KARYA FINAL V3.0)
        Choreographed Chiaroscuro: Obsidian Cinema -> Cotton Paper -> Oxblood -> Broadsheet -> Obsidian
        ========================================================================= */
     :root {
@@ -45,26 +45,28 @@
       --max-w: 1220px;
       --pad-x: clamp(18px, 4.2vw, 56px);
 
-      /* Default Obsidian Threshold Tokens */
-      --bg: #090A0C;
-      --surface: #121418;
-      --surface-2: #1A1D24;
-      --ink: #F3EEE5;
-      --ink-2: #D2CBBF;
-      --muted: #A19A8E;
-      --accent: #E25B5B;
-      --accent-btn: #B83232;
-      --accent-btn-hover: #C83B3B;
+      /* 100% Daylight Warm Ivory Sanctuary — Zero Dark Mode */
+      --bg: #FAF7F2;
+      --surface: #F3EDE2;
+      --surface-2: #EAE2D3;
+      --surface-card: #FFFFFF;
+      --ink: #191714;
+      --ink-2: #3A352E;
+      --muted: #5E564C;
+      --accent: #9E2626;
+      --accent-btn: #9E2626;
+      --accent-btn-hover: #7D1C1C;
       --accent-ink: #FFFFFF;
-      --gold: #DFB062;
-      --line: rgba(243, 238, 229, 0.13);
-      --line-strong: rgba(243, 238, 229, 0.30);
+      --gold: #8C5A2B;
+      --line: rgba(25, 23, 20, 0.13);
+      --line-strong: rgba(25, 23, 20, 0.28);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       scroll-behavior: smooth;
-      background: #090A0C;
+      color-scheme: light;
+      background: #FAF7F2;
       color: var(--ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
@@ -72,7 +74,7 @@
     }
     body {
       min-height: 100vh;
-      background: #090A0C;
+      background: #FAF7F2;
       color: var(--ink);
       line-height: 1.65;
       overflow-x: clip;
@@ -92,11 +94,11 @@
     /* Adaptive Topbar (Shifts seamlessly between dark & sunlit acts) */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(9, 10, 12, 0.72);
+      background: rgba(250, 247, 242, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(243, 238, 229, 0.12);
-      color: #F3EEE5;
+      border-bottom: 1px solid rgba(25, 23, 20, 0.12);
+      color: #191714;
       transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
     }
     .topbar.is-light {
@@ -115,7 +117,7 @@
       letter-spacing: 0.16em; text-transform: uppercase;
     }
     .brand-mark {
-      width: 9px; height: 9px; border-radius: 50%; background: #B83232;
+      width: 9px; height: 9px; border-radius: 50%; background: #9E2626;
       box-shadow: 0 0 0 3px rgba(184, 50, 50, 0.25);
     }
     .nav-links { display: flex; align-items: center; gap: 22px; }
@@ -135,7 +137,7 @@
     .nav-profil:hover { opacity: 1; }
     .btn-nav-cta {
       padding: 7px 15px; border-radius: 999px;
-      background: #B83232; color: #FFFFFF;
+      background: #9E2626; color: #FFFFFF;
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
       transition: background 0.2s;
@@ -148,7 +150,7 @@
     .hero-cinema {
       position: relative; min-height: 100svh;
       display: flex; flex-direction: column; justify-content: flex-end;
-      background: #090A0C; color: #F3EEE5;
+      background: #FAF7F2; color: #191714;
       overflow: hidden;
       padding-top: 76px;
     }
@@ -156,15 +158,15 @@
       position: absolute; inset: 0; z-index: 0;
     }
     .hero-plate img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 28%;
-      filter: contrast(1.06) brightness(0.76);
-      transform: scale(1.02);
+      width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+      filter: contrast(0.96) brightness(1.06) saturate(0.86);
+      opacity: 0.34;
     }
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1;
       background:
-        linear-gradient(180deg, rgba(9, 10, 12, 0.72) 0%, rgba(9, 10, 12, 0.28) 38%, rgba(9, 10, 12, 0.84) 76%, #090A0C 100%),
-        linear-gradient(90deg, rgba(9, 10, 12, 0.82) 0%, rgba(9, 10, 12, 0.22) 60%, rgba(9, 10, 12, 0.55) 100%);
+        linear-gradient(180deg, rgba(250, 247, 242, 0.86) 0%, rgba(250, 247, 242, 0.62) 38%, rgba(250, 247, 242, 0.90) 78%, #FAF7F2 100%),
+        linear-gradient(90deg, rgba(250, 247, 242, 0.88) 0%, rgba(250, 247, 242, 0.45) 55%, rgba(250, 247, 242, 0.72) 100%);
     }
     .hero-inner {
       position: relative; z-index: 2;
@@ -174,11 +176,11 @@
     .dispatch-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding-bottom: 18px; margin-bottom: clamp(22px, 4vw, 42px);
-      border-bottom: 1px solid rgba(243, 238, 229, 0.22);
+      border-bottom: 1px solid rgba(25, 23, 20, 0.22);
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: #D2CBBF;
+      text-transform: uppercase; color: #3A352E;
     }
-    .dispatch-live { display: inline-flex; align-items: center; gap: 8px; color: #DFB062; font-weight: 600; }
+    .dispatch-live { display: inline-flex; align-items: center; gap: 8px; color: #8C5A2B; font-weight: 600; }
     .hero-title-giant {
       font-family: var(--font-serif);
       font-size: clamp(3.5rem, 10.2vw, 8.6rem);
@@ -187,7 +189,7 @@
       text-wrap: balance;
     }
     .hero-title-giant em {
-      font-style: italic; color: #DFB062; display: inline-block;
+      font-style: italic; color: #8C5A2B; display: inline-block;
     }
     .hero-bottom-grid {
       display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -196,10 +198,10 @@
     .hero-lead {
       font-family: var(--font-serif); font-style: italic;
       font-size: clamp(1.32rem, 2.3vw, 1.72rem); line-height: 1.42;
-      color: #F3EEE5; max-width: 44ch; margin-bottom: 16px; text-wrap: pretty;
+      color: #191714; max-width: 44ch; margin-bottom: 16px; text-wrap: pretty;
     }
     .hero-sub {
-      font-size: 14.5px; color: #D2CBBF; max-width: 56ch; line-height: 1.75; margin-bottom: 24px;
+      font-size: 14.5px; color: #3A352E; max-width: 56ch; line-height: 1.75; margin-bottom: 24px;
     }
     .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-primary {
@@ -215,7 +217,7 @@
       display: inline-flex; align-items: center; gap: 9px;
       padding: 13px 20px; border-radius: 8px;
       border: 1px solid var(--line-strong); color: var(--ink);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(25, 23, 20, 0.04);
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
       transition: border-color 0.2s, background 0.2s;
@@ -230,15 +232,15 @@
     .pause-trigger {
       display: inline-flex; align-items: center; gap: 14px;
       padding: 12px 18px; border-radius: 999px;
-      border: 1px solid rgba(243, 238, 229, 0.28);
-      background: rgba(9, 10, 12, 0.72);
-      color: #F3EEE5; user-select: none; -webkit-user-select: none;
+      border: 1px solid rgba(25, 23, 20, 0.28);
+      background: rgba(250, 247, 242, 0.94);
+      color: #191714; user-select: none; -webkit-user-select: none;
       transition: border-color 0.25s, transform 0.2s;
     }
-    .pause-trigger:hover { border-color: #DFB062; }
+    .pause-trigger:hover { border-color: #8C5A2B; }
     .pause-ring { width: 32px; height: 32px; transform: rotate(-90deg); }
     .pause-ring circle { fill: none; stroke-width: 2.5; }
-    .pause-ring .track { stroke: rgba(243, 238, 229, 0.22); }
+    .pause-ring .track { stroke: rgba(25, 23, 20, 0.22); }
     .pause-ring .fill {
       stroke: #DFB062; stroke-dasharray: 88; stroke-dashoffset: 88;
       transition: stroke-dashoffset 0.1s linear;
@@ -246,12 +248,12 @@
     .pause-copy { text-align: left; }
     .pause-copy strong {
       display: block; font-family: var(--font-mono); font-size: 10.5px;
-      letter-spacing: 0.12em; text-transform: uppercase; color: #DFB062;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #8C5A2B;
     }
-    .pause-copy span { font-size: 12px; color: #D2CBBF; }
+    .pause-copy span { font-size: 12px; color: #3A352E; }
     .pause-status {
       font-family: var(--font-serif); font-style: italic; font-size: 15px;
-      color: #DFB062; min-height: 22px; text-align: right;
+      color: #8C5A2B; min-height: 22px; text-align: right;
     }
 
     /* Shared Section Layout */
@@ -329,7 +331,7 @@
         -6px 8px 0 #DDD4C3,
         -10px 16px 34px rgba(18, 17, 15, 0.24),
         inset 0 0 0 1px rgba(255, 255, 255, 0.45);
-      background: #141414;
+      background: #F3EDE2;
     }
     .book-face.back { transform: rotateY(180deg); border-radius: 10px 4px 4px 10px; }
     .book-face img { width: 100%; height: 100%; object-fit: cover; }
@@ -337,8 +339,8 @@
     .mika-sheen {
       position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(120deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.06) 28%, transparent 52%, rgba(255,255,255,0.16) 100%);
-      border-left: 10px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.32);
+      border-left: 10px solid rgba(25, 23, 20, 0.14);
+      box-shadow: inset 0 0 0 2px rgba(25, 23, 20, 0.28);
     }
     .book-hint {
       margin-top: 20px; font-family: var(--font-mono); font-size: 10.5px;
@@ -361,9 +363,9 @@
     }
     .spine-btn strong { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.25; display: block; }
     .spine-btn.active {
-      background: #12110F; border-color: #12110F; color: #F3EEE5;
+      background: #12110F; border-color: #12110F; color: #191714;
     }
-    .spine-btn.active span { color: #DFB062; }
+    .spine-btn.active span { color: #8C5A2B; }
     .spine-btn.active strong { color: #FFFFFF; }
 
     .book-series {
@@ -393,15 +395,16 @@
        ACT 03 — PENTAGRAM × NYT STICKY SPLIT MANIFESTO (DEEP OXBLOOD CHARCOAL)
        ========================================================================= */
     #kompas-nilai {
-      --bg: #100D0E;
-      --surface: #1A1517;
-      --ink: #F5EFE6;
-      --ink-2: #D4C9BD;
-      --muted: #A4988C;
-      --accent: #E25B5B;
-      --gold: #DFB062;
-      --line: rgba(245, 239, 230, 0.14);
-      background: radial-gradient(circle at 82% 16%, rgba(158, 31, 33, 0.24), transparent 50%), var(--bg);
+      --bg: #EAE2D3;
+      --surface: #F3EDE2;
+      --ink: #191714;
+      --ink-2: #3A352E;
+      --muted: #5E564C;
+      --accent: #9E2626;
+      --gold: #8C5A2B;
+      --line: rgba(25, 23, 20, 0.14);
+      --line-strong: rgba(25, 23, 20, 0.28);
+      background: var(--bg);
       color: var(--ink);
     }
     .sticky-split {
@@ -506,8 +509,8 @@
        ACT 05 — CRAIG MOD COLOPHON & QUIET THRESHOLD (RETURN TO OBSIDIAN)
        ========================================================================= */
     #pintu-terhubung {
-      background: #090A0C; color: #F3EEE5;
-      border-top: 1px solid rgba(243, 238, 229, 0.12);
+      background: #FAF7F2; color: #191714;
+      border-top: 1px solid rgba(25, 23, 20, 0.12);
     }
     .pintasan-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
@@ -515,69 +518,69 @@
     }
     .pintasan-card {
       padding: 20px 22px; border-radius: 10px;
-      background: #121418; border: 1px solid rgba(243, 238, 229, 0.14);
+      background: #FFFFFF; border: 1px solid rgba(25, 23, 20, 0.14);
       display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .pintasan-card:hover { border-color: #DFB062; transform: translateY(-2px); }
-    .pintasan-card strong { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; color: #F3EEE5; }
-    .pintasan-card span { font-size: 13.5px; color: #D2CBBF; line-height: 1.55; }
+    .pintasan-card:hover { border-color: #8C5A2B; transform: translateY(-2px); }
+    .pintasan-card strong { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; color: #191714; }
+    .pintasan-card span { font-size: 13.5px; color: #3A352E; line-height: 1.55; }
     .pintasan-go {
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #DFB062;
+      text-transform: uppercase; color: #8C5A2B;
     }
 
     .colophon {
-      padding-top: 28px; border-top: 1px solid rgba(243, 238, 229, 0.14);
+      padding-top: 28px; border-top: 1px solid rgba(25, 23, 20, 0.14);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #A19A8E;
+      text-transform: uppercase; color: #5E564C;
     }
-    .colophon a { color: #F3EEE5; }
-    .colophon a:hover { color: #DFB062; }
+    .colophon a { color: #191714; }
+    .colophon a:hover { color: #8C5A2B; }
 
     /* Modal Kontak 5-Opsi */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 220;
-      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px);
+      background: rgba(25, 23, 20, 0.42); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%; max-width: 440px;
-      background: #121418; color: #F3EEE5;
-      border: 1px solid rgba(243, 238, 229, 0.24);
+      background: #FFFFFF; color: #191714;
+      border: 1px solid rgba(25, 23, 20, 0.24);
       border-radius: 14px; padding: 26px 24px; position: relative;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
     .modal-close {
       position: absolute; top: 14px; right: 16px;
-      font-size: 24px; line-height: 1; color: #A19A8E; padding: 4px 8px;
+      font-size: 24px; line-height: 1; color: #5E564C; padding: 4px 8px;
     }
-    .modal-close:hover { color: #FFFFFF; }
+    .modal-close:hover { color: #191714; }
     .modal-kicker {
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
-      letter-spacing: 0.15em; text-transform: uppercase; color: #DFB062; margin-bottom: 6px;
+      letter-spacing: 0.15em; text-transform: uppercase; color: #8C5A2B; margin-bottom: 6px;
     }
     .modal-title {
       font-family: var(--font-serif); font-size: 1.9rem; font-weight: 500;
       line-height: 1.15; margin-bottom: 6px;
     }
-    .modal-topic { font-size: 13px; color: #D2CBBF; margin-bottom: 18px; }
+    .modal-topic { font-size: 13px; color: #3A352E; margin-bottom: 18px; }
     .contact-list { display: flex; flex-direction: column; gap: 10px; }
     .contact-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 13px 15px; border-radius: 9px;
-      background: #1A1D24; border: 1px solid rgba(243, 238, 229, 0.14);
-      font-size: 14px; font-weight: 600; color: #F3EEE5; text-align: left; width: 100%;
+      background: #F3EDE2; border: 1px solid rgba(25, 23, 20, 0.14);
+      font-size: 14px; font-weight: 600; color: #191714; text-align: left; width: 100%;
       transition: border-color 0.2s, transform 0.18s;
     }
-    .contact-item:hover { border-color: #DFB062; transform: translateX(2px); }
-    .contact-sub { font-family: var(--font-mono); font-size: 10.5px; color: #A19A8E; font-weight: 500; }
+    .contact-item:hover { border-color: #8C5A2B; transform: translateX(2px); }
+    .contact-sub { font-family: var(--font-mono); font-size: 10.5px; color: #5E564C; font-weight: 500; }
 
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: #F3EEE5; color: #090A0C;
+      background: #191714; color: #FAF7F2;
       padding: 10px 18px; border-radius: 999px;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       opacity: 0; pointer-events: none; z-index: 260;
@@ -604,6 +607,103 @@
       .brand { font-size: 10px; letter-spacing: 0.12em; }
       .nav-profil, .btn-nav-cta { padding: 6px 10px; font-size: 9.5px; }
     }
+  
+    /* V40 Daylight Overrides & Portal Lintas-Indra (Enam Pintu Sunyi) */
+    .btn-primary, .btn-contact-nav { color: #FFFFFF !important; }
+    .topbar, .topbar.is-light {
+      background: rgba(250, 247, 242, 0.94) !important;
+      color: #191714 !important;
+      border-bottom: 1px solid rgba(25, 23, 20, 0.12) !important;
+    }
+    .modal-box {
+      box-shadow: 0 24px 60px rgba(25, 23, 20, 0.16) !important;
+    }
+
+    /* Portal Lintas-Indra Section (Act 03B) */
+    .act-transmedia {
+      background: #FAF7F2;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(64px, 8vw, 108px) 0;
+    }
+    .tm-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 20px; margin-bottom: 34px;
+    }
+    .tm-lead {
+      max-width: 640px; font-size: 1rem; color: var(--ink-2); margin-top: 12px; line-height: 1.7;
+    }
+    .tm-anti-buntung {
+      margin-top: 12px; padding: 11px 15px; border-left: 3px solid #8C5A2B;
+      background: #F3EDE2; border-radius: 0 8px 8px 0;
+      font-size: 0.88rem; color: var(--ink); max-width: 660px;
+    }
+    .stillness-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 11px 18px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: all 0.25s var(--ease);
+    }
+    .stillness-pill:hover { border-color: #8C5A2B; color: #8C5A2B; }
+    .stillness-pill.is-playing {
+      background: #8C5A2B; color: #FFFFFF; border-color: #8C5A2B;
+    }
+    .stillness-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #8C5A2B;
+    }
+    .stillness-pill.is-playing .stillness-dot {
+      background: #FAF7F2; box-shadow: 0 0 0 4px rgba(250, 247, 242, 0.35);
+    }
+    .doors-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    @media (max-width: 900px) { .doors-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .doors-grid { grid-template-columns: 1fr; } }
+    .door-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 20px 18px; border-radius: 12px;
+      background: #FFFFFF; border: 1px solid var(--line);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .door-card:hover {
+      transform: translateY(-3px); border-color: #8C5A2B;
+      box-shadow: 0 12px 28px rgba(25, 23, 20, 0.07);
+    }
+    .door-num {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.14em; color: #8C5A2B; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .door-title {
+      font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600;
+      color: var(--ink); line-height: 1.2; margin-bottom: 6px;
+    }
+    .door-sub { font-size: 0.88rem; color: var(--ink-2); line-height: 1.55; margin-bottom: 14px; }
+    .door-go {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #9E2626;
+    }
+    .tm-footer-bar {
+      margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px;
+      padding-top: 18px; border-top: 1px solid var(--line);
+    }
+    .portal-direct-links {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .portal-chip {
+      padding: 9px 15px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: #F3EDE2; color: var(--ink);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .portal-chip:hover { border-color: #9E2626; color: #9E2626; }
+    .portal-chip-accent {
+      background: #8C5A2B; color: #FFFFFF !important; border-color: #8C5A2B;
+    }
+    .portal-chip-accent:hover { background: #70451E; border-color: #70451E; }
+
   </style>
 </head>
 <body>
@@ -616,7 +716,9 @@
         <a href="#meja-buku">Meja Buku</a>
         <a href="#kompas-nilai">Kompas Nilai</a>
         <a href="#ekosistem-karya">Posko &amp; Karya</a>
-        <a href="#pintu-terhubung">Pintu</a>
+        <a href="#pintu-sunyi">Pintu Sunyi</a>
+        <a href="./kompas-lembaga.html">Kompas</a>
+        <a href="./posko-pulang.html">Posko</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-profil" href="./profil.html">Profil</a>
@@ -729,6 +831,92 @@
             </p>
           </div>
           <div class="nilai-ledger" id="nilaiList"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- ACT 03B: PORTAL LINTAS-INDRA (ENAM PINTU SUNYI — ANTI-BUNTUNG & BRIAN ENO STILLNESS) -->
+    <section class="act-transmedia" id="pintu-sunyi" aria-label="Portal Lintas-Indra Enam Pintu Sunyi">
+      <div class="container">
+        <div class="tm-header">
+          <div>
+            <span class="eyebrow" style="color:#8C5A2B;">Act 03B · Portal Lintas-Indra (Transmedia Buku PULANG)</span>
+            <h2 class="act-title">Enam Pintu Sunyi — <em>Saat Kertas Mulai Bersuara</em></h2>
+            <p class="tm-lead">
+              Ruang lintas indra resmi pendamping buku cetak <em>PULANG</em>: enam pesan suara monolog emosional, ilustrasi bernapas, lanskap suara ruang, dan pengukur jeda hening tanpa iklan.
+            </p>
+            <div class="tm-anti-buntung">
+              <strong>Hukum Anti-Buntung (100% Utuh Offline):</strong> Seluruh gagasan dan cerita buku cetak tetap 100% utuh meski dibaca puluhan tahun lagi tanpa internet. Portal ini hadir murni sebagai amplifikasi rasa.
+            </div>
+          </div>
+          <div>
+            <button type="button" class="stillness-pill" id="stillnessBtn" aria-pressed="false">
+              <span class="stillness-dot" aria-hidden="true"></span>
+              <span id="stillnessLabel">Jeda Sunyi 60 Detik (Suara Ambien)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="doors-grid">
+          <a class="door-card" href="./pintu-pulang.html?p=01">
+            <div>
+              <div class="door-num">Pintu 01 · Ambang</div>
+              <h3 class="door-title">Berlari Tanpa Arah</h3>
+              <p class="door-sub">Saat semua tampak sibuk dan rapi dari luar, tetapi dada sendiri terasa jauh tertinggal.</p>
+            </div>
+            <span class="door-go">Masuk Pintu 01 &rarr;</span>
+          </a>
+          <a class="door-card" href="./pintu-pulang.html?p=02">
+            <div>
+              <div class="door-num">Pintu 02 · Cermin</div>
+              <h3 class="door-title">Ilusi Kebebasan</h3>
+              <p class="door-sub">Mengenali belenggu halus bernama ekspektasi, validasi, dan ketakutan tertinggal.</p>
+            </div>
+            <span class="door-go">Masuk Pintu 02 &rarr;</span>
+          </a>
+          <a class="door-card" href="./pintu-pulang.html?p=03">
+            <div>
+              <div class="door-num">Pintu 03 · Hening</div>
+              <h3 class="door-title">Berani Berhenti Sejenak</h3>
+              <p class="door-sub">Menurunkan bising agar suara jujur di dalam kepala kembali terdengar jelas.</p>
+            </div>
+            <span class="door-go">Masuk Pintu 03 &rarr;</span>
+          </a>
+          <a class="door-card" href="./pintu-pulang.html?p=04">
+            <div>
+              <div class="door-num">Pintu 04 · Luka &amp; Jujur</div>
+              <h3 class="door-title">Meletakkan Beban Palsu</h3>
+              <p class="door-sub">Mengakui lelah tanpa harus membuktikan apa pun kepada panggung mana pun.</p>
+            </div>
+            <span class="door-go">Masuk Pintu 04 &rarr;</span>
+          </a>
+          <a class="door-card" href="./pintu-pulang.html?p=05">
+            <div>
+              <div class="door-num">Pintu 05 · Kompas</div>
+              <h3 class="door-title">Menemukan Ulang Arah</h3>
+              <p class="door-sub">Menyusun langkah kecil yang nyata, tenang, dan bisa dipertanggungjawabkan.</p>
+            </div>
+            <span class="door-go">Masuk Pintu 05 &rarr;</span>
+          </a>
+          <a class="door-card" href="./pintu-pulang.html?p=06">
+            <div>
+              <div class="door-num">Pintu 06 · Muara</div>
+              <h3 class="door-title">Pulang yang Hakiki</h3>
+              <p class="door-sub">Isyarat tenang ketika pencarian panjang akhirnya berlabuh pada sandaran sejati.</p>
+            </div>
+            <span class="door-go">Masuk Pintu 06 &rarr;</span>
+          </a>
+        </div>
+
+        <div class="tm-footer-bar">
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--muted); letter-spacing:0.06em;">JALUR PERMANEN EKOSISTEM ARAH PULANG</span>
+          <div class="portal-direct-links">
+            <a class="portal-chip portal-chip-accent" href="./pintu-pulang.html">Buka Ruang Enam Pintu Sunyi &rarr;</a>
+            <a class="portal-chip" href="./kompas-lembaga.html">Kompas Lembaga</a>
+            <a class="portal-chip" href="./posko-pulang.html">Posko Pulang</a>
+            <a class="portal-chip" href="./profil.html">Profil &amp; CV V3.0</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1116,6 +1304,57 @@
           }
         })
         .catch(() => {});
+    
+      // V40 Brian Eno x John Cage Optional WebAudio Stillness (0 KB, off by default)
+      const stillBtn = document.getElementById('stillnessBtn');
+      const stillLbl = document.getElementById('stillnessLabel');
+      let audioCtx = null, stillNodes = [], stillTimer = null, stillLeft = 60;
+      function stopStillness() {
+        if (stillTimer) { clearInterval(stillTimer); stillTimer = null; }
+        stillNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
+        stillNodes = [];
+        if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+        if (stillBtn) {
+          stillBtn.classList.remove('is-playing');
+          stillBtn.setAttribute('aria-pressed', 'false');
+          stillLbl.textContent = 'Jeda Sunyi 60 Detik (Suara Ambien)';
+        }
+      }
+      function startStillness() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          const master = audioCtx.createGain();
+          master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          master.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 2.2);
+          master.connect(audioCtx.destination);
+          [174.61, 261.63, 329.63].forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            osc.connect(master);
+            osc.start();
+            stillNodes.push(osc);
+          });
+          stillNodes.push(master);
+        } catch (e) {}
+        stillLeft = 60;
+        stillBtn.classList.add('is-playing');
+        stillBtn.setAttribute('aria-pressed', 'true');
+        stillLbl.textContent = 'Hening Berjalan · ' + stillLeft + ' dtk (Ketuk untuk Berhenti)';
+        stillTimer = setInterval(() => {
+          stillLeft--;
+          if (stillLeft <= 0) { stopStillness(); return; }
+          stillLbl.textContent = 'Hening Berjalan · ' + stillLeft + ' dtk (Ketuk untuk Berhenti)';
+        }, 1000);
+      }
+      if (stillBtn) {
+        stillBtn.addEventListener('click', () => {
+          if (stillBtn.classList.contains('is-playing')) stopStillness();
+          else startStillness();
+        });
+      }
+
     })();
   </script>
 </body>
