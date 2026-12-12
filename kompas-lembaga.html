@@ -43,7 +43,7 @@
 
   <style>
     /* =========================================================================
-       KOMPAS LEMBAGA V1.0 — ARCHITECTURAL SPEC SHEET (6-LAYER ZERO-AVERAGE)
+       KOMPAS LEMBAGA — ARCHITECTURAL SPEC SHEET (4 JIWA KEABADIAN) — ARCHITECTURAL SPEC SHEET (6-LAYER ZERO-AVERAGE)
        Choreographed Polarity: Obsidian Slate -> Cotton Spec Paper -> Oxblood -> Obsidian
        Zero Mode Toggle | 100% Scoped Dynamic Tokens | WCAG AA/AAA Guaranteed
        ========================================================================= */
@@ -592,6 +592,90 @@
       .brand { font-size: 10px; letter-spacing: 0.1em; }
       .hero-cta-row .btn-primary, .hero-cta-row .btn-outline { width: 100%; }
     }
+  
+    /* V3.1: 4 Jiwa Keabadian — Architectural Blueprint Soul (Scoped Obsidian/Paper Contrast) */
+    .kl-temporal {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 14px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(223, 176, 98, 0.12); border: 1px solid rgba(223, 176, 98, 0.32);
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: #DFB062;
+    }
+    .kl-temporal-dot { width: 6px; height: 6px; border-radius: 50%; background: #DFB062; }
+
+    /* Jiwa 2: Co-Authorship Lembar Peta Masalah Lembaga (100% Client-Side) */
+    .kl-coauthor {
+      margin-top: 42px; padding: clamp(22px, 3vw, 32px);
+      background: #121418; color: #F3EEE5;
+      border: 1px solid rgba(243, 238, 229, 0.18); border-left: 3px solid #DFB062;
+      border-radius: 12px;
+    }
+    .kl-co-kicker {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #DFB062; margin-bottom: 6px;
+    }
+    .kl-co-title {
+      font-family: var(--font-serif); font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 500; color: #F3EEE5; line-height: 1.18; margin-bottom: 8px;
+    }
+    .kl-co-desc { font-size: 0.92rem; color: #D4CEC2; margin-bottom: 16px; line-height: 1.6; }
+    .kl-checks {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px;
+    }
+    @media (max-width: 680px) { .kl-checks { grid-template-columns: 1fr; } }
+    .kl-check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 13px; border-radius: 8px; cursor: pointer;
+      background: #191C22; border: 1px solid rgba(243, 238, 229, 0.14);
+      font-size: 0.88rem; color: #F3EEE5; line-height: 1.45;
+      transition: border-color 0.2s var(--ease);
+    }
+    .kl-check-item:hover { border-color: #DFB062; }
+    .kl-check-item input { margin-top: 3px; accent-color: #DFB062; width: 15px; height: 15px; flex-shrink: 0; }
+    .kl-co-out {
+      background: #090A0C; border: 1px solid rgba(243, 238, 229, 0.16);
+      border-radius: 8px; padding: 14px 16px;
+      font-family: var(--font-mono); font-size: 11.5px; line-height: 1.65;
+      color: #D4CEC2; white-space: pre-wrap; margin-bottom: 14px;
+    }
+    .kl-co-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .kl-btn-gold {
+      padding: 10px 18px; border-radius: 999px; background: #DFB062; color: #090A0C !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .kl-btn-gold:hover { background: #E9C179; }
+    .kl-btn-ghost {
+      padding: 10px 16px; border-radius: 999px;
+      border: 1px solid rgba(243, 238, 229, 0.28); color: #F3EEE5 !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .kl-btn-ghost:hover { border-color: #DFB062; color: #DFB062 !important; }
+
+    /* Portal Lintas-Indra Bridge (Anti-Buntung) */
+    .kl-portal-strip {
+      margin-top: 22px; padding: 16px 20px; border-radius: 10px;
+      background: rgba(243, 238, 229, 0.04); border: 1px solid rgba(243, 238, 229, 0.14);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: 0.9rem; color: #D4CEC2;
+    }
+    .kl-portal-strip strong { color: #F3EEE5; }
+    .kl-portal-strip a {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #DFB062;
+      border-bottom: 1px solid #DFB062; padding-bottom: 2px; white-space: nowrap;
+    }
+
+    /* Jiwa 3: Hidden Craft Drafting Seal */
+    .kl-hidden-seal {
+      max-width: 720px; margin: 26px auto 0; padding: 16px 20px;
+      border-radius: 10px; border: 1px dashed rgba(223, 176, 98, 0.38);
+      background: rgba(243, 238, 229, 0.03); text-align: center;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .kl-hidden-seal.is-revealed { opacity: 1; transform: translateY(0); }
+
   </style>
 </head>
 <body id="top">
@@ -623,7 +707,8 @@
             <span>TATA KELOLA LEMBAGA</span>
             <span>JAKARTA BARAT · INDONESIA</span>
           </div>
-          <h1 class="hero-title">Kompas <em>Lembaga.</em></h1>
+          <div class="kl-temporal"><span class="kl-temporal-dot"></span><span id="klTemporalText">Meja Tata Kelola · Memetakan sistem secara jernih</span></div>
+        <h1 class="hero-title">Kompas <em>Lembaga.</em></h1>
           <p class="hero-lead">
             Banyak lembaga pendidikan, komunitas, dan organisasi sosial lahir dari ketulusan—lalu perlahan kehabisan napas karena berjalan serba darurat. Tugas menumpuk di segelintir orang, dokumen tercecer di grup pesan, dan energi habis memadamkan masalah yang sama berulang kali.
           </p>
@@ -851,6 +936,31 @@
             <p class="step-desc">Seluruh kendali akun, file master, dan CMS diserahkan penuh kepada lembaga agar berjalan ringan tanpa biaya langganan yang membebani.</p>
           </div>
         </div>
+      
+        <!-- JIWA 2: CO-AUTHORSHIP PETA MASALAH LEMBAGA (100% PRIVAT DI BROWSER) -->
+        <div class="kl-coauthor" id="peta-masalah">
+          <div class="kl-co-kicker">Selesai Bersama Pemimpin Lembaga · Lembar Kerja Mandiri</div>
+          <h3 class="kl-co-title">Centang Titik Gesekan yang Paling Terasa Hari Ini</h3>
+          <p class="kl-co-desc">Seluruh pilihan diolah 100% di perangkat Anda tanpa dikirim ke server. Salin ringkasannya untuk rapat internal atau kirim langsung jika ingin membedahnya bersama.</p>
+          <div class="kl-checks" id="klChecks">
+            <label class="kl-check-item"><input type="checkbox" value="Pembagian peran &amp; beban kerja tim belum tertulis rapi (SDM)" checked /><span>Pembagian peran &amp; beban kerja tim belum tertulis rapi (Rapi SDM)</span></label>
+            <label class="kl-check-item"><input type="checkbox" value="Arsip surat, data anggota, dan keuangan masih tersebar di banyak chat (Admin)" checked /><span>Arsip surat, data &amp; laporan masih tersebar di banyak chat (Rapi Admin)</span></label>
+            <label class="kl-check-item"><input type="checkbox" value="Estafet pengurus/panitia selalu mulai dari nol saat pergantian orang (SOP)" /><span>Estafet pengurus/panitia selalu mulai dari nol saat ganti orang</span></label>
+            <label class="kl-check-item"><input type="checkbox" value="Lembaga belum punya portal informasi &amp; buku panduan resmi tanpa biaya server" /><span>Belum punya portal web &amp; buku panduan resmi tanpa biaya server</span></label>
+          </div>
+          <div class="kl-co-out" id="klSummaryOut"></div>
+          <div class="kl-co-actions">
+            <button type="button" class="kl-btn-gold" id="klCopyBtn">Salin Ringkasan Peta</button>
+            <a class="kl-btn-ghost" id="klWaBtn" href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">Bawa ke Diskusi WhatsApp &rarr;</a>
+          </div>
+        </div>
+
+        <!-- PORTAL LINTAS-INDRA (ANTI-BUNTUNG) -->
+        <div class="kl-portal-strip">
+          <span><strong>Portal Lintas-Indra (Anti-Buntung):</strong> Sebelum merapikan sistem lembaga, kadang pemimpinnya sendiri yang butuh ruang hening. Semua kerangka di halaman ini 100% utuh luring; ruang suara <em>Enam Pintu Sunyi</em> hadir kapan pun Anda butuh jeda.</span>
+          <a href="./pintu-pulang.html">Masuk Enam Pintu Sunyi &rarr;</a>
+        </div>
+
       </div>
     </section>
   </main>
@@ -880,6 +990,12 @@
         <span>Rawa Buaya, Jakarta Barat · Edisi Mandiri Independen</span>
       </div>
     </div>
+  
+      <div class="kl-hidden-seal" id="klHiddenSeal" aria-live="polite">
+        <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.2em; color:#DFB062; margin-bottom:5px;">◇ · ◈ · ◆ · LEMBAR SPESIFIKASI TUNTAS DIBACA</div>
+        <div style="font-family:var(--font-serif); font-size:1.08rem; font-style:italic; color:#F3EEE5;">“Sistem yang adil selalu dimulai dari keberanian pemimpinnya membaca sampai tuntas tanpa melompati detail.”</div>
+      </div>
+
   </footer>
 
   <!-- MULTI-OPTION CONTACT MODAL (ZERO BROKEN MAILTO) -->
@@ -1084,6 +1200,55 @@
           }
         });
       }
+    
+      // V3.1 Jiwa 1: Temporal Drafting Studio Greeting
+      (function initKlTime() {
+        const h = new Date().getHours();
+        const el = document.getElementById('klTemporalText');
+        if (!el) return;
+        if (h >= 4 && h < 11) el.textContent = 'Pagi hari · Waktu terbaik memetakan alur kerja sebelum bising.';
+        else if (h >= 11 && h < 15) el.textContent = 'Siang hari · Niat baik butuh struktur yang adil menopang tim.';
+        else if (h >= 15 && h < 18) el.textContent = 'Sore hari · Evaluasi tenang tanpa menyalahkan orang-orang tulus.';
+        else el.textContent = 'Malam tenang · Saat ruang sepi, pola masalah lembaga paling jelas terlihat.';
+      })();
+
+      // V3.1 Jiwa 2: Co-Authorship Peta Masalah Lembaga
+      const klChecks = document.querySelectorAll('#klChecks input[type="checkbox"]');
+      const klOut = document.getElementById('klSummaryOut');
+      const klCopy = document.getElementById('klCopyBtn');
+      const klWa = document.getElementById('klWaBtn');
+      function updateKlSummary() {
+        const picked = Array.from(klChecks).filter(c => c.checked).map((c, i) => (i + 1) + '. ' + c.value);
+        const body = picked.length
+          ? 'PETA AWAL KOMPAS LEMBAGA\nTitik gesekan yang ingin dirapikan:\n' + picked.join('\n')
+          : 'Pilih minimal 1 titik gesekan di atas untuk menyusun peta awal lembaga Anda.';
+        if (klOut) klOut.textContent = body;
+        if (klWa) {
+          const msg = 'Halo Mas Izzuddin, saya ingin berdiskusi soal Kompas Lembaga.\n\n' + body;
+          klWa.href = 'https://wa.me/6285171108518?text=' + encodeURIComponent(msg);
+        }
+      }
+      klChecks.forEach(c => c.addEventListener('change', updateKlSummary));
+      updateKlSummary();
+      if (klCopy) {
+        klCopy.addEventListener('click', () => {
+          if (navigator.clipboard && klOut) navigator.clipboard.writeText(klOut.textContent).catch(() => {});
+          klCopy.textContent = 'Tersalin ✓';
+          setTimeout(() => { klCopy.textContent = 'Salin Ringkasan Peta'; }, 1800);
+        });
+      }
+
+      // V3.1 Jiwa 3: Hidden Craft 94%+ Scroll
+      const klSeal = document.getElementById('klHiddenSeal');
+      if (klSeal) {
+        const checkKl = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (docH > 0 && (window.scrollY / docH) >= 0.94) klSeal.classList.add('is-revealed');
+        };
+        window.addEventListener('scroll', checkKl, { passive: true });
+        checkKl();
+      }
+
     })();
   </script>
 </body>
