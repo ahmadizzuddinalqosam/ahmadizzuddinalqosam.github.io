@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-mode="hening">
+<html lang="id">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -38,7 +38,7 @@
        Poros: Pulang ke Arah yang Jujur di Tengah Dunia yang Bising
        ========================================================================== */
     :root,
-    html[data-mode="hening"] {
+    :root {
       --bg: #0B0C0E;
       --bg-elev: #121418;
       --bg-card: #16191F;
@@ -65,32 +65,60 @@
       color-scheme: dark;
     }
 
-    html[data-mode="riuh"] {
-      --bg: #F4EFE4;
-      --bg-elev: #ECE4D4;
-      --bg-card: #FBF8F1;
-      --bg-desk: radial-gradient(circle at 50% 35%, #EFE7D8 0%, #E3D8C3 76%);
-      --ink: #121316;
-      --ink-2: #2C2A27;
-      --ink-muted: #57524A;
-      --line: rgba(18, 19, 22, 0.16);
-      --line-strong: rgba(18, 19, 22, 0.36);
-      --accent: #9E2A2B;
-      --accent-hover: #B83233;
-      --accent-soft: rgba(158, 42, 43, 0.11);
+    /* CHOREOGRAPHED MIXED-POLARITY ACTS (ZERO MANUAL TOGGLE) */
+    #meja-buku,
+    #ekosistem-karya {
+      --bg: #F4EFE6;
+      --surface: #FFFFFF;
+      --surface-2: #EAE2D3;
+      --ink: #12110F;
+      --ink-2: #2E2B25;
+      --muted: #5B554B;
+      --accent: #9E1F21;
+      --accent-btn: #9E1F21;
+      --accent-btn-hover: #7D1618;
       --accent-ink: #FFFFFF;
-      --gold: #8A5D12;
-      --gold-soft: rgba(138, 93, 18, 0.12);
-      --header-bg: rgba(244, 239, 228, 0.92);
-      --btn-ghost-bg: rgba(18, 19, 22, 0.05);
-      --btn-ghost-hover: rgba(18, 19, 22, 0.11);
-      --shadow-soft: 0 18px 42px rgba(18, 19, 22, 0.11);
-      --shadow-book: 16px 24px 36px rgba(18, 19, 22, 0.24);
-      --ticker-bg: #9E2A2B;
-      --ticker-ink: #FFF7EE;
-      --grain-opacity: 0.03;
-      color-scheme: light;
+      --gold: #845710;
+      --line: rgba(18, 17, 15, 0.14);
+      --line-strong: rgba(18, 17, 15, 0.34);
+      --shadow-deep: 0 22px 46px rgba(18, 17, 15, 0.14);
+      background: var(--bg);
+      color: var(--ink);
     }
+    #ekosistem-karya {
+      --bg: #FBF8F1;
+    }
+    #kompas-nilai {
+      --bg: #110E0F;
+      --surface: #1A1517;
+      --surface-2: #241C1F;
+      --ink: #F5EFE6;
+      --ink-2: #D4C9BD;
+      --muted: #A4988C;
+      --accent: #E25B5B;
+      --accent-btn: #B83232;
+      --accent-btn-hover: #C83B3B;
+      --gold: #DFB062;
+      --line: rgba(245, 239, 230, 0.13);
+      --line-strong: rgba(245, 239, 230, 0.30);
+      background: radial-gradient(circle at 85% 15%, rgba(158, 31, 33, 0.22), transparent 52%), var(--bg);
+      color: var(--ink);
+    }
+    #pintu-terhubung, footer {
+      background: #090A0C;
+      color: #F2EDE4;
+    }
+    /* Adaptive Topbar when scrolling over sunlit paper acts */
+    .topbar.is-light {
+      background: rgba(244, 239, 230, 0.94);
+      border-bottom-color: rgba(18, 17, 15, 0.14);
+      color: #12110F;
+    }
+    .topbar.is-light .brand-name,
+    .topbar.is-light .nav-links a:hover { color: #12110F; }
+    .topbar.is-light .nav-links a { color: #5B554B; }
+    .topbar.is-light .btn-nav-cta { background: #9E1F21; color: #FFFFFF; }
+    .topbar.is-light .btn-nav-cta:hover { background: #7D1618; }
 
     /* RESET & BASE */
     *, *::before, *::after { box-sizing: border-box; }
@@ -270,7 +298,7 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
-    html[data-mode="riuh"] .noise-strip { display: block; }
+    
     .noise-track {
       display: inline-block;
       padding-left: 100%;
@@ -1053,10 +1081,6 @@
         <span class="cms-pill" id="cmsBadge">LIVE CMS</span>
       </a>
       <nav class="mast-actions" aria-label="Navigasi Utama">
-        <button type="button" class="mode-switch" id="modeToggle" aria-pressed="false" title="Ubah suasana Hening atau Riuh">
-          <span id="modeIcon">◐</span>
-          <span id="modeLabel">HENING</span>
-        </button>
         <a href="./profil.html" class="nav-link">Profil</a>
         <button type="button" class="nav-cta" id="openContactTop">Kontak</button>
       </nav>
@@ -1418,7 +1442,7 @@
           pauseFill.style.width = pct + '%';
           if (pct >= 100) {
             clearInterval(holdTimer);
-            setMode('hening');
+            
             pauseText.textContent = '✓ Ruang Kembali Hening';
             pauseMsg.textContent = 'Bising mereda. Ambil waktumu di meja baca ini.';
             setTimeout(() => {
