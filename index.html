@@ -85,9 +85,7 @@
       background: var(--bg);
       color: var(--ink);
     }
-    #ekosistem-karya {
-      --bg: #FBF8F1;
-    }
+    #ekosistem-karya { --bg: #FBF8F1; }
     #kompas-nilai {
       --bg: #110E0F;
       --surface: #1A1517;
@@ -104,11 +102,7 @@
       background: radial-gradient(circle at 85% 15%, rgba(158, 31, 33, 0.22), transparent 52%), var(--bg);
       color: var(--ink);
     }
-    #pintu-terhubung, footer {
-      background: #090A0C;
-      color: #F2EDE4;
-    }
-    /* Adaptive Topbar when scrolling over sunlit paper acts */
+    #pintu-terhubung, footer { background: #090A0C; color: #F2EDE4; }
     .topbar.is-light {
       background: rgba(244, 239, 230, 0.94);
       border-bottom-color: rgba(18, 17, 15, 0.14);
@@ -1383,27 +1377,21 @@
 
       const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-      /* 1. POLARITY SWITCH: HENING <-> RIUH */
-      const root = document.documentElement;
-      const modeToggle = document.getElementById('modeToggle');
-      const modeLabel = document.getElementById('modeLabel');
-      const metaTheme = document.getElementById('metaThemeColor');
-
-      function setMode(mode) {
-        root.setAttribute('data-mode', mode);
-        const isRiuh = mode === 'riuh';
-        modeLabel.textContent = isRiuh ? 'RIUH' : 'HENING';
-        modeToggle.setAttribute('aria-pressed', String(isRiuh));
-        metaTheme.setAttribute('content', isRiuh ? '#F4EFE4' : '#0B0C0E');
-        try { localStorage.setItem('ap_mode', mode); } catch (e) {}
+      /* 1. ADAPTIVE TOPBAR ACROSS MIXED-POLARITY ACTS */
+      const topbarEl = document.querySelector('.topbar');
+      const lightActs = [document.getElementById('meja-buku'), document.getElementById('ekosistem-karya')].filter(Boolean);
+      function syncTopbarPolarity() {
+        if (!topbarEl) return;
+        const y = 64;
+        const onLight = lightActs.some((sec) => {
+          const r = sec.getBoundingClientRect();
+          return r.top <= y && r.bottom >= y;
+        });
+        topbarEl.classList.toggle('is-light', onLight);
       }
-      try {
-        const saved = localStorage.getItem('ap_mode');
-        if (saved === 'riuh' || saved === 'hening') setMode(saved);
-      } catch (e) {}
-      modeToggle.addEventListener('click', () => {
-        setMode(root.getAttribute('data-mode') === 'riuh' ? 'hening' : 'riuh');
-      });
+      window.addEventListener('scroll', syncTopbarPolarity, { passive: true });
+      window.addEventListener('resize', syncTopbarPolarity, { passive: true });
+      syncTopbarPolarity();
 
       /* 2. LIVE WIB CLOCK */
       function updateClock() {
