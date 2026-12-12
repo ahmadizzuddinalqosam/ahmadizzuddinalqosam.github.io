@@ -930,7 +930,7 @@
 
         <div class="audio-error-box" id="audioErrorBox" hidden>
           <span>Sinyal sedang lemah sehingga audio belum termuat. Naskah suara tetap utuh dan bisa kamu baca langsung di bawah atau di buku cetak.</span>
-          <button type="button" class="soft-btn" id="retryAudioBtn">Coba Muat Ulang</button>
+          <div class="chip-group"><a class="soft-btn" id="driveAudioLink" href="https://drive.google.com/file/d/1tYr2cABbMYvB8ahk7Sq7FYUALd3U9gDi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Putar Cadangan (Drive)</a><button type="button" class="soft-btn" id="retryAudioBtn">Coba Muat Ulang</button></div>
         </div>
 
         <div class="transcript-box" id="transcriptBox" hidden></div>
@@ -1023,6 +1023,7 @@
           title: "Ruang Tamu yang Terlalu Ramai",
           subtitle: "Jadwal yang penuh sering kali hanyalah cara paling sopan agar kita tidak pernah harus duduk berdua dengan diri sendiri.",
           audio: "pulang-pintu-01.mp3",
+          audioFallback: "https://drive.google.com/file/d/1tYr2cABbMYvB8ahk7Sq7FYUALd3U9gDi/view?usp=drivesdk",
           image: "pulang-visual-01.jpg",
           imageAlt: "Ilustrasi ruang sunyi bermandi cahaya pagi dengan satu kursi kayu kosong di dekat jendela tinggi",
           question: "Jika seluruh jadwal dan obrolan hari ini berhenti selama sepuluh menit, perasaan apa yang paling dulu mengetuk dadamu?",
@@ -1036,6 +1037,7 @@
           title: "Suara di Balik Topeng",
           subtitle: "Ada satu lelah yang tidak pernah sembuh meski tidur delapan jam penuh: lelah berpura-pura baik-baik saja.",
           audio: "pulang-pintu-02.mp3",
+          audioFallback: "https://drive.google.com/file/d/1eNnEUV0ksWrmh5HIL0d1l3deLX8tdasH/view?usp=drivesdk",
           image: "pulang-visual-02.jpg",
           imageAlt: "Ilustrasi bejana keramik dengan garis emas kintsugi dan mangkuk air tenang di ambang batu",
           question: "Peran atau topeng mana yang paling berat kamu pakai bulan ini, dan siapa yang sebenarnya memintamu memakainya?",
@@ -1049,6 +1051,7 @@
           title: "Gema Langkah yang Lelah",
           subtitle: "Jika arahnya keliru, secepat apa pun kita berlari, kita hanya sedang menjauh lebih cepat dari rumah.",
           audio: "pulang-pintu-03.mp3",
+          audioFallback: "https://drive.google.com/file/d/10lWjzlGWGJVR5x86_wemZ51eYP2zjX0l/view?usp=drivesdk",
           image: "pulang-visual-03.jpg",
           imageAlt: "Ilustrasi koridor batu lengkung panjang bermandi kabut cahaya keemasan pagi",
           question: "Target mana yang sedang kamu kejar dengan napas terengah, padahal hatimu sudah lama tahu ia bukan rumahmu?",
@@ -1062,6 +1065,7 @@
           title: "Peta yang Dilipat",
           subtitle: "Tidak semua hal yang lepas dari genggaman adalah kehilangan; kadang itu cara hidup melonggarkan tanganmu.",
           audio: "pulang-pintu-04.mp3",
+          audioFallback: "https://drive.google.com/file/d/1R0KH9HQcOL7kL6olkIB33SrVAJuOOs56/view?usp=drivesdk",
           image: "pulang-visual-04.jpg",
           imageAlt: "Ilustrasi peta linen terlipat rapi di samping kompas kuningan pada meja kayu dekat jendela berangin",
           question: "Rencana mana yang dulu kamu tangisi saat meleset, namun hari ini justru kamu sadari telah menyelamatkanmu?",
@@ -1075,6 +1079,7 @@
           title: "Tamu di Beranda",
           subtitle: "Ketika semua tepuk tangan sudah pulang, kepada siapa hatimu bersandar?",
           audio: "pulang-pintu-05.mp3",
+          audioFallback: "https://drive.google.com/file/d/1U75ruqEWUsB3oUsMj9HwfZpLQui05R01/view?usp=drivesdk",
           image: "pulang-visual-05.jpg",
           imageAlt: "Ilustrasi pintu beranda kayu setengah terbuka menghadap taman kerikil dan tiga batu tenang bermandi cahaya emas",
           question: "Di luar gelar, angka, dan pujian manusia, sandaran apa yang tetap utuh ketika segalanya berubah?",
@@ -1088,6 +1093,7 @@
           title: "Lima Menit Tanpa Suara",
           subtitle: "Pulang adalah keberanian untuk hadir utuh di hadapan hidupmu sendiri, hari ini, detik ini.",
           audio: "pulang-pintu-06.mp3",
+          audioFallback: "https://drive.google.com/file/d/1Va_4oAlXiq6mj6z3VPoDf5DuS5qZ7BWQ/view?usp=drivesdk",
           image: "pulang-visual-06.jpg",
           imageAlt: "Ilustrasi dermaga kayu tenang mengarah ke cakrawala air fajar berwarna gading keemasan",
           question: "Setelah menutup buku ini, satu langkah kecil paling jujur apa yang akan kamu lakukan hari ini tanpa perlu dilihat siapa pun?",
@@ -1166,6 +1172,8 @@
         els.trackName.textContent = "Monolog " + found.kicker.split(" · ")[0] + " — " + found.title;
         els.audioErrorBox.hidden = true;
         els.audio.src = found.audio;
+        const drvLink = document.getElementById("driveAudioLink");
+        if (drvLink && found.audioFallback) drvLink.href = found.audioFallback;
         const idxNow = DOORS.findIndex(function (d) { return d.id === found.id; });
         const prevD = DOORS[(idxNow - 1 + DOORS.length) % DOORS.length];
         const nextD = DOORS[(idxNow + 1) % DOORS.length];
