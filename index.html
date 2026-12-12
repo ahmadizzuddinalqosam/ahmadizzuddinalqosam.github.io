@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang | Tajam dalam Nalar, Tenang dalam Pulang</title>
-  <meta name="description" content="Ruang jeda, refleksi, dan karya Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang Press, Posko Pulang, Penggiat AI, dan Kompas Lembaga." />
+  <title>Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</title>
+  <meta name="description" content="Arah Pulang — Ruang jeda, empat buku cetak A5 Arah Pulang Press, Posko Pulang, dan Kompas Lembaga oleh Ahmad Izzuddin Al Qosam, S.H. di Jakarta Barat." />
   <meta property="og:title" content="Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang" />
   <meta property="og:description" content="Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan bising yang tak pernah selesai." />
   <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/foto-jeda-alam.jpg" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0B0C0E" id="metaThemeColor" />
-  <link rel="icon" href="./favicon.png" />
+  <meta name="theme-color" content="#090A0C" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -26,51 +27,256 @@
     "jobTitle": "Penulis, Penggiat AI, & Konsultan Tata Kelola Kompas Lembaga",
     "sameAs": [
       "https://www.instagram.com/izzuddin29_/",
-      "https://ahmadizzuddinalqosam.github.io/profil.html",
-      "https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/"
+      "https://github.com/ahmadizzuddinalqosam"
     ]
   }
   </script>
 
   <style>
-    /* ==========================================================================
-       LAPISAN 3: DYNAMIC TOKEN SYSTEM (SINGLE SOURCE OF TRUTH — ZERO !IMPORTANT)
-       Poros: Pulang ke Arah yang Jujur di Tengah Dunia yang Bising
-       ========================================================================== */
-    :root,
+    /* =========================================================================
+       ARAH PULANG V39 — 10-BENCHMARK SYNTHESIS (ZERO OVERRIDE, ZERO MODE TOGGLE)
+       Choreographed Chiaroscuro: Obsidian Cinema -> Cotton Paper -> Oxblood -> Broadsheet -> Obsidian
+       ========================================================================= */
     :root {
-      --bg: #0B0C0E;
-      --bg-elev: #121418;
-      --bg-card: #16191F;
-      --bg-desk: radial-gradient(circle at 50% 35%, #1E222A 0%, #0E1014 72%);
-      --ink: #F2ECE1;
-      --ink-2: #D4CCC0;
-      --ink-muted: #9E968A;
-      --line: rgba(242, 236, 225, 0.13);
-      --line-strong: rgba(242, 236, 225, 0.28);
-      --accent: #B83232;
-      --accent-hover: #C83B3B;
-      --accent-soft: rgba(184, 50, 50, 0.18);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1220px;
+      --pad-x: clamp(18px, 4.2vw, 56px);
+
+      /* Default Obsidian Threshold Tokens */
+      --bg: #090A0C;
+      --surface: #121418;
+      --surface-2: #1A1D24;
+      --ink: #F3EEE5;
+      --ink-2: #D2CBBF;
+      --muted: #A19A8E;
+      --accent: #E25B5B;
+      --accent-btn: #B83232;
+      --accent-btn-hover: #C83B3B;
       --accent-ink: #FFFFFF;
-      --gold: #D4A853;
-      --gold-soft: rgba(212, 168, 83, 0.14);
-      --header-bg: rgba(11, 12, 14, 0.88);
-      --btn-ghost-bg: rgba(242, 236, 225, 0.06);
-      --btn-ghost-hover: rgba(242, 236, 225, 0.13);
-      --shadow-soft: 0 22px 54px rgba(0, 0, 0, 0.45);
-      --shadow-book: 22px 30px 48px rgba(0, 0, 0, 0.68);
-      --ticker-bg: #1B1517;
-      --ticker-ink: #F3B3B3;
-      --grain-opacity: 0.038;
-      color-scheme: dark;
+      --gold: #DFB062;
+      --line: rgba(243, 238, 229, 0.13);
+      --line-strong: rgba(243, 238, 229, 0.30);
     }
 
-    /* CHOREOGRAPHED MIXED-POLARITY ACTS (ZERO MANUAL TOGGLE) */
-    #meja-buku,
-    #ekosistem-karya {
-      --bg: #F4EFE6;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: #090A0C;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      min-height: 100vh;
+      background: #090A0C;
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: clip;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    /* Reading Hairline */
+    .read-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--accent); z-index: 140; pointer-events: none;
+    }
+
+    /* Adaptive Topbar (Shifts seamlessly between dark & sunlit acts) */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(9, 10, 12, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+      color: #F3EEE5;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+    .topbar.is-light {
+      background: rgba(243, 237, 226, 0.92);
+      border-bottom-color: rgba(18, 17, 15, 0.14);
+      color: #12110F;
+    }
+    .topbar-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 13px var(--pad-x);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 9px; height: 9px; border-radius: 50%; background: #B83232;
+      box-shadow: 0 0 0 3px rgba(184, 50, 50, 0.25);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
+      text-transform: uppercase; opacity: 0.74; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-profil {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 7px 12px; border-radius: 999px;
+      border: 1px solid currentColor; opacity: 0.85; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .nav-profil:hover { opacity: 1; }
+    .btn-nav-cta {
+      padding: 7px 15px; border-radius: 999px;
+      background: #B83232; color: #FFFFFF;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-nav-cta:hover { background: #9E1F21; }
+
+    /* =========================================================================
+       ACT 01 — A24 × KINFOLK FULL-BLEED CINEMA MONOLITH (100svh)
+       ========================================================================= */
+    .hero-cinema {
+      position: relative; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: #090A0C; color: #F3EEE5;
+      overflow: hidden;
+      padding-top: 76px;
+    }
+    .hero-plate {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-plate img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 28%;
+      filter: contrast(1.06) brightness(0.76);
+      transform: scale(1.02);
+    }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(9, 10, 12, 0.72) 0%, rgba(9, 10, 12, 0.28) 38%, rgba(9, 10, 12, 0.84) 76%, #090A0C 100%),
+        linear-gradient(90deg, rgba(9, 10, 12, 0.82) 0%, rgba(9, 10, 12, 0.22) 60%, rgba(9, 10, 12, 0.55) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: var(--max-w); width: 100%; margin: 0 auto;
+      padding: clamp(32px, 5vw, 64px) var(--pad-x) clamp(28px, 4vw, 48px);
+    }
+    .dispatch-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 18px; margin-bottom: clamp(22px, 4vw, 42px);
+      border-bottom: 1px solid rgba(243, 238, 229, 0.22);
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #D2CBBF;
+    }
+    .dispatch-live { display: inline-flex; align-items: center; gap: 8px; color: #DFB062; font-weight: 600; }
+    .hero-title-giant {
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 10.2vw, 8.6rem);
+      font-weight: 400; line-height: 0.90; letter-spacing: -0.025em;
+      margin-bottom: clamp(18px, 3vw, 28px);
+      text-wrap: balance;
+    }
+    .hero-title-giant em {
+      font-style: italic; color: #DFB062; display: inline-block;
+    }
+    .hero-bottom-grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(22px, 4vw, 56px); align-items: end;
+    }
+    .hero-lead {
+      font-family: var(--font-serif); font-style: italic;
+      font-size: clamp(1.32rem, 2.3vw, 1.72rem); line-height: 1.42;
+      color: #F3EEE5; max-width: 44ch; margin-bottom: 16px; text-wrap: pretty;
+    }
+    .hero-sub {
+      font-size: 14.5px; color: #D2CBBF; max-width: 56ch; line-height: 1.75; margin-bottom: 24px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 22px; border-radius: 8px;
+      background: var(--accent-btn); color: var(--accent-ink);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-btn-hover); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 20px; border-radius: 8px;
+      border: 1px solid var(--line-strong); color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(223, 176, 98, 0.10); }
+
+    /* Tactile 3-Second Hold-to-Pause Ring */
+    .pause-box {
+      justify-self: end;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    .pause-trigger {
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 12px 18px; border-radius: 999px;
+      border: 1px solid rgba(243, 238, 229, 0.28);
+      background: rgba(9, 10, 12, 0.72);
+      color: #F3EEE5; user-select: none; -webkit-user-select: none;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .pause-trigger:hover { border-color: #DFB062; }
+    .pause-ring { width: 32px; height: 32px; transform: rotate(-90deg); }
+    .pause-ring circle { fill: none; stroke-width: 2.5; }
+    .pause-ring .track { stroke: rgba(243, 238, 229, 0.22); }
+    .pause-ring .fill {
+      stroke: #DFB062; stroke-dasharray: 88; stroke-dashoffset: 88;
+      transition: stroke-dashoffset 0.1s linear;
+    }
+    .pause-copy { text-align: left; }
+    .pause-copy strong {
+      display: block; font-family: var(--font-mono); font-size: 10.5px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: #DFB062;
+    }
+    .pause-copy span { font-size: 12px; color: #D2CBBF; }
+    .pause-status {
+      font-family: var(--font-serif); font-style: italic; font-size: 15px;
+      color: #DFB062; min-height: 22px; text-align: right;
+    }
+
+    /* Shared Section Layout */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+    .act { padding: clamp(64px, 8.5vw, 118px) 0; position: relative; }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px; display: block;
+    }
+    .act-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      font-weight: 500; line-height: 1.04; letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .act-title em { font-style: italic; color: var(--gold); }
+
+    /* =========================================================================
+       ACT 02 — STRIPE PRESS × TASCHEN BOOK EXHIBITION (WARM COTTON PAPER)
+       ========================================================================= */
+    #meja-buku {
+      --bg: #F3EDE2;
       --surface: #FFFFFF;
-      --surface-2: #EAE2D3;
+      --surface-2: #E8DFCE;
       --ink: #12110F;
       --ink-2: #2E2B25;
       --muted: #5B554B;
@@ -81,1074 +287,406 @@
       --gold: #845710;
       --line: rgba(18, 17, 15, 0.14);
       --line-strong: rgba(18, 17, 15, 0.34);
-      --shadow-deep: 0 22px 46px rgba(18, 17, 15, 0.14);
       background: var(--bg);
       color: var(--ink);
     }
-    #ekosistem-karya { --bg: #FBF8F1; }
+    .exhibition-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 18px; padding-bottom: 24px; margin-bottom: clamp(28px, 4.5vw, 48px);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .plate-counter {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+    }
+    .book-stage {
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 5vw, 72px); align-items: center;
+    }
+    .book-pedestal {
+      position: relative; display: flex; flex-direction: column; align-items: center;
+      padding: clamp(24px, 4vw, 44px) 16px;
+      background: radial-gradient(circle at 50% 44%, #FFFFFF 0%, #EBE3D4 78%);
+      border: 1px solid var(--line); border-radius: 14px;
+      perspective: 1400px;
+    }
+    .plate-watermark {
+      position: absolute; top: 14px; left: 18px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+    }
+    .book-3d-wrap {
+      width: min(268px, 68vw); aspect-ratio: 148 / 210;
+      position: relative; transform-style: preserve-3d;
+      transition: transform 0.72s var(--ease);
+      cursor: pointer;
+    }
+    .book-3d-wrap.is-flipped { transform: rotateY(180deg); }
+    .book-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 4px 10px 10px 4px; overflow: hidden;
+      box-shadow:
+        -6px 8px 0 #DDD4C3,
+        -10px 16px 34px rgba(18, 17, 15, 0.24),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      background: #141414;
+    }
+    .book-face.back { transform: rotateY(180deg); border-radius: 10px 4px 4px 10px; }
+    .book-face img { width: 100%; height: 100%; object-fit: cover; }
+    /* Mika Clear Plastic Sheen */
+    .mika-sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(120deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.06) 28%, transparent 52%, rgba(255,255,255,0.16) 100%);
+      border-left: 10px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.32);
+    }
+    .book-hint {
+      margin-top: 20px; font-family: var(--font-mono); font-size: 10.5px;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: center;
+    }
+
+    /* Spine Shelf Selector */
+    .spine-shelf {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+      margin-bottom: 24px;
+    }
+    .spine-btn {
+      padding: 11px 10px; border-radius: 8px; text-align: left;
+      border: 1px solid var(--line-strong); background: var(--surface);
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .spine-btn span {
+      display: block; font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.12em; color: var(--muted); margin-bottom: 3px;
+    }
+    .spine-btn strong { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.25; display: block; }
+    .spine-btn.active {
+      background: #12110F; border-color: #12110F; color: #F3EEE5;
+    }
+    .spine-btn.active span { color: #DFB062; }
+    .spine-btn.active strong { color: #FFFFFF; }
+
+    .book-series {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .book-title {
+      font-family: var(--font-serif); font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 600; line-height: 1.06; margin-bottom: 14px;
+    }
+    .book-quote {
+      font-family: var(--font-serif); font-style: italic; font-size: 1.28rem; line-height: 1.45;
+      color: var(--ink); padding-left: 16px; border-left: 2.5px solid var(--accent);
+      margin-bottom: 16px;
+    }
+    .book-desc { font-size: 15px; color: var(--ink-2); line-height: 1.75; margin-bottom: 20px; }
+    .book-policy {
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+      padding: 12px 14px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 8px; margin-bottom: 22px; line-height: 1.55;
+    }
+    .book-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    #meja-buku .btn-outline { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+    #meja-buku .btn-outline:hover { border-color: var(--accent); }
+
+    /* =========================================================================
+       ACT 03 — PENTAGRAM × NYT STICKY SPLIT MANIFESTO (DEEP OXBLOOD CHARCOAL)
+       ========================================================================= */
     #kompas-nilai {
-      --bg: #110E0F;
+      --bg: #100D0E;
       --surface: #1A1517;
-      --surface-2: #241C1F;
       --ink: #F5EFE6;
       --ink-2: #D4C9BD;
       --muted: #A4988C;
       --accent: #E25B5B;
-      --accent-btn: #B83232;
-      --accent-btn-hover: #C83B3B;
       --gold: #DFB062;
-      --line: rgba(245, 239, 230, 0.13);
-      --line-strong: rgba(245, 239, 230, 0.30);
-      background: radial-gradient(circle at 85% 15%, rgba(158, 31, 33, 0.22), transparent 52%), var(--bg);
+      --line: rgba(245, 239, 230, 0.14);
+      background: radial-gradient(circle at 82% 16%, rgba(158, 31, 33, 0.24), transparent 50%), var(--bg);
       color: var(--ink);
     }
-    #pintu-terhubung, footer { background: #090A0C; color: #F2EDE4; }
-    .topbar.is-light {
-      background: rgba(244, 239, 230, 0.94);
-      border-bottom-color: rgba(18, 17, 15, 0.14);
-      color: #12110F;
+    .sticky-split {
+      display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(28px, 5vw, 72px); align-items: start;
     }
-    .topbar.is-light .brand-name,
-    .topbar.is-light .nav-links a:hover { color: #12110F; }
-    .topbar.is-light .nav-links a { color: #5B554B; }
-    .topbar.is-light .btn-nav-cta { background: #9E1F21; color: #FFFFFF; }
-    .topbar.is-light .btn-nav-cta:hover { background: #7D1618; }
+    .sticky-col { position: sticky; top: 96px; }
+    .sticky-note {
+      margin-top: 18px; font-size: 15px; color: var(--ink-2); line-height: 1.75; max-width: 38ch;
+    }
+    .nilai-ledger { border-top: 1px solid var(--line); }
+    .nilai-row {
+      display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px;
+      padding: clamp(22px, 3vw, 32px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .nilai-roman {
+      font-family: var(--font-serif); font-style: italic; font-size: 2.2rem;
+      line-height: 1; color: var(--gold);
+    }
+    .nilai-row h3 {
+      font-family: var(--font-serif); font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      font-weight: 500; line-height: 1.2; margin-bottom: 8px; color: var(--ink);
+    }
+    .nilai-row p { font-size: 14.8px; color: var(--ink-2); line-height: 1.72; }
 
-    /* RESET & BASE */
-    *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      overflow-x: clip;
-      -webkit-text-size-adjust: 100%;
-    }
-    body {
-      margin: 0;
-      padding: 0;
+    /* =========================================================================
+       ACT 04 — MONOCLE × ARE.NA BROADSHEET FIELD DISPATCH (IVORY PAPER)
+       ========================================================================= */
+    #ekosistem-karya {
+      --bg: #FBF8F0;
+      --surface: #FFFFFF;
+      --ink: #12110F;
+      --ink-2: #2E2B25;
+      --muted: #5B554B;
+      --accent: #9E1F21;
+      --accent-btn: #9E1F21;
+      --accent-btn-hover: #7D1618;
+      --accent-ink: #FFFFFF;
+      --gold: #845710;
+      --line: rgba(18, 17, 15, 0.14);
+      --line-strong: rgba(18, 17, 15, 0.34);
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      overflow-x: clip;
-      transition: background-color 0.38s ease, color 0.38s ease;
-      -webkit-font-smoothing: antialiased;
     }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; }
-    button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      text-wrap: balance;
-      margin: 0;
-    }
-    p { text-wrap: pretty; margin: 0; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-
-    /* SUBTLE PROCEDURAL PAPER/FILM GRAIN (ZERO EXTERNAL REQUEST) */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 900;
-      opacity: var(--grain-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* READING PROGRESS HAIRLINE */
-    .read-bar {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2.5px;
-      width: 0%;
-      background: var(--accent);
-      z-index: 980;
-      transition: width 0.08s linear;
-    }
-
-    /* CONTAINER */
-    .wrap {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ==========================================================================
-       HEADER: ARCHITECTURAL SINGLE-ROW MASTHEAD
-       ========================================================================== */
-    .masthead {
-      position: sticky;
-      top: 0;
-      z-index: 800;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      transition: background-color 0.35s ease, border-color 0.35s ease;
-    }
-    .masthead-in {
-      height: 60px;
-      display: flex;
+    .posko-spread {
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(20px, 3.5vw, 40px); margin-top: 28px; margin-bottom: clamp(44px, 6vw, 72px);
+      padding-bottom: clamp(36px, 5vw, 56px); border-bottom: 1px solid var(--line-strong);
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
     }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      min-width: 0;
+    .posko-photos {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px;
     }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
+    .posko-photos img {
+      width: 100%; height: 100%; min-height: 220px; object-fit: cover;
+      border-radius: 10px; border: 1px solid var(--line);
     }
-    .brand-name {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      white-space: nowrap;
+    .posko-copy h3 {
+      font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 600; line-height: 1.12; margin-bottom: 12px;
     }
-    .cms-pill {
-      display: inline-flex;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 3px 9px;
-      white-space: nowrap;
-    }
-    .mast-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .mode-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--btn-ghost-bg);
-      color: var(--ink);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-    .mode-switch:hover { background: var(--btn-ghost-hover); }
-    .mode-switch:active { transform: scale(0.97); }
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 0 11px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-2);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .nav-link:hover { background: var(--btn-ghost-bg); color: var(--ink); }
-    .nav-cta {
-      min-height: 36px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 13px;
-      font-weight: 600;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-    .nav-cta:hover { background: var(--accent-hover); }
+    .posko-copy p { font-size: 15px; color: var(--ink-2); line-height: 1.75; margin-bottom: 18px; }
 
-    /* NOISE TICKER — ONLY VISIBLE IN RIUH MODE (PHYSICAL TENSION!) */
-    .noise-strip {
-      display: none;
-      overflow: hidden;
-      background: var(--ticker-bg);
-      color: var(--ticker-ink);
-      border-bottom: 1px solid var(--line-strong);
-      padding: 7px 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    
-    .noise-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: tickerMove 22s linear infinite;
-    }
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* ==========================================================================
-       ACT 01: HERO MONOLITH — ASYMMETRIC EDITORIAL SPREAD
-       ========================================================================== */
-    .hero {
-      padding: 52px 0 76px;
-      border-bottom: 1px solid var(--line);
-    }
-    .hero-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 24px;
-      margin-bottom: 34px;
-      border-bottom: 1px solid var(--line);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 48px;
-      align-items: start;
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 18px;
-    }
-    .hero-h1 {
-      font-size: clamp(2.65rem, 5.8vw, 4.95rem);
-      font-weight: 600;
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 24px;
-    }
-    .hero-h1 em {
-      font-style: italic;
-      color: var(--gold);
-      font-weight: 500;
-    }
-    .hero-lead {
-      font-size: clamp(1rem, 1.35vw, 1.125rem);
-      line-height: 1.72;
-      color: var(--ink-2);
-      max-width: 54ch;
-      margin-bottom: 32px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 28px;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 0 22px;
-      border-radius: 10px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-
-    /* SIGNATURE MECHANIC #1: HOLD 3 SECONDS PAUSE RITUAL */
-    .btn-pause {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 10px;
-      border: 1px solid var(--line-strong);
-      background: var(--btn-ghost-bg);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: border-color 0.2s ease;
-    }
-    .btn-pause:hover { border-color: var(--gold); }
-    .pause-fill {
-      position: absolute;
-      inset: 0;
-      width: 0%;
-      background: var(--accent-soft);
-      pointer-events: none;
-      transition: width 0.05s linear;
-    }
-    .btn-pause span { position: relative; z-index: 1; }
-    .pause-msg {
-      min-height: 22px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--gold);
-      margin-bottom: 24px;
-    }
-
-    .kompas-quote {
-      border-left: 2px solid var(--accent);
-      padding: 4px 0 4px 18px;
-    }
-    .kompas-main {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.25rem, 2vw, 1.55rem);
-      font-style: italic;
-      line-height: 1.38;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .kompas-sub {
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    /* RIGHT: AUTHENTIC RED BACKPACK PORTRAIT PLATE */
-    .portrait-plate {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: var(--shadow-soft);
-    }
-    .portrait-frame {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      background: var(--bg-elev);
-    }
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-    }
-    .portrait-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 4px 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-
-    /* ==========================================================================
-       SECTION HEADING PATTERN
-       ========================================================================== */
-    .sec {
-      padding: 84px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .sec-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      gap: 28px;
-      align-items: end;
-      margin-bottom: 44px;
-    }
-    .sec-kicker {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    .sec-title {
-      font-size: clamp(2rem, 4vw, 3.35rem);
-      font-weight: 600;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    .sec-desc {
-      font-size: 15.5px;
-      line-height: 1.7;
-      color: var(--ink-muted);
-    }
-
-    /* ==========================================================================
-       ACT 02: MEJA 4 BUKU CETAK NYATA (3D ISO A5 SIDU MIKA BENING)
-       ========================================================================== */
-    .book-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .book-tab {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--bg-card);
-      color: var(--ink);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
-    }
-    .book-tab:hover { border-color: var(--line-strong); }
-    .book-tab.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .bt-num {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      margin-bottom: 4px;
-    }
-    .bt-name {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--ink);
-    }
-
-    .book-desk {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: 44px;
-      align-items: center;
-      padding: 40px;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      background: var(--bg-desk);
-      box-shadow: var(--shadow-soft);
-    }
-    .book-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      perspective: 1200px;
-    }
-    .book-3d-wrap {
-      width: 236px;
-      aspect-ratio: 148 / 210;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: rotateY(-14deg) rotateX(4deg);
-      cursor: pointer;
-    }
-    .book-3d-wrap.flipped {
-      transform: rotateY(166deg) rotateX(4deg);
-    }
-    .book-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 3px 10px 10px 3px;
-      overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      box-shadow: var(--shadow-book);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: #1B1E24;
-    }
-    .book-face img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .book-face.back {
-      transform: rotateY(180deg);
-      border-radius: 10px 3px 3px 10px;
-    }
-    /* Transparent Mika Sleeve Gloss + Sidu Binding Crease */
-    .mika-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(255,255,255,0.28) 0%, rgba(0,0,0,0.18) 3.5%, rgba(255,255,255,0.16) 5.5%, transparent 11%),
-        linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0.18) 52%, transparent 68%);
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      border-radius: inherit;
-    }
-    .book-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 0 15px;
-      border-radius: 9px;
-      border: 1px solid var(--line-strong);
-      background: var(--btn-ghost-bg);
-      color: var(--ink);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-outline:hover { background: var(--btn-ghost-hover); border-color: var(--gold); }
-
-    .book-info-series {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .book-info-title {
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      font-weight: 700;
-      line-height: 1.04;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-    .book-info-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 21px;
-      font-style: italic;
-      line-height: 1.45;
-      color: var(--ink);
-      padding-left: 16px;
-      border-left: 2px solid var(--gold);
-      margin-bottom: 18px;
-    }
-    .book-info-desc {
-      font-size: 15px;
-      line-height: 1.72;
-      color: var(--ink-2);
-      margin-bottom: 20px;
-    }
-    .policy-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--bg-card);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-    }
-
-    /* ==========================================================================
-       ACT 03: LIMA KOMPAS NILAI (EDITORIAL LEDGER — LIVE CMS)
-       ========================================================================== */
-    .nilai-ledger {
-      border-top: 1px solid var(--line-strong);
-    }
-    .nilai-row {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 0.85fr) minmax(0, 1.45fr);
-      gap: 24px;
-      align-items: baseline;
-      padding: 26px 0;
-      border-bottom: 1px solid var(--line);
-      transition: background-color 0.2s ease;
-    }
-    .nilai-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-    }
-    .nilai-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1.18;
-      color: var(--ink);
-    }
-    .nilai-prinsip {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--ink-2);
-    }
-
-    /* ==========================================================================
-       ACT 04: POSKO PULANG DOCUMENTARY + 6 KARYA (LIVE CMS)
-       ========================================================================== */
-    .posko-strip {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 18px;
-      margin-bottom: 40px;
-    }
-    .posko-photo {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--bg-card);
-      aspect-ratio: 16 / 9;
-    }
-    .posko-photo.tall { aspect-ratio: auto; min-height: 240px; }
-    .posko-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .posko-tag {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      padding: 6px 11px;
-      border-radius: 7px;
-      background: rgba(11, 12, 14, 0.84);
-      color: #F2ECE1;
-      border: 1px solid rgba(242, 236, 225, 0.22);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
+    /* Broadsheet Hairline Grid for 6 Jalur Karya (Live CMS) */
     .karya-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line);
     }
-    .karya-card {
-      display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
-      gap: 20px;
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: var(--bg-card);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+    .karya-cell {
+      padding: clamp(20px, 2.8vw, 28px);
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: background 0.2s;
     }
-    .karya-card:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-2px);
+    .karya-cell:hover { background: #F4EFE6; }
+    .karya-tag {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
     }
-    .karya-thumb {
-      width: 112px;
-      aspect-ratio: 148 / 210;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--bg-elev);
-      flex-shrink: 0;
+    .karya-cell h3 {
+      font-family: var(--font-serif); font-size: 1.55rem; font-weight: 600;
+      line-height: 1.18; margin-bottom: 8px; color: var(--ink);
     }
-    .karya-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .karya-cell p { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+    .karya-cta {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 6px; padding-top: 10px;
+      border-top: 1px solid var(--line);
     }
-    .karya-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .karya-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .karya-status {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--gold);
-      background: var(--gold-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .karya-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-    .karya-desc {
-      font-size: 14px;
-      line-height: 1.62;
-      color: var(--ink-2);
-      margin-bottom: 10px;
-    }
-    .karya-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
+    .karya-cta:hover { color: var(--accent); }
+    .cms-meta {
+      margin-top: 14px; font-family: var(--font-mono); font-size: 10.5px;
+      letter-spacing: 0.08em; color: var(--muted);
     }
 
-    /* ==========================================================================
-       ACT 05: PINTU TERHUBUNG & FOOTER (LIVE CMS)
-       ========================================================================== */
+    /* =========================================================================
+       ACT 05 — CRAIG MOD COLOPHON & QUIET THRESHOLD (RETURN TO OBSIDIAN)
+       ========================================================================= */
+    #pintu-terhubung {
+      background: #090A0C; color: #F3EEE5;
+      border-top: 1px solid rgba(243, 238, 229, 0.12);
+    }
     .pintasan-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 52px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+      margin-top: 28px; margin-bottom: 44px;
     }
     .pintasan-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 22px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--bg-card);
-      text-decoration: none;
-      text-align: left;
-      transition: border-color 0.2s ease, transform 0.18s ease;
+      padding: 20px 22px; border-radius: 10px;
+      background: #121418; border: 1px solid rgba(243, 238, 229, 0.14);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
     }
-    .pintasan-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .p-cat {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .p-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 23px;
-      font-weight: 700;
-      line-height: 1.18;
-      color: var(--ink);
-    }
-    .p-desc {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--ink-muted);
+    .pintasan-card:hover { border-color: #DFB062; transform: translateY(-2px); }
+    .pintasan-card strong { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500; color: #F3EEE5; }
+    .pintasan-card span { font-size: 13.5px; color: #D2CBBF; line-height: 1.55; }
+    .pintasan-go {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #DFB062;
     }
 
-    .titipan-box {
-      padding: 36px 28px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: var(--bg-elev);
-      text-align: center;
+    .colophon {
+      padding-top: 28px; border-top: 1px solid rgba(243, 238, 229, 0.14);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #A19A8E;
     }
-    .titipan-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.5rem, 3vw, 2.3rem);
-      font-style: italic;
-      line-height: 1.35;
-      color: var(--ink);
-      max-width: 34ch;
-      margin: 0 auto 14px;
-    }
-    .titipan-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-    }
+    .colophon a { color: #F3EEE5; }
+    .colophon a:hover { color: #DFB062; }
 
-    .site-foot {
-      padding: 32px 0 calc(36px + env(safe-area-inset-bottom, 0px));
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-    }
-    .foot-in {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .foot-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .foot-links a { text-decoration: none; }
-    .foot-links a:hover { color: var(--ink); }
-
-    /* ==========================================================================
-       MODAL KONTAK 5-OPSI (ZERO FRICTION)
-       ========================================================================== */
+    /* Modal Kontak 5-Opsi */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 950;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      position: fixed; inset: 0; z-index: 220;
+      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-panel {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-card);
-      color: var(--ink);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: var(--shadow-soft);
-    }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .modal-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
+    .modal-box {
+      width: 100%; max-width: 440px;
+      background: #121418; color: #F3EEE5;
+      border: 1px solid rgba(243, 238, 229, 0.24);
+      border-radius: 14px; padding: 26px 24px; position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
     .modal-close {
-      min-width: 38px;
-      min-height: 38px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--btn-ghost-bg);
-      color: var(--ink);
-      font-size: 16px;
+      position: absolute; top: 14px; right: 16px;
+      font-size: 24px; line-height: 1; color: #A19A8E; padding: 4px 8px;
     }
-    .modal-topic {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--gold);
-      margin-bottom: 16px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: var(--gold-soft);
+    .modal-close:hover { color: #FFFFFF; }
+    .modal-kicker {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase; color: #DFB062; margin-bottom: 6px;
     }
-    .modal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .modal-title {
+      font-family: var(--font-serif); font-size: 1.9rem; font-weight: 500;
+      line-height: 1.15; margin-bottom: 6px;
     }
-    .modal-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 46px;
-      padding: 10px 15px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg-elev);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: left;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+    .modal-topic { font-size: 13px; color: #D2CBBF; margin-bottom: 18px; }
+    .contact-list { display: flex; flex-direction: column; gap: 10px; }
+    .contact-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 15px; border-radius: 9px;
+      background: #1A1D24; border: 1px solid rgba(243, 238, 229, 0.14);
+      font-size: 14px; font-weight: 600; color: #F3EEE5; text-align: left; width: 100%;
+      transition: border-color 0.2s, transform 0.18s;
     }
-    .modal-btn:hover { border-color: var(--line-strong); }
-    .modal-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-    .modal-btn.primary:hover { background: var(--accent-hover); }
+    .contact-item:hover { border-color: #DFB062; transform: translateX(2px); }
+    .contact-sub { font-family: var(--font-mono); font-size: 10.5px; color: #A19A8E; font-weight: 500; }
 
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (DOWN TO 360px — ZERO OVERFLOW, ZERO CLIPPING)
-       ========================================================================== */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .sec-head,
-      .book-desk,
-      .posko-strip,
-      .karya-grid,
-      .pintasan-grid {
-        grid-template-columns: 1fr;
-      }
-      .book-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .nilai-row { grid-template-columns: 52px minmax(0, 1fr); gap: 8px 16px; }
-      .nilai-prinsip { grid-column: 2; }
-      .cms-pill { display: none; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #F3EEE5; color: #090A0C;
+      padding: 10px 18px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      opacity: 0; pointer-events: none; z-index: 260;
+      transition: opacity 0.25s, transform 0.25s;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 560px) {
-      .wrap { padding: 0 16px; }
-      .masthead-in { height: 56px; gap: 8px; }
-      .brand-name { font-size: 11px; letter-spacing: 0.1em; }
-      .mode-switch { padding: 0 9px; font-size: 10.5px; }
-      .nav-link { padding: 0 8px; font-size: 12px; }
-      .nav-cta { padding: 0 10px; font-size: 12px; }
-      .hero { padding: 28px 0 54px; }
-      .hero-meta-bar { margin-bottom: 22px; padding-bottom: 14px; font-size: 10px; }
-      .sec { padding: 56px 0; }
-      .book-desk { padding: 24px 18px; gap: 28px; }
-      .book-3d-wrap { width: 196px; }
-      .karya-card { grid-template-columns: 1fr; }
-      .karya-thumb { width: 100%; max-width: 180px; }
-      .nilai-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
-      .nilai-prinsip { grid-column: auto; }
-      .hero-actions { flex-direction: column; align-items: stretch; }
-      .btn-primary, .btn-pause { width: 100%; }
+    /* Responsive (360px Safe) */
+    @media (max-width: 920px) {
+      .hero-bottom-grid, .book-stage, .sticky-split, .posko-spread { grid-template-columns: 1fr; }
+      .pause-box { justify-self: start; align-items: flex-start; }
+      .pause-status { text-align: left; }
+      .sticky-col { position: static; }
+      .karya-grid, .pintasan-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
-
-    
-    @media (max-width: 420px) {
-      .wrap { padding: 0 14px; }
-      .brand-mark { gap: 7px; }
-      .brand-name { font-size: 10px; letter-spacing: 0.08em; }
-      .mast-actions { gap: 5px; }
-      .mode-switch { padding: 0 8px; font-size: 10px; }
-      .nav-link { padding: 0 6px; font-size: 11.5px; }
-      .nav-cta { padding: 0 9px; font-size: 11.5px; }
-      .book-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .book-tab { padding: 11px 12px; }
-      .bt-name { font-size: 16.5px; }
+    @media (max-width: 520px) {
+      .spine-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .posko-photos { grid-template-columns: 1fr; }
+      .nilai-row { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    @media (max-width: 400px) {
+      .topbar-inner { padding: 11px 14px; gap: 8px; }
+      .brand { font-size: 10px; letter-spacing: 0.12em; }
+      .nav-profil, .btn-nav-cta { padding: 6px 10px; font-size: 9.5px; }
     }
   </style>
 </head>
 <body>
   <div class="read-bar" id="readBar" aria-hidden="true"></div>
 
-  <!-- MASTHEAD -->
-  <header class="masthead">
-    <div class="wrap masthead-in">
-      <a href="#top" class="brand-mark">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">ARAH PULANG</span>
-        <span class="cms-pill" id="cmsBadge">LIVE CMS</span>
-      </a>
-      <nav class="mast-actions" aria-label="Navigasi Utama">
-        <a href="./profil.html" class="nav-link">Profil</a>
-        <button type="button" class="nav-cta" id="openContactTop">Kontak</button>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>ARAH PULANG</a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#meja-buku">Meja Buku</a>
+        <a href="#kompas-nilai">Kompas Nilai</a>
+        <a href="#ekosistem-karya">Posko &amp; Karya</a>
+        <a href="#pintu-terhubung">Pintu</a>
       </nav>
-    </div>
-    <div class="noise-strip" aria-hidden="true">
-      <span class="noise-track">
-        TARGET TANPA UJUNG · NOTIFIKASI TAK BERHENTI · VALIDASI LUAR · PERBANDINGAN SOSIAL · KECEPATAN TANPA ARAH · BISING YANG MENYAMAR JADI PRODUKTIVITAS · TARGET TANPA UJUNG · NOTIFIKASI TAK BERHENTI · VALIDASI LUAR ·
-      </span>
+      <div class="nav-actions">
+        <a class="nav-profil" href="./profil.html">Profil</a>
+        <button class="btn-nav-cta" type="button" data-open-contact="Sapaan Umum — Arah Pulang">Kontak</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- ACT 01: HERO MONOLITH -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-meta-bar">
-          <span>06°09'S 106°43'E · RAWA BUAYA, JAKARTA BARAT</span>
-          <span id="wibClock">WIB · RUANG JEDA</span>
+    <!-- ACT 01: A24 × KINFOLK FULL-BLEED CINEMA MONOLITH -->
+    <section class="hero-cinema">
+      <div class="hero-plate" aria-hidden="true">
+        <img src="./foto-jeda-alam.jpg?v=20261211v31" alt="" loading="eager" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="dispatch-bar">
+          <span>AHMAD IZZUDDIN AL QOSAM, S.H.</span>
+          <span class="dispatch-live">06°09'S 106°43'E · RAWA BUAYA · <span id="wibClock">--:-- WIB</span></span>
         </div>
 
-        <div class="hero-grid">
+        <h1 class="hero-title-giant">ARAH <em>PULANG</em></h1>
+
+        <div class="hero-bottom-grid">
           <div>
-            <span class="hero-eyebrow" id="heroEyebrow">AHMAD IZZUDDIN AL QOSAM, S.H. · ARAH PULANG</span>
-            <h1 class="hero-h1">Tajam dalam Nalar,<br /><em>Tenang</em> dalam Pulang.</h1>
-            <p class="hero-lead" id="heroLead">
-              Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan bising yang tak pernah selesai. Halaman ini adalah meja kerja terbuka untuk berhenti sejenak, membaca ulang arah, dan merawat karya yang nyata.
+            <p class="hero-lead" id="heroQuote">
+              “Kita sering merasa paling bebas, padahal diam-diam terpenjara oleh target, ekspektasi, dan bising yang tak pernah selesai.”
             </p>
-
-            <div class="hero-actions">
-              <a href="#meja-buku" class="btn-primary">Buka Meja 4 Buku →</a>
-              <button type="button" class="btn-pause" id="pauseBtn">
-                <span class="pause-fill" id="pauseFill"></span>
-                <span id="pauseText">Tahan 3 Detik · Jeda Sejenak</span>
-              </button>
+            <p class="hero-sub" id="heroBio">
+              Ruang jeda, buku cetak terbatas <strong>Arah Pulang Press</strong>, forum dialog mikro <strong>Posko Pulang</strong>, dan pendampingan tata kelola <strong>Kompas Lembaga</strong>—ditulis dan dirawat langsung dari Jakarta Barat.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn-primary" href="#meja-buku">Lihat 4 Buku Cetak V5 →</a>
+              <a class="btn-outline" href="./profil.html">Lihat Profil &amp; Rekam Jejak</a>
             </div>
-            <div class="pause-msg" id="pauseMsg" role="status" aria-live="polite"></div>
-
-            <blockquote class="kompas-quote">
-              <p class="kompas-main" id="heroKompas">“Berlari cepat tidak pernah menggantikan arah — kadang kita hanya perlu berhenti dan mengenali diri sendiri.”</p>
-              <p class="kompas-sub" id="subKompas">Menulis sebagai sesama manusia yang masih terus belajar, bukan panggung ceramah.</p>
-            </blockquote>
           </div>
 
-          <figure class="portrait-plate">
-            <div class="portrait-frame">
-              <img src="./foto-jeda-alam.jpg" alt="Ahmad Izzuddin Al Qosam membawa ransel merah di ruang terbuka" loading="eager" />
-            </div>
-            <figcaption class="portrait-caption">
-              <span>PLAT 01 // POTRET NYATA</span>
-              <span>ARAH PULANG PRESS</span>
-            </figcaption>
-          </figure>
+          <div class="pause-box">
+            <button class="pause-trigger" id="pauseBtn" type="button" aria-label="Tahan 3 detik untuk mengambil jeda napas">
+              <svg class="pause-ring" viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="track" cx="16" cy="16" r="14"></circle>
+                <circle class="fill" id="pauseFill" cx="16" cy="16" r="14"></circle>
+              </svg>
+              <span class="pause-copy">
+                <strong>Tahan 3 Detik</strong>
+                <span>Ambil jeda sebelum lanjut menggulir</span>
+              </span>
+            </button>
+            <div class="pause-status" id="pauseMsg" role="status" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 02: MEJA 4 BUKU CETAK NYATA (3D ISO A5 MIKA BENING) -->
-    <section class="sec" id="meja-buku">
-      <div class="wrap">
-        <div class="sec-head">
+    <!-- ACT 02: STRIPE PRESS × TASCHEN PHYSICAL BOOK EXHIBITION -->
+    <section class="act" id="meja-buku">
+      <div class="container">
+        <div class="exhibition-head">
           <div>
-            <span class="sec-kicker">01 / ARAH PULANG PRESS · EDISI V5 TERKUNCI</span>
-            <h2 class="sec-title">Meja Empat Buku<br />Cetak Terbatas.</h2>
+            <span class="eyebrow">Act 02 · Arah Pulang Press (Cetak Terbatas ISO A5)</span>
+            <h2 class="act-title">Meja Empat <em>Buku Nyata</em></h2>
           </div>
-          <p class="sec-desc">
-            Keempat buku ini dicetak nyata dalam format ISO A5 berjilid rapi dengan sampul plastik mika bening. Ketuk sampul untuk membalik bagian belakang, atau pilih judul di bawah untuk membacanya satu per satu.
-          </p>
+          <div class="plate-counter" id="plateCounter">PLATE 01 / 04 · SAMPUL MIKA BENING</div>
         </div>
 
-        <div class="book-tabs" id="bookTabs" role="tablist" aria-label="Pilih Buku Arah Pulang Press"></div>
-
-        <div class="book-desk">
-          <div class="book-stage">
-            <div class="book-3d-wrap" id="book3d" role="button" tabindex="0" aria-label="Balik sampul depan dan belakang buku">
+        <div class="book-stage">
+          <div class="book-pedestal">
+            <span class="plate-watermark" id="plateStamp">VOL. 01 · EDISI CETAK V5</span>
+            <div class="book-3d-wrap" id="book3d" role="button" tabindex="0" aria-label="Ketuk untuk membalik sampul depan dan belakang buku">
               <div class="book-face front">
                 <img id="bookFrontImg" src="./buku-pulang-front-v5.jpg?v=20261212v5" alt="Sampul Depan Buku PULANG" />
                 <div class="mika-sheen"></div>
@@ -1158,145 +696,125 @@
                 <div class="mika-sheen"></div>
               </div>
             </div>
-            <div class="book-controls">
-              <button type="button" class="btn-outline" id="flipBookBtn">↻ Balik Sampul Belakang</button>
-            </div>
+            <p class="book-hint">Ketuk buku untuk balik 180° (Depan ↔ Belakang) · Gerakkan kursor untuk kilau mika</p>
           </div>
 
           <div>
-            <div class="book-info-series" id="bookSeries">SERI REFLEKSI UTAMA · ARAH PULANG</div>
-            <h3 class="book-info-title" id="bookTitle">PULANG</h3>
-            <p class="book-info-quote" id="bookQuote"></p>
-            <p class="book-info-desc" id="bookDesc"></p>
-            <div class="policy-badge">ISO A5 · Jilid Mika Bening · Cetak Terbatas (Bukan Buku Gratis)</div>
-            <div>
-              <button type="button" class="btn-primary" id="orderBookBtn">Pesan Edisi Cetak Ini →</button>
+            <div class="spine-shelf" id="bookTabs" role="tablist" aria-label="Pilih Judul Buku"></div>
+            <div class="book-series" id="bookSeries">SERI REFLEKSI UTAMA · ARAH PULANG</div>
+            <h3 class="book-title" id="bookTitle">PULANG</h3>
+            <blockquote class="book-quote" id="bookQuote"></blockquote>
+            <p class="book-desc" id="bookDesc"></p>
+            <div class="book-policy">
+              <strong>Kebijakan Buku Cetak:</strong> Seluruh buku Arah Pulang Press dicetak terbatas dalam ukuran ISO A5 berjilid rapi dengan pelindung mika bening (bukan PDF gratis) demi menjaga budaya baca tuntas dan keberlanjutan penerbitan mandiri.
+            </div>
+            <div class="book-actions">
+              <button class="btn-primary" type="button" id="bookOrderBtn">Pesan Buku Cetak →</button>
+              <button class="btn-outline" type="button" id="bookFlipBtn">Balik Sampul 180°</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 03: LIMA KOMPAS NILAI (LIVE CMS) -->
-    <section class="sec" id="kompas-nilai">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span class="sec-kicker">02 / POROS GERAK · LIVE CMS</span>
-            <h2 class="sec-title">Lima Prinsip yang<br />Menjaga Arah.</h2>
+    <!-- ACT 03: PENTAGRAM × NYT STICKY SPLIT MANIFESTO -->
+    <section class="act" id="kompas-nilai">
+      <div class="container">
+        <div class="sticky-split">
+          <div class="sticky-col">
+            <span class="eyebrow">Act 03 · Lima Kompas Nilai</span>
+            <h2 class="act-title">Arah yang <em>Dijaga</em> Saat Semua Bising</h2>
+            <p class="sticky-note">
+              Bukan slogan motivasi. Ini lima batas akal sehat yang dipakai untuk menyaring tulisan, percakapan, dan sistem kerja yang kami bangun.
+            </p>
           </div>
-          <p class="sec-desc">
-            Seluruh tulisan, forum diskusi, dan sistem yang dibangun berangkat dari lima sikap dasar yang jujur dan membumi.
-          </p>
+          <div class="nilai-ledger" id="nilaiList"></div>
         </div>
-        <div class="nilai-ledger" id="nilaiList"></div>
       </div>
     </section>
 
-    <!-- ACT 04: POSKO PULANG & ENAM JALUR KARYA (LIVE CMS) -->
-    <section class="sec" id="ekosistem-karya">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span class="sec-kicker">03 / EKOSISTEM KARYA · LIVE CMS</span>
-            <h2 class="sec-title">Posko Pulang &amp;<br />Enam Jalur Karya.</h2>
-          </div>
-          <p class="sec-desc">
-            Tersinkronisasi langsung dengan Google Sheets CMS. Setiap karya terhubung ke buku cetak nyata, ruang diskusi kopi Posko Pulang, atau sistem lembaga resminya.
-          </p>
-        </div>
+    <!-- ACT 04: MONOCLE × ARE.NA BROADSHEET FIELD DISPATCH -->
+    <section class="act" id="ekosistem-karya">
+      <div class="container">
+        <span class="eyebrow">Act 04 · Posko Pulang &amp; Jalur Karya</span>
+        <h2 class="act-title">Ruang Nyata, Kopi &amp; <em>Enam Jalur Kerja</em></h2>
 
-        <div class="posko-strip">
-          <div class="posko-photo">
-            <img src="./foto-diskusi-kopi.jpg?v=20261210" alt="Suasana diskusi hangat Posko Pulang bersama secangkir kopi" loading="lazy" />
-            <span class="posko-tag">POSKO PULANG · FORUM KECIL SETARA</span>
+        <div class="posko-spread">
+          <div class="posko-photos">
+            <img src="./foto-diskusi-kopi.jpg?v=20261211v31" alt="Suasana diskusi tenang Posko Pulang di meja kopi" loading="lazy" />
+            <img src="./foto-ruang-kopi.jpg?v=20261211v31" alt="Ruang jeda kopi Posko Pulang" loading="lazy" />
           </div>
-          <div class="posko-photo tall">
-            <img src="./foto-ruang-kopi.jpg?v=20261210" alt="Ruang jeda dan obrolan santai Posko Pulang" loading="lazy" />
-            <span class="posko-tag">RUANG JEDA · TANPA PANGGUNG</span>
+          <div class="posko-copy">
+            <h3>Posko Pulang — 90 Menit Tanpa Panggung</h3>
+            <p>
+              Dialog mikro bersama teman seperjalanan dan sesi dengar 1-on-1 untuk mengurai kusut arah hidup maupun tata kelola lembaga. Tanpa sorot kamera, tanpa menggurui, privasi terjaga penuh.
+            </p>
+            <button class="btn-primary" type="button" data-open-contact="Jadwal Posko Pulang / Konsultasi 1-on-1">Ajukan Sesi Posko Pulang →</button>
           </div>
         </div>
 
         <div class="karya-grid" id="karyaGrid"></div>
+        <div class="cms-meta" id="cmsStatus">Menampilkan katalog terverifikasi · Sinkronisasi Live Google Sheets aktif</div>
       </div>
     </section>
 
-    <!-- ACT 05: PINTU TERHUBUNG & PESAN TITIPAN -->
-    <section class="sec" id="pintu-terhubung">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span class="sec-kicker">04 / JALUR RESMI</span>
-            <h2 class="sec-title">Pintu Terhubung &amp;<br />Arsip Rekam Jejak.</h2>
-          </div>
-          <p class="sec-desc">
-            Pilih pintu sesuai kebutuhanmu — mulai dari pemesanan buku cetak, ruang dialog Posko Pulang, konsultasi Kompas Lembaga, hingga arsip profil terverifikasi.
-          </p>
-        </div>
-
+    <!-- ACT 05: CRAIG MOD COLOPHON & QUIET THRESHOLD -->
+    <section class="act" id="pintu-terhubung">
+      <div class="container">
+        <span class="eyebrow">Act 05 · Pintu Terhubung</span>
+        <h2 class="act-title">Jika Ada yang Ingin <em>Dibicarakan</em></h2>
         <div class="pintasan-grid" id="pintasanGrid"></div>
 
-        <div class="titipan-box">
-          <p class="titipan-quote" id="pesanTitipan">“Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.”</p>
-          <p class="titipan-meta" id="cmsSyncNote">Arah Pulang · Tersambung Live Google Sheets CMS</p>
+        <div class="colophon">
+          <span>© 2026 AHMAD IZZUDDIN AL QOSAM, S.H. · ARAH PULANG PRESS · JAKARTA BARAT</span>
+          <span>
+            <a href="./profil.html">Lampiran Profil &amp; Rekam Jejak</a> ·
+            <button type="button" data-open-contact="Pesan Langsung — Arah Pulang" style="text-transform:uppercase;letter-spacing:0.1em;font-family:var(--font-mono);font-size:10.5px;color:#DFB062;">Hubungi →</button>
+          </span>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap foot-in">
-      <span>© 2026 Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</span>
-      <div class="foot-links">
-        <a href="./profil.html">Profil &amp; 10 Peran</a>
-        <a href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" target="_blank" rel="noopener">Al Muttaqin Ecosystem</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- MODAL KONTAK 5-OPSI (ZERO FRICTION) -->
+  <!-- MODAL KONTAK 5-OPSI -->
   <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <div class="modal-top">
-        <h2 class="modal-title" id="modalTitle">Terhubung Langsung</h2>
-        <button type="button" class="modal-close" id="closeModal" aria-label="Tutup modal">✕</button>
-      </div>
-      <div class="modal-topic" id="modalTopic">Topik: Sapaan &amp; Diskusi Arah Pulang</div>
-      <div class="modal-list">
-        <a class="modal-btn primary" id="modalWa" href="https://wa.me/6285171108518" target="_blank" rel="noopener">
-          <span>1. Chat WhatsApp Resmi (0851-7110-8518)</span>
-          <span>→</span>
+    <div class="modal-box">
+      <button class="modal-close" type="button" id="closeModal" aria-label="Tutup">&times;</button>
+      <div class="modal-kicker">Pilih Jalur Kontak</div>
+      <h3 class="modal-title" id="modalTitle">Mau terhubung lewat mana?</h3>
+      <div class="modal-topic" id="modalTopic">Topik: Sapaan Umum — Arah Pulang</div>
+      <div class="contact-list">
+        <a class="contact-item" id="waLink" href="https://wa.me/6285171108518" target="_blank" rel="noopener">
+          <span>Chat via WhatsApp</span><span class="contact-sub">Paling Cepat →</span>
         </a>
-        <a class="modal-btn" id="modalMail" href="mailto:ahmadizzuddinalqosam@gmail.com">
-          <span>2. Kirim Email (ahmadizzuddinalqosam@gmail.com)</span>
-          <span>→</span>
+        <a class="contact-item" id="gmailLink" href="https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com" target="_blank" rel="noopener">
+          <span>Buka di Gmail</span><span class="contact-sub">Email Resmi →</span>
         </a>
-        <a class="modal-btn" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener">
-          <span>3. Pesan Singkat via Instagram @izzuddin29_</span>
-          <span>→</span>
+        <a class="contact-item" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener">
+          <span>DM Instagram @izzuddin29_</span><span class="contact-sub">Santai →</span>
         </a>
-        <a class="modal-btn" href="./profil.html">
-          <span>4. Lihat Arsip Profil &amp; CV Resmi (10 Peran)</span>
-          <span>→</span>
+        <a class="contact-item" href="./profil.html">
+          <span>Lihat Profil &amp; CV Resmi</span><span class="contact-sub">Dossier AP-01 →</span>
         </a>
-        <button type="button" class="modal-btn" id="copyContactBtn">
-          <span id="copyContactLabel">5. Salin Nomor WA &amp; Email Resmi</span>
-          <span>⎘</span>
+        <button class="contact-item" type="button" id="copyEmailBtn">
+          <span>Salin Email</span><span class="contact-sub">ahmadizzuddinalqosam@gmail.com</span>
         </button>
       </div>
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    (() => {
+    (function () {
+      'use strict';
       const CMS_URL = 'https://script.google.com/macros/s/AKfycbx83owSgSvLJ7yYzlV8fGsEjZvr-hrslmaUU4-yRFoKm-cWNi2GNrrurRIVFLRVpEeQ/exec';
       const WA_BASE = 'https://wa.me/6285171108518?text=';
+      const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
       const BOOKS = [
         {
-          no: '01',
-          short: 'PULANG',
+          no: '01', short: 'PULANG',
           series: 'SERI REFLEKSI UTAMA · ARAH PULANG',
           title: 'PULANG',
           quote: '“Banyak orang tahu persis ke mana harus bergegas, namun terdiam ketika ditanya: sebenarnya sedang mencari apa?”',
@@ -1306,8 +824,7 @@
           topic: 'Pemesanan Buku PULANG — Arah Pulang Press'
         },
         {
-          no: '02',
-          short: 'Mendobrak Pola',
+          no: '02', short: 'Mendobrak Pola',
           series: 'REFLEKSI POLA PIKIR & KESADARAN DIRI',
           title: 'Mendobrak Sebuah Pola',
           quote: '“Zona nyaman jarang terasa seperti penjara — sampai kita sadar tidak ada lagi ruang untuk bertumbuh di dalamnya.”',
@@ -1317,8 +834,7 @@
           topic: 'Pemesanan Buku Mendobrak Sebuah Pola — Arah Pulang Press'
         },
         {
-          no: '03',
-          short: 'Kecerdasan Buatan',
+          no: '03', short: 'Kecerdasan Buatan',
           series: 'MANIFESTO NALAR MANUSIA DI ERA MESIN',
           title: 'Sebuah Kecerdasan Buatan',
           quote: '“Kita begitu takjub pada mesin yang menjawab dalam satu detik, hingga lupa melatih diri sendiri untuk bertanya dengan benar.”',
@@ -1328,8 +844,7 @@
           topic: 'Pemesanan Buku Sebuah Kecerdasan Buatan — Arah Pulang Press'
         },
         {
-          no: '04',
-          short: 'Kompas Lembaga',
+          no: '04', short: 'Kompas Lembaga',
           series: 'TATA KELOLA & PENDAMPINGAN LEMBAGA',
           title: 'Kompas Lembaga',
           quote: '“Banyak niat baik runtuh bukan karena kurang semangat, melainkan karena tidak punya sistem yang mampu menopangnya saat lelah.”',
@@ -1341,138 +856,109 @@
       ];
 
       const FALLBACK_NILAI = [
-        { NO: '01', NAMA: 'Keresahan yang Jujur', PRINSIP: 'Berhenti pura-pura baik-baik saja. Mengakui bahwa hidup yang tampak bebas sering kali diam-diam dikendalikan target dan validasi luar.' },
-        { NO: '02', NAMA: 'Tanpa Panggung Ceramah', PRINSIP: 'Menulis sebagai sesama manusia yang masih terus belajar, bukan figur yang merasa sudah selesai atau paling benar.' },
-        { NO: '03', NAMA: 'Bebas Menafsirkan Pulang', PRINSIP: 'Tidak mendikte tujuan hidup siapa pun. Setiap orang punya peta, jeda, dan waktunya sendiri untuk menemukan makna.' },
-        { NO: '04', NAMA: 'Nalar yang Membumi', PRINSIP: 'Memakai ketajaman logika hukum, tata kelola, dan teknologi untuk mengurai keruwetan nyata secara sederhana.' },
-        { NO: '05', NAMA: 'Muara yang Tak Goyah', PRINSIP: 'Ketika semua pencarian ke luar akhirnya membuat lelah, pelan-pelan kita belajar kembali pada sandaran hakiki yang tidak pernah berubah.' }
+        { NAMA: 'Keresahan yang Jujur', PRINSIP: 'Berhenti pura-pura baik-baik saja. Mengakui bahwa hidup yang tampak bebas sering kali diam-diam dikendalikan target dan validasi luar.' },
+        { NAMA: 'Tanpa Panggung Ceramah', PRINSIP: 'Menulis dan berdialog sebagai sesama manusia yang sedang belajar pulang—bukan menggurui dari atas mimbar.' },
+        { NAMA: 'Kedalaman Mengalahkan Kecepatan', PRINSIP: 'Lebih memilih buku cetak yang dibaca tuntas dan percakapan 90 menit yang jujur daripada konten cepat yang langsung dilupakan.' },
+        { NAMA: 'Teknologi sebagai Alat, Bukan Tuan', PRINSIP: 'Memanfaatkan AI dan sistem digital untuk merapikan kerja nyata tanpa menyerahkan nurani dan kejernihan berpikir kepada mesin.' },
+        { NAMA: 'Pemisahan Peran yang Etis', PRINSIP: 'Menjaga batas bersih antara ruang karya independen, amanah pendidikan, dan privasi setiap orang yang menitipkan ceritanya.' }
       ];
 
       const FALLBACK_KARYA = [
-        { KODE_KARYA: 'PRJ-01', KATEGORI: 'Buku Arah Pulang Press', JUDUL: 'PULANG: Dari Riuh Kepala Menuju Tenang di Hati', STATUS: 'Pemesanan & Daftar Tunggu', RINGKASAN: 'Buku induk Arah Pulang beserta 9 modul turunan (Forum Mikro Posko Pulang & Jurnal 30 Hari).', DAFTAR_TURUNAN: 'Edisi Cetak ISO A5 · Jurnal 30 Hari · Pemantik Forum Mikro', img: './buku-pulang-front-v5.jpg?v=20261212v5' },
-        { KODE_KARYA: 'PRJ-02', KATEGORI: 'Buku Arah Pulang Press', JUDUL: 'Seni Menikmati Ketidaknyamanan', STATUS: 'Siap Cetak · Pesan Resmi', RINGKASAN: 'Edisi V4 bersama 11 modul turunan dan aplikasi reflektif 30-Day Friction Breaker.', DAFTAR_TURUNAN: 'Buku Cetak ISO A5 · 11 Modul Latihan · 30-Day Friction Breaker', img: './buku-pola-front-v5.jpg?v=20261212v5' },
-        { KODE_KARYA: 'PRJ-03', KATEGORI: 'Buku & Konsultasi Lembaga', JUDUL: 'Kompas Lembaga', STATUS: 'Buku Cetak & Sesi Konsultasi', RINGKASAN: 'Sistem tata kelola terpadu (Rapi SDM, Rapi Admin, Rapi Buku & Web Zero-Server-Cost).', DAFTAR_TURUNAN: 'Buku Cetak · 6 Modul Sistem · Pendampingan Terstruktur', img: './buku-kompas-front-v5.jpg?v=20261212v5' },
-        { KODE_KARYA: 'PRJ-04', KATEGORI: 'Komunitas & Konsultasi', JUDUL: 'Posko Pulang & Ruang Dialog', STATUS: 'Pendaftaran Dibuka', RINGKASAN: 'Forum diskusi kecil yang setara dan sesi obrolan terarah tanpa panggung menghakimi.', DAFTAR_TURUNAN: 'Blueprint Posko Pulang · Buku Saku Pemantik · Sesi Diskusi Rutin', img: './foto-diskusi-kopi.jpg?v=20261210' },
-        { KODE_KARYA: 'PRJ-05', KATEGORI: 'Kajian Kritis & AI', JUDUL: 'Sebuah Kecerdasan Buatan (Penggiat AI)', STATUS: 'Kajian, Buku & Diskusi', RINGKASAN: 'Repositori 6 jalur literasi AI agar manusia tetap memegang kendali arah dan nalarnya.', DAFTAR_TURUNAN: 'Buku Cetak ISO A5 · 6 Jalur Materi Praktis · Otomatisasi Zero-Cost', img: './buku-ai-front-v5.jpg?v=20261212v5' },
-        { KODE_KARYA: 'PRJ-06', KATEGORI: 'Portal Ekosistem Terpisah', JUDUL: 'Al Muttaqin Family Ecosystem', STATUS: '6 Portal Aktif di GitHub Pages', RINGKASAN: 'Ekosistem pembinaan lintas 5 segmen usia (Kids, Brothers, Sisters, Moms, Fathers) lengkap dengan 4 game edukasi 3D.', DAFTAR_TURUNAN: 'Portal Induk · Kids · Brothers · Sisters · Mothers · Fathers', img: './foto-ruang-kopi.jpg?v=20261210', url: 'https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/', label: 'Buka Portal Ekosistem' }
+        { KATEGORI: 'PENERBITAN', JUDUL: 'Arah Pulang Press', RINGKASAN: 'Penerbitan mandiri bersama keluarga inti: empat buku cetak ISO A5 berpelindung mika bening.', CTA: 'Pesan Buku' },
+        { KATEGORI: 'DIALOG MIKRO', JUDUL: 'Posko Pulang', RINGKASAN: 'Forum duduk santai 90 menit dan sesi dengar 1-on-1 untuk menata ulang arah di tengah bising.', CTA: 'Ajukan Jadwal' },
+        { KATEGORI: 'TATA KELOLA B2B', JUDUL: 'Kompas Lembaga', RINGKASAN: 'Pendampingan sistem kerja, SOP, dan digitalisasi lembaga tanpa biaya server bulanan.', CTA: 'Diskusi Lembaga' },
+        { KATEGORI: 'KAJIAN TEKNOLOGI', JUDUL: 'Penggiat AI Berkesadaran', RINGKASAN: 'Workshop dan catatan praktis memanfaatkan kecerdasan buatan secara kritis, produktif, dan tetap manusiawi.', CTA: 'Undang Sesi' },
+        { KATEGORI: 'PEMBINAAN', JUDUL: 'Majelis Ta’lim Al Muttaqin', RINGKASAN: 'Ekosistem pembinaan lintas usia (6 portal web & 4 game edukasi anak bebas iklan) di Rawa Buaya.', CTA: 'Buka Portal', URL: 'https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/' },
+        { KATEGORI: 'LAMPIRAN RESMI', JUDUL: 'Profil & Rekam Jejak', RINGKASAN: 'Sepuluh peran aktif terverifikasi, kompas etika kerja, CV resmi, dan bio 1-klik untuk panitia/MC.', CTA: 'Buka Profil', URL: './profil.html' }
       ];
 
       const FALLBACK_PINTASAN = [
-        { KATEGORI: 'Pintu Utama', JUDUL: 'Pesan Buku Arah Pulang Press', DESKRIPSI: 'Edisi cetak terbatas ISO A5 jilid mika bening.', topic: 'Pemesanan Buku Arah Pulang Press' },
-        { KATEGORI: 'Pintu Utama', JUDUL: 'Gabung Komunitas Posko Pulang', DESKRIPSI: 'Ruang diskusi kecil dan reflektif yang setara.', topic: 'Gabung Komunitas Posko Pulang' },
-        { KATEGORI: 'Pintu Utama', JUDUL: 'Konsultasi / Kompas Lembaga', DESKRIPSI: 'Diskusi pribadi atau penataan sistem SDM, admin, dan web.', topic: 'Pengajuan Konsultasi / Kompas Lembaga' },
-        { KATEGORI: 'Arsip Resmi', JUDUL: 'Profil & Rekam Jejak Lengkap', DESKRIPSI: '10 peran aktif terverifikasi dan tautan CV resmi.', URL: './profil.html' },
-        { KATEGORI: 'Kanal Resmi', JUDUL: 'Instagram @izzuddin29_', DESKRIPSI: 'Catatan harian, cuplikan buku, dan kabar terbaru.', URL: 'https://www.instagram.com/izzuddin29_/' },
-        { KATEGORI: 'Portal Terpisah', JUDUL: 'Al Muttaqin Family Ecosystem', DESKRIPSI: '6 portal pembinaan keluarga & 4 game edukasi 3D.', URL: 'https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/' }
+        { JUDUL: 'Pesan Buku Cetak V5', SUB: 'Empat judul Arah Pulang Press edisi ISO A5 mika bening.', TOPIC: 'Pemesanan Buku Arah Pulang Press' },
+        { JUDUL: 'Konsultasi Kompas Lembaga', SUB: 'Merapikan SDM, SOP, dan sistem digital lembaga Anda.', TOPIC: 'Konsultasi Kompas Lembaga' },
+        { JUDUL: 'Lampiran Profil & Bio MC', SUB: 'Rekam jejak resmi, CV, dan bio 1-klik salin.', URL: './profil.html' }
       ];
 
-      const COVER_MAP = {
-        'PRJ-01': './buku-pulang-front-v5.jpg?v=20261212v5',
-        'PRJ-02': './buku-pola-front-v5.jpg?v=20261212v5',
-        'PRJ-03': './buku-kompas-front-v5.jpg?v=20261212v5',
-        'PRJ-04': './foto-diskusi-kopi.jpg?v=20261210',
-        'PRJ-05': './buku-ai-front-v5.jpg?v=20261212v5',
-        'PRJ-06': './foto-ruang-kopi.jpg?v=20261210'
-      };
+      // 1. Adaptive Topbar & Reading Progress
+      const topbar = document.getElementById('topbar');
+      const readBar = document.getElementById('readBar');
+      const lightActs = [document.getElementById('meja-buku'), document.getElementById('ekosistem-karya')];
 
-      const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-      /* 1. ADAPTIVE TOPBAR ACROSS MIXED-POLARITY ACTS */
-      const topbarEl = document.querySelector('.topbar');
-      const lightActs = [document.getElementById('meja-buku'), document.getElementById('ekosistem-karya')].filter(Boolean);
-      function syncTopbarPolarity() {
-        if (!topbarEl) return;
-        const y = 64;
-        const onLight = lightActs.some((sec) => {
-          const r = sec.getBoundingClientRect();
+      function onScroll() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        readBar.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + '%' : '0%';
+        const y = 62;
+        const onLight = lightActs.some((el) => {
+          if (!el) return false;
+          const r = el.getBoundingClientRect();
           return r.top <= y && r.bottom >= y;
         });
-        topbarEl.classList.toggle('is-light', onLight);
+        topbar.classList.toggle('is-light', onLight);
       }
-      window.addEventListener('scroll', syncTopbarPolarity, { passive: true });
-      window.addEventListener('resize', syncTopbarPolarity, { passive: true });
-      syncTopbarPolarity();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
 
-      /* 2. LIVE WIB CLOCK */
+      // 2. Live WIB Clock
       function updateClock() {
         try {
-          const now = new Date();
           const wib = new Intl.DateTimeFormat('id-ID', {
             timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false
-          }).format(now);
-          document.getElementById('wibClock').textContent = wib + ' WIB · RUANG JEDA';
+          }).format(new Date()).replace('.', ':');
+          document.getElementById('wibClock').textContent = wib + ' WIB';
         } catch (e) {}
       }
       updateClock();
       setInterval(updateClock, 30000);
 
-      /* 3. READING PROGRESS BAR */
-      const readBar = document.getElementById('readBar');
-      window.addEventListener('scroll', () => {
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        readBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
-      }, { passive: true });
-
-      /* 4. SIGNATURE MECHANIC: 3-SECOND PAUSE RITUAL */
+      // 3. 3-Second Hold-to-Pause Ritual
       const pauseBtn = document.getElementById('pauseBtn');
       const pauseFill = document.getElementById('pauseFill');
-      const pauseText = document.getElementById('pauseText');
       const pauseMsg = document.getElementById('pauseMsg');
-      let holdTimer = null, holdStart = 0;
+      let holdStart = 0, holdRaf = null, holdDone = false;
 
-      function startHold(e) {
-        e.preventDefault();
-        holdStart = Date.now();
-        pauseMsg.textContent = 'Tarik napas pelan... jangan terburu-buru.';
-        clearInterval(holdTimer);
-        holdTimer = setInterval(() => {
-          const pct = Math.min(100, ((Date.now() - holdStart) / 3000) * 100);
-          pauseFill.style.width = pct + '%';
-          if (pct >= 100) {
-            clearInterval(holdTimer);
-            
-            pauseText.textContent = '✓ Ruang Kembali Hening';
-            pauseMsg.textContent = 'Bising mereda. Ambil waktumu di meja baca ini.';
-            setTimeout(() => {
-              pauseFill.style.width = '0%';
-              pauseText.textContent = 'Tahan 3 Detik · Jeda Sejenak';
-            }, 2600);
-          }
-        }, 35);
+      function resetHold() {
+        cancelAnimationFrame(holdRaf);
+        if (!holdDone) pauseFill.style.strokeDashoffset = '88';
       }
-      function cancelHold() {
-        if (!holdTimer) return;
-        const elapsed = Date.now() - holdStart;
-        clearInterval(holdTimer);
-        holdTimer = null;
-        if (elapsed < 3000) {
-          pauseFill.style.width = '0%';
-          pauseMsg.textContent = 'Tahan penuh 3 detik untuk merasakan jeda.';
+      function tickHold(ts) {
+        const pct = Math.min(1, (ts - holdStart) / 3000);
+        pauseFill.style.strokeDashoffset = String(88 * (1 - pct));
+        if (pct >= 1) {
+          holdDone = true;
+          pauseMsg.textContent = 'Tarik napas pelan. Tidak ada yang perlu diburu-buru hari ini.';
+          if (navigator.vibrate) navigator.vibrate(25);
+          return;
         }
+        holdRaf = requestAnimationFrame(tickHold);
+      }
+      function startHold() {
+        holdDone = false;
+        pauseMsg.textContent = '';
+        holdStart = performance.now();
+        holdRaf = requestAnimationFrame(tickHold);
       }
       pauseBtn.addEventListener('pointerdown', startHold);
-      pauseBtn.addEventListener('pointerup', cancelHold);
-      pauseBtn.addEventListener('pointerleave', cancelHold);
-      pauseBtn.addEventListener('pointercancel', cancelHold);
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => pauseBtn.addEventListener(ev, resetHold));
 
-      /* 5. INTERACTIVE 3D MIKA BOOK DESK */
-      let activeBookIdx = 0;
+      // 4. 3D Mika Book Exhibition
       const bookTabs = document.getElementById('bookTabs');
       const book3d = document.getElementById('book3d');
-      const flipBookBtn = document.getElementById('flipBookBtn');
       const bookFrontImg = document.getElementById('bookFrontImg');
       const bookBackImg = document.getElementById('bookBackImg');
       const bookSeries = document.getElementById('bookSeries');
       const bookTitle = document.getElementById('bookTitle');
       const bookQuote = document.getElementById('bookQuote');
       const bookDesc = document.getElementById('bookDesc');
-      const orderBookBtn = document.getElementById('orderBookBtn');
+      const bookOrderBtn = document.getElementById('bookOrderBtn');
+      const plateCounter = document.getElementById('plateCounter');
+      const plateStamp = document.getElementById('plateStamp');
+      let currentBook = 0;
 
       function selectBook(idx) {
-        activeBookIdx = idx;
+        currentBook = idx;
         const b = BOOKS[idx];
-        book3d.classList.remove('flipped');
-        flipBookBtn.textContent = '↻ Balik Sampul Belakang';
+        book3d.classList.remove('is-flipped');
+        book3d.style.transform = '';
         bookFrontImg.src = b.front;
         bookFrontImg.alt = 'Sampul Depan ' + b.title;
         bookBackImg.src = b.back;
@@ -1481,166 +967,153 @@
         bookTitle.textContent = b.title;
         bookQuote.textContent = b.quote;
         bookDesc.textContent = b.desc;
-        bookTabs.querySelectorAll('.book-tab').forEach((btn, i) => {
-          btn.classList.toggle('active', i === idx);
-          btn.setAttribute('aria-selected', String(i === idx));
+        plateCounter.textContent = 'PLATE ' + b.no + ' / 04 · SAMPUL MIKA BENING';
+        plateStamp.textContent = 'VOL. ' + b.no + ' · EDISI CETAK V5';
+        bookOrderBtn.onclick = () => openContactModal(b.topic);
+        Array.from(bookTabs.children).forEach((el, i) => {
+          el.classList.toggle('active', i === idx);
+          el.setAttribute('aria-selected', String(i === idx));
         });
       }
 
-      bookTabs.innerHTML = BOOKS.map((b, i) => `
-        <button type="button" class="book-tab${i === 0 ? ' active' : ''}" role="tab" aria-selected="${i === 0}" data-idx="${i}">
-          <span class="bt-num">BUKU ${b.no}</span>
-          <span class="bt-name">${esc(b.short)}</span>
-        </button>
-      `).join('');
-      bookTabs.addEventListener('click', (e) => {
-        const btn = e.target.closest('.book-tab');
-        if (btn) selectBook(Number(btn.dataset.idx));
+      BOOKS.forEach((b, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spine-btn';
+        btn.setAttribute('role', 'tab');
+        btn.innerHTML = '<span>VOL. ' + b.no + '</span><strong>' + b.short + '</strong>';
+        btn.addEventListener('click', () => selectBook(i));
+        bookTabs.appendChild(btn);
       });
+      selectBook(0);
+
       function toggleFlip() {
-        const flipped = book3d.classList.toggle('flipped');
-        flipBookBtn.textContent = flipped ? '↺ Kembali ke Sampul Depan' : '↻ Balik Sampul Belakang';
+        book3d.style.transform = '';
+        book3d.classList.toggle('is-flipped');
       }
       book3d.addEventListener('click', toggleFlip);
       book3d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); } });
-      flipBookBtn.addEventListener('click', toggleFlip);
+      document.getElementById('bookFlipBtn').addEventListener('click', toggleFlip);
+
       book3d.addEventListener('pointermove', (e) => {
-        if (book3d.classList.contains('flipped')) return;
+        if (book3d.classList.contains('is-flipped') || e.pointerType === 'touch') return;
         const r = book3d.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        book3d.style.transform = `rotateY(${(-14 + x * 20).toFixed(1)}deg) rotateX(${(4 - y * 14).toFixed(1)}deg)`;
+        book3d.style.transform = 'rotateY(' + (x * 18).toFixed(1) + 'deg) rotateX(' + (-y * 12).toFixed(1) + 'deg)';
       });
-      book3d.addEventListener('pointerleave', () => { book3d.style.transform = ''; });
+      book3d.addEventListener('pointerleave', () => {
+        if (!book3d.classList.contains('is-flipped')) book3d.style.transform = '';
+      });
 
-      selectBook(0);
-
-      /* 6. ZERO-FRICTION 5-OPTION CONTACT MODAL */
-      const modal = document.getElementById('contactModal');
-      const modalTopic = document.getElementById('modalTopic');
-      const modalWa = document.getElementById('modalWa');
-      const modalMail = document.getElementById('modalMail');
-      const copyBtn = document.getElementById('copyContactBtn');
-      const copyLabel = document.getElementById('copyContactLabel');
-
-      function openModal(topic) {
-        const t = topic || 'Sapaan & Diskusi Arah Pulang';
-        modalTopic.textContent = 'Topik: ' + t;
-        modalWa.href = WA_BASE + encodeURIComponent('Assalamualaikum Mas Izzuddin, saya menghubungi dari website Arah Pulang terkait: ' + t);
-        modalMail.href = 'mailto:ahmadizzuddinalqosam@gmail.com?subject=' + encodeURIComponent(t);
-        modal.classList.add('open');
+      // 5. Render Helpers & Live Google Sheets CMS Sync (Zero Regression + Strict Firewall)
+      function isBlocked(str) {
+        return /al[-\s]?jairy/i.test(String(str || ''));
       }
-      document.getElementById('openContactTop').addEventListener('click', () => openModal('Sapaan & Diskusi Arah Pulang'));
-      orderBookBtn.addEventListener('click', () => openModal(BOOKS[activeBookIdx].topic));
-      document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
-      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
-      copyBtn.addEventListener('click', () => {
-        const text = 'WhatsApp: 0851-7110-8518 | Email: ahmadizzuddinalqosam@gmail.com';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-        copyLabel.textContent = '✓ Tersalin: 0851-7110-8518 & Email';
-        setTimeout(() => { copyLabel.textContent = '5. Salin Nomor WA & Email Resmi'; }, 2400);
-      });
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
 
-      /* 7. LIVE CMS RENDERERS (ZERO REGRESSION) */
       function renderNilai(list) {
-        document.getElementById('nilaiList').innerHTML = list.map((n, i) => `
-          <article class="nilai-row">
-            <span class="nilai-num">${esc(n.NO || String(i + 1).padStart(2, '0'))}</span>
-            <h3 class="nilai-name">${esc(n.NAMA)}</h3>
-            <p class="nilai-prinsip">${esc(n.PRINSIP)}</p>
-          </article>
-        `).join('');
+        const wrap = document.getElementById('nilaiList');
+        const safe = (list || []).filter((item) => !isBlocked(item.NAMA) && !isBlocked(item.PRINSIP));
+        const rows = safe.length ? safe : FALLBACK_NILAI;
+        wrap.innerHTML = rows.map((item, i) => (
+          '<article class="nilai-row">' +
+            '<div class="nilai-roman">' + (ROMANS[i] || ('0' + (i + 1))) + '</div>' +
+            '<div><h3>' + esc(item.NAMA || item.judul) + '</h3><p>' + esc(item.PRINSIP || item.deskripsi) + '</p></div>' +
+          '</article>'
+        )).join('');
       }
 
       function renderKarya(list) {
-        const grid = document.getElementById('karyaGrid');
-        grid.innerHTML = list.map((k) => {
-          const code = k.KODE_KARYA || '';
-          const img = COVER_MAP[code] || k.img || './buku-pulang-front-v5.jpg?v=20261212v5';
-          const extUrl = k.URL || k.url || '';
-          const btnHtml = extUrl
-            ? `<a class="btn-outline" href="${esc(extUrl)}" target="_blank" rel="noopener">${esc(k.LABEL || k.label || 'Buka Tautan')} →</a>`
-            : `<button type="button" class="btn-outline" data-topic="${esc(k.JUDUL)}">Tanya / Pesan →</button>`;
-          return `
-            <article class="karya-card">
-              <div class="karya-thumb"><img src="${esc(img)}" alt="${esc(k.JUDUL)}" loading="lazy" /></div>
-              <div>
-                <div class="karya-meta">
-                  <span class="karya-code">${esc(code || k.KATEGORI)}</span>
-                  <span class="karya-status">${esc(k.STATUS || 'Aktif')}</span>
-                </div>
-                <h3 class="karya-title">${esc(k.JUDUL)}</h3>
-                <p class="karya-desc">${esc(k.RINGKASAN)}</p>
-                <p class="karya-sub">${esc(k.DAFTAR_TURUNAN || '')}</p>
-                ${btnHtml}
-              </div>
-            </article>
-          `;
+        const wrap = document.getElementById('karyaGrid');
+        const safe = (list || []).filter((item) => !isBlocked(item.JUDUL) && !isBlocked(item.RINGKASAN));
+        const rows = safe.length ? safe : FALLBACK_KARYA;
+        wrap.innerHTML = rows.map((item) => {
+          const title = esc(item.JUDUL || item.nama);
+          const tag = esc(item.KATEGORI || item.tag || 'KARYA');
+          const desc = esc(item.RINGKASAN || item.deskripsi);
+          const cta = esc(item.CTA || 'Buka');
+          const url = item.URL || item.url || '';
+          const action = url
+            ? '<a class="karya-cta" href="' + esc(url) + '"' + (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + cta + ' →</a>'
+            : '<button class="karya-cta" type="button" data-open-contact="' + title + '">' + cta + ' →</button>';
+          return '<article class="karya-cell"><div><div class="karya-tag">' + tag + '</div><h3>' + title + '</h3><p>' + desc + '</p></div>' + action + '</article>';
         }).join('');
-        grid.querySelectorAll('button[data-topic]').forEach(btn => {
-          btn.addEventListener('click', () => openModal(btn.dataset.topic));
-        });
+        bindContactTriggers();
       }
 
       function renderPintasan(list) {
-        const grid = document.getElementById('pintasanGrid');
-        grid.innerHTML = list.map((p) => {
-          const url = p.URL || p.url || '';
+        const wrap = document.getElementById('pintasanGrid');
+        const safe = (list || []).filter((item) => !isBlocked(item.JUDUL) && !isBlocked(item.SUB));
+        const rows = safe.length ? safe : FALLBACK_PINTASAN;
+        wrap.innerHTML = rows.map((item) => {
+          const title = esc(item.JUDUL || item.label);
+          const sub = esc(item.SUB || item.deskripsi || '');
+          const url = item.URL || item.url || '';
           if (url) {
-            const isExt = /^https?:\/\//i.test(url);
-            return `
-              <a class="pintasan-card" href="${esc(url)}"${isExt ? ' target="_blank" rel="noopener"' : ''}>
-                <span class="p-cat">${esc(p.KATEGORI || 'Jalur Resmi')}</span>
-                <span class="p-title">${esc(p.JUDUL)} →</span>
-                <span class="p-desc">${esc(p.DESKRIPSI || '')}</span>
-              </a>
-            `;
+            return '<a class="pintasan-card" href="' + esc(url) + '"' + (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '><strong>' + title + '</strong><span>' + sub + '</span><div class="pintasan-go">Buka Pintu →</div></a>';
           }
-          return `
-            <button type="button" class="pintasan-card" data-topic="${esc(p.topic || p.JUDUL)}">
-              <span class="p-cat">${esc(p.KATEGORI || 'Pintu Utama')}</span>
-              <span class="p-title">${esc(p.JUDUL)} →</span>
-              <span class="p-desc">${esc(p.DESKRIPSI || '')}</span>
-            </button>
-          `;
+          return '<button class="pintasan-card" type="button" style="text-align:left;" data-open-contact="' + esc(item.TOPIC || title) + '"><strong>' + title + '</strong><span>' + sub + '</span><div class="pintasan-go">Hubungi →</div></button>';
         }).join('');
-        grid.querySelectorAll('button[data-topic]').forEach(btn => {
-          btn.addEventListener('click', () => openModal(btn.dataset.topic));
-        });
+        bindContactTriggers();
       }
 
+      // 6. 5-Option Contact Modal
+      const modal = document.getElementById('contactModal');
+      const modalTopic = document.getElementById('modalTopic');
+      const waLink = document.getElementById('waLink');
+      const gmailLink = document.getElementById('gmailLink');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function openContactModal(topic) {
+        const t = topic || 'Sapaan Umum — Arah Pulang';
+        modalTopic.textContent = 'Topik: ' + t;
+        waLink.href = WA_BASE + encodeURIComponent('Assalamu\'alaikum Mas Izzuddin, saya menghubungi dari web Arah Pulang terkait: ' + t);
+        gmailLink.href = 'https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com&su=' + encodeURIComponent(t);
+        modal.classList.add('open');
+      }
+
+      function bindContactTriggers() {
+        document.querySelectorAll('[data-open-contact]').forEach((el) => {
+          el.onclick = () => openContactModal(el.getAttribute('data-open-contact'));
+        });
+      }
+      document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('ahmadizzuddinalqosam@gmail.com').then(() => showToast('Email disalin: ahmadizzuddinalqosam@gmail.com'));
+        }
+      });
+
+      // Render fallback immediately for zero-lag first paint
       renderNilai(FALLBACK_NILAI);
       renderKarya(FALLBACK_KARYA);
       renderPintasan(FALLBACK_PINTASAN);
+      bindContactTriggers();
 
+      // Live Google Sheets CMS Sync
       fetch(CMS_URL)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (!data || !data.ok) return;
-          if (data.profil) {
-            if (data.profil.EYEBROW) document.getElementById('heroEyebrow').textContent = data.profil.EYEBROW;
-            if (data.profil.RINGKASAN_HERO) document.getElementById('heroLead').textContent = data.profil.RINGKASAN_HERO;
-            if (data.profil.KOMPAS_UTAMA) document.getElementById('heroKompas').textContent = '“' + data.profil.KOMPAS_UTAMA.replace(/^[“"]|[”"]$/g, '') + '”';
-            if (data.profil.SUB_KOMPAS) document.getElementById('subKompas').textContent = data.profil.SUB_KOMPAS;
-            if (data.profil.PESAN_TITIPAN_BAKU) document.getElementById('pesanTitipan').textContent = '“' + data.profil.PESAN_TITIPAN_BAKU.replace(/^[“"]|[”"]$/g, '') + '”';
+        .then((r) => r.ok ? r.json() : null)
+        .then((data) => {
+          if (!data) return;
+          if (data.nilai && data.nilai.length) renderNilai(data.nilai);
+          if (data.karya && data.karya.length) renderKarya(data.karya);
+          if (data.pintasan && data.pintasan.length) renderPintasan(data.pintasan);
+          if (data.updatedAt) {
+            document.getElementById('cmsStatus').textContent = 'Tersinkron Live Google Sheets · Pembaruan: ' + data.updatedAt;
           }
-          if (Array.isArray(data.nilai) && data.nilai.length) renderNilai(data.nilai);
-          if (Array.isArray(data.karya) && data.karya.length) renderKarya(data.karya);
-          if (Array.isArray(data.pintasan) && data.pintasan.length) {
-            const hasProfil = data.pintasan.some(p => String(p.URL || '').includes('profil.html'));
-            const merged = hasProfil ? data.pintasan : [
-              ...data.pintasan.slice(0, 3),
-              { KATEGORI: 'Arsip Resmi', JUDUL: 'Profil & Rekam Jejak Lengkap', DESKRIPSI: '10 peran aktif terverifikasi dan tautan CV resmi.', URL: './profil.html' },
-              ...data.pintasan.slice(3)
-            ];
-            renderPintasan(merged);
-          }
-          document.getElementById('cmsBadge').textContent = 'LIVE CMS · AKTIF';
-          const dt = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Aktif';
-          document.getElementById('cmsSyncNote').textContent = 'Tersinkronisasi Live Google Sheets CMS · ' + dt;
         })
         .catch(() => {});
     })();
