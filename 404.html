@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Salah Belok, Belum Tersesat — Arah Pulang</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <link rel="icon" type="image/png" href="https://ahmadizzuddinalqosam.github.io/favicon.png" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #F2ECE1;
+      --card: #FFFFFF;
+      --ink: #1D1A16;
+      --secondary: #484239;
+      --muted: #686054;
+      --accent: #8C5A2B;
+      --accent-hover: #6F451E;
+      --line: rgba(29, 26, 22, 0.13);
+      --line-strong: rgba(29, 26, 22, 0.28);
+      --serif: 'Georgia', 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      color-scheme: light;
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(20px, 4vw, 48px) clamp(18px, 4vw, 32px);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .top-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .compass-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .code-badge {
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5.2vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+      color: var(--secondary);
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+
+    .smart-hint {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    .smart-hint.is-visible { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .smart-hint-text { font-size: 0.94rem; color: var(--ink); }
+    .smart-hint-text span { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FAF7F2;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--accent); }
+
+    .doors-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .door-link {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .door-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .door-link.is-match {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .door-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .door-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .door-desc {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      width: 100%;
+      max-width: 760px;
+      margin: 28px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="top-mark" href="https://ahmadizzuddinalqosam.github.io/">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="#8C5A2B" stroke-width="1.4"/>
+        <polygon points="12,4.5 14.6,12 12,19.5 9.4,12" fill="none" stroke="#1D1A16" stroke-width="1.3"/>
+        <circle cx="12" cy="12" r="1.6" fill="#8C5A2B"/>
+      </svg>
+      <span>Arah Pulang</span>
+    </a>
+
+    <div class="compass-wrap">
+      <span class="code-badge">◇ 404 · Ambang Salah Belok</span>
+    </div>
+
+    <h1>Barangkali kamu hanya salah belok sebentar.</h1>
+    <p class="lead" id="wayfinderLead">Halaman yang kamu tuju tidak ditemukan atau sudah berpindah tempat. Tidak apa-apa—semua pintu utama Arah Pulang tetap terbuka tepat di bawah ini.</p>
+
+    <aside class="smart-hint" id="smartHint" aria-live="polite">
+      <div class="smart-hint-text">
+        <span>Kemungkinan Halaman yang Kamu Cari</span>
+        <strong id="smartTitle">Beranda Arah Pulang</strong>
+      </div>
+      <a class="btn-primary" id="smartLink" href="https://ahmadizzuddinalqosam.github.io/">Buka Sekarang →</a>
+    </aside>
+
+    <p class="doors-label">Pilih Pintu Utama</p>
+    <nav class="doors-grid" aria-label="Pintu utama Arah Pulang">
+      <a class="door-link" data-key="home" href="https://ahmadizzuddinalqosam.github.io/">
+        <div class="door-kicker">01 · Beranda</div>
+        <div class="door-title">Arah Pulang</div>
+        <p class="door-desc">Ruang jeda utama, empat buku cetak A5, dan peta seluruh karya.</p>
+      </a>
+      <a class="door-link" data-key="pintu" href="https://ahmadizzuddinalqosam.github.io/pintu-pulang.html">
+        <div class="door-kicker">02 · Lintas Indra</div>
+        <div class="door-title">Enam Pintu Sunyi</div>
+        <p class="door-desc">Pendamping suara, ilustrasi bernapas, dan jeda hening buku PULANG.</p>
+      </a>
+      <a class="door-link" data-key="profil" href="https://ahmadizzuddinalqosam.github.io/profil.html">
+        <div class="door-kicker">03 · Penulis</div>
+        <div class="door-title">Profil &amp; Rekam Jejak</div>
+        <p class="door-desc">Biodata resmi Ahmad Izzuddin Al Qosam, S.H., CV Abadi, dan generator bio MC.</p>
+      </a>
+      <a class="door-link" data-key="kompas" href="https://ahmadizzuddinalqosam.github.io/kompas-lembaga.html">
+        <div class="door-kicker">04 · Pendampingan</div>
+        <div class="door-title">Kompas Lembaga</div>
+        <p class="door-desc">Tata kelola Rapi SDM, Rapi Admin, dan Rapi Buku &amp; Web biaya server Rp0.</p>
+      </a>
+      <a class="door-link" data-key="posko" href="https://ahmadizzuddinalqosam.github.io/posko-pulang.html">
+        <div class="door-kicker">05 · Dialog</div>
+        <div class="door-title">Posko Pulang</div>
+        <p class="door-desc">Ruang dialog 90 menit tanpa panggung dan peracik rundown acara.</p>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer-note">
+    <span id="timeNote">◇ Tarik napas pelan sebelum memilih arah berikutnya.</span>
+    <span>Butuh bantuan? <a href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">WhatsApp 0851-7110-8518</a> · <a href="mailto:ahmadizzuddinalqosam@gmail.com">Email Resmi</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      const path = (window.location.pathname + " " + window.location.search).toLowerCase();
+      const rules = [
+        { re: /kompas|lembaga|proposal|sdm|admin|konsul/, key: "kompas", title: "Kompas Lembaga — Pendampingan Tata Kelola", url: "https://ahmadizzuddinalqosam.github.io/kompas-lembaga.html" },
+        { re: /posko|dialog|bedah|undang|bicara|acara/, key: "posko", title: "Posko Pulang — Ruang Dialog 90 Menit", url: "https://ahmadizzuddinalqosam.github.io/posko-pulang.html" },
+        { re: /profil|cv|bio|tentang|penulis|izzuddin/, key: "profil", title: "Profil & Rekam Jejak — Ahmad Izzuddin Al Qosam, S.H.", url: "https://ahmadizzuddinalqosam.github.io/profil.html" },
+        { re: /pintu|audio|suara|qr|sunyi|pulang/, key: "pintu", title: "Enam Pintu Sunyi — Pendamping Buku PULANG", url: "https://ahmadizzuddinalqosam.github.io/pintu-pulang.html" }
+      ];
+
+      for (let i = 0; i < rules.length; i++) {
+        if (rules[i].re.test(path)) {
+          const hint = document.getElementById("smartHint");
+          const title = document.getElementById("smartTitle");
+          const link = document.getElementById("smartLink");
+          if (hint && title && link) {
+            title.textContent = rules[i].title;
+            link.href = rules[i].url;
+            hint.classList.add("is-visible");
+          }
+          const card = document.querySelector('.door-link[data-key="' + rules[i].key + '"]');
+          if (card) card.classList.add("is-match");
+          break;
+        }
+      }
+
+      const h = new Date().getHours();
+      const note = document.getElementById("timeNote");
+      if (note) {
+        if (h >= 4 && h < 11) note.textContent = "◇ Pagi yang tenang. Tidak ada salahnya berhenti sebentar sebelum memilih pintu.";
+        else if (h >= 11 && h < 18) note.textContent = "◇ Di tengah ritme hari, salah belok sebentar bukan masalah besar.";
+        else note.textContent = "◇ Malam sudah turun. Semua pintu pulang tetap terbuka dari halaman ini.";
+      }
+    })();
+  </script>
+</body>
+</html>
