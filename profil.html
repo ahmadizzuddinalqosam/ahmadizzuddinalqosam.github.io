@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-mode="hening">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -70,7 +70,7 @@
       --pad-x: clamp(18px, 4vw, 48px);
     }
 
-    html[data-mode="hening"] {
+    :root {
       --bg: #0B0C0E;
       --surface: #13151A;
       --surface-2: #1A1D24;
@@ -91,26 +91,69 @@
       --highlight-border: #D9A959;
     }
 
-    html[data-mode="riuh"] {
-      --bg: #F6F2E9;
+    /* CHOREOGRAPHED MIXED-POLARITY MONOGRAPH (ZERO MANUAL TOGGLE) */
+    #peran,
+    #manusia {
+      --bg: #F4EFE6;
       --surface: #FFFFFF;
-      --surface-2: #EDE6D8;
-      --ink: #121210;
-      --ink-2: #2E2C27;
-      --muted: #5C574D;
-      --accent: #A12324;
-      --accent-btn: #A12324;
-      --accent-btn-hover: #821A1B;
+      --surface-2: #EAE2D3;
+      --ink: #12110F;
+      --ink-2: #2E2B25;
+      --muted: #5B554B;
+      --accent: #9E1F21;
+      --accent-btn: #9E1F21;
+      --accent-btn-hover: #7D1618;
       --accent-ink: #FFFFFF;
-      --gold: #8A5D12;
+      --gold: #845710;
       --ok: #196B42;
-      --line: rgba(18, 18, 16, 0.14);
-      --line-strong: rgba(18, 18, 16, 0.34);
-      --nav-bg: rgba(246, 242, 233, 0.94);
-      --shadow-card: 0 14px 32px rgba(18, 18, 16, 0.08);
-      --highlight-bg: rgba(161, 35, 36, 0.09);
-      --highlight-border: #A12324;
+      --line: rgba(18, 17, 15, 0.14);
+      --line-strong: rgba(18, 17, 15, 0.34);
+      --shadow-card: 0 16px 34px rgba(18, 17, 15, 0.09);
+      --highlight-bg: rgba(158, 31, 33, 0.10);
+      --highlight-border: #9E1F21;
+      background: var(--bg);
+      color: var(--ink);
     }
+    /* SPLIT POLARITY ETHICS: Sunlit Ivory (DO) vs Pitch-Black Obsidian (DON'T) */
+    #etika {
+      background: linear-gradient(180deg, #161414 0%, #0B0C0E 100%);
+      color: #F2EDE4;
+    }
+    .ethics-col.col-do {
+      --surface: #F8F4EB;
+      --ink: #12110F;
+      --ink-2: #2E2B25;
+      --ok: #16653D;
+      --line: rgba(18, 17, 15, 0.14);
+      background: var(--surface);
+      color: var(--ink);
+      border-color: rgba(18, 17, 15, 0.22);
+    }
+    .ethics-col.col-dont {
+      --surface: #121318;
+      --ink: #F2EDE4;
+      --ink-2: #CFC8BC;
+      --accent: #E25B5B;
+      --line: rgba(242, 237, 228, 0.14);
+      background: var(--surface);
+      color: var(--ink);
+      border-color: rgba(226, 91, 91, 0.32);
+    }
+    #bio, footer {
+      background: #090A0C;
+      color: #F2EDE4;
+    }
+    /* Adaptive Topbar */
+    .topbar.is-light {
+      background: rgba(244, 239, 230, 0.94);
+      border-bottom-color: rgba(18, 17, 15, 0.14);
+      color: #12110F;
+    }
+    .topbar.is-light .back-link,
+    .topbar.is-light .nav-links a:hover { color: #12110F; }
+    .topbar.is-light .nav-links a { color: #5B554B; }
+    .topbar.is-light .btn-contact-nav { background: #9E1F21; color: #FFFFFF; }
+    .topbar.is-light .btn-contact-nav:hover { background: #7D1618; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html {
@@ -179,7 +222,7 @@
     }
     .mode-switch:hover { border-color: var(--accent); }
     .mode-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-    html[data-mode="riuh"] .mode-dot { background: var(--accent); }
+    
 
     .btn-contact-nav {
       padding: 7px 14px; border-radius: 999px;
@@ -524,10 +567,6 @@
         <a href="#bio">Bio 1-Klik</a>
       </nav>
       <div class="nav-right">
-        <button class="mode-switch" id="modeBtn" type="button" aria-label="Ganti tema tampilan">
-          <span class="mode-dot" aria-hidden="true"></span>
-          <span id="modeLabel">HENING</span>
-        </button>
         <button class="btn-contact-nav" type="button" id="openContactTop">Kontak</button>
       </div>
     </div>
@@ -699,7 +738,7 @@
           </div>
         </div>
         <div class="ethics-grid">
-          <div class="ethics-col">
+          <div class="ethics-col col-do">
             <div class="ethics-head do">✓ Yang Selalu Dipegang</div>
             <div class="ethics-list">
               <div class="ethics-item">
@@ -721,7 +760,7 @@
             </div>
           </div>
 
-          <div class="ethics-col">
+          <div class="ethics-col col-dont">
             <div class="ethics-head dont">✕ Yang Tidak Dilakukan</div>
             <div class="ethics-list">
               <div class="ethics-item">
