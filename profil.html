@@ -9,7 +9,7 @@
   <meta property="og:description" content="10 peran aktif terverifikasi, kompas etika kerja, dan bio siap pakai untuk panitia, MC, dan media." />
   <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/foto-profil-izzuddin.jpg?v=20261210v14r" />
   <meta property="og:type" content="profile" />
-  <meta name="theme-color" content="#090A0C" />
+  <meta name="theme-color" content="#FAF7F2" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/profil.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,7 +58,7 @@
 
   <style>
     /* =========================================================================
-       PROFIL V18 — PENTAGRAM × PHAIDON ARCHIVAL MONOGRAPH (ZERO MODE TOGGLE)
+       PROFIL V19 — 100% DAYLIGHT ARCHIVAL MONOGRAPH × TOPOLOGY MAP × PORTAL LINTAS-INDRA (V3.0)
        ========================================================================= */
     :root {
       --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -68,26 +68,28 @@
       --max-w: 1220px;
       --pad-x: clamp(18px, 4.2vw, 56px);
 
-      --bg: #090A0C;
-      --surface: #121418;
-      --ink: #F3EEE5;
-      --ink-2: #D2CBBF;
-      --muted: #A19A8E;
-      --accent: #E25B5B;
-      --accent-btn: #B83232;
-      --accent-btn-hover: #C83B3B;
-      --gold: #DFB062;
-      --line: rgba(243, 238, 229, 0.14);
-      --line-strong: rgba(243, 238, 229, 0.30);
+      /* 100% Daylight Warm Ivory — Zero Dark Mode */
+      --bg: #FAF7F2;
+      --surface: #F3EDE2;
+      --surface-card: #FFFFFF;
+      --ink: #191714;
+      --ink-2: #3A352E;
+      --muted: #5E564C;
+      --accent: #9E2626;
+      --accent-btn: #9E2626;
+      --accent-btn-hover: #7D1C1C;
+      --gold: #8C5A2B;
+      --line: rgba(25, 23, 20, 0.13);
+      --line-strong: rgba(25, 23, 20, 0.28);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-behavior: smooth; background: #090A0C; color: var(--ink);
+      scroll-behavior: smooth; color-scheme: light; background: var(--bg); color: var(--ink);
       font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip;
     }
     body {
-      min-height: 100vh; background: #090A0C; color: var(--ink);
+      min-height: 100vh; background: var(--bg); color: var(--ink);
       line-height: 1.65; overflow-x: clip; padding-bottom: env(safe-area-inset-bottom);
     }
     img { display: block; max-width: 100%; height: auto; }
@@ -100,10 +102,10 @@
     /* Adaptive Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(9, 10, 12, 0.88);
+      background: rgba(250, 247, 242, 0.94);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(243, 238, 229, 0.12);
-      color: #F3EEE5;
+      border-bottom: 1px solid rgba(25, 23, 20, 0.12);
+      color: var(--ink);
       transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
     }
     .topbar.is-light {
@@ -127,7 +129,7 @@
     }
     .nav-links a:hover { opacity: 1; }
     .btn-contact-nav {
-      padding: 7px 15px; border-radius: 999px; background: #B83232; color: #FFFFFF;
+      padding: 7px 15px; border-radius: 999px; background: #9E2626; color: #FFFFFF;
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
     }
@@ -148,15 +150,15 @@
 
     /* ACT 01: OBSIDIAN MONOGRAPH COVER */
     .dossier-strip {
-      border-bottom: 1px solid rgba(243, 238, 229, 0.12); background: #121418;
+      border-bottom: 1px solid rgba(25, 23, 20, 0.12); background: var(--surface-card);
     }
     .dossier-strip-inner {
       max-width: var(--max-w); margin: 0 auto; padding: 10px var(--pad-x);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #A19A8E;
+      text-transform: uppercase; color: #5E564C;
     }
-    .dossier-strip strong { color: #DFB062; }
+    .dossier-strip strong { color: #8C5A2B; }
 
     .hero-grid {
       display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
@@ -166,53 +168,53 @@
       font-family: var(--font-serif); font-size: clamp(3rem, 6.4vw, 5.2rem);
       font-weight: 400; line-height: 0.94; letter-spacing: -0.025em; margin-bottom: 22px;
     }
-    .hero-title em { font-style: italic; color: #DFB062; }
+    .hero-title em { font-style: italic; color: #8C5A2B; }
     .hero-quote {
       font-family: var(--font-serif); font-style: italic; font-size: clamp(1.25rem, 2.2vw, 1.52rem);
-      line-height: 1.44; color: #F3EEE5; padding-left: 18px; border-left: 2.5px solid #E25B5B;
+      line-height: 1.44; color: var(--ink); padding-left: 18px; border-left: 2.5px solid #E25B5B;
       margin-bottom: 22px; text-wrap: pretty;
     }
-    .hero-bio { font-size: 15.5px; color: #D2CBBF; line-height: 1.78; max-width: 60ch; margin-bottom: 24px; }
-    .hero-bio strong { color: #F3EEE5; font-weight: 600; }
+    .hero-bio { font-size: 15.5px; color: #3A352E; line-height: 1.78; max-width: 60ch; margin-bottom: 24px; }
+    .hero-bio strong { color: var(--ink); font-weight: 600; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 20px; border-radius: 8px; background: #B83232; color: #FFFFFF;
+      padding: 12px 20px; border-radius: 8px; background: #9E2626; color: #FFFFFF;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
     }
     .btn-primary:hover { background: #C83B3B; }
     .btn-outline {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(243, 238, 229, 0.30);
-      color: #F3EEE5; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(25, 23, 20, 0.28);
+      color: var(--ink); font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
     }
-    .btn-outline:hover { border-color: #DFB062; }
+    .btn-outline:hover { border-color: #8C5A2B; }
 
     .portrait-plate {
-      background: #121418; border: 1px solid rgba(243, 238, 229, 0.22);
+      background: var(--surface-card); border: 1px solid rgba(25, 23, 20, 0.22);
       border-radius: 10px; overflow: hidden;
     }
     .plate-bar {
-      padding: 9px 14px; border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+      padding: 9px 14px; border-bottom: 1px solid rgba(25, 23, 20, 0.12);
       font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: #DFB062;
+      text-transform: uppercase; color: #8C5A2B;
     }
     .portrait-plate img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
-    .portrait-cap { padding: 14px 16px; font-size: 13px; color: #D2CBBF; line-height: 1.55; }
-    .portrait-cap strong { color: #F3EEE5; }
+    .portrait-cap { padding: 14px 16px; font-size: 13px; color: #3A352E; line-height: 1.55; }
+    .portrait-cap strong { color: var(--ink); }
 
     .stats-ledger {
       margin-top: clamp(36px, 5vw, 56px);
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid rgba(243, 238, 229, 0.22);
-      border-bottom: 1px solid rgba(243, 238, 229, 0.22);
+      border-top: 1px solid rgba(25, 23, 20, 0.22);
+      border-bottom: 1px solid rgba(25, 23, 20, 0.22);
     }
-    .stat-cell { padding: 22px 18px; border-right: 1px solid rgba(243, 238, 229, 0.12); }
+    .stat-cell { padding: 22px 18px; border-right: 1px solid rgba(25, 23, 20, 0.12); }
     .stat-cell:last-child { border-right: none; }
-    .stat-num { font-family: var(--font-serif); font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 600; line-height: 1; color: #DFB062; margin-bottom: 6px; }
-    .stat-label { font-size: 12.5px; color: #D2CBBF; line-height: 1.45; }
+    .stat-num { font-family: var(--font-serif); font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 600; line-height: 1; color: #8C5A2B; margin-bottom: 6px; }
+    .stat-label { font-size: 12.5px; color: #3A352E; line-height: 1.45; }
 
     /* ACT 02: PENTAGRAM × PHAIDON ASYMMETRIC ARCHIVAL LEDGER (COTTON PAPER) */
     #peran {
@@ -286,13 +288,13 @@
     }
     .split-half { padding: clamp(52px, 7vw, 92px) clamp(20px, 5vw, 64px); }
     .split-do { background: #FAF6EE; color: #12110F; }
-    .split-dont { background: #0E1014; color: #F3EEE5; }
+    .split-dont { background: var(--surface); color: var(--ink); }
     .split-kicker {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; display: block;
     }
     .split-do .split-kicker { color: #16653D; }
-    .split-dont .split-kicker { color: #E25B5B; }
+    .split-dont .split-kicker { color: #9E2626; }
     .split-head {
       font-family: var(--font-serif); font-size: clamp(1.9rem, 3.4vw, 2.8rem);
       font-weight: 500; line-height: 1.1; margin-bottom: 26px;
@@ -301,7 +303,7 @@
     .ethics-item { padding-top: 16px; border-top: 1px solid currentColor; border-top-color: rgba(128,128,128,0.25); }
     .ethics-item h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
     .split-do .ethics-item p { font-size: 14.2px; color: #2E2B25; line-height: 1.65; }
-    .split-dont .ethics-item p { font-size: 14.2px; color: #D2CBBF; line-height: 1.65; }
+    .split-dont .ethics-item p { font-size: 14.2px; color: #3A352E; line-height: 1.65; }
 
     /* ACT 04: HUMAN COLOPHON (COTTON PAPER) */
     #manusia {
@@ -319,24 +321,24 @@
     .human-text a { color: #845710; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 
     /* ACT 05: OBSIDIAN PRESS ROOM (1-CLICK BIO) */
-    #bio { background: #090A0C; color: #F3EEE5; }
+    #bio { background: var(--bg); color: var(--ink); }
     .bio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
     .bio-card {
-      background: #121418; border: 1px solid rgba(243, 238, 229, 0.16);
+      background: var(--surface-card); border: 1px solid rgba(25, 23, 20, 0.16);
       border-radius: 12px; padding: clamp(22px, 3vw, 30px);
       display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     }
     .bio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .bio-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #DFB062; }
-    .bio-len { font-family: var(--font-mono); font-size: 10px; color: #A19A8E; }
-    .bio-body { font-size: 14.5px; color: #D2CBBF; line-height: 1.75; }
+    .bio-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8C5A2B; }
+    .bio-len { font-family: var(--font-mono); font-size: 10px; color: #5E564C; }
+    .bio-body { font-size: 14.5px; color: #3A352E; line-height: 1.75; }
 
-    footer { background: #090A0C; border-top: 1px solid rgba(243, 238, 229, 0.12); padding: 30px 0 38px; }
+    footer { background: var(--bg); border-top: 1px solid rgba(25, 23, 20, 0.12); padding: 30px 0 38px; }
     .footer-inner {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #A19A8E;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #5E564C;
     }
-    .footer-inner a { color: #F3EEE5; }
+    .footer-inner a { color: var(--ink); }
 
     /* Modal & Toast */
     .modal-backdrop {
@@ -345,23 +347,23 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 440px; background: #121418; color: #F3EEE5;
-      border: 1px solid rgba(243, 238, 229, 0.24); border-radius: 14px; padding: 26px 24px; position: relative;
+      width: 100%; max-width: 440px; background: var(--surface-card); color: var(--ink);
+      border: 1px solid rgba(25, 23, 20, 0.24); border-radius: 14px; padding: 26px 24px; position: relative;
     }
-    .modal-close { position: absolute; top: 14px; right: 16px; font-size: 24px; color: #A19A8E; padding: 4px 8px; }
-    .modal-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #DFB062; margin-bottom: 6px; }
+    .modal-close { position: absolute; top: 14px; right: 16px; font-size: 24px; color: #5E564C; padding: 4px 8px; }
+    .modal-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #8C5A2B; margin-bottom: 6px; }
     .modal-title { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 500; margin-bottom: 18px; }
     .contact-list { display: flex; flex-direction: column; gap: 10px; }
     .contact-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 13px 15px; border-radius: 9px; background: #1A1D24;
-      border: 1px solid rgba(243, 238, 229, 0.14); font-size: 14px; font-weight: 600; color: #F3EEE5; width: 100%; text-align: left;
+      padding: 13px 15px; border-radius: 9px; background: var(--surface);
+      border: 1px solid rgba(25, 23, 20, 0.13); font-size: 14px; font-weight: 600; color: var(--ink); width: 100%; text-align: left;
     }
-    .contact-item:hover { border-color: #DFB062; }
-    .contact-sub { font-family: var(--font-mono); font-size: 10.5px; color: #A19A8E; font-weight: 500; }
+    .contact-item:hover { border-color: #8C5A2B; }
+    .contact-sub { font-family: var(--font-mono); font-size: 10.5px; color: #5E564C; font-weight: 500; }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: #F3EEE5; color: #090A0C; padding: 10px 18px; border-radius: 999px;
+      background: #191714; color: #FAF7F2; padding: 10px 18px; border-radius: 999px;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600; opacity: 0; pointer-events: none; z-index: 260;
       transition: opacity 0.25s, transform 0.25s;
     }
@@ -371,7 +373,7 @@
       .hero-grid, .ledger-row, .split-ethics, .human-grid, .bio-grid { grid-template-columns: 1fr; }
       .stats-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat-cell:nth-child(2) { border-right: none; }
-      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid rgba(243, 238, 229, 0.12); }
+      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid rgba(25, 23, 20, 0.12); }
       .nav-links { display: none; }
     }
     @media (max-width: 400px) {
@@ -383,6 +385,96 @@
       .topbar, .toolbar, .hero-actions, .modal-backdrop, .toast, .read-bar { display: none; }
       html, body, #peran, #manusia, #bio, .split-dont { background: #FFFFFF; color: #111111; }
     }
+  
+    /* V19: Interactive Harry Beck Topology Map (100% Daylight) */
+    .act-topology {
+      background: #F3EDE2;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(44px, 6vw, 76px) 0;
+    }
+    .topo-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: 0 8px 28px rgba(25, 23, 20, 0.05);
+    }
+    .topo-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .topo-title {
+      font-family: var(--font-serif); font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 600; color: var(--ink); line-height: 1.15;
+    }
+    .topo-svg-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .topo-svg { width: 100%; min-width: 540px; height: auto; display: block; }
+    .topo-track { transition: opacity 0.25s var(--ease); cursor: pointer; }
+    .topo-svg.has-focus .topo-track { opacity: 0.28; }
+    .topo-svg.has-focus .topo-track.is-active { opacity: 1; }
+    .topo-controls {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .topo-pill {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.05em; transition: all 0.2s var(--ease);
+    }
+    .topo-pill:hover, .topo-pill.is-active {
+      background: #9E2626; color: #FFFFFF; border-color: #9E2626;
+    }
+    .topo-detail {
+      margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+      background: #FAF7F2; border-left: 3px solid #9E2626;
+      font-size: 0.94rem; color: var(--ink-2);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topo-detail strong { color: var(--ink); }
+    .topo-detail a {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #9E2626; border-bottom: 1px solid #9E2626; padding-bottom: 2px;
+    }
+
+    /* V19: Portal Lintas-Indra Strip (Anti-Buntung) */
+    .portal-bridge {
+      margin-top: 26px; padding: clamp(18px, 2.6vw, 26px);
+      background: #FFFFFF; border: 1px solid var(--line-strong);
+      border-left: 4px solid #8C5A2B; border-radius: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .portal-bridge-copy { max-width: 680px; }
+    .portal-bridge-tag {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #8C5A2B; margin-bottom: 6px;
+    }
+    .portal-bridge-title {
+      font-family: var(--font-serif); font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      font-weight: 600; color: var(--ink); line-height: 1.2; margin-bottom: 6px;
+    }
+    .portal-bridge-desc { font-size: 0.92rem; color: var(--ink-2); line-height: 1.55; }
+    .portal-bridge-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-portal-ochre {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 999px;
+      background: #8C5A2B; color: #FFFFFF !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+    .btn-portal-ochre:hover { background: #70451E; }
+    .btn-portal-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 16px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink) !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .btn-portal-ghost:hover { border-color: #9E2626; color: #9E2626 !important; }
+
+  
+    .btn-primary, .btn-contact-nav { color: #FFFFFF !important; }
   </style>
 </head>
 <body>
@@ -395,6 +487,8 @@
         <a href="#peran">Peran</a>
         <a href="#etika">Etika</a>
         <a href="#manusia">Keseharian</a>
+        <a href="#topologi">Peta Karya</a>
+        <a href="./pintu-pulang.html">Pintu Sunyi</a>
         <a href="#bio">Bio 1-Klik</a>
       </nav>
       <button class="btn-contact-nav" type="button" id="openContactTop">Kontak</button>
@@ -423,7 +517,7 @@
               Pendidik, pengelola bidang pendidikan, penulis independen, dan penggerak ruang dialog berbasis di Jakarta Barat. Berangkat dari studi <strong data-proof>S1 Hukum Keluarga Islam (S.H.)</strong> di <strong data-proof>UIN Sultan Maulana Hasanuddin Banten</strong> (2017–2023) serta akar jurnalistik sejak <strong data-proof>MAN 1 Jakarta</strong>, ia memadukan ketajaman membaca struktur aturan dengan bahasa manusiawi yang membumi.
             </p>
             <div class="hero-actions">
-              <a class="btn-primary" href="https://drive.google.com/file/d/1B8AundAm0WfahNOWRMGhkpyE5u8Ky8Le/view?usp=drivesdk" target="_blank" rel="noopener">CV Resmi (Des 2026) ↗</a>
+              <a class="btn-primary" href="https://drive.google.com/file/d/1fHjpUKX4tcAg-9mmxq-9REOCZqZBmUrG/view?usp=drivesdk" target="_blank" rel="noopener">CV Resmi (Des 2026) ↗</a>
               <a class="btn-outline" href="#bio">Salin Bio 1-Klik</a>
               <button class="btn-outline" type="button" id="openContactHero">Hubungi Langsung</button>
             </div>
@@ -448,7 +542,93 @@
     </section>
 
     <!-- ACT 02: PENTAGRAM × PHAIDON ASYMMETRIC ARCHIVAL LEDGER -->
-    <section class="act" id="peran">
+    
+  <!-- BABAK BARU V19: PETA TOPOLOGI 4 JALUR KARYA -> 1 POROS NYATA (HARRY BECK x TUFTE) -->
+  <section class="act-topology" id="topologi" aria-label="Peta Topologi 4 Jalur Karya">
+    <div class="container">
+      <div class="topo-card">
+        <div class="topo-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px; color:#8C5A2B;">Peta Topologi Karya · 2017–2026</div>
+            <h2 class="topo-title">Empat Jalur Nyata yang Bertemu di Satu Poros</h2>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--muted); letter-spacing:0.08em;">KLIK JALUR UNTUK FOKUS</span>
+        </div>
+
+        <div class="topo-svg-wrap">
+          <svg class="topo-svg" id="topoSvg" viewBox="0 0 880 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram 4 jalur karya menuju satu poros nyata">
+            <!-- Track 01: Hukum & Tata Kelola -->
+            <g class="topo-track" data-track="01">
+              <circle cx="16" cy="28" r="5" fill="#191714"/>
+              <line x1="21" y1="28" x2="38" y2="28" stroke="#191714" stroke-width="2.2"/>
+              <text x="46" y="32" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#191714">01 HUKUM &amp; TATA KELOLA</text>
+              <text x="236" y="32" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4A443B">S.H. UIN SMH · Kabid Al-Jairy · Kompas Lembaga</text>
+              <polyline points="582,28 616,28 656,88" fill="none" stroke="#191714" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Track 02: Penerbitan & AI -->
+            <g class="topo-track" data-track="02">
+              <circle cx="16" cy="68" r="5" fill="#9E2626"/>
+              <line x1="21" y1="68" x2="38" y2="68" stroke="#9E2626" stroke-width="2.2"/>
+              <text x="46" y="72" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9E2626">02 PENERBITAN &amp; AI</text>
+              <text x="236" y="72" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4A443B">4 Buku Cetak ISO A5 · Arah Pulang Press · Pintu Sunyi</text>
+              <polyline points="582,68 620,68 656,88" fill="none" stroke="#9E2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Track 03: Pendidikan & Web -->
+            <g class="topo-track" data-track="03">
+              <circle cx="16" cy="108" r="5" fill="#2E4A3E"/>
+              <line x1="21" y1="108" x2="38" y2="108" stroke="#2E4A3E" stroke-width="2.2"/>
+              <text x="46" y="112" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2E4A3E">03 PENDIDIKAN &amp; WEB</text>
+              <text x="236" y="112" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4A443B">9+ Thn Tahsin Al-Muttaqin · 6 Portal · 4 Game 3D</text>
+              <polyline points="582,108 620,108 656,88" fill="none" stroke="#2E4A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Track 04: Akar Rumput -->
+            <g class="topo-track" data-track="04">
+              <circle cx="16" cy="148" r="5" fill="#8C5A2B"/>
+              <line x1="21" y1="148" x2="38" y2="148" stroke="#8C5A2B" stroke-width="2.2"/>
+              <text x="46" y="152" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#8C5A2B">04 AKAR RUMPUT</text>
+              <text x="236" y="152" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4A443B">Posko Pulang · Pembina Moresco 05 · MC &amp; Forum</text>
+              <polyline points="582,148 616,148 656,88" fill="none" stroke="#8C5A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- Interchange Node: Poros Nyata -->
+            <circle cx="656" cy="88" r="11" fill="#FFFFFF" stroke="#9E2626" stroke-width="3"/>
+            <circle cx="656" cy="88" r="4.5" fill="#191714"/>
+            <text x="678" y="74" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9E2626" letter-spacing="1.2">POROS NYATA</text>
+            <text x="678" y="94" font-family="Cormorant Garamond, Georgia, serif" font-size="17" font-weight="700" fill="#191714">9+ Thn · 4 Buku · 6 Portal</text>
+            <text x="678" y="112" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#4A443B">10 Peran Aktif Terverifikasi</text>
+          </svg>
+        </div>
+
+        <div class="topo-controls" role="tablist" aria-label="Filter jalur karya">
+          <button type="button" class="topo-pill is-active" data-filter="all">Semua Jalur (4)</button>
+          <button type="button" class="topo-pill" data-filter="01">01 Hukum &amp; Tata Kelola</button>
+          <button type="button" class="topo-pill" data-filter="02">02 Penerbitan &amp; AI</button>
+          <button type="button" class="topo-pill" data-filter="03">03 Pendidikan &amp; Web</button>
+          <button type="button" class="topo-pill" data-filter="04">04 Akar Rumput</button>
+        </div>
+
+        <div class="topo-detail" id="topoDetail">
+          <span><strong>Poros Utuh:</strong> Menata ruang belajar, menulis buku cetak, merakit ekosistem digital tanpa biaya server, dan merawat dialog akar rumput dari satu pijakan yang jujur.</span>
+          <a href="./index.html">Lihat Rumah Karya &rarr;</a>
+        </div>
+      </div>
+
+      <!-- PORTAL LINTAS-INDRA (ANTI-BUNTUNG) -->
+      <div class="portal-bridge">
+        <div class="portal-bridge-copy">
+          <div class="portal-bridge-tag">Portal Lintas-Indra · Transmedia Arah Pulang (Anti-Buntung)</div>
+          <h3 class="portal-bridge-title">Enam Pintu Sunyi — Ruang Suara &amp; Ilustrasi Buku PULANG</h3>
+          <p class="portal-bridge-desc">Seluruh teks profil dan buku cetak tetap 100% utuh berdiri sendiri tanpa internet. Jika ingin merasakan dimensi suara emosional, ilustrasi bernapas, dan pengukur jeda hening dari karya <em>PULANG</em>, masuk melalui jalur permanen ini.</p>
+        </div>
+        <div class="portal-bridge-actions">
+          <a class="btn-portal-ochre" href="./pintu-pulang.html">Masuk Enam Pintu Sunyi &rarr;</a>
+          <a class="btn-portal-ghost" href="./kompas-lembaga.html">Kompas Lembaga</a>
+          <a class="btn-portal-ghost" href="./posko-pulang.html">Posko Pulang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" id="peran">
       <div class="container">
         <span class="eyebrow">01 · Rekam Jejak Nyata (10 Peran Aktif Terverifikasi)</span>
         <h2 class="act-title">Empat Ruang Pengabdian <em>Hari Ini</em></h2>
@@ -481,7 +661,7 @@
               </ul>
               <div class="ledger-links">
                 <a class="ext-link" href="./index.html#meja-buku">Lihat 4 Buku 3D →</a>
-                <a class="ext-link" href="https://drive.google.com/file/d/1B8AundAm0WfahNOWRMGhkpyE5u8Ky8Le/view?usp=drivesdk" target="_blank" rel="noopener">CV Resmi (Des 2026) ↗</a>
+                <a class="ext-link" href="https://drive.google.com/file/d/1fHjpUKX4tcAg-9mmxq-9REOCZqZBmUrG/view?usp=drivesdk" target="_blank" rel="noopener">CV Resmi (Des 2026) ↗</a>
               </div>
             </div>
           </article>
@@ -732,6 +912,50 @@
           navigator.clipboard.writeText('ahmadizzuddinalqosam@gmail.com').then(() => showToast('Email disalin: ahmadizzuddinalqosam@gmail.com'));
         }
       });
+    
+      // V19 Interactive Topology Map (Zero-dependency, pure DOM)
+      const topoSvg = document.getElementById('topoSvg');
+      const topoDetail = document.getElementById('topoDetail');
+      const topoPills = document.querySelectorAll('.topo-pill');
+      const topoTracks = document.querySelectorAll('.topo-track');
+      const TOPO_DATA = {
+        all: {
+          text: '<strong>Poros Utuh:</strong> Menata ruang belajar, menulis buku cetak, merakit ekosistem digital tanpa biaya server, dan merawat dialog akar rumput dari satu pijakan yang jujur.',
+          href: './index.html', label: 'Lihat Rumah Karya →'
+        },
+        '01': {
+          text: '<strong>01 Hukum &amp; Tata Kelola:</strong> S.H. UIN SMH Banten (2023), Kepala Bidang Pendidikan Yayasan Pondok Pesantren Modern Al-Jairy, dan perancang kerangka kerja Kompas Lembaga.',
+          href: './kompas-lembaga.html', label: 'Buka Kompas Lembaga →'
+        },
+        '02': {
+          text: '<strong>02 Penerbitan &amp; AI:</strong> 4 buku cetak ISO A5 Arah Pulang Press, jalur literasi Penggiat AI, dan ruang transmedia Enam Pintu Sunyi pendamping buku PULANG.',
+          href: './pintu-pulang.html', label: 'Masuk Enam Pintu Sunyi →'
+        },
+        '03': {
+          text: '<strong>03 Pendidikan &amp; Web:</strong> Pembina Tahsin &amp; Remaja Majelis Ta\'lim Al Muttaqin sejak 2017 dengan 6 portal web Auto-Sync Google Sheets &amp; 4 game edukasi 3D.',
+          href: 'https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/', label: 'Buka Ekosistem Al Muttaqin →'
+        },
+        '04': {
+          text: '<strong>04 Akar Rumput:</strong> Ruang dialog Posko Pulang, Pembina Pemuda RT 05 Moresco, MC Talkshow Halqoturrohmah Indonesia 2026, serta komunitas Ngopi &amp; Ngebuku.',
+          href: './posko-pulang.html', label: 'Buka Posko Pulang →'
+        }
+      };
+      function setTopo(key) {
+        topoPills.forEach(b => b.classList.toggle('is-active', b.dataset.filter === key));
+        if (key === 'all') {
+          topoSvg.classList.remove('has-focus');
+          topoTracks.forEach(t => t.classList.remove('is-active'));
+        } else {
+          topoSvg.classList.add('has-focus');
+          topoTracks.forEach(t => t.classList.toggle('is-active', t.dataset.track === key));
+        }
+        const d = TOPO_DATA[key] || TOPO_DATA.all;
+        const targetAttr = d.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+        topoDetail.innerHTML = '<span>' + d.text + '</span><a href="' + d.href + '"' + targetAttr + '>' + d.label + '</a>';
+      }
+      topoPills.forEach(btn => btn.addEventListener('click', () => setTopo(btn.dataset.filter)));
+      topoTracks.forEach(tr => tr.addEventListener('click', () => setTopo(tr.dataset.track)));
+
     })();
   </script>
 </body>
