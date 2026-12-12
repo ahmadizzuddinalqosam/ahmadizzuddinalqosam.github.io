@@ -34,7 +34,7 @@
 
   <style>
     /* =========================================================================
-       ARAH PULANG V40 — 100% DAYLIGHT SANCTUARY × PORTAL LINTAS-INDRA (PROMPT MAHA KARYA FINAL V3.0)
+       ARAH PULANG V41 — 4 JIWA KEABADIAN — 100% DAYLIGHT SANCTUARY × PORTAL LINTAS-INDRA (PROMPT MAHA KARYA FINAL V3.0)
        Choreographed Chiaroscuro: Obsidian Cinema -> Cotton Paper -> Oxblood -> Broadsheet -> Obsidian
        ========================================================================= */
     :root {
@@ -704,6 +704,92 @@
     }
     .portal-chip-accent:hover { background: #70451E; border-color: #70451E; }
 
+  
+    /* V41: 4 Jiwa Keabadian (Temporal Craft, Co-Authorship, Hidden Craft) — 100% Daylight */
+    .temporal-whisper {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 14px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(140, 90, 43, 0.09); border: 1px solid rgba(140, 90, 43, 0.24);
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.06em; color: #5E4323;
+    }
+    .temporal-dot { width: 6px; height: 6px; border-radius: 50%; background: #8C5A2B; }
+
+    /* Jiwa 2: Co-Authorship Kartu Refleksi Siap Unduh */
+    .coauthor-box {
+      margin-top: 28px; padding: clamp(20px, 3vw, 30px);
+      background: #FFFFFF; border: 1px solid var(--line-strong);
+      border-radius: 14px; display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px; align-items: center;
+    }
+    @media (max-width: 820px) { .coauthor-box { grid-template-columns: 1fr; } }
+    .coauthor-kicker {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #8C5A2B; margin-bottom: 6px;
+    }
+    .coauthor-title {
+      font-family: var(--font-serif); font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 600; color: var(--ink); line-height: 1.18; margin-bottom: 8px;
+    }
+    .coauthor-desc { font-size: 0.92rem; color: var(--ink-2); margin-bottom: 14px; line-height: 1.6; }
+    .coauthor-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .preset-chip {
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em;
+    }
+    .preset-chip:hover { border-color: #8C5A2B; color: #8C5A2B; }
+    .coauthor-input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink);
+      font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.45;
+      resize: vertical; min-height: 76px;
+    }
+    .coauthor-input:focus { outline: 2px solid #8C5A2B; border-color: #8C5A2B; background: #FFFFFF; }
+    .coauthor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .btn-download-card {
+      padding: 11px 18px; border-radius: 999px; background: #9E2626; color: #FFFFFF !important;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+    }
+    .btn-download-card:hover { background: #7D1C1C; }
+    .coauthor-preview {
+      background: #FAF7F2; border: 1px solid #C9BFA9; border-radius: 10px;
+      padding: 24px 22px; min-height: 200px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: inset 0 0 0 6px #FFFFFF;
+    }
+    .coauthor-preview-mark {
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #8C5A2B;
+    }
+    .coauthor-preview-quote {
+      font-family: var(--font-serif); font-size: 1.28rem; font-style: italic;
+      color: #191714; line-height: 1.45; margin: 16px 0;
+    }
+    .coauthor-preview-foot {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #5E564C; border-top: 1px solid rgba(25,23,20,0.12);
+      padding-top: 8px; display: flex; justify-content: space-between;
+    }
+
+    /* Jiwa 3: Hidden Craft (Terungkap lembut hanya saat bacaan tuntas 98%+) */
+    .hidden-craft-seal {
+      max-width: 720px; margin: 28px auto 0; padding: 18px 22px;
+      border-radius: 12px; background: #FFFFFF; border: 1px dashed rgba(140, 90, 43, 0.45);
+      text-align: center; opacity: 0; transform: translateY(10px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .hidden-craft-seal.is-revealed { opacity: 1; transform: translateY(0); }
+    .hidden-craft-glyph {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em;
+      color: #8C5A2B; margin-bottom: 6px;
+    }
+    .hidden-craft-text {
+      font-family: var(--font-serif); font-size: 1.08rem; font-style: italic;
+      color: var(--ink); line-height: 1.55;
+    }
+
   </style>
 </head>
 <body>
@@ -741,7 +827,8 @@
           <span class="dispatch-live">06°09'S 106°43'E · RAWA BUAYA · <span id="wibClock">--:-- WIB</span></span>
         </div>
 
-        <h1 class="hero-title-giant">ARAH <em>PULANG</em></h1>
+        <div class="temporal-whisper" id="temporalWhisper" aria-live="polite"><span class="temporal-dot"></span><span id="temporalText">Ruang jeda siang hari · Cahaya alami tanpa bising</span></div>
+          <h1 class="hero-title-giant">ARAH <em>PULANG</em></h1>
 
         <div class="hero-bottom-grid">
           <div>
@@ -752,7 +839,7 @@
               Ruang jeda, buku cetak terbatas <strong>Arah Pulang Press</strong>, forum dialog mikro <strong>Posko Pulang</strong>, dan pendampingan tata kelola <strong>Kompas Lembaga</strong>—ditulis dan dirawat langsung dari Jakarta Barat.
             </p>
             <div class="hero-cta-row">
-              <a class="btn-primary" href="#meja-buku">Lihat 4 Buku Cetak V5 →</a>
+              <a class="btn-primary" href="#meja-buku">Lihat 4 Buku Cetak →</a>
               <a class="btn-outline" href="./profil.html">Lihat Profil &amp; Rekam Jejak</a>
             </div>
           </div>
@@ -909,13 +996,41 @@
           </a>
         </div>
 
+        
+        <!-- JIWA 2: SELESAI BERSAMA PEMBACA (CO-AUTHORSHIP — KARTU REFLEKSI PNG) -->
+        <div class="coauthor-box" id="kartu-refleksi">
+          <div>
+            <div class="coauthor-kicker">Selesai Bersama Pembaca · Ruang Catatan Pulang</div>
+            <h3 class="coauthor-title">Tinggalkan Satu Kalimat Jujur untuk Diri Sendiri</h3>
+            <p class="coauthor-desc">Pilih kutipan atau tulis satu kalimat yang ingin Anda simpan hari ini, lalu unduh sebagai kartu refleksi kertas gading (PNG, 100% diproses di perangkat Anda tanpa dikirim ke server).</p>
+            <div class="coauthor-presets">
+              <button type="button" class="preset-chip" data-quote="Berlari cepat tidak pernah menggantikan arah—hari ini saya memilih berhenti sejenak.">Kutipan PULANG</button>
+              <button type="button" class="preset-chip" data-quote="Tidak semua panggung perlu saya menangkan; cukup jaga nurani tetap jernih.">Batas Bising</button>
+              <button type="button" class="preset-chip" data-quote="Niat baik butuh sistem yang rapi agar orang-orang tulus tidak kelelahan.">Kompas Kerja</button>
+            </div>
+            <textarea class="coauthor-input" id="coauthorInput" maxlength="180" aria-label="Tulis kalimat refleksi pribadi">Berlari cepat tidak pernah menggantikan arah—hari ini saya memilih berhenti sejenak.</textarea>
+            <div class="coauthor-actions">
+              <button type="button" class="btn-download-card" id="downloadCardBtn">Unduh Kartu Refleksi (PNG)</button>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--muted);">100% Privat · Tanpa Server</span>
+            </div>
+          </div>
+          <div class="coauthor-preview" aria-label="Pratinjau kartu refleksi">
+            <div class="coauthor-preview-mark">◇ ARAH PULANG · CATATAN JEDA</div>
+            <div class="coauthor-preview-quote" id="coauthorPreview">“Berlari cepat tidak pernah menggantikan arah—hari ini saya memilih berhenti sejenak.”</div>
+            <div class="coauthor-preview-foot">
+              <span>AHMADIZZUDDINALQOSAM.GITHUB.IO</span>
+              <span id="coauthorDate">2026</span>
+            </div>
+          </div>
+        </div>
+
         <div class="tm-footer-bar">
           <span style="font-family:var(--font-mono); font-size:11px; color:var(--muted); letter-spacing:0.06em;">JALUR PERMANEN EKOSISTEM ARAH PULANG</span>
           <div class="portal-direct-links">
             <a class="portal-chip portal-chip-accent" href="./pintu-pulang.html">Buka Ruang Enam Pintu Sunyi &rarr;</a>
             <a class="portal-chip" href="./kompas-lembaga.html">Kompas Lembaga</a>
             <a class="portal-chip" href="./posko-pulang.html">Posko Pulang</a>
-            <a class="portal-chip" href="./profil.html">Profil &amp; CV V3.0</a>
+            <a class="portal-chip" href="./profil.html">Profil &amp; CV Resmi</a>
           </div>
         </div>
       </div>
@@ -1353,6 +1468,84 @@
           if (stillBtn.classList.contains('is-playing')) stopStillness();
           else startStillness();
         });
+      }
+
+    
+      // V41 Jiwa 1: Arsitektur Waktu & Napas (100% Daylight Circadian Warmth, Zero Dark Mode)
+      (function initTemporalCraft() {
+        const h = new Date().getHours();
+        const el = document.getElementById('temporalText');
+        let msg = 'Cahaya tenang — ambil satu napas jernih sebelum lanjut.';
+        let bg = '#FAF7F2';
+        if (h >= 4 && h < 11) { msg = 'Pagi hari · Sebelum jadwal terlanjur bising, kunci arah hari ini.'; bg = '#FAF8F4'; }
+        else if (h >= 11 && h < 15) { msg = 'Siang hari · Di tengah padatnya urusan, jeda 3 detik tetap milik Anda.'; bg = '#FAF7F2'; }
+        else if (h >= 15 && h < 18) { msg = 'Sore hari · Pelankan langkah, timbang ulang apa yang sungguh penting.'; bg = '#F8F4EC'; }
+        else { msg = 'Malam tenang · Saat kota mereda, kejujuran paling mudah terdengar.'; bg = '#F6F1E7'; }
+        document.documentElement.style.setProperty('--bg', bg);
+        if (el) el.textContent = msg;
+      })();
+
+      // V41 Jiwa 2: Co-Authorship Kartu Refleksi Siap Unduh (100% Client-Side Canvas PNG)
+      const coInput = document.getElementById('coauthorInput');
+      const coPrev = document.getElementById('coauthorPreview');
+      const coDate = document.getElementById('coauthorDate');
+      const dlBtn = document.getElementById('downloadCardBtn');
+      const todayLabel = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      if (coDate) coDate.textContent = todayLabel.toUpperCase();
+      function syncCoauthor() {
+        if (!coInput || !coPrev) return;
+        const val = (coInput.value || '').trim() || 'Berlari cepat tidak pernah menggantikan arah.';
+        coPrev.textContent = '“' + val + '”';
+      }
+      if (coInput) coInput.addEventListener('input', syncCoauthor);
+      document.querySelectorAll('.preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (coInput) { coInput.value = btn.dataset.quote; syncCoauthor(); }
+        });
+      });
+      if (dlBtn) {
+        dlBtn.addEventListener('click', () => {
+          const text = (coInput && coInput.value.trim()) || 'Berlari cepat tidak pernah menggantikan arah.';
+          const canvas = document.createElement('canvas');
+          canvas.width = 1080; canvas.height = 1350;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FAF7F2'; ctx.fillRect(0, 0, 1080, 1350);
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 36; ctx.strokeRect(18, 18, 1044, 1314);
+          ctx.strokeStyle = '#C9BFA9'; ctx.lineWidth = 2; ctx.strokeRect(56, 56, 968, 1238);
+          ctx.fillStyle = '#8C5A2B'; ctx.font = '600 24px monospace';
+          ctx.fillText('◇  ARAH PULANG · CATATAN JEDA', 110, 150);
+          ctx.fillStyle = '#191714'; ctx.font = 'italic 54px Georgia, serif';
+          const words = ('“' + text + '”').split(' ');
+          let line = '', y = 440;
+          for (let i = 0; i < words.length; i++) {
+            const test = line + words[i] + ' ';
+            if (ctx.measureText(test).width > 860 && i > 0) {
+              ctx.fillText(line.trim(), 110, y); line = words[i] + ' '; y += 78;
+            } else { line = test; }
+          }
+          ctx.fillText(line.trim(), 110, y);
+          ctx.strokeStyle = 'rgba(25,23,20,0.16)'; ctx.beginPath(); ctx.moveTo(110, 1140); ctx.lineTo(970, 1140); ctx.stroke();
+          ctx.fillStyle = '#5E564C'; ctx.font = '600 22px monospace';
+          ctx.fillText('AHMADIZZUDDINALQOSAM.GITHUB.IO', 110, 1200);
+          ctx.fillText(todayLabel.toUpperCase(), 760, 1200);
+          const a = document.createElement('a');
+          a.download = 'kartu-refleksi-arah-pulang.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        });
+      }
+
+      // V41 Jiwa 3: Hidden Craft (Terungkap saat pembaca menuntaskan 96%+ halaman)
+      const hiddenSeal = document.getElementById('hiddenCraftSeal');
+      if (hiddenSeal) {
+        const revealCheck = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (docH > 0 && (window.scrollY / docH) >= 0.94) {
+            hiddenSeal.classList.add('is-revealed');
+          }
+        };
+        window.addEventListener('scroll', revealCheck, { passive: true });
+        revealCheck();
       }
 
     })();
