@@ -559,7 +559,7 @@
         background: var(--bg-surface);
         border: 1px solid var(--border-hairline);
         box-shadow: var(--shadow-soft);
-        margin-bottom: 20px;
+        margin: 0 0 20px 0;
       }
       .cinema-img {
         width: 100%;
@@ -716,6 +716,129 @@
         }
       }
     }
+  
+      /* V3.1 Temporal Craft, Co-Authorship & Hidden Craft (Daylight Warm Ivory) */
+      .ritual-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 16px;
+        margin-bottom: 18px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        font-size: 0.84rem;
+        color: var(--ink-secondary);
+      }
+      .ritual-greeting {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ritual-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-ochre);
+        flex-shrink: 0;
+      }
+      .door-trail {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+      .trail-glyphs {
+        display: inline-flex;
+        gap: 4px;
+        letter-spacing: 0.08em;
+        color: var(--accent-ochre);
+        font-size: 0.9rem;
+      }
+      .six-door-seal {
+        margin: 18px 0 24px;
+        padding: 18px 20px;
+        background: var(--bg-card);
+        border: 1px solid var(--accent-ochre);
+        border-left: 4px solid var(--accent-ochre);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card);
+      }
+      .six-door-seal[hidden] { display: none; }
+      .six-door-seal-kicker {
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent-ochre);
+        font-weight: 600;
+        margin: 0 0 6px;
+      }
+      .six-door-seal p {
+        margin: 0 0 10px;
+        font-family: var(--font-serif);
+        font-size: 1.08rem;
+        color: var(--ink-primary);
+      }
+      .six-door-seal p:last-child { margin-bottom: 0; font-family: var(--font-sans); font-size: 0.86rem; color: var(--ink-secondary); }
+
+      /* Co-Authorship Reflection Card Composer */
+      .coauthor-box {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px dashed var(--border-strong);
+      }
+      .coauthor-label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        margin-bottom: 8px;
+      }
+      .coauthor-textarea {
+        width: 100%;
+        min-height: 84px;
+        padding: 12px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 0.94rem;
+        line-height: 1.55;
+        resize: vertical;
+      }
+      .coauthor-textarea:focus {
+        outline: 2px solid var(--accent-ochre);
+        outline-offset: 1px;
+        border-color: var(--accent-ochre);
+      }
+      .coauthor-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .coauthor-input {
+        flex: 1 1 180px;
+        min-height: 42px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 0.86rem;
+      }
+      .coauthor-hint {
+        margin: 8px 0 0;
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
   </style>
 </head>
 <body>
@@ -734,6 +857,23 @@
   </header>
 
   <main id="app">
+        <div class="ritual-bar" id="circadianRibbon" aria-live="polite">
+      <span class="ritual-greeting">
+        <span class="ritual-dot" aria-hidden="true"></span>
+        <span id="circadianText">Selamat datang. Ambil napas pelan sebelum membuka pintu pilihanmu.</span>
+      </span>
+      <span class="door-trail" id="doorTrail" title="Jejak pintu yang pernah kamu buka di perangkat ini">
+        <span>Jejak Pintu:</span>
+        <span class="trail-glyphs" id="trailGlyphs" aria-label="0 dari 6 pintu dibuka">◇ ◇ ◇ ◇ ◇ ◇</span>
+      </span>
+    </div>
+
+    <aside class="six-door-seal" id="sixDoorSeal" hidden>
+      <div class="six-door-seal-kicker">◆ ◆ ◆ ◆ ◆ ◆ · Enam Pintu Telah Terbuka</div>
+      <p>Kamu telah melewati seluruh ambang sunyi buku <em>PULANG</em>. Tidak ada piala di ujung jalan ini—hanya keheningan yang kini tahu jalan pulang ke dadamu sendiri.</p>
+      <p>Jika suatu hari kamu ingin duduk berdialog tanpa panggung bersama pembaca lain, pintu <a href="posko-pulang.html">Posko Pulang</a> selalu terbuka.</p>
+    </aside>
+
     <nav class="portal-switcher" aria-label="Pilih Pintu Sunyi" id="doorSwitcher"></nav>
 
     <!-- Active Sensory Door View -->
@@ -830,7 +970,16 @@
           <span>Catatan Batin</span>
         </p>
         <p class="reflection-quote" id="doorQuestion"></p>
-        <p class="reflection-note" id="doorNote"></p>
+                <p class="reflection-note" id="doorNote"></p>
+        <div class="coauthor-box" id="reflectionComposer">
+          <label class="coauthor-label" for="reflectionInput">Tulis jawaban jujurmu sendiri untuk pintu ini (tersimpan pribadi di perangkatmu):</label>
+          <textarea class="coauthor-textarea" id="reflectionInput" maxlength="260" placeholder="Tuliskan satu atau dua kalimat yang paling jujur muncul di hatimu saat ini…"></textarea>
+          <div class="coauthor-row">
+            <input type="text" class="coauthor-input" id="reflectionAuthor" maxlength="40" placeholder="Nama / inisial (opsional)" aria-label="Nama atau inisial opsional">
+            <button type="button" class="btn-primary" id="downloadCardBtn">Simpan Kartu Refleksi (PNG)</button>
+          </div>
+          <p class="coauthor-hint" id="coauthorStatus">Kartu dibuat langsung di browsermu—tidak dikirim ke server mana pun.</p>
+        </div>
         <div class="door-pager" aria-label="Navigasi antar Pintu Sunyi">
           <button type="button" class="soft-btn" id="prevDoorBtn">← Pintu Sebelumnya</button>
           <button type="button" class="soft-btn" id="nextDoorBtn">Pintu Berikutnya →</button>
@@ -849,7 +998,8 @@
       <h2>100% Utuh di Kertas · Ruang Ini Adalah Amplifikasi Rasa</h2>
       <p>Untuk menjaga kedalaman pengalaman membaca, naskah lengkap buku <strong>PULANG</strong> karya Ahmad Izzuddin Al Qosam, S.H. tidak dipublikasikan secara gratis di situs web. Enam Pintu Sunyi ini dirancang khusus untuk menyentuh indra pendengaran, penglihatan, dan ruang jeda pembaca yang memindai kode QR pada edisi cetak resmi Arah Pulang Press.</p>
       <div class="cta-actions">
-        <a class="btn-primary" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Info%20Buku%20Cetak%20PULANG%20%E2%80%94%20Arah%20Pulang">Tanya Edisi Cetak &amp; Dukungan Sukarela</a>
+        <a class="btn-primary" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%2C%20saya%20ingin%20tanya%20edisi%20cetak%20buku%20PULANG." target="_blank" rel="noopener noreferrer">WhatsApp Edisi Cetak (0851-7110-8518)</a>
+        <a class="btn-secondary" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Info%20Buku%20Cetak%20PULANG%20%E2%80%94%20Arah%20Pulang">Email Resmi</a>
         <a class="btn-secondary" href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">Instagram @izzuddin29_</a>
         <a class="btn-secondary" href="index.html">Kembali ke Arah Pulang</a>
       </div>
@@ -859,7 +1009,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>Arah Pulang Press</strong> · Edisi Transmedia Buku <em>PULANG</em> — Ahmad Izzuddin Al Qosam, S.H.</div>
-      <div>Kontak resmi: <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> · Instagram <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">@izzuddin29_</a></div>
+      <div>Kontak resmi: <a href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">WhatsApp 0851-7110-8518</a> · <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> · <a href="kompas-lembaga.html">Kompas Lembaga</a> · Instagram <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">@izzuddin29_</a></div>
     </div>
   </footer>
 
@@ -1031,6 +1181,7 @@
         els.note.textContent = found.note;
 
         document.title = found.kicker + " — " + found.title + " | Buku PULANG";
+        markDoorVisited(found.id);
 
         Array.from(els.switcher.querySelectorAll(".door-pill")).forEach(function (btn) {
           btn.setAttribute("aria-current", btn.dataset.id === found.id ? "true" : "false");
@@ -1377,7 +1528,177 @@
         requestAnimationFrame(draw);
       }
 
+
+      /* V3.1 Temporal Craft: Circadian Greeting */
+      function initCircadian() {
+        const el = document.getElementById("circadianText");
+        if (!el) return;
+        const h = new Date().getHours();
+        let msg = "Selamat datang. Duduk pelan sejenak sebelum membuka pintu pilihanmu.";
+        if (h >= 4 && h < 11) {
+          msg = "Selamat pagi. Sebelum hari menjadi terlalu ramai, ambil satu jeda hening di sini.";
+        } else if (h >= 11 && h < 15) {
+          msg = "Selamat siang. Di tengah ritme kerja, kamu boleh berhenti tiga menit tanpa merasa bersalah.";
+        } else if (h >= 15 && h < 18) {
+          msg = "Selamat sore. Pelankan langkahmu menjelang senja, biarkan sisa lelah turun perlahan.";
+        } else {
+          msg = "Selamat malam. Hari hampir selesai—letakkan seluruh peranmu sebentar di ruang ini.";
+        }
+        el.textContent = msg;
+      }
+
+      /* V3.1 Hidden Craft: Quiet 6-Door localStorage Tracker */
+      const TRAIL_KEY = "arah_pulang_six_doors_v1";
+      function getVisitedDoors() {
+        try {
+          const raw = localStorage.getItem(TRAIL_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function markDoorVisited(doorId) {
+        const visited = new Set(getVisitedDoors());
+        visited.add(doorId);
+        const list = Array.from(visited);
+        try { localStorage.setItem(TRAIL_KEY, JSON.stringify(list)); } catch (e) {}
+        renderDoorTrail(list);
+      }
+      function renderDoorTrail(list) {
+        const glyphsEl = document.getElementById("trailGlyphs");
+        const sealEl = document.getElementById("sixDoorSeal");
+        if (!glyphsEl) return;
+        const set = new Set(list);
+        const glyphs = DOORS.map(function (d) { return set.has(d.id) ? "◆" : "◇"; });
+        glyphsEl.textContent = glyphs.join(" ");
+        glyphsEl.setAttribute("aria-label", set.size + " dari 6 pintu telah dibuka");
+        if (sealEl) {
+          sealEl.hidden = set.size < DOORS.length;
+        }
+      }
+
+      /* V3.1 Co-Authorship: Client-Side Canvas PNG Reflection Card */
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = text.split(/\s+/);
+        let line = "";
+        let lines = [];
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        if (maxLines && lines.length > maxLines) {
+          lines = lines.slice(0, maxLines);
+          lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "…";
+        }
+        for (let j = 0; j < lines.length; j++) {
+          ctx.fillText(lines[j], x, y + j * lineHeight);
+        }
+        return y + lines.length * lineHeight;
+      }
+
+      function initCoAuthorCard() {
+        const btn = document.getElementById("downloadCardBtn");
+        const input = document.getElementById("reflectionInput");
+        const author = document.getElementById("reflectionAuthor");
+        const status = document.getElementById("coauthorStatus");
+        if (!btn || !input) return;
+
+        btn.addEventListener("click", function () {
+          const text = input.value.trim();
+          if (!text) {
+            status.textContent = "Tuliskan minimal satu kalimat refleksimu terlebih dahulu sebelum menyimpan kartu.";
+            input.focus();
+            return;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1350;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          // Warm Archival Ivory Paper Canvas
+          ctx.fillStyle = "#FAF7F2";
+          ctx.fillRect(0, 0, 1080, 1350);
+
+          // Double architectural hairline frame
+          ctx.strokeStyle = "#CFC5B4";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(54, 54, 972, 1242);
+          ctx.strokeStyle = "#8C5A2B";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(70, 70, 940, 1210);
+
+          // Kicker & Door Identity
+          ctx.fillStyle = "#8C5A2B";
+          ctx.font = "600 22px Inter, -apple-system, sans-serif";
+          ctx.fillText("KARTU REFLEKSI · " + currentDoor.kicker.toUpperCase(), 116, 152);
+
+          ctx.fillStyle = "#1F1C18";
+          ctx.font = "600 46px Georgia, serif";
+          let y = wrapCanvasText(ctx, currentDoor.title, 116, 222, 848, 58, 2);
+
+          // Divider
+          ctx.strokeStyle = "#CFC5B4";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(116, y + 18);
+          ctx.lineTo(320, y + 18);
+          ctx.stroke();
+
+          // Question prompt
+          ctx.fillStyle = "#5A5247";
+          ctx.font = "italic 27px Georgia, serif";
+          y = wrapCanvasText(ctx, "“" + currentDoor.question + "”", 116, y + 72, 848, 40, 4);
+
+          // Reader's own answer panel
+          const boxTop = y + 34;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(116, boxTop, 848, 430);
+          ctx.strokeStyle = "#D6CCB9";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(116, boxTop, 848, 430);
+
+          ctx.fillStyle = "#8C5A2B";
+          ctx.font = "600 18px Inter, sans-serif";
+          ctx.fillText("CATATAN PRIBADI PEMBACA", 156, boxTop + 52);
+
+          ctx.fillStyle = "#1F1C18";
+          ctx.font = "400 32px Georgia, serif";
+          wrapCanvasText(ctx, text, 156, boxTop + 112, 768, 48, 6);
+
+          // Signature & Date
+          const sigName = (author && author.value.trim()) ? author.value.trim() : "Pembaca Arah Pulang";
+          const todayStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+          ctx.fillStyle = "#4A443B";
+          ctx.font = "600 22px Inter, sans-serif";
+          ctx.fillText("— " + sigName + " · " + todayStr, 156, boxTop + 392);
+
+          // Footer colophon
+          ctx.fillStyle = "#665E52";
+          ctx.font = "500 20px Inter, sans-serif";
+          ctx.fillText("Enam Pintu Sunyi · Pendamping Buku PULANG — Arah Pulang Press", 116, 1212);
+          ctx.fillStyle = "#8C5A2B";
+          ctx.font = "600 22px Georgia, serif";
+          ctx.fillText("◇ ◈ ◆", 900, 1212);
+
+          const link = document.createElement("a");
+          link.download = "kartu-refleksi-pintu-" + currentDoor.id + ".png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          status.textContent = "Kartu Refleksi Pintu " + currentDoor.id + " berhasil diunduh (1080×1350 PNG).";
+        });
+      }
+
       /* Init */
+      initCircadian();
+      initCoAuthorCard();
       buildNavigation();
       renderTimer();
       initLightDust();
