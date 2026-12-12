@@ -740,24 +740,51 @@
           </div>
         </div>
       
-        <!-- JIWA 2: SELESAI BERSAMA PENGUNJUNG (KARTU TITIP KERESAHAN — DUSK LANTERN PNG) -->
+        <!-- JIWA 2: SELESAI BERSAMA PENGUNJUNG (PERACIK MEJA POSKO 90 MENIT — ORGANIK TANPA KARTU PNG) -->
         <div class="pp-coauthor" id="titip-keresahan">
           <div>
-            <div class="pp-co-kicker">Selesai Bersama Pengunjung · Meja Singgah Pribadi</div>
-            <h3 class="pp-co-title">Letakkan Satu Beban yang Tidak Perlu Anda Bawa Pulang</h3>
-            <p class="pp-co-desc">Tulis satu kalimat jujur untuk diri Anda sendiri—100% privat di browser tanpa server. Simpan sebagai kartu senja (PNG) atau nyalakan suara ambien hening sejenak.</p>
-            <textarea class="pp-textarea" id="ppInput" maxlength="180" aria-label="Tulis satu kalimat jujur">Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat di hadapan semua orang.</textarea>
-            <div class="pp-co-actions">
-              <button type="button" class="pp-btn-lantern" id="ppDlBtn">Unduh Kartu Senja (PNG)</button>
+            <div class="pp-co-kicker">Selesai Bersama Pengundang · Peracik Meja Posko</div>
+            <h3 style="font-family:var(--font-serif); font-size:clamp(1.45rem, 2.5vw, 1.95rem); font-weight:600; color:#F3EEE5; margin-bottom:10px; line-height:1.2;">Rakit Rundown Dialog 90 Menit Tanpa Panggung</h3>
+            <p style="font-size:0.9rem; color:#C4BEB3; margin-bottom:14px;">Pilih topik buku dan karakter ruanganmu. Halaman ini langsung menyusun alur obrolan 90 menit beserta 3 pertanyaan pemantik meja yang siap kamu salin atau bawa ke WhatsApp.</p>
+            <div style="display:grid; gap:10px; margin-bottom:14px;">
+              <label style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#DFB062;">
+                Topik Buku Utama
+                <select id="ppTopicSelect" style="width:100%; margin-top:6px; padding:10px 12px; background:#090A0C; color:#F3EEE5; border:1px solid rgba(243,238,229,0.22); border-radius:4px; font-family:var(--font-sans); font-size:0.9rem;">
+                  <option value="pulang">01 · PULANG — Berhenti Berlari di Arah yang Keliru</option>
+                  <option value="pola">02 · Mendobrak Sebuah Pola — Memutus Lingkaran Kebiasaan Lama</option>
+                  <option value="ai">03 · Sebuah Kecerdasan Buatan — Kedaulatan Nalar di Era Mesin</option>
+                  <option value="kompas">04 · Kompas Lembaga — Merapikan Organisasi Tanpa Biaya Berat</option>
+                </select>
+              </label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <label style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#DFB062;">
+                  Skala Peserta
+                  <select id="ppSizeSelect" style="width:100%; margin-top:6px; padding:10px 12px; background:#090A0C; color:#F3EEE5; border:1px solid rgba(243,238,229,0.22); border-radius:4px; font-family:var(--font-sans); font-size:0.88rem;">
+                    <option value="Lingkar Kecil (15–30 orang)">Lingkar Kecil (15–30)</option>
+                    <option value="Forum Sedang (30–60 orang)" selected>Forum Sedang (30–60)</option>
+                    <option value="Ruang Terbuka (60–80 orang)">Ruang Terbuka (60–80)</option>
+                  </select>
+                </label>
+                <label style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#DFB062;">
+                  Tuan Rumah
+                  <input id="ppHostInput" type="text" maxlength="48" placeholder="Mis. Komunitas / Kampus" style="width:100%; margin-top:6px; padding:10px 12px; background:#090A0C; color:#F3EEE5; border:1px solid rgba(243,238,229,0.22); border-radius:4px; font-family:var(--font-sans); font-size:0.88rem;" />
+                </label>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="pp-btn-lantern" id="ppCopyRundownBtn">Salin Rundown 90 Menit</button>
+              <a class="pp-btn-still" id="ppWaRundownLink" href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center;">Ajukan via WhatsApp</a>
               <button type="button" class="pp-btn-still" id="ppStillBtn" aria-pressed="false">Suara Ambien Senja (60 dtk)</button>
             </div>
+            <p id="ppCopyStatus" style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.08em; color:#DFB062; margin-top:10px; min-height:14px;"></p>
           </div>
-          <div class="pp-card-preview" aria-label="Pratinjau kartu senja">
-            <div style="font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.16em; color:#DFB062;">◇ POSKO PULANG · CATATAN SENJA</div>
-            <div id="ppPreview" style="font-family:var(--font-serif); font-size:1.25rem; font-style:italic; color:#F3EEE5; line-height:1.48; margin:16px 0;">“Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat di hadapan semua orang.”</div>
-            <div style="font-family:var(--font-mono); font-size:9px; letter-spacing:0.12em; color:#A39C90; border-top:1px solid rgba(243,238,229,0.14); padding-top:8px; display:flex; justify-content:space-between;">
-              <span>POSKO PULANG · ARAH PULANG</span>
-              <span id="ppDate">2026</span>
+          <div class="pp-card-preview" aria-label="Pratinjau rundown dialog 90 menit" style="gap:12px;">
+            <div style="font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.16em; color:#DFB062;">◇ RUNDOWN MEJA POSKO · 90 MENIT</div>
+            <div id="ppRundownTitle" style="font-family:var(--font-serif); font-size:1.25rem; font-weight:600; color:#F3EEE5; line-height:1.3;">PULANG — Berhenti Berlari di Arah yang Keliru</div>
+            <div id="ppRundownBody" style="font-size:0.84rem; color:#D4CEC2; line-height:1.6; white-space:pre-line;"></div>
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9.5px; color:#A39C90; border-top:1px solid rgba(243,238,229,0.14); padding-top:10px;">
+              <span>TANPA PANGGUNG · TANPA GELAR</span>
+              <span id="ppRundownMeta">Forum Sedang</span>
             </div>
           </div>
         </div>
@@ -1015,48 +1042,94 @@
         else el.textContent = 'Malam di Posko · Lampu singgah menyala untuk siapa pun yang lelah berpura-pura.';
       })();
 
-      // V3.1 Jiwa 2: Co-Authorship Dusk Lantern PNG + WebAudio Ambient Stillness
-      const ppIn = document.getElementById('ppInput');
-      const ppPrev = document.getElementById('ppPreview');
-      const ppDate = document.getElementById('ppDate');
-      const ppDl = document.getElementById('ppDlBtn');
-      const ppToday = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
-      if (ppDate) ppDate.textContent = ppToday;
-      if (ppIn && ppPrev) {
-        ppIn.addEventListener('input', () => {
-          const v = ppIn.value.trim() || 'Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat.';
-          ppPrev.textContent = '“' + v + '”';
-        });
+      // V3.1 Jiwa 2: Peracik Meja Posko 90 Menit (Organik — Tanpa Kartu PNG)
+      const PP_TOPICS = {
+        pulang: {
+          title: 'PULANG — Berhenti Berlari di Arah yang Keliru',
+          q: [
+            '1. Kesibukan apa yang paling sering kita pakai agar tidak duduk berdua dengan diri sendiri?',
+            '2. Topeng peran mana yang paling berat dilepas bulan ini?',
+            '3. Satu langkah kecil paling jujur apa yang bisa dilakukan sepulang dari ruangan ini?'
+          ]
+        },
+        pola: {
+          title: 'Mendobrak Sebuah Pola — Memutus Lingkaran Kebiasaan Lama',
+          q: [
+            '1. Pola keputusan berulang apa yang paling sering menguras tenaga kita?',
+            '2. Ketidaknyamanan sehat mana yang selama ini terus kita hindari?',
+            '3. Satu kebiasaan mikro apa yang akan diubah mulai besok pagi?'
+          ]
+        },
+        ai: {
+          title: 'Sebuah Kecerdasan Buatan — Kedaulatan Nalar di Era Mesin',
+          q: [
+            '1. Bagian berpikir mana yang diam-diam sudah kita serahkan terlalu penuh kepada mesin?',
+            '2. Di mana batas sehat antara memakai AI sebagai alat bantu dan kehilangan suara asli?',
+            '3. Kebiasaan membaca dan menulis apa yang perlu dijaga agar nalar tetap tajam?'
+          ]
+        },
+        kompas: {
+          title: 'Kompas Lembaga — Merapikan Organisasi Tanpa Biaya Berat',
+          q: [
+            '1. Mengapa lembaga yang penuh orang tulus sering kelelahan karena satu figur memikul semua?',
+            '2. Arsip dan alur keputusan mana yang paling mendesak dirapikan pekan ini?',
+            '3. Bagaimana membangun sistem kerja dan web lembaga yang mandiri dengan biaya server Rp0?'
+          ]
+        }
+      };
+      const ppTopicEl = document.getElementById('ppTopicSelect');
+      const ppSizeEl = document.getElementById('ppSizeSelect');
+      const ppHostEl = document.getElementById('ppHostInput');
+      const ppTitleEl = document.getElementById('ppRundownTitle');
+      const ppBodyEl = document.getElementById('ppRundownBody');
+      const ppMetaEl = document.getElementById('ppRundownMeta');
+      const ppCopyBtn = document.getElementById('ppCopyRundownBtn');
+      const ppWaLink = document.getElementById('ppWaRundownLink');
+      const ppCopyStatus = document.getElementById('ppCopyStatus');
+
+      function buildRundownText() {
+        const key = (ppTopicEl && ppTopicEl.value) || 'pulang';
+        const t = PP_TOPICS[key] || PP_TOPICS.pulang;
+        const size = (ppSizeEl && ppSizeEl.value) || 'Forum Sedang (30–60 orang)';
+        const host = (ppHostEl && ppHostEl.value.trim()) ? ppHostEl.value.trim() : 'Komunitas / Kampus';
+        const body =
+          '• 00–35 mnt | Pengantar reflektif setara tanpa panggung\n' +
+          '• 35–80 mnt | Dialog terbuka & 3 pertanyaan meja:\n' +
+          '  ' + t.q.join('\n  ') + '\n' +
+          '• 80–90 mnt | Jeda 3 menit tanpa layar & penutup';
+        return {
+          title: t.title,
+          size: size,
+          body: body,
+          full: 'RUNDOWN POSKO PULANG (90 MENIT)\nTuan Rumah: ' + host + '\nSkala: ' + size + '\nTopik: ' + t.title + '\n\n' + body + '\n\nPortal: https://ahmadizzuddinalqosam.github.io/posko-pulang.html'
+        };
       }
-      if (ppDl) {
-        ppDl.addEventListener('click', () => {
-          const text = (ppIn && ppIn.value.trim()) || 'Hari ini saya mengizinkan diri sendiri berhenti berpura-pura kuat.';
-          const canvas = document.createElement('canvas');
-          canvas.width = 1080; canvas.height = 1350;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#090A0C'; ctx.fillRect(0, 0, 1080, 1350);
-          ctx.strokeStyle = '#121418'; ctx.lineWidth = 36; ctx.strokeRect(18, 18, 1044, 1314);
-          ctx.strokeStyle = 'rgba(223,176,98,0.55)'; ctx.lineWidth = 2; ctx.strokeRect(56, 56, 968, 1238);
-          ctx.fillStyle = '#DFB062'; ctx.font = '600 24px monospace';
-          ctx.fillText('◇  POSKO PULANG · CATATAN SENJA', 110, 150);
-          ctx.fillStyle = '#F3EEE5'; ctx.font = 'italic 54px Georgia, serif';
-          const words = ('“' + text + '”').split(' ');
-          let line = '', y = 440;
-          for (let i = 0; i < words.length; i++) {
-            const test = line + words[i] + ' ';
-            if (ctx.measureText(test).width > 860 && i > 0) {
-              ctx.fillText(line.trim(), 110, y); line = words[i] + ' '; y += 78;
-            } else { line = test; }
+      function syncRundown() {
+        const r = buildRundownText();
+        if (ppTitleEl) ppTitleEl.textContent = r.title;
+        if (ppBodyEl) ppBodyEl.textContent = r.body;
+        if (ppMetaEl) ppMetaEl.textContent = r.size;
+        if (ppWaLink) {
+          ppWaLink.href = 'https://wa.me/6285171108518?text=' + encodeURIComponent('Halo Mas Izzuddin, kami ingin menjadwalkan sesi Posko Pulang:\n\n' + r.full);
+        }
+      }
+      if (ppTopicEl) ppTopicEl.addEventListener('change', syncRundown);
+      if (ppSizeEl) ppSizeEl.addEventListener('change', syncRundown);
+      if (ppHostEl) ppHostEl.addEventListener('input', syncRundown);
+      syncRundown();
+
+      if (ppCopyBtn) {
+        ppCopyBtn.addEventListener('click', () => {
+          const r = buildRundownText();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(r.full).then(() => {
+              if (ppCopyStatus) ppCopyStatus.textContent = 'Rundown 90 menit tersalin. Siap ditempel ke rapat panitia atau WhatsApp.';
+            }).catch(() => {
+              if (ppCopyStatus) ppCopyStatus.textContent = 'Silakan gunakan tombol Ajukan via WhatsApp di samping.';
+            });
+          } else if (ppCopyStatus) {
+            ppCopyStatus.textContent = 'Silakan gunakan tombol Ajukan via WhatsApp di samping.';
           }
-          ctx.fillText(line.trim(), 110, y);
-          ctx.strokeStyle = 'rgba(243,238,229,0.18)'; ctx.beginPath(); ctx.moveTo(110, 1140); ctx.lineTo(970, 1140); ctx.stroke();
-          ctx.fillStyle = '#A39C90'; ctx.font = '600 22px monospace';
-          ctx.fillText('POSKO PULANG · ARAH PULANG', 110, 1200);
-          ctx.fillText(ppToday, 760, 1200);
-          const a = document.createElement('a');
-          a.download = 'kartu-senja-posko-pulang.png';
-          a.href = canvas.toDataURL('image/png');
-          a.click();
         });
       }
 
