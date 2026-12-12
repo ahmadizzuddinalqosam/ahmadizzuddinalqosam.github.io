@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kompas Lembaga — Tata Kelola SDM, Admin, Buku &amp; Web | Ahmad Izzuddin Al Qosam, S.H.</title>
+  <meta name="description" content="Kompas Lembaga oleh Ahmad Izzuddin Al Qosam, S.H. (Arah Pulang): kerangka kerja tata kelola Rapi SDM, Rapi Admin, dan Rapi Buku & Web tanpa birokrasi berbelit." />
+  <meta property="og:title" content="Kompas Lembaga — Ahmad Izzuddin Al Qosam, S.H. (Arah Pulang)" />
+  <meta property="og:description" content="Niat baik tanpa sistem yang adil hanya akan melelahkan orang-orang tulus di dalamnya. Tiga modul tata kelola nyata: Rapi SDM, Rapi Admin, dan Rapi Buku & Web." />
+  <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/buku-kompas-front-v5.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090A0C" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/kompas-lembaga.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Kompas Lembaga",
+    "serviceType": "Pendampingan Tata Kelola Lembaga (Rapi SDM, Rapi Admin, Rapi Buku & Web)",
+    "url": "https://ahmadizzuddinalqosam.github.io/kompas-lembaga.html",
+    "image": "https://ahmadizzuddinalqosam.github.io/buku-kompas-front-v5.jpg",
+    "provider": {
+      "@type": "Person",
+      "name": "Ahmad Izzuddin Al Qosam, S.H.",
+      "url": "https://ahmadizzuddinalqosam.github.io/profil.html",
+      "sameAs": [
+        "https://ahmadizzuddinalqosam.github.io/",
+        "https://www.instagram.com/izzuddin29_/"
+      ]
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Indonesia"
+    },
+    "description": "Kerangka kerja tata kelola lembaga pendidikan, komunitas, dan organisasi sosial melalui tiga modul terpadu: Rapi SDM, Rapi Admin, serta Rapi Buku & Web zero-server-cost."
+  }
+  </script>
+
+  <style>
+    /* =========================================================================
+       KOMPAS LEMBAGA V1.0 — ARCHITECTURAL SPEC SHEET (6-LAYER ZERO-AVERAGE)
+       Choreographed Polarity: Obsidian Slate -> Cotton Spec Paper -> Oxblood -> Obsidian
+       Zero Mode Toggle | 100% Scoped Dynamic Tokens | WCAG AA/AAA Guaranteed
+       ========================================================================= */
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1220px;
+      --pad-x: clamp(18px, 4.2vw, 56px);
+
+      /* Default Act: Obsidian Drafting Slate */
+      --bg: #090A0C;
+      --surface: #121418;
+      --surface-2: #191C22;
+      --ink: #F3EEE5;
+      --ink-2: #D4CEC2;
+      --muted: #A39C90;
+      --accent: #E25B5B;
+      --accent-btn: #B83232;
+      --accent-btn-hover: #CC3D3D;
+      --accent-ink: #FFFFFF;
+      --gold: #DFB062;
+      --line: rgba(243, 238, 229, 0.14);
+      --line-strong: rgba(243, 238, 229, 0.30);
+    }
+
+    /* Scoped Cotton Spec Paper Act */
+    .act-paper {
+      --bg: #F3EDE2;
+      --surface: #FAF6EE;
+      --surface-2: #EAE1D2;
+      --ink: #141311;
+      --ink-2: #2F2C27;
+      --muted: #5A544B;
+      --accent: #9E2626;
+      --accent-btn: #9E2626;
+      --accent-btn-hover: #7E1C1C;
+      --accent-ink: #FFFFFF;
+      --gold: #8A5D12;
+      --line: rgba(20, 19, 17, 0.14);
+      --line-strong: rgba(20, 19, 17, 0.30);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Scoped Oxblood Thesis Act */
+    .act-oxblood {
+      --bg: #270D11;
+      --surface: #341318;
+      --surface-2: #411920;
+      --ink: #F6F0E6;
+      --ink-2: #E2D5C5;
+      --muted: #CBB9A6;
+      --accent: #F0A85B;
+      --accent-btn: #F3EEE5;
+      --accent-btn-hover: #FFFFFF;
+      --accent-ink: #1A090B;
+      --gold: #F0C273;
+      --line: rgba(246, 240, 230, 0.18);
+      --line-strong: rgba(246, 240, 230, 0.34);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: #090A0C;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body {
+      min-height: 100vh;
+      background: #090A0C;
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: clip;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    /* Reading Hairline */
+    .read-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--accent); z-index: 160; pointer-events: none;
+    }
+
+    /* Adaptive Topbar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 120;
+      background: rgba(9, 10, 12, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+      color: #F3EEE5;
+      transition: background-color 0.32s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease);
+    }
+    .topbar.is-light {
+      background: rgba(243, 237, 226, 0.93);
+      border-bottom-color: rgba(20, 19, 17, 0.14);
+      color: #141311;
+    }
+    .topbar-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 13px var(--pad-x);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #E25B5B; flex-shrink: 0;
+    }
+    .topbar.is-light .brand-dot { background: #9E2626; }
+    .nav-links {
+      display: flex; align-items: center; gap: 22px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .nav-links a { opacity: 0.78; transition: opacity 0.2s var(--ease); }
+    .nav-links a:hover { opacity: 1; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-pill-link {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 8px 12px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.78;
+      min-height: 36px; display: inline-flex; align-items: center;
+      transition: opacity 0.2s var(--ease);
+    }
+    .nav-pill-link:hover { opacity: 1; }
+    .btn-nav-cta {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 9px 15px; border-radius: 999px; min-height: 38px;
+      background: #B83232; color: #FFFFFF;
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .btn-nav-cta:hover { background: #CC3D3D; transform: translateY(-1px); }
+
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+    .sec { padding: clamp(72px, 10vw, 132px) 0; position: relative; }
+
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 24px; min-height: 48px; border-radius: 999px;
+      background: var(--accent-btn); color: var(--accent-ink);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background-color 0.22s var(--ease), transform 0.22s var(--ease);
+    }
+    .btn-primary:hover { background: var(--accent-btn-hover); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 22px; min-height: 48px; border-radius: 999px;
+      border: 1px solid var(--line-strong); color: var(--ink);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+    }
+    .btn-outline:hover { border-color: var(--ink); background: rgba(128, 128, 128, 0.08); }
+
+    /* =========================================================================
+       ACT 1: HERO — ARCHITECTURAL DRAFTING THRESHOLD
+       ========================================================================= */
+    .hero {
+      padding: clamp(118px, 14vw, 168px) 0 clamp(76px, 9vw, 120px);
+      background:
+        radial-gradient(circle at 82% 20%, rgba(223, 176, 98, 0.08), transparent 44%),
+        linear-gradient(180deg, #090A0C 0%, #0E1014 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: end;
+    }
+    .hero-spec-meta {
+      display: flex; flex-wrap: wrap; gap: 10px 20px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+      padding-bottom: 18px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-spec-meta strong { color: var(--gold); font-weight: 600; }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 7.2vw, 94px);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 26px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+    .hero-lead {
+      font-size: clamp(16px, 1.45vw, 19px);
+      line-height: 1.72;
+      color: var(--ink-2);
+      max-width: 56ch;
+      margin-bottom: 34px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Interactive 3D Physical Book Spec Card */
+    .book-stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .book-stage-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .book-flip-btn {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(223, 176, 98, 0.38); min-height: 32px;
+      transition: background-color 0.2s var(--ease);
+    }
+    .book-flip-btn:hover { background: rgba(223, 176, 98, 0.12); }
+    .book-frame {
+      position: relative;
+      aspect-ratio: 148 / 210;
+      max-height: 390px;
+      margin: 0 auto 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0D0F13;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .book-frame img {
+      width: 100%; height: 100%; object-fit: contain;
+      background: #101216;
+      transition: opacity 0.28s var(--ease), transform 0.35s var(--ease);
+    }
+    .book-caption {
+      font-size: 13px; color: var(--muted); line-height: 1.55;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-top: 12px; border-top: 1px solid var(--line);
+    }
+    .book-caption strong { color: var(--ink); font-weight: 600; }
+
+    /* =========================================================================
+       ACT 2: COTTON SPEC PAPER — 3 MODULES ARCHITECTURE
+       ========================================================================= */
+    .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(20px, 4vw, 56px);
+      align-items: end;
+      padding-bottom: clamp(28px, 4vw, 44px);
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: clamp(32px, 4.5vw, 52px);
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.8vw, 60px);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .sec-desc { font-size: 15.5px; color: var(--ink-2); line-height: 1.7; }
+
+    /* Ledger-style Module Rows (Anti 3-Card Slop) */
+    .module-ledger { display: flex; flex-direction: column; }
+    .module-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(18px, 3.2vw, 44px);
+      padding: clamp(28px, 4vw, 46px) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .module-code {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 6px;
+    }
+    .module-name {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 600; line-height: 1.08;
+      color: var(--ink); margin-bottom: 10px;
+    }
+    .module-premise { font-size: 14.5px; color: var(--muted); line-height: 1.65; max-width: 38ch; }
+    .module-specs { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .module-specs li {
+      position: relative; padding-left: 22px;
+      font-size: 15px; color: var(--ink-2); line-height: 1.6;
+    }
+    .module-specs li::before {
+      content: '—'; position: absolute; left: 0; top: 0;
+      color: var(--accent); font-family: var(--font-mono); font-weight: 600;
+    }
+    .module-deliverable {
+      margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-strong);
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .module-deliverable span { color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* =========================================================================
+       ACT 3: INTERACTIVE DIAGNOSTIC — CEK SUHU TATA KELOLA (60 DETIK)
+       ========================================================================= */
+    .diag-box {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: clamp(24px, 4vw, 44px);
+    }
+    .diag-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+    .diag-list { display: flex; flex-direction: column; gap: 10px; }
+    .diag-item {
+      width: 100%; text-align: left;
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 15px 16px; border-radius: 10px; min-height: 54px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+    .diag-item:hover { border-color: var(--line-strong); }
+    .diag-item.is-selected {
+      border-color: var(--accent);
+      background: rgba(158, 38, 38, 0.07);
+    }
+    .diag-check {
+      width: 20px; height: 20px; border-radius: 5px; flex-shrink: 0; margin-top: 2px;
+      border: 1.5px solid var(--line-strong);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      color: #FFFFFF; background: transparent;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .diag-item.is-selected .diag-check {
+      background: var(--accent); border-color: var(--accent);
+    }
+    .diag-text strong { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+    .diag-text small { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 3px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .diag-result {
+      background: #141311;
+      color: #F3EEE5;
+      border-radius: 12px;
+      padding: clamp(22px, 3vw, 30px);
+      position: sticky; top: 90px;
+    }
+    .diag-result-label {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #DFB062; margin-bottom: 12px;
+    }
+    .diag-result-title {
+      font-family: var(--font-serif); font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 500; line-height: 1.12; color: #F3EEE5; margin-bottom: 14px;
+    }
+    .diag-result-body {
+      font-size: 14.5px; color: #D4CEC2; line-height: 1.68; margin-bottom: 20px;
+    }
+    .diag-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .diag-bar-row { font-family: var(--font-mono); font-size: 11px; color: #D4CEC2; }
+    .diag-bar-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .diag-track { height: 6px; border-radius: 999px; background: rgba(243, 238, 229, 0.14); overflow: hidden; }
+    .diag-fill { height: 100%; width: 0%; background: #E25B5B; border-radius: 999px; transition: width 0.35s var(--ease); }
+    .diag-actions { display: flex; flex-direction: column; gap: 10px; }
+    .diag-wa-btn {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 18px; min-height: 46px; border-radius: 999px;
+      background: #B83232; color: #FFFFFF;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background-color 0.2s var(--ease);
+    }
+    .diag-wa-btn:hover { background: #CC3D3D; }
+    .diag-copy-btn {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; min-height: 42px; border-radius: 999px;
+      border: 1px solid rgba(243, 238, 229, 0.28); color: #F3EEE5;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: border-color 0.2s var(--ease);
+    }
+    .diag-copy-btn:hover { border-color: #F3EEE5; }
+
+    /* =========================================================================
+       ACT 4: OXBLOOD THESIS BAND
+       ========================================================================= */
+    .thesis-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4.4vw, 56px);
+      font-weight: 400; font-style: italic;
+      line-height: 1.18; letter-spacing: -0.015em;
+      color: var(--ink);
+      max-width: 26ch;
+      margin-bottom: 24px;
+    }
+    .thesis-note {
+      font-size: 15.5px; color: var(--ink-2); max-width: 58ch; line-height: 1.72;
+    }
+
+    /* =========================================================================
+       ACT 5: WORKFLOW 4 TAHAP & BATAS ETIKA
+       ========================================================================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 3vw, 32px);
+    }
+    .step-cell {
+      padding: 26px 24px;
+      border-top: 2px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 0 0 12px 12px;
+    }
+    .step-num {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-family: var(--font-serif); font-size: 28px; font-weight: 600;
+      line-height: 1.12; color: var(--ink); margin-bottom: 10px;
+    }
+    .step-desc { font-size: 14.5px; color: var(--ink-2); line-height: 1.68; }
+
+    /* =========================================================================
+       FOOTER & MULTI-OPTION CONTACT MODAL
+       ========================================================================= */
+    .footer {
+      background: #090A0C; color: #F3EEE5;
+      border-top: 1px solid rgba(243, 238, 229, 0.14);
+      padding: clamp(56px, 7vw, 88px) 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px; align-items: end;
+      padding-bottom: 36px; border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+    }
+    .footer-title {
+      font-family: var(--font-serif); font-size: clamp(30px, 4vw, 48px);
+      font-weight: 500; line-height: 1.08; margin-bottom: 12px;
+    }
+    .footer-sub { font-size: 14.5px; color: #A39C90; max-width: 48ch; }
+    .footer-links {
+      display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: flex-end;
+      font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #D4CEC2;
+    }
+    .footer-links a:hover { color: #FFFFFF; }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-top: 22px;
+      font-family: var(--font-mono); font-size: 11px; color: #8E877B; letter-spacing: 0.06em;
+    }
+
+    /* Contact Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(9, 10, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 460px;
+      background: #121418; color: #F3EEE5;
+      border: 1px solid rgba(243, 238, 229, 0.22);
+      border-radius: 16px; padding: 26px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    }
+    .modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-eyebrow {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #DFB062; margin-bottom: 6px;
+    }
+    .modal-title {
+      font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.1;
+    }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(243, 238, 229, 0.22);
+      color: #F3EEE5; font-size: 18px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .modal-list { display: flex; flex-direction: column; gap: 10px; }
+    .modal-opt {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; min-height: 50px; border-radius: 10px;
+      border: 1px solid rgba(243, 238, 229, 0.16);
+      background: #191C22; color: #F3EEE5;
+      font-size: 14px; font-weight: 500; text-align: left;
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+    .modal-opt:hover { border-color: rgba(243, 238, 229, 0.4); }
+    .modal-opt.is-primary { background: #B83232; border-color: #B83232; color: #FFFFFF; font-weight: 600; }
+    .modal-opt.is-primary:hover { background: #CC3D3D; }
+    .modal-opt small { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.82; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* Responsive — 360px Proof */
+    @media (max-width: 960px) {
+      .hero-grid, .sec-head, .diag-layout, .footer-grid { grid-template-columns: 1fr; }
+      .module-row { grid-template-columns: 1fr; gap: 14px; }
+      .diag-result { position: static; }
+      .footer-links { justify-content: flex-start; }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 11px var(--pad-x); }
+      .nav-pill-link { padding: 7px 10px; font-size: 10.5px; }
+      .btn-nav-cta { padding: 8px 13px; font-size: 10.5px; }
+    }
+    @media (max-width: 400px) {
+      .brand { font-size: 10px; letter-spacing: 0.1em; }
+      .hero-cta-row .btn-primary, .hero-cta-row .btn-outline { width: 100%; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="read-bar" id="readBar" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-dot" aria-hidden="true"></span>ARAH PULANG / KOMPAS</a>
+      <nav class="nav-links" aria-label="Navigasi Kompas Lembaga">
+        <a href="#tiga-modul">3 Modul</a>
+        <a href="#diagnostik">Cek Suhu</a>
+        <a href="#alur-kerja">Alur Kerja</a>
+        <a href="./posko-pulang.html">Posko Pulang</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-pill-link" href="./profil.html">Profil</a>
+        <button class="btn-nav-cta" type="button" data-open-contact="Konsultasi Kompas Lembaga">Konsultasi</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACT 1: OBSIDIAN DRAFTING THRESHOLD -->
+    <section class="hero" data-nav-theme="dark">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-spec-meta">
+            <span><strong>SPEC // AP-KL-04</strong></span>
+            <span>TATA KELOLA LEMBAGA</span>
+            <span>JAKARTA BARAT · INDONESIA</span>
+          </div>
+          <h1 class="hero-title">Kompas <em>Lembaga.</em></h1>
+          <p class="hero-lead">
+            Banyak lembaga pendidikan, komunitas, dan organisasi sosial lahir dari ketulusan—lalu perlahan kehabisan napas karena berjalan serba darurat. Tugas menumpuk di segelintir orang, dokumen tercecer di grup pesan, dan energi habis memadamkan masalah yang sama berulang kali.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="#diagnostik">Cek Suhu Lembaga (60 Detik)</a>
+            <button class="btn-outline" type="button" data-open-contact="Ajukan Obrolan Kompas Lembaga">Jadwalkan Obrolan Jujur</button>
+          </div>
+        </div>
+
+        <aside class="book-stage" aria-label="Buku Fisik Kompas Lembaga">
+          <div class="book-stage-head">
+            <span>BUKU PANDUAN CETAK · ISO A5</span>
+            <button class="book-flip-btn" type="button" id="flipBookBtn" aria-pressed="false">Lihat Sampul Belakang</button>
+          </div>
+          <div class="book-frame">
+            <img id="kompasBookImg" src="./buku-kompas-front-v5.jpg" alt="Sampul Depan Buku Kompas Lembaga — Ahmad Izzuddin Al Qosam, S.H." loading="eager" />
+          </div>
+          <div class="book-caption">
+            <div>
+              <strong>Arah Pulang Press</strong><br />
+              Edisi Cetak Terbatas (Non-Gratis)
+            </div>
+            <button class="book-flip-btn" type="button" data-open-contact="Pesan Buku Cetak — Kompas Lembaga">Pesan Buku</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACT 2: COTTON SPEC PAPER — 3 MODULES -->
+    <section class="sec act-paper" id="tiga-modul" data-nav-theme="light">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Satu Sistem · Tiga Modul Terpadu</span>
+            <h2 class="sec-title">Merapikan fondasi tanpa birokrasi berbelit.</h2>
+          </div>
+          <p class="sec-desc">
+            Kompas Lembaga bukan teori manajemen yang muluk. Ia disusun sebagai kerangka kerja realistis agar pengurus berhenti bekerja secara darurat dan kembali fokus pada misi utamanya dengan kepala tenang.
+          </p>
+        </div>
+
+        <div class="module-ledger">
+          <article class="module-row">
+            <div class="module-code">MOD // 01</div>
+            <div>
+              <h3 class="module-name">Rapi SDM</h3>
+              <p class="module-premise">Menghapus zona abu-abu yang diam-diam menggerogoti semangat orang-orang tulus di dalam tim.</p>
+            </div>
+            <div>
+              <ul class="module-specs">
+                <li>Kerangka perjanjian kerja (PKWT), surat keputusan (SK) pengangkatan, dan batas tanggung jawab yang adil secara hukum maupun operasional.</li>
+                <li>Pemetaan struktur peran agar beban tidak terus menumpuk pada dua atau tiga orang yang paling tidak tega menolak.</li>
+                <li>Penyusunan SOP kerja ringkas yang benar-benar dibaca dan dipakai di lapangan, bukan sekadar tebal di lemari.</li>
+              </ul>
+              <div class="module-deliverable"><span>Keluaran:</span> Paket Dokumen SDM, Matriks Peran, &amp; SOP Inti Siap Pakai</div>
+            </div>
+          </article>
+
+          <article class="module-row">
+            <div class="module-code">MOD // 02</div>
+            <div>
+              <h3 class="module-name">Rapi Admin</h3>
+              <p class="module-premise">Mengganti ingatan manusia dan tumpukan chat dengan alur kerja serta arsip yang tertib dan mudah dilacak.</p>
+            </div>
+            <div>
+              <ul class="module-specs">
+                <li>Alur penerimaan anggota/peserta didik yang terstruktur, jelas tahapannya, dan minim salah paham antarbagian.</li>
+                <li>Kerangka penyusunan RAPB dan pelacakan administrasi keuangan lembaga yang transparan serta mudah diaudit pimpinan.</li>
+                <li>Arsitektur folder arsip Google Drive terkelola dengan sistem sinkronisasi otomatis tanpa biaya sewa server bulanan.</li>
+              </ul>
+              <div class="module-deliverable"><span>Keluaran:</span> Sistem Alur Admin, Template RAPB, &amp; Arsitektur Drive Auto-Sync</div>
+            </div>
+          </article>
+
+          <article class="module-row">
+            <div class="module-code">MOD // 03</div>
+            <div>
+              <h3 class="module-name">Rapi Buku &amp; Web</h3>
+              <p class="module-premise">Mengabadikan nilai, kurikulum, dan wajah resmi lembaga dalam karya cetak serta kanal digital yang bermartabat.</p>
+            </div>
+            <div>
+              <ul class="module-specs">
+                <li>Penyusunan hingga paket cetak buku panduan, modul, atau profil lembaga berformat ISO A5 (<em>co-branded</em> bersama Arah Pulang Press).</li>
+                <li>Pembangunan portal web resmi lembaga yang ringan di HP, bebas biaya server bulanan (<em>zero-server-cost</em>), dan terhubung ke Google Sheets CMS.</li>
+                <li>Penyelarasan identitas visual dan bahasa komunikasi agar lembaga tampil jernih, tenang, dan mudah dipercaya publik.</li>
+              </ul>
+              <div class="module-deliverable"><span>Keluaran:</span> Master Buku Cetak ISO A5 &amp; Portal Web Live Terhubung CMS</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: INTERACTIVE SELF-AUDIT (STILL ON COTTON PAPER) -->
+    <section class="sec act-paper" id="diagnostik" data-nav-theme="light" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="diag-box">
+          <span class="eyebrow">Mekanika Audit Mandiri · 60 Detik</span>
+          <h2 class="sec-title" style="margin-bottom: 12px;">Cek di mana sistem lembaga sedang bocor.</h2>
+          <p class="sec-desc" style="margin-bottom: 28px; max-width: 62ch;">
+            Ketuk gejala yang paling sering terjadi di lembagamu hari ini. Alat ini tidak menyimpan data apa pun—ia hanya memetakan modul mana yang paling mendesak dirapikan lebih dulu.
+          </p>
+
+          <div class="diag-layout">
+            <div class="diag-list" id="diagList" role="group" aria-label="Daftar gejala tata kelola lembaga">
+              <button type="button" class="diag-item" data-mod="sdm" data-label="Beban kerja menumpuk pada 2–3 orang yang sama">
+                <span class="diag-check" aria-hidden="true"></span>
+                <span class="diag-text">
+                  <strong>Beban kerja menumpuk pada 2–3 orang yang sama</strong>
+                  <small>Gejala · Rapi SDM</small>
+                </span>
+              </button>
+              <button type="button" class="diag-item" data-mod="sdm" data-label="Aturan kerja, SK, dan pembagian peran masih serba lisan">
+                <span class="diag-check" aria-hidden="true"></span>
+                <span class="diag-text">
+                  <strong>Aturan kerja, SK, dan pembagian peran masih serba lisan</strong>
+                  <small>Gejala · Rapi SDM</small>
+                </span>
+              </button>
+              <button type="button" class="diag-item" data-mod="admin" data-label="Dokumen penting tercecer di berbagai grup WhatsApp &amp; HP pribadi">
+                <span class="diag-check" aria-hidden="true"></span>
+                <span class="diag-text">
+                  <strong>Dokumen penting tercecer di berbagai grup WhatsApp &amp; HP pribadi</strong>
+                  <small>Gejala · Rapi Admin</small>
+                </span>
+              </button>
+              <button type="button" class="diag-item" data-mod="admin" data-label="Alur pendaftaran, laporan, atau RAPB sering berulang &amp; memicu salah paham">
+                <span class="diag-check" aria-hidden="true"></span>
+                <span class="diag-text">
+                  <strong>Alur pendaftaran, laporan, atau RAPB sering berulang &amp; memicu salah paham</strong>
+                  <small>Gejala · Rapi Admin</small>
+                </span>
+              </button>
+              <button type="button" class="diag-item" data-mod="web" data-label="Lembaga belum punya portal web resmi yang rapi &amp; mudah diperbarui">
+                <span class="diag-check" aria-hidden="true"></span>
+                <span class="diag-text">
+                  <strong>Lembaga belum punya portal web resmi yang rapi &amp; mudah diperbarui</strong>
+                  <small>Gejala · Rapi Buku &amp; Web</small>
+                </span>
+              </button>
+              <button type="button" class="diag-item" data-mod="web" data-label="Materi pembinaan atau profil lembaga belum dibukukan secara resmi">
+                <span class="diag-check" aria-hidden="true"></span>
+                <span class="diag-text">
+                  <strong>Materi pembinaan atau profil lembaga belum dibukukan secara resmi</strong>
+                  <small>Gejala · Rapi Buku &amp; Web</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="diag-result" aria-live="polite">
+              <div class="diag-result-label">HASIL PETA TITIK BOCOR</div>
+              <h3 class="diag-result-title" id="diagTitle">Pilih minimal 1 gejala di sebelah kiri.</h3>
+              <p class="diag-result-body" id="diagBody">
+                Setiap lembaga punya kebocoran yang berbeda. Tidak semua harus dibenahi bersamaan—pilih gejala nyata yang paling terasa menguras energi pengurus saat ini.
+              </p>
+              <div class="diag-bars">
+                <div class="diag-bar-row">
+                  <div class="diag-bar-top"><span>01 · RAPI SDM</span><span id="pctSdm">0%</span></div>
+                  <div class="diag-track"><div class="diag-fill" id="barSdm"></div></div>
+                </div>
+                <div class="diag-bar-row">
+                  <div class="diag-bar-top"><span>02 · RAPI ADMIN</span><span id="pctAdmin">0%</span></div>
+                  <div class="diag-track"><div class="diag-fill" id="barAdmin"></div></div>
+                </div>
+                <div class="diag-bar-row">
+                  <div class="diag-bar-top"><span>03 · RAPI BUKU &amp; WEB</span><span id="pctWeb">0%</span></div>
+                  <div class="diag-track"><div class="diag-fill" id="barWeb"></div></div>
+                </div>
+              </div>
+              <div class="diag-actions">
+                <a class="diag-wa-btn" id="diagWaLink" href="https://wa.me/6285171108518?text=Halo%20Mas%20Izzuddin%2C%20saya%20ingin%20berdiskusi%20soal%20Kompas%20Lembaga." target="_blank" rel="noopener noreferrer">Kirim Peta Ini via WhatsApp</a>
+                <button type="button" class="diag-copy-btn" id="diagCopyBtn">Salin Ringkasan Diagnostik</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: OXBLOOD THESIS BAND -->
+    <section class="sec act-oxblood" data-nav-theme="dark">
+      <div class="wrap">
+        <span class="eyebrow">Poros Kompas Lembaga</span>
+        <blockquote class="thesis-quote">
+          “Lembaga yang baik tidak cukup hanya diisi orang-orang baik; ia butuh sistem yang adil agar kebaikan itu sanggup bertahan.”
+        </blockquote>
+        <p class="thesis-note">
+          Kami tidak menjual kerumitan atau ketergantungan konsultan jangka panjang. Target akhir setiap pendampingan adalah membuat pengurus lembaga mampu menjalankan, merawat, dan mengembangkan sistemnya sendiri dengan biaya operasional paling rendah.
+        </p>
+      </div>
+    </section>
+
+    <!-- ACT 5: ALUR KERJA 4 TAHAP -->
+    <section class="sec" id="alur-kerja" data-nav-theme="dark">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Cara Kerja</span>
+            <h2 class="sec-title">Empat langkah tenang dari obrolan hingga mandiri.</h2>
+          </div>
+          <p class="sec-desc">
+            Dirancang agar tidak mengganggu ritme harian pengurus. Setiap tahap menghasilkan dokumen atau sistem nyata yang langsung bisa diuji di lapangan.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-cell">
+            <div class="step-num">TAHAP 01</div>
+            <h3 class="step-title">Obrolan Jujur &amp; Bedah Realitas</h3>
+            <p class="step-desc">Memetakan kondisi riil SDM, alur kerja, dan kendala harian lembaga tanpa menutupi masalah yang selama ini dianggap wajar.</p>
+          </div>
+          <div class="step-cell">
+            <div class="step-num">TAHAP 02</div>
+            <h3 class="step-title">Kunci Prioritas Modul</h3>
+            <p class="step-desc">Menentukan apakah lembaga perlu memulai dari Rapi SDM, Rapi Admin, Rapi Buku &amp; Web, atau paket bertahap sesuai kapasitas tim.</p>
+          </div>
+          <div class="step-cell">
+            <div class="step-num">TAHAP 03</div>
+            <h3 class="step-title">Rakit Sistem Bersama</h3>
+            <p class="step-desc">Menyusun dokumen hukum/SOP, arsitektur Google Drive/Sheets, hingga master buku cetak dan portal web dengan bahasa yang dipahami tim internal.</p>
+          </div>
+          <div class="step-cell">
+            <div class="step-num">TAHAP 04</div>
+            <h3 class="step-title">Serah Terima Mandiri</h3>
+            <p class="step-desc">Seluruh kendali akun, file master, dan CMS diserahkan penuh kepada lembaga agar berjalan ringan tanpa biaya langganan yang membebani.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-nav-theme="dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Siap merapikan fondasi lembagamu?</h2>
+          <p class="footer-sub">Mulai dari satu obrolan singkat yang jernih—atau pesan buku cetak Kompas Lembaga sebagai pegangan awal pengurus.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px; align-items:flex-end;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn-primary" type="button" data-open-contact="Konsultasi Kompas Lembaga">Buka Pintu Kontak</button>
+            <a class="btn-outline" href="./posko-pulang.html">Lihat Posko Pulang</a>
+          </div>
+          <nav class="footer-links" aria-label="Tautan Ekosistem Arah Pulang">
+            <a href="./index.html">Beranda Arah Pulang</a>
+            <a href="./profil.html">Profil Resmi</a>
+            <a href="./posko-pulang.html">Posko Pulang</a>
+            <a href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang &amp; Kompas Lembaga</span>
+        <span>Rawa Buaya, Jakarta Barat · Edisi Mandiri Independen</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MULTI-OPTION CONTACT MODAL (ZERO BROKEN MAILTO) -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow" id="modalContext">KOMPAS LEMBAGA</div>
+          <h2 class="modal-title" id="modalTitle">Pilih Jalur Komunikasi</h2>
+        </div>
+        <button class="modal-close" type="button" id="closeModalBtn" aria-label="Tutup jendela kontak">&times;</button>
+      </div>
+      <div class="modal-list">
+        <a class="modal-opt is-primary" id="modalWa" href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">
+          <span>Chat WhatsApp Langsung</span><small>Tercepat</small>
+        </a>
+        <a class="modal-opt" id="modalGmail" href="https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com" target="_blank" rel="noopener noreferrer">
+          <span>Kirim via Gmail Web</span><small>Resmi</small>
+        </a>
+        <button class="modal-opt" type="button" id="modalCopyEmail">
+          <span>Salin Alamat Email</span><small id="copyEmailStatus">Salin</small>
+        </button>
+        <a class="modal-opt" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener noreferrer">
+          <span>DM Instagram @izzuddin29_</span><small>Sosial</small>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WA_BASE = 'https://wa.me/6285171108518?text=';
+      var EMAIL = 'ahmadizzuddinalqosam@gmail.com';
+      var GMAIL_BASE = 'https://mail.google.com/mail/?view=cm&to=' + encodeURIComponent(EMAIL) + '&su=';
+
+      /* 1. Reading Hairline & Adaptive Topbar Polarity */
+      var readBar = document.getElementById('readBar');
+      var topbar = document.getElementById('topbar');
+      var themeSections = Array.prototype.slice.call(document.querySelectorAll('[data-nav-theme]'));
+
+      function updateScrollUI() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (readBar) readBar.style.width = pct + '%';
+
+        var checkY = window.scrollY + 64;
+        var isLight = false;
+        for (var i = 0; i < themeSections.length; i++) {
+          var el = themeSections[i];
+          var top = el.offsetTop;
+          var bottom = top + el.offsetHeight;
+          if (checkY >= top && checkY < bottom) {
+            isLight = el.getAttribute('data-nav-theme') === 'light';
+            break;
+          }
+        }
+        if (topbar) topbar.classList.toggle('is-light', isLight);
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* 2. Physical Book Front <-> Back Flip */
+      var flipBtn = document.getElementById('flipBookBtn');
+      var bookImg = document.getElementById('kompasBookImg');
+      var showingBack = false;
+      if (flipBtn && bookImg) {
+        flipBtn.addEventListener('click', function () {
+          showingBack = !showingBack;
+          bookImg.style.opacity = '0.25';
+          setTimeout(function () {
+            bookImg.src = showingBack ? './buku-kompas-back-v5.jpg' : './buku-kompas-front-v5.jpg';
+            bookImg.alt = showingBack
+              ? 'Sampul Belakang Buku Kompas Lembaga — Ahmad Izzuddin Al Qosam, S.H.'
+              : 'Sampul Depan Buku Kompas Lembaga — Ahmad Izzuddin Al Qosam, S.H.';
+            flipBtn.textContent = showingBack ? 'Lihat Sampul Depan' : 'Lihat Sampul Belakang';
+            flipBtn.setAttribute('aria-pressed', String(showingBack));
+            bookImg.style.opacity = '1';
+          }, 140);
+        });
+      }
+
+      /* 3. Interactive 60-Second Governance Diagnostic */
+      var diagItems = Array.prototype.slice.call(document.querySelectorAll('.diag-item'));
+      var diagTitle = document.getElementById('diagTitle');
+      var diagBody = document.getElementById('diagBody');
+      var barSdm = document.getElementById('barSdm');
+      var barAdmin = document.getElementById('barAdmin');
+      var barWeb = document.getElementById('barWeb');
+      var pctSdm = document.getElementById('pctSdm');
+      var pctAdmin = document.getElementById('pctAdmin');
+      var pctWeb = document.getElementById('pctWeb');
+      var diagWaLink = document.getElementById('diagWaLink');
+      var diagCopyBtn = document.getElementById('diagCopyBtn');
+      var latestSummary = 'Halo Mas Izzuddin, saya ingin berdiskusi soal Kompas Lembaga.';
+
+      function updateDiagnostic() {
+        var counts = { sdm: 0, admin: 0, web: 0 };
+        var selectedLabels = [];
+        diagItems.forEach(function (btn) {
+          var active = btn.classList.contains('is-selected');
+          var chk = btn.querySelector('.diag-check');
+          if (chk) chk.textContent = active ? '✓' : '';
+          if (active) {
+            counts[btn.getAttribute('data-mod')] += 1;
+            selectedLabels.push(btn.getAttribute('data-label'));
+          }
+        });
+
+        var pSdm = counts.sdm * 50;
+        var pAdmin = counts.admin * 50;
+        var pWeb = counts.web * 50;
+
+        barSdm.style.width = pSdm + '%'; pctSdm.textContent = pSdm + '%';
+        barAdmin.style.width = pAdmin + '%'; pctAdmin.textContent = pAdmin + '%';
+        barWeb.style.width = pWeb + '%'; pctWeb.textContent = pWeb + '%';
+
+        var total = selectedLabels.length;
+        if (total === 0) {
+          diagTitle.textContent = 'Pilih minimal 1 gejala di sebelah kiri.';
+          diagBody.textContent = 'Setiap lembaga punya kebocoran yang berbeda. Tidak semua harus dibenahi bersamaan—pilih gejala nyata yang paling terasa menguras energi pengurus saat ini.';
+          latestSummary = 'Halo Mas Izzuddin, saya ingin berdiskusi soal Kompas Lembaga.';
+        } else {
+          var priorities = [];
+          if (counts.sdm > 0) priorities.push('Rapi SDM');
+          if (counts.admin > 0) priorities.push('Rapi Admin');
+          if (counts.web > 0) priorities.push('Rapi Buku & Web');
+
+          diagTitle.textContent = total >= 5
+            ? 'Prioritas: Pembenahan Fondasi Terpadu (3 Modul).'
+            : 'Fokus Awal: ' + priorities.join(' + ') + '.';
+          diagBody.textContent = total >= 5
+            ? 'Energi pengurus sedang terpecah di hampir semua lini. Langkah paling aman adalah membenahi Rapi SDM dan Rapi Admin lebih dulu agar tim bisa bernapas, baru mengunci wajah resmi lewat Rapi Buku & Web.'
+            : 'Gejala yang kamu pilih paling kuat mengarah ke ' + priorities.join(' dan ') + '. Kita bisa langsung membedah titik bocor ini dalam obrolan 30 menit tanpa perlu membongkar hal yang sudah berjalan baik.';
+          latestSummary = 'Halo Mas Izzuddin, saya baru cek suhu di halaman Kompas Lembaga.\n\nPrioritas modul: ' + priorities.join(', ') + '\nGejala yang dialami lembaga kami:\n- ' + selectedLabels.join('\n- ') + '\n\nBoleh kita jadwalkan obrolan singkat?';
+        }
+        diagWaLink.href = WA_BASE + encodeURIComponent(latestSummary);
+      }
+
+      diagItems.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.toggle('is-selected');
+          updateDiagnostic();
+        });
+      });
+
+      if (diagCopyBtn) {
+        diagCopyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(latestSummary).then(function () {
+              diagCopyBtn.textContent = 'Ringkasan Tersalin ✓';
+              setTimeout(function () { diagCopyBtn.textContent = 'Salin Ringkasan Diagnostik'; }, 2200);
+            });
+          }
+        });
+      }
+
+      /* 4. Multi-Option Contact Modal */
+      var modal = document.getElementById('contactModal');
+      var modalContext = document.getElementById('modalContext');
+      var modalWa = document.getElementById('modalWa');
+      var modalGmail = document.getElementById('modalGmail');
+      var modalCopyEmail = document.getElementById('modalCopyEmail');
+      var copyEmailStatus = document.getElementById('copyEmailStatus');
+      var closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openContact(topic) {
+        var label = topic || 'Konsultasi Kompas Lembaga';
+        var msg = 'Halo Mas Izzuddin, saya menghubungi dari halaman Kompas Lembaga terkait: ' + label + '.';
+        if (modalContext) modalContext.textContent = label.toUpperCase();
+        if (modalWa) modalWa.href = WA_BASE + encodeURIComponent(msg);
+        if (modalGmail) modalGmail.href = GMAIL_BASE + encodeURIComponent(label) + '&body=' + encodeURIComponent(msg);
+        if (modal) modal.classList.add('is-open');
+      }
+      function closeContact() {
+        if (modal) modal.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('[data-open-contact]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openContact(el.getAttribute('data-open-contact'));
+        });
+      });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeContact);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeContact();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeContact();
+      });
+      if (modalCopyEmail) {
+        modalCopyEmail.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(function () {
+              copyEmailStatus.textContent = 'Tersalin ✓';
+              setTimeout(function () { copyEmailStatus.textContent = 'Salin'; }, 2000);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
