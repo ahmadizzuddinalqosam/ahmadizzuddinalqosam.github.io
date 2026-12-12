@@ -626,6 +626,61 @@
       }
     }
 
+
+      .wave-bars {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        height: 14px;
+        margin-left: 2px;
+      }
+      .wave-bars span {
+        width: 2.5px;
+        height: 5px;
+        border-radius: 2px;
+        background: var(--accent-ochre);
+        transition: height 0.2s ease;
+      }
+      .cinema-frame.is-playing .wave-bars span {
+        animation: wavePulse 1.1s ease-in-out infinite alternate;
+      }
+      .cinema-frame.is-playing .wave-bars span:nth-child(2) { animation-delay: 0.18s; }
+      .cinema-frame.is-playing .wave-bars span:nth-child(3) { animation-delay: 0.36s; }
+      .cinema-frame.is-playing .wave-bars span:nth-child(4) { animation-delay: 0.22s; }
+      @keyframes wavePulse {
+        0% { height: 4px; opacity: 0.55; }
+        100% { height: 13px; opacity: 1; }
+      }
+      .audio-error-box {
+        margin-top: 12px;
+        padding: 12px 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-size: 0.86rem;
+        color: var(--ink-primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .audio-error-box[hidden] { display: none; }
+      .door-pager {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .door-pager .soft-btn {
+        flex: 1 1 140px;
+        text-align: center;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cinema-frame.is-playing .wave-bars span { animation: none; height: 9px; }
+      }
+
     @layer utilities {
       .sr-only {
         position: absolute;
@@ -694,6 +749,7 @@
         <canvas class="cinema-canvas" id="dustCanvas" aria-hidden="true"></canvas>
         <figcaption class="cinema-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span id="stageStatus">Ilustrasi Bernapas · Siap Diputar</span>
         </figcaption>
       </figure>
@@ -730,6 +786,11 @@
             <button type="button" class="soft-btn" id="speedBtn" aria-pressed="false">Tempo: 1.0×</button>
             <button type="button" class="soft-btn" id="transcriptBtn" aria-expanded="false" aria-controls="transcriptBox">Buka Naskah Suara</button>
           </div>
+        </div>
+
+        <div class="audio-error-box" id="audioErrorBox" hidden>
+          <span>Sinyal sedang lemah sehingga audio belum termuat. Naskah suara tetap utuh dan bisa kamu baca langsung di bawah atau di buku cetak.</span>
+          <button type="button" class="soft-btn" id="retryAudioBtn">Coba Muat Ulang</button>
         </div>
 
         <div class="transcript-box" id="transcriptBox" hidden></div>
@@ -770,6 +831,10 @@
         </p>
         <p class="reflection-quote" id="doorQuestion"></p>
         <p class="reflection-note" id="doorNote"></p>
+        <div class="door-pager" aria-label="Navigasi antar Pintu Sunyi">
+          <button type="button" class="soft-btn" id="prevDoorBtn">← Pintu Sebelumnya</button>
+          <button type="button" class="soft-btn" id="nextDoorBtn">Pintu Berikutnya →</button>
+        </div>
       </section>
     </section>
 
@@ -781,7 +846,7 @@
 
     <!-- Non-Free Book Policy Notice & Official Access -->
     <aside class="book-cta">
-      <h2>Ruang Ini Adalah Pendamping, Bukan Pengganti Buku Cetak</h2>
+      <h2>100% Utuh di Kertas · Ruang Ini Adalah Amplifikasi Rasa</h2>
       <p>Untuk menjaga kedalaman pengalaman membaca, naskah lengkap buku <strong>PULANG</strong> karya Ahmad Izzuddin Al Qosam, S.H. tidak dipublikasikan secara gratis di situs web. Enam Pintu Sunyi ini dirancang khusus untuk menyentuh indra pendengaran, penglihatan, dan ruang jeda pembaca yang memindai kode QR pada edisi cetak resmi Arah Pulang Press.</p>
       <div class="cta-actions">
         <a class="btn-primary" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Info%20Buku%20Cetak%20PULANG%20%E2%80%94%20Arah%20Pulang">Tanya Edisi Cetak &amp; Dukungan Sukarela</a>
@@ -907,7 +972,11 @@
         breathCue: document.getElementById("breathCue"),
         timerToggle: document.getElementById("timerToggle"),
         timerReset: document.getElementById("timerReset"),
-        canvas: document.getElementById("dustCanvas")
+        canvas: document.getElementById("dustCanvas"),
+        audioErrorBox: document.getElementById("audioErrorBox"),
+        retryAudioBtn: document.getElementById("retryAudioBtn"),
+        prevDoorBtn: document.getElementById("prevDoorBtn"),
+        nextDoorBtn: document.getElementById("nextDoorBtn")
       };
 
       let currentDoor = DOORS[0];
@@ -945,7 +1014,15 @@
         els.img.src = found.image;
         els.img.alt = found.imageAlt;
         els.trackName.textContent = "Monolog " + found.kicker.split(" · ")[0] + " — " + found.title;
+        els.audioErrorBox.hidden = true;
         els.audio.src = found.audio;
+        const idxNow = DOORS.findIndex(function (d) { return d.id === found.id; });
+        const prevD = DOORS[(idxNow - 1 + DOORS.length) % DOORS.length];
+        const nextD = DOORS[(idxNow + 1) % DOORS.length];
+        els.prevDoorBtn.textContent = "← Pintu " + prevD.id;
+        els.nextDoorBtn.textContent = "Pintu " + nextD.id + " →";
+        els.prevDoorBtn.dataset.target = prevD.id;
+        els.nextDoorBtn.dataset.target = nextD.id;
         els.audio.playbackRate = slowMode ? 0.9 : 1.0;
         els.scrubber.value = 0;
         els.audioTime.textContent = "0:00 / 0:48";
@@ -1025,6 +1102,28 @@
         if (dur > 0) {
           els.scrubber.value = String((cur / dur) * 100);
         }
+      });
+
+      els.audio.addEventListener("error", function () {
+        setPlayIcon(false);
+        els.audioErrorBox.hidden = false;
+        els.stageStatus.textContent = "Audio belum termuat · Naskah tetap utuh";
+      });
+
+      els.retryAudioBtn.addEventListener("click", function () {
+        els.audioErrorBox.hidden = true;
+        els.audio.load();
+        els.audio.play().then(function () { setPlayIcon(true); }).catch(function () {});
+      });
+
+      els.prevDoorBtn.addEventListener("click", function () {
+        loadDoor(els.prevDoorBtn.dataset.target, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      els.nextDoorBtn.addEventListener("click", function () {
+        loadDoor(els.nextDoorBtn.dataset.target, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       els.audio.addEventListener("ended", function () {
