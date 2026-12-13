@@ -51,8 +51,9 @@
   }
   .item-row {
     display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    padding: 12px 0; border-bottom: 1px solid rgba(28,32,30,0.08);
+    padding: 12px 10px; border-bottom: 1px solid rgba(28,32,30,0.08); border-radius: 10px;
   }
+  .item-row.selected { background: #FAF4EE; }
   .item-row:last-child { border-bottom: none; }
   .item-info { flex: 1; }
   .item-title { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
@@ -169,15 +170,25 @@ const ITEMS = [
   { id: "AP05", name: "05. Dari Satu Gagasan Menjadi Semesta Karya", meta: "16 hlm (Edisi Ringkas) · Sekuel Sebuah Kecerdasan Buatan", price: 79000 },
   { id: "AP06", name: "06. Di Balik Kepala yang Tenang", meta: "16 hlm (Edisi Khusus) · Peta Pikiran & Arsitektur Peran", price: 49000 }
 ];
+
 const qty = {};
 ITEMS.forEach(i => qty[i.id] = 0);
+
+// Auto-preselect & Attribution from URL (?src=poster_ap01 or ?produk=AP-01)
+const params = new URLSearchParams(window.location.search);
+const sourceTag = (params.get("src") || "").trim();
+const produkParam = (params.get("produk") || sourceTag || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const matchMap = { AP01: "AP01", AP02: "AP02", AP03: "AP03", AP04: "AP04", AP05: "AP05", AP06: "AP06", PKT4: "PKT4" };
+Object.keys(matchMap).forEach(k => {
+  if (produkParam.includes(k)) { qty[matchMap[k]] = 1; }
+});
 
 function rp(n) { return "Rp" + n.toLocaleString("id-ID"); }
 
 function render() {
   const wrap = document.getElementById("catalog");
   wrap.innerHTML = ITEMS.map(i => `
-    <div class="item-row">
+    <div class="item-row ${qty[i.id] > 0 ? "selected" : ""}" id="row_${i.id}">
       <div class="item-info">
         <div class="item-title">${i.name}</div>
         <div class="item-meta">${i.meta}</div>
@@ -196,6 +207,8 @@ function render() {
 function chg(id, d) {
   qty[id] = Math.max(0, (qty[id] || 0) + d);
   document.getElementById("q_" + id).textContent = qty[id];
+  const row = document.getElementById("row_" + id);
+  if (row) row.classList.toggle("selected", qty[id] > 0);
   updateSummary();
 }
 
@@ -207,9 +220,10 @@ function buildOrderMessage() {
   const alamat = document.getElementById("alamat").value.trim() || "-";
   const catatan = document.getElementById("catatan").value.trim() || "-";
   const lines = chosen.map(i => `- ${i.name} x${qty[i.id]} (${rp(i.price * qty[i.id])})`).join("\n");
+  const srcLine = sourceTag ? `\nSumber: ${sourceTag}` : "";
   return {
     chosen, total,
-    text: `Halo Arah Pulang Press, saya ingin memesan buku cetak:\n\n${lines}\n\nEstimasi Mahar Buku: ${rp(total)} (belum ongkir Jakarta Barat)\nNama: ${nama}\nKota/Kecamatan: ${kota}\nAlamat: ${alamat}\nCatatan: ${catatan}\n\nMohon info total ongkir dan nomor rekening pembayarannya. Terima kasih.`
+    text: `Halo Arah Pulang Press, saya ingin memesan buku cetak:\n\n${lines}\n\nEstimasi Mahar Buku: ${rp(total)} (belum ongkir Jakarta Barat)\nNama: ${nama}\nKota/Kecamatan: ${kota}\nAlamat: ${alamat}\nCatatan: ${catatan}${srcLine}\n\nMohon info total ongkir dan nomor rekening pembayarannya. Terima kasih.`
   };
 }
 
