@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemesanan Resmi — Ahmad Izzuddin Al Qosam, S.H. | Arah Pulang Press</title>
+<style>
+  :root {
+    --paper: #F7F3EC;
+    --card: #FFFFFF;
+    --ink: #1C201E;
+    --muted: #525B56;
+    --accent: #8C3D28;
+    --navy: #1E3246;
+    --line: rgba(28, 32, 30, 0.14);
+    --soft: #EFE9DD;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 60px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .brand { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); text-decoration: none; }
+  .nav-back { font-size: 0.86rem; color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-back:hover { color: var(--accent); }
+  .kicker {
+    display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); background: #F5E6DF;
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin-bottom: 10px; color: var(--ink);
+  }
+  .lead { color: var(--muted); font-size: 0.96rem; margin-bottom: 26px; max-width: 640px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(28,32,30,0.04);
+  }
+  h2 {
+    font-family: Georgia, serif; font-size: 1.25rem; color: var(--navy);
+    margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .item-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    padding: 12px 0; border-bottom: 1px solid rgba(28,32,30,0.08);
+  }
+  .item-row:last-child { border-bottom: none; }
+  .item-info { flex: 1; }
+  .item-title { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
+  .item-meta { font-size: 0.82rem; color: var(--muted); }
+  .item-price { font-weight: 700; color: var(--accent); font-size: 0.94rem; white-space: nowrap; }
+  .qty-box { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--paper); color: var(--ink); font-weight: 700; cursor: pointer; font-size: 1rem;
+  }
+  .qty-val { min-width: 22px; text-align: center; font-weight: 700; font-size: 0.95rem; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+  input, textarea, select {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    font-family: inherit; font-size: 0.94rem; background: #FCFBF8; color: var(--ink);
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  .summary-box {
+    background: var(--soft); border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .total-line {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-weight: 700; font-size: 1.12rem; color: var(--navy); margin-bottom: 6px;
+  }
+  .note { font-size: 0.83rem; color: var(--muted); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+    cursor: pointer; border: 1.5px solid transparent; text-decoration: none; font-family: inherit;
+  }
+  .btn-primary { background: var(--accent); color: #FFFFFF; }
+  .btn-navy { background: var(--navy); color: #FFFFFF; }
+  .btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .toast {
+    display: none; margin-top: 10px; font-size: 0.86rem; color: #166534; font-weight: 600;
+  }
+  footer {
+    margin-top: 32px; text-align: center; font-size: 0.83rem; color: var(--muted);
+    padding-top: 18px; border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="https://ahmadizzuddinalqosam.github.io/">Ahmad Izzuddin Al Qosam, S.H. · Arah Pulang Press</a>
+    <a class="nav-back" href="https://ahmadizzuddinalqosam.github.io/">← Kembali ke Beranda</a>
+  </div>
+
+  <span class="kicker">Satu Pintu Pemesanan Resmi · Edisi Cetak Mandiri</span>
+  <h1>Pesan Buku Cetak Arah Pulang Press</h1>
+  <p class="lead">Seluruh buku dicetak penuh warna (ISO A5 booklet rapi model buku tulis, sampul kertas tebal lapis mika bening). Nomor rekening pembayaran dikirim secara privat setelah pesanan Anda kami terima.</p>
+
+  <div class="card">
+    <h2>1. Pilih Buku atau Paket</h2>
+    <div id="catalog"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Data Penerima</h2>
+    <div class="form-grid">
+      <div>
+        <label for="nama">Nama Lengkap</label>
+        <input id="nama" type="text" placeholder="Nama Anda">
+      </div>
+      <div>
+        <label for="kota">Kota / Kecamatan (untuk cek ongkir)</label>
+        <input id="kota" type="text" placeholder="Mis. Bandung / Bekasi">
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <label for="alamat">Alamat Pengiriman Lengkap</label>
+      <textarea id="alamat" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kode pos"></textarea>
+    </div>
+    <div style="margin-top:12px;">
+      <label for="catatan">Catatan Tambahan (Opsional)</label>
+      <input id="catatan" type="text" placeholder="Mis. ingin sekalian gabung Posko Pulang atau tanya Kompas Lembaga">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Ringkasan & Kirim Pesanan</h2>
+    <div class="summary-box">
+      <div class="total-line">
+        <span>Estimasi Mahar Buku</span>
+        <span id="grandTotal">Rp0</span>
+      </div>
+      <div id="summaryText" class="note">Belum ada buku dipilih. Silakan tekan tombol + pada daftar di atas.</div>
+      <div class="note" style="margin-top:6px;">Belum termasuk ongkos kirim dari Rawa Buaya, Jakarta Barat.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="sendWA()">Kirim Pesanan via WhatsApp</button>
+      <button class="btn btn-navy" onclick="sendEmail()">Kirim via Email</button>
+      <button class="btn btn-outline" onclick="copyOrder()">Salin Format Pesanan</button>
+    </div>
+    <div id="toast" class="toast">Format pesanan berhasil disalin.</div>
+  </div>
+
+  <footer>
+    "Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami."<br>
+    Arah Pulang Press · Rawa Buaya, Jakarta Barat · IG @izzuddin29_ · ahmadizzuddinalqosam@gmail.com
+  </footer>
+</div>
+
+<script>
+const ITEMS = [
+  { id: "PKT4", name: "Paket Lengkap 4 Buku Utama (Hemat Rp23.000)", meta: "PULANG + Mendobrak Pola + Kecerdasan Buatan + Kompas Lembaga", price: 149000 },
+  { id: "AP01", name: "01. PULANG (+ Enam Pintu Sunyi)", meta: "40 hlm · ISO A5 Booklet Lapis Mika Bening", price: 49000 },
+  { id: "AP02", name: "02. Mendobrak Sebuah Pola & Seni Menikmati Ketidaknyamanan", meta: "36 hlm · ISO A5 Booklet Lapis Mika Bening", price: 45000 },
+  { id: "AP03", name: "03. Sebuah Kecerdasan Buatan", meta: "24 hlm · ISO A5 Booklet Lapis Mika Bening", price: 39000 },
+  { id: "AP04", name: "04. Kompas Lembaga", meta: "24 hlm · ISO A5 Booklet Lapis Mika Bening", price: 39000 },
+  { id: "AP05", name: "05. Dari Satu Gagasan Menjadi Semesta Karya", meta: "16 hlm (Edisi Ringkas) · Sekuel Sebuah Kecerdasan Buatan", price: 79000 },
+  { id: "AP06", name: "06. Di Balik Kepala yang Tenang", meta: "16 hlm (Edisi Khusus) · Peta Pikiran & Arsitektur Peran", price: 49000 }
+];
+const qty = {};
+ITEMS.forEach(i => qty[i.id] = 0);
+
+function rp(n) { return "Rp" + n.toLocaleString("id-ID"); }
+
+function render() {
+  const wrap = document.getElementById("catalog");
+  wrap.innerHTML = ITEMS.map(i => `
+    <div class="item-row">
+      <div class="item-info">
+        <div class="item-title">${i.name}</div>
+        <div class="item-meta">${i.meta}</div>
+      </div>
+      <div class="item-price">${rp(i.price)}</div>
+      <div class="qty-box">
+        <button class="qty-btn" onclick="chg('${i.id}',-1)">-</button>
+        <span class="qty-val" id="q_${i.id}">${qty[i.id]}</span>
+        <button class="qty-btn" onclick="chg('${i.id}',1)">+</button>
+      </div>
+    </div>
+  `).join("");
+  updateSummary();
+}
+
+function chg(id, d) {
+  qty[id] = Math.max(0, (qty[id] || 0) + d);
+  document.getElementById("q_" + id).textContent = qty[id];
+  updateSummary();
+}
+
+function buildOrderMessage() {
+  const chosen = ITEMS.filter(i => qty[i.id] > 0);
+  const total = chosen.reduce((s, i) => s + i.price * qty[i.id], 0);
+  const nama = document.getElementById("nama").value.trim() || "-";
+  const kota = document.getElementById("kota").value.trim() || "-";
+  const alamat = document.getElementById("alamat").value.trim() || "-";
+  const catatan = document.getElementById("catatan").value.trim() || "-";
+  const lines = chosen.map(i => `- ${i.name} x${qty[i.id]} (${rp(i.price * qty[i.id])})`).join("\n");
+  return {
+    chosen, total,
+    text: `Halo Arah Pulang Press, saya ingin memesan buku cetak:\n\n${lines}\n\nEstimasi Mahar Buku: ${rp(total)} (belum ongkir Jakarta Barat)\nNama: ${nama}\nKota/Kecamatan: ${kota}\nAlamat: ${alamat}\nCatatan: ${catatan}\n\nMohon info total ongkir dan nomor rekening pembayarannya. Terima kasih.`
+  };
+}
+
+function updateSummary() {
+  const { chosen, total } = buildOrderMessage();
+  document.getElementById("grandTotal").textContent = rp(total);
+  document.getElementById("summaryText").textContent = chosen.length
+    ? chosen.map(i => `${i.name} (x${qty[i.id]})`).join(" · ")
+    : "Belum ada buku dipilih. Silakan tekan tombol + pada daftar di atas.";
+}
+
+function sendWA() {
+  const { chosen, text } = buildOrderMessage();
+  if (!chosen.length) { alert("Silakan pilih minimal 1 buku terlebih dahulu."); return; }
+  window.open("https://wa.me/6285171108518?text=" + encodeURIComponent(text), "_blank");
+}
+
+function sendEmail() {
+  const { chosen, text } = buildOrderMessage();
+  if (!chosen.length) { alert("Silakan pilih minimal 1 buku terlebih dahulu."); return; }
+  const subj = encodeURIComponent("Pesanan Buku Cetak — Arah Pulang Press");
+  window.location.href = `mailto:ahmadizzuddinalqosam@gmail.com?subject=${subj}&body=${encodeURIComponent(text)}`;
+}
+
+function copyOrder() {
+  const { chosen, text } = buildOrderMessage();
+  if (!chosen.length) { alert("Silakan pilih minimal 1 buku terlebih dahulu."); return; }
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById("toast");
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 3000);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
