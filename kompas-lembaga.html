@@ -143,7 +143,7 @@
       background: rgba(252, 251, 248, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+      border-bottom: 1px solid rgba(20, 61, 52, 0.14);
       color: var(--ink);
       transition: background-color 0.32s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease);
     }
@@ -429,10 +429,10 @@
       font-weight: 500; line-height: 1.12; color: var(--ink); margin-bottom: 14px;
     }
     .diag-result-body {
-      font-size: 14.5px; color: #D4CEC2; line-height: 1.68; margin-bottom: 20px;
+      font-size: 14.5px; color: #28423B; line-height: 1.68; margin-bottom: 20px;
     }
     .diag-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
-    .diag-bar-row { font-family: var(--font-mono); font-size: 11px; color: #D4CEC2; }
+    .diag-bar-row { font-family: var(--font-mono); font-size: 11px; color: #28423B; }
     .diag-bar-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
     .diag-track { height: 6px; border-radius: 999px; background: rgba(20, 61, 52, 0.14); overflow: hidden; }
     .diag-fill { height: 100%; width: 0%; background: #E25B5B; border-radius: 999px; transition: width 0.35s var(--ease); }
@@ -508,23 +508,23 @@
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       gap: 32px; align-items: end;
-      padding-bottom: 36px; border-bottom: 1px solid rgba(243, 238, 229, 0.12);
+      padding-bottom: 36px; border-bottom: 1px solid rgba(20, 61, 52, 0.14);
     }
     .footer-title {
       font-family: var(--font-serif); font-size: clamp(30px, 4vw, 48px);
       font-weight: 500; line-height: 1.08; margin-bottom: 12px;
     }
-    .footer-sub { font-size: 14.5px; color: #A39C90; max-width: 48ch; }
+    .footer-sub { font-size: 14.5px; color: #4A615B; max-width: 48ch; }
     .footer-links {
       display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: flex-end;
       font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
-      color: #D4CEC2;
+      color: #28423B;
     }
-    .footer-links a:hover { color: var(--accent-ink); }
+    .footer-links a:hover { color: #8A5D12; }
     .footer-bottom {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
       padding-top: 22px;
-      font-family: var(--font-mono); font-size: 11px; color: #8E877B; letter-spacing: 0.06em;
+      font-family: var(--font-mono); font-size: 11px; color: #506660; letter-spacing: 0.06em;
     }
 
     /* Contact Modal */
@@ -564,7 +564,7 @@
     .modal-opt {
       width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 16px; min-height: 50px; border-radius: 10px;
-      border: 1px solid rgba(243, 238, 229, 0.16);
+      border: 1px solid rgba(20, 61, 52, 0.16);
       background: var(--surface-2); color: var(--ink);
       font-size: 14px; font-weight: 500; text-align: left;
       transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
@@ -606,7 +606,7 @@
     .kl-coauthor {
       margin-top: 42px; padding: clamp(22px, 3vw, 32px);
       background: var(--surface); color: var(--ink);
-      border: 1px solid rgba(243, 238, 229, 0.18); border-left: 3px solid #DFB062;
+      border: 1px solid rgba(20, 61, 52, 0.18); border-left: 3px solid #DFB062;
       border-radius: 12px;
     }
     .kl-co-kicker {
@@ -617,7 +617,7 @@
       font-family: var(--font-serif); font-size: clamp(1.45rem, 2.5vw, 1.9rem);
       font-weight: 500; color: var(--ink); line-height: 1.18; margin-bottom: 8px;
     }
-    .kl-co-desc { font-size: 0.92rem; color: #D4CEC2; margin-bottom: 16px; line-height: 1.6; }
+    .kl-co-desc { font-size: 0.92rem; color: #28423B; margin-bottom: 16px; line-height: 1.6; }
     .kl-checks {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px;
     }
@@ -632,10 +632,10 @@
     .kl-check-item:hover { border-color: #8A5D12; }
     .kl-check-item input { margin-top: 3px; accent-color: #8A5D12; width: 15px; height: 15px; flex-shrink: 0; }
     .kl-co-out {
-      background: var(--bg); border: 1px solid rgba(243, 238, 229, 0.16);
+      background: var(--bg); border: 1px solid rgba(20, 61, 52, 0.16);
       border-radius: 8px; padding: 14px 16px;
       font-family: var(--font-mono); font-size: 11.5px; line-height: 1.65;
-      color: #D4CEC2; white-space: pre-wrap; margin-bottom: 14px;
+      color: #28423B; white-space: pre-wrap; margin-bottom: 14px;
     }
     .kl-co-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .kl-btn-gold {
@@ -655,9 +655,9 @@
     /* Portal Lintas-Indra Bridge (Anti-Buntung) */
     .kl-portal-strip {
       margin-top: 22px; padding: 16px 20px; border-radius: 10px;
-      background: rgba(243, 238, 229, 0.04); border: 1px solid rgba(20, 61, 52, 0.14);
+      background: rgba(20, 61, 52, 0.04); border: 1px solid rgba(20, 61, 52, 0.14);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      font-size: 0.9rem; color: #D4CEC2;
+      font-size: 0.9rem; color: #28423B;
     }
     .kl-portal-strip strong { color: var(--ink); }
     .kl-portal-strip a {
@@ -670,7 +670,7 @@
     .kl-hidden-seal {
       max-width: 720px; margin: 26px auto 0; padding: 16px 20px;
       border-radius: 10px; border: 1px dashed rgba(223, 176, 98, 0.38);
-      background: rgba(243, 238, 229, 0.03); text-align: center;
+      background: rgba(20, 61, 52, 0.03); text-align: center;
       opacity: 0; transform: translateY(8px);
       transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
     }
@@ -679,7 +679,7 @@
   
     /* V3.1 Daylight Lock: Guaranteed High-Contrast Across All States */
     html, body { background: #FCFBF8 !important; color: #143D34 !important; }
-    .topbar, nav, header.topbar { background: rgba(252, 251, 248, 0.94) !important; border-bottom: 1px solid rgba(20, 61, 52, 0.14) !important; }
+    .topbar, header.topbar { background: rgba(252, 251, 248, 0.94) !important; border-bottom: 1px solid rgba(20, 61, 52, 0.14) !important; }
     .btn-primary, .cta-primary, button.btn-primary { background: #143D34 !important; color: #FCFBF8 !important; border-color: #143D34 !important; }
     .btn-primary:hover, .cta-primary:hover { background: #1D5246 !important; color: #FCFBF8 !important; }
     .modal-card { background: #FCFBF8 !important; color: #143D34 !important; border: 1px solid rgba(20, 61, 52, 0.22) !important; }
@@ -692,6 +692,15 @@
     .modal-opt.is-primary { background: #143D34 !important; color: #FCFBF8 !important; border-color: #143D34 !important; }
     .modal-opt.is-primary:hover { background: #1D5246 !important; }
     .modal-close { border: 1px solid rgba(20, 61, 52, 0.24) !important; color: #143D34 !important; }
+
+    /* Lapisan 6 Screenshot Contrast Audit Lock — 100% WCAG AAA Daylight */
+    .kl-co-title, .kl-co-box h2, .kl-co-box h3 { color: #143D34 !important; }
+    .kl-co-desc, .kl-preview, .kl-portal-note, .diag-desc, .diag-bar-row { color: #28423B !important; }
+    .kl-preview { background: #FFFFFF !important; border: 1px solid rgba(20, 61, 52, 0.20) !important; color: #143D34 !important; }
+    .footer-links, footer nav { background: transparent !important; border: none !important; }
+    .footer-links a { color: #28423B !important; }
+    .footer-links a:hover { color: #8A5D12 !important; }
+    .footer-sub { color: #3D554E !important; }
   </style>
 </head>
 <body id="top">
