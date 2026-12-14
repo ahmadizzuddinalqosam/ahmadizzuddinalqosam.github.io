@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Tenang — Pendamping Lintas-Indra Buku Di Balik Kepala yang Tenang | Arah Pulang Press</title>
+  <meta name="description" content="Ruang baca, suara narasi, meja pilah wewenang, dan arsitektur kamar peran untuk mendampingi buku Di Balik Kepala yang Tenang karya Ahmad Izzuddin Al Qosam, S.H." />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/kepala-tenang.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-alt: #ECE8DD;
+      --card: #FBF9F4;
+      --ink: #17211C;
+      --ink-soft: #3D4A43;
+      --ink-muted: #526058;
+      --cypress: #214536;
+      --cypress-deep: #163126;
+      --cypress-tint: #E5EFEA;
+      --walnut: #7B5B3A;
+      --walnut-tint: #F2EBE1;
+      --line: #D8D2C5;
+      --line-strong: #BFB7A6;
+      --radius: 12px;
+      --shadow-sm: 0 2px 10px rgba(23, 33, 28, 0.05);
+      --shadow-md: 0 12px 32px rgba(23, 33, 28, 0.08);
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(23, 33, 28, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 33, 28, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Reading progress hairline */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--cypress);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Top navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--cypress);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover {
+      background: var(--paper-alt);
+      color: var(--ink);
+    }
+    .ambient-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ambient-pill:hover { border-color: var(--cypress); color: var(--cypress); }
+    .ambient-pill.active {
+      background: var(--cypress);
+      color: #FBF9F4;
+      border-color: var(--cypress);
+    }
+    .ambient-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--line-strong);
+    }
+    .ambient-pill.active .ambient-dot {
+      background: #A7DEC4;
+      box-shadow: 0 0 0 3px rgba(167, 222, 196, 0.28);
+    }
+
+    /* Layout container */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 56px 0 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.78fr);
+      gap: 44px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cypress);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--ink-soft);
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--cypress);
+      color: #FBF9F4;
+    }
+    .btn-primary:hover { background: var(--cypress-deep); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover { border-color: var(--cypress); color: var(--cypress); }
+
+    /* Cover showcase */
+    .cover-stage {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .cover-frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--paper-alt);
+      aspect-ratio: 148 / 210;
+      max-height: 360px;
+      margin: 0 auto 14px;
+      border: 1px solid var(--line);
+    }
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .cover-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .cover-btn.active {
+      background: var(--ink);
+      color: #FBF9F4;
+      border-color: var(--ink);
+    }
+
+    /* Section shell */
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 28px;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--walnut);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      color: var(--ink-soft);
+      font-size: 0.97rem;
+    }
+
+    /* Audio room grid */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .audio-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .audio-card.playing {
+      border-color: var(--cypress);
+      box-shadow: 0 0 0 2px rgba(33, 69, 54, 0.14);
+    }
+    .audio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .audio-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--cypress);
+      background: var(--cypress-tint);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .audio-dur {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+    .audio-card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .audio-quote {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--cypress);
+      color: #FBF9F4;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .play-btn:hover { background: var(--cypress-deep); }
+    .seek-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .seek-range {
+      width: 100%;
+      accent-color: var(--cypress);
+      cursor: pointer;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .transcript-toggle {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: var(--walnut);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .transcript-box {
+      display: none;
+      background: var(--paper);
+      border-left: 3px solid var(--walnut);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.62;
+    }
+    .transcript-box.open { display: block; }
+
+    /* Ambient bar */
+    .ambient-panel {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ambient-info {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .ambient-info strong { color: var(--ink); }
+    .ambient-modes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--cypress);
+      color: #FBF9F4;
+      border-color: var(--cypress);
+    }
+
+    /* Tool 1: Meja Pilah Wewenang */
+    .sorter-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sorter-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.94rem;
+    }
+    .text-input:focus {
+      outline: 2px solid var(--cypress);
+      outline-offset: 1px;
+      background: #FFFFFF;
+    }
+    .sorter-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .sorter-col {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 170px;
+    }
+    .sorter-col.in-control { border-top: 3px solid var(--cypress); }
+    .sorter-col.out-control { border-top: 3px solid var(--walnut); }
+    .col-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .col-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-row {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.89rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .del-btn:hover { background: var(--paper-alt); color: var(--ink); }
+    .sorter-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .privacy-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tool 2: Kamar Peran & Ritual 60 Detik */
+    .room-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .room-tab {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .room-tab.active {
+      background: var(--cypress);
+      color: #FBF9F4;
+      border-color: var(--cypress);
+    }
+    .room-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      gap: 18px;
+    }
+    .room-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .room-card h3 {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .room-rule {
+      padding: 12px 14px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+    .room-rule.leave {
+      background: var(--walnut-tint);
+      border-left: 3px solid var(--walnut);
+    }
+    .room-rule.bring {
+      background: var(--cypress-tint);
+      border-left: 3px solid var(--cypress);
+    }
+    .rule-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .timer-card {
+      background: var(--cypress-deep);
+      color: #F6F3EC;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .timer-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #BBD8C9;
+    }
+    .timer-clock {
+      font-family: var(--mono);
+      font-size: 3rem;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .timer-cue {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-style: italic;
+      color: #E7EFEA;
+      min-height: 52px;
+    }
+    .timer-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-light {
+      background: #F6F3EC;
+      color: var(--cypress-deep);
+      border: none;
+    }
+    .btn-light:hover { background: #FFFFFF; }
+    .btn-ghost-light {
+      background: transparent;
+      color: #F6F3EC;
+      border: 1px solid rgba(246, 243, 236, 0.45);
+    }
+    .btn-ghost-light:hover { border-color: #F6F3EC; }
+
+    /* Tool 3: Checklist Estafet */
+    .estafet-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--paper-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--cypress);
+      transition: width 0.25s ease;
+    }
+    .check-list {
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      cursor: pointer;
+    }
+    .check-item input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--cypress);
+      flex-shrink: 0;
+    }
+    .check-title { font-weight: 600; font-size: 0.94rem; display: block; }
+    .check-sub { font-size: 0.84rem; color: var(--ink-muted); }
+
+    /* Order & Footer */
+    .order-banner {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .order-banner h2 { margin-bottom: 6px; font-size: 1.6rem; }
+    .order-banner p { color: var(--ink-soft); max-width: 56ch; font-size: 0.94rem; }
+
+    footer {
+      padding: 36px 0 56px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--cypress); text-decoration: underline; }
+
+    /* Responsive 360px safe */
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 34px 0 32px; gap: 28px; }
+      .audio-grid { grid-template-columns: 1fr; }
+      .sorter-form { grid-template-columns: 1fr; }
+      .sorter-cols { grid-template-columns: 1fr; }
+      .room-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .brand-tag { display: none; }
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .nav-actions {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .nav-actions::-webkit-scrollbar { display: none; }
+      .nav-link, .ambient-pill { white-space: nowrap; flex-shrink: 0; min-height: 36px; display: inline-flex; align-items: center; }
+      .cover-btn, .mode-btn, .room-tab { min-height: 38px; }
+      .del-btn { min-width: 34px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+      .wrap { padding: 0 14px; }
+      .section { padding: 38px 0; }
+      .sorter-box, .room-card, .timer-card, .estafet-card, .order-banner { padding: 18px; }
+      .timer-clock { font-size: 2.35rem; }
+    }
+    @media print {
+      .topbar, .progress-bar, .ambient-panel, .timer-card, .hero-ctas, .cover-controls { display: none !important; }
+      body { background: #FFFFFF; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-title">Ruang Tenang</span>
+        <span class="brand-tag">Buku 06 · Arah Pulang Press</span>
+      </a>
+      <nav class="nav-actions" aria-label="Navigasi Ruang Tenang">
+        <a href="#suara" class="nav-link">4 Suara</a>
+        <a href="#wewenang" class="nav-link">Meja Wewenang</a>
+        <a href="#peran" class="nav-link">Kamar Peran</a>
+        <a href="#estafet" class="nav-link">Estafet</a>
+        <button type="button" class="ambient-pill" id="topAmbientBtn" aria-pressed="false">
+          <span class="ambient-dot"></span>
+          <span id="topAmbientLabel">Suara Meja: Mati</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Pendamping Lintas-Indra · Edisi Cetak Terbatas</span>
+        <h1>Di Balik Kepala yang Tenang</h1>
+        <p class="hero-lead">
+          Kepala yang tenang bukan kepala yang kosong dari persoalan, melainkan meja kerja yang bersih dari perkara-perkara yang bukan haknya untuk diadili. Halaman ini merangkai empat catatan suara, meja pilah wewenang, dan ritual pintu peran untuk menemani edisi cetak buku keenam Arah Pulang Press.
+        </p>
+        <div class="hero-meta">
+          <span>Penulis: Ahmad Izzuddin Al Qosam, S.H.</span>
+          <span>Rawa Buaya, Jakarta Barat</span>
+          <span>100% Privat di Perangkatmu</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#suara" class="btn btn-primary">Dengar Catatan Suara</a>
+          <a href="#wewenang" class="btn btn-secondary">Buka Meja Pilah Wewenang</a>
+        </div>
+      </div>
+
+      <aside class="cover-stage" aria-label="Pratinjau sampul buku fisik">
+        <div class="cover-frame">
+          <img id="coverImg" src="./buku-kepala-front.jpg" alt="Sampul depan buku Di Balik Kepala yang Tenang" />
+        </div>
+        <div class="cover-controls">
+          <button type="button" class="cover-btn active" id="btnFront">Sampul Depan</button>
+          <button type="button" class="cover-btn" id="btnBack">Sampul Belakang</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 1: 4 SUARA NARASI -->
+    <section class="section" id="suara">
+      <div class="section-head">
+        <span class="section-num">01 · Ruang Dengar</span>
+        <h2>Empat Catatan Suara Sebelum Terlambat</h2>
+        <p class="section-desc">
+          Dengarkan perlahan saat jeda malam, di perjalanan pulang, atau sebelum membuka berkas kerja. Setiap rekaman merangkum satu poros inti dari naskah cetak.
+        </p>
+      </div>
+
+      <div class="audio-grid" id="audioGrid">
+        <!-- Rendered by script -->
+      </div>
+
+      <div class="ambient-panel">
+        <div class="ambient-info">
+          <strong>Lapisan Suara Ruang Meja (Opsional):</strong> Diciptakan langsung di peramban tanpa mengunduh file tambahan. Mati secara bawaan agar tidak mengganggu.
+        </div>
+        <div class="ambient-modes" role="group" aria-label="Pilihan suara latar meja">
+          <button type="button" class="mode-btn active" data-ambient="off">Hening Total</button>
+          <button type="button" class="mode-btn" data-ambient="clock">Detak Jam Meja</button>
+          <button type="button" class="mode-btn" data-ambient="rain">Hujan Pelan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MEJA PILAH WEWENANG (BAB 1) -->
+    <section class="section" id="wewenang">
+      <div class="section-head">
+        <span class="section-num">02 · Latihan Bab 1</span>
+        <h2>Meja Pilah Wewenang</h2>
+        <p class="section-desc">
+          Tuliskan satu beban yang sedang memenuhi kepalamu sekarang. Uji dengan satu pertanyaan hukum paling jernih: <em>apakah perkara ini berada dalam wewenang saya untuk diputuskan detik ini juga?</em>
+        </p>
+      </div>
+
+      <div class="sorter-box">
+        <div class="sorter-form">
+          <input type="text" id="worryInput" class="text-input" placeholder="Contoh: Rekan kerja salah paham dengan nada pesan saya tadi pagi..." maxlength="140" />
+          <button type="button" class="btn btn-primary" id="addInBtn">+ Wewenang Saya</button>
+          <button type="button" class="btn btn-secondary" id="addOutBtn">Tolak (Luar Wewenang)</button>
+        </div>
+
+        <div class="sorter-cols">
+          <div class="sorter-col in-control">
+            <div class="col-title">Wilayah Wewenang Saya</div>
+            <div class="col-sub">Sikap, ketertiban kerja, kejujuran kata, dan langkah nyata hari ini.</div>
+            <ul class="item-list" id="inList"></ul>
+          </div>
+          <div class="sorter-col out-control">
+            <div class="col-title">Di Luar Wewenang (Ditolak Masuk)</div>
+            <div class="col-sub">Tanggapan orang lain, masa lalu yang membeku, dan hasil akhir yang bukan milik kita.</div>
+            <ul class="item-list" id="outList"></ul>
+          </div>
+        </div>
+
+        <div class="sorter-footer">
+          <span class="privacy-note">Catatanmu hanya tersimpan di perangkat ini dan tidak pernah dikirim ke server mana pun.</span>
+          <button type="button" class="btn btn-primary" id="exportCardBtn">Unduh Kartu Kejernihan (PNG)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ARSITEKTUR KAMAR PERAN (BAB 2) -->
+    <section class="section" id="peran">
+      <div class="section-head">
+        <span class="section-num">03 · Latihan Bab 2</span>
+        <h2>Arsitektur Kamar Peran &amp; Ritual Tutup Pintu</h2>
+        <p class="section-desc">
+          Air di dalam cangkir menyejukkan tenggorokan, tetapi air yang sama di atas ranjang mengotori tidur. Pilih ruangan yang hendak kamu masuki, lalu ambil jeda 60 detik untuk menggantung seragam sebelumnya di balik pintu.
+        </p>
+      </div>
+
+      <div class="room-tabs" id="roomTabs" role="tablist"></div>
+
+      <div class="room-grid">
+        <div class="room-card" id="roomDetail">
+          <!-- Populated by script -->
+        </div>
+
+        <aside class="timer-card" aria-label="Ritual Tutup Pintu 60 Detik">
+          <div>
+            <span class="timer-label">Ritual Transisi Ruangan</span>
+            <div class="timer-clock" id="timerClock">01:00</div>
+          </div>
+          <p class="timer-cue" id="timerCue">
+            Berhenti sejenak sebelum membuka pintu berikutnya. Tarik napas perlahan empat hitungan.
+          </p>
+          <div class="timer-actions">
+            <button type="button" class="btn btn-light" id="startTimerBtn">Mulai 60 Detik</button>
+            <button type="button" class="btn btn-ghost-light" id="resetTimerBtn">Ulang</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PETA ESTAFET ARAH (BAB 3) -->
+    <section class="section" id="estafet">
+      <div class="section-head">
+        <span class="section-num">04 · Latihan Bab 3</span>
+        <h2>Audit Estafet: Menitipkan Arah, Bukan Beban</h2>
+        <p class="section-desc">
+          Tugas perintis bukan membuat dirinya tidak tergantikan, melainkan menyiapkan sistem yang ringan dijalankan orang terdekat jika suatu hari kita harus beristirahat atau berpulang.
+        </p>
+      </div>
+
+      <div class="estafet-card">
+        <div class="meter-head">
+          <strong>Kesiapan Peta Estafet Pribadi &amp; Keluarga</strong>
+          <span class="brand-tag" id="estafetScore">0 / 5 Terpenuhi</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="estafetFill"></div>
+        </div>
+        <div class="check-list" id="estafetList"></div>
+      </div>
+    </section>
+
+    <!-- ORDER BANNER -->
+    <section class="section" style="border-bottom: none;">
+      <div class="order-banner">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 6px;">Edisi Cetak Mandiri · Non-Gratis</span>
+          <h2>Miliki Buku Fisik <em>Di Balik Kepala yang Tenang</em></h2>
+          <p>
+            Format buku tulis ISO A5 booklet bersampul tebal lapis mika bening, dicetak terbatas dari ruang kerja Arah Pulang Press di Rawa Buaya, Jakarta Barat.
+          </p>
+        </div>
+        <div class="hero-ctas">
+          <a href="./pesan.html?topik=Pemesanan%20Buku%20Di%20Balik%20Kepala%20yang%20Tenang%20(Lini%206)" class="btn btn-primary">Pesan Edisi Cetak</a>
+          <a href="./index.html" class="btn btn-secondary">Kembali ke Katalog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <div>© 2026 Arah Pulang Press · Ahmad Izzuddin Al Qosam, S.H. · Rawa Buaya, Jakarta Barat</div>
+      <div class="footer-links">
+        <a href="./index.html">Beranda</a>
+        <a href="./profil.html">Profil &amp; CV</a>
+        <a href="./pintu-pulang.html">6 Pintu Sunyi</a>
+        <a href="./pesan.html">Pemesanan</a>
+      </div>
+    </div>
+  </footer>
+
+  <canvas id="exportCanvas" width="1080" height="1350" style="display:none;"></canvas>
+
+  <script>
+    // 1. Reading progress hairline
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    });
+
+    // 2. Cover flip toggle
+    const coverImg = document.getElementById('coverImg');
+    const btnFront = document.getElementById('btnFront');
+    const btnBack = document.getElementById('btnBack');
+    btnFront.addEventListener('click', () => {
+      coverImg.src = './buku-kepala-front.jpg';
+      coverImg.alt = 'Sampul depan buku Di Balik Kepala yang Tenang';
+      btnFront.classList.add('active');
+      btnBack.classList.remove('active');
+    });
+    btnBack.addEventListener('click', () => {
+      coverImg.src = './buku-kepala-back.jpg';
+      coverImg.alt = 'Sampul belakang buku Di Balik Kepala yang Tenang';
+      btnBack.classList.add('active');
+      btnFront.classList.remove('active');
+    });
+
+    // 3. 4 Spoken Audio Reflections
+    const TRACKS = [
+      {
+        id: '01',
+        badge: 'Suara 01 · Prolog',
+        title: 'Mengapa Peta Ini Ditulis Sebelum Terlambat',
+        duration: '01:09',
+        file: './kepala-tenang-01.mp3',
+        quote: 'Ketika badai datang, orang yang memegang peta mungkin tetap basah kuyup, namun ia tahu pasti di mana letak batu pijakan berikutnya.',
+        transcript: 'Ada satu ketakutan yang sangat manusiawi, yang pelan-pelan sering mengetuk kesadaran saya. Bukan takut gagal mencapai rencana besar, melainkan bagaimana jika isi kepala yang dirakit bertahun-tahun ini hilang sebelum sempat dipahami orang-orang yang paling saya cintai. Karena itu peta ini ditulis sekarang—selagi mata masih awas dan jemari masih kokoh memegang pena.'
+      },
+      {
+        id: '02',
+        badge: 'Suara 02 · Bab 1',
+        title: 'Satu Batas yang Menyelamatkan Kepala',
+        duration: '01:20',
+        file: './kepala-tenang-02.mp3',
+        quote: 'Kepala yang tenang adalah ruang kerja yang bersih dari perkara-perkara yang bukan haknya untuk diadili.',
+        transcript: 'Dalam ilmu hukum, langkah pertama sebelum menyusun pembelaan adalah memeriksa wewenang. Prinsip yang sama menyelamatkan kepala kita hari ini: tarik garis tegas antara kejujuran kata-kata dan ketertiban kerja kita dengan tanggapan orang lain yang sepenuhnya berada di luar kendali kita.'
+      },
+      {
+        id: '03',
+        badge: 'Suara 03 · Bab 2',
+        title: 'Membagi Peran Tanpa Membelah Jiwa',
+        duration: '01:12',
+        file: './kepala-tenang-03.mp3',
+        quote: 'Begitu laptop ditutup dan langkah menuju meja makan dimulai, gantungkan lencana kerja di balik pintu.',
+        transcript: 'Jebakan terbesar orang yang memegang banyak amanah adalah membawa seragam kerja masuk ke meja makan rumah. Air yang dituangkan ke dalam cangkir menyejukkan tenggorokan, tetapi air yang tumpah ke atas ranjang hanya mengotori tidur. Setiap peran butuh pintunya sendiri.'
+      },
+      {
+        id: '04',
+        badge: 'Suara 04 · Bab 3',
+        title: 'Menitipkan Arah, Bukan Menitipkan Beban',
+        duration: '01:18',
+        file: './kepala-tenang-04.mp3',
+        quote: 'Sehingga kelak saat kita harus berpulang, orang-orang yang kita cintai hanya kehilangan raga kita, bukan arah hidupnya.',
+        transcript: 'Jika sebuah tatanan langsung macet hanya karena satu orang sedang sakit, yang dibangunnya bukanlah sistem, melainkan ketergantungan. Menitipkan arah berarti memberi peta berkoordinat jelas, berkas rapi tanpa kode rahasia, dan alur keuangan yang bisa dipahami dalam sepuluh menit.'
+      }
+    ];
+
+    const audioGrid = document.getElementById('audioGrid');
+    const audioEls = {};
+    let activeTrackId = null;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    TRACKS.forEach(t => {
+      const card = document.createElement('article');
+      card.className = 'audio-card';
+      card.id = 'ruang-' + t.id;
+      card.innerHTML = `
+        <div class="audio-top">
+          <span class="audio-badge">${t.badge}</span>
+          <span class="audio-dur">${t.duration}</span>
+        </div>
+        <h3>${t.title}</h3>
+        <p class="audio-quote">“${t.quote}”</p>
+        <div class="player-row">
+          <button type="button" class="play-btn" data-id="${t.id}" aria-label="Putar ${t.title}">▶</button>
+          <div class="seek-wrap">
+            <input type="range" class="seek-range" id="seek-${t.id}" min="0" max="100" value="0" aria-label="Posisi audio ${t.title}" />
+            <div class="time-row">
+              <span id="cur-${t.id}">00:00</span>
+              <span id="tot-${t.id}">${t.duration}</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="transcript-toggle" data-trans="${t.id}">Baca ringkasan naskah</button>
+        <div class="transcript-box" id="trans-${t.id}">${t.transcript}</div>
+      `;
+      audioGrid.appendChild(card);
+
+      const audio = new Audio(t.file);
+      audio.preload = 'none';
+      audioEls[t.id] = audio;
+
+      const seek = card.querySelector('#seek-' + t.id);
+      const cur = card.querySelector('#cur-' + t.id);
+      const tot = card.querySelector('#tot-' + t.id);
+      const btn = card.querySelector('.play-btn');
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (isFinite(audio.duration)) tot.textContent = fmtTime(audio.duration);
+      });
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+          seek.value = (audio.currentTime / audio.duration) * 100;
+          cur.textContent = fmtTime(audio.currentTime);
+        }
+      });
+      audio.addEventListener('ended', () => {
+        btn.textContent = '▶';
+        card.classList.remove('playing');
+        activeTrackId = null;
+      });
+      seek.addEventListener('input', () => {
+        if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+      });
+      btn.addEventListener('click', () => {
+        if (activeTrackId && activeTrackId !== t.id) {
+          audioEls[activeTrackId].pause();
+          const prevCard = document.getElementById('ruang-' + activeTrackId);
+          prevCard.classList.remove('playing');
+          prevCard.querySelector('.play-btn').textContent = '▶';
+        }
+        if (audio.paused) {
+          audio.play().catch(() => {
+            btn.textContent = '▶';
+            card.classList.remove('playing');
+            activeTrackId = null;
+            cur.textContent = 'Offline/MP3';
+          });
+          btn.textContent = '❚❚';
+          card.classList.add('playing');
+          activeTrackId = t.id;
+        } else {
+          audio.pause();
+          btn.textContent = '▶';
+          card.classList.remove('playing');
+          activeTrackId = null;
+        }
+      });
+      card.querySelector('.transcript-toggle').addEventListener('click', (e) => {
+        const box = document.getElementById('trans-' + t.id);
+        const open = box.classList.toggle('open');
+        e.target.textContent = open ? 'Tutup ringkasan naskah' : 'Baca ringkasan naskah';
+      });
+    });
+
+    // Deep-link ?ruang=01..04
+    const params = new URLSearchParams(window.location.search);
+    const reqRuang = params.get('ruang');
+    if (reqRuang && document.getElementById('ruang-' + reqRuang)) {
+      const target = document.getElementById('ruang-' + reqRuang);
+      target.style.borderColor = '#214536';
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    }
+
+    // 4. WebAudio Optional Ambient (OFF by default, 100% offline)
+    let actx = null;
+    let ambientMode = 'off';
+    let clockInterval = null;
+    let rainNodes = null;
+
+    function stopAmbient() {
+      if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+      if (rainNodes) {
+        try { rainNodes.src.stop(); rainNodes.gain.disconnect(); } catch (e) {}
+        rainNodes = null;
+      }
+    }
+
+    function startClock() {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      let tick = true;
+      const playTick = () => {
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(tick ? 980 : 760, now);
+        gain.gain.setValueAtTime(0.018, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+        tick = !tick;
+      };
+      playTick();
+      clockInterval = setInterval(playTick, 1000);
+    }
+
+    function startRain() {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const bufferSize = actx.sampleRate * 2;
+      const buffer = actx.createBuffer(1, bufferSize, actx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = data[i];
+        data[i] *= 1.8;
+      }
+      const src = actx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      const filter = actx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 650;
+      const gain = actx.createGain();
+      gain.gain.value = 0.06;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(actx.destination);
+      src.start();
+      rainNodes = { src, gain };
+    }
+
+    function setAmbient(mode) {
+      stopAmbient();
+      ambientMode = mode;
+      if (mode === 'clock') startClock();
+      if (mode === 'rain') startRain();
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.ambient === mode);
+      });
+      const topBtn = document.getElementById('topAmbientBtn');
+      const topLbl = document.getElementById('topAmbientLabel');
+      topBtn.classList.toggle('active', mode !== 'off');
+      topBtn.setAttribute('aria-pressed', mode !== 'off' ? 'true' : 'false');
+      topLbl.textContent = mode === 'off' ? 'Suara Meja: Mati' : (mode === 'clock' ? 'Suara Meja: Jam' : 'Suara Meja: Hujan');
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.addEventListener('click', () => setAmbient(b.dataset.ambient));
+    });
+    document.getElementById('topAmbientBtn').addEventListener('click', () => {
+      setAmbient(ambientMode === 'off' ? 'rain' : 'off');
+    });
+
+    // 5. Tool 1: Meja Pilah Wewenang
+    const DEFAULT_IN = ['Merapikan catatan kerja & janji hari ini', 'Menjawab keluarga dengan nada tenang di meja makan'];
+    const DEFAULT_OUT = ['Tanggapan orang lain atas iktikad baik saya', 'Kejadian masa lalu yang sudah tidak bisa diubah'];
+    let inItems = JSON.parse(localStorage.getItem('ap_kt_in') || 'null') || DEFAULT_IN.slice();
+    let outItems = JSON.parse(localStorage.getItem('ap_kt_out') || 'null') || DEFAULT_OUT.slice();
+
+    function renderSorter() {
+      localStorage.setItem('ap_kt_in', JSON.stringify(inItems));
+      localStorage.setItem('ap_kt_out', JSON.stringify(outItems));
+      const drawList = (elId, arr, key) => {
+        const ul = document.getElementById(elId);
+        ul.innerHTML = '';
+        if (!arr.length) {
+          ul.innerHTML = '<li class="item-row" style="color:#526058;font-style:italic;">Belum ada catatan di kolom ini.</li>';
+          return;
+        }
+        arr.forEach((txt, idx) => {
+          const li = document.createElement('li');
+          li.className = 'item-row';
+          const span = document.createElement('span');
+          span.textContent = txt;
+          const del = document.createElement('button');
+          del.className = 'del-btn';
+          del.type = 'button';
+          del.textContent = '✕';
+          del.setAttribute('aria-label', 'Hapus catatan');
+          del.addEventListener('click', () => {
+            if (key === 'in') inItems.splice(idx, 1); else outItems.splice(idx, 1);
+            renderSorter();
+          });
+          li.appendChild(span);
+          li.appendChild(del);
+          ul.appendChild(li);
+        });
+      };
+      drawList('inList', inItems, 'in');
+      drawList('outList', outItems, 'out');
+    }
+
+    const worryInput = document.getElementById('worryInput');
+    document.getElementById('addInBtn').addEventListener('click', () => {
+      const val = worryInput.value.trim();
+      if (!val) { worryInput.focus(); return; }
+      inItems.unshift(val);
+      worryInput.value = '';
+      renderSorter();
+    });
+    document.getElementById('addOutBtn').addEventListener('click', () => {
+      const val = worryInput.value.trim();
+      if (!val) { worryInput.focus(); return; }
+      outItems.unshift(val);
+      worryInput.value = '';
+      renderSorter();
+    });
+    renderSorter();
+
+    // Export Kartu Kejernihan PNG (100% client-side)
+    document.getElementById('exportCardBtn').addEventListener('click', () => {
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#F6F3EC';
+      ctx.fillRect(0, 0, 1080, 1350);
+      ctx.strokeStyle = '#214536';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 48, 984, 1254);
+
+      ctx.fillStyle = '#214536';
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('KARTU KEJERNIHAN KEPALA · ARAH PULANG PRESS', 96, 128);
+
+      ctx.fillStyle = '#17211C';
+      ctx.font = '500 52px "Newsreader", Georgia, serif';
+      ctx.fillText('Di Balik Kepala yang Tenang', 96, 196);
+
+      const dateStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      ctx.fillStyle = '#526058';
+      ctx.font = '400 22px "JetBrains Mono", monospace';
+      ctx.fillText('Disusun pribadi pada ' + dateStr, 96, 240);
+
+      function wrapLines(text, maxW) {
+        const words = text.split(' ');
+        const lines = [];
+        let line = '';
+        words.forEach(w => {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+          else line = test;
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      let y = 320;
+      ctx.fillStyle = '#214536';
+      ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('1. WILAYAH WEWENANG SAYA (KERJAKAN TENANG)', 96, y);
+      y += 42;
+      ctx.fillStyle = '#17211C';
+      ctx.font = '400 25px "Plus Jakarta Sans", sans-serif';
+      inItems.slice(0, 6).forEach(item => {
+        const lines = wrapLines('• ' + item, 880);
+        lines.forEach(l => { ctx.fillText(l, 96, y); y += 36; });
+        y += 8;
+      });
+
+      y = Math.max(y + 36, 740);
+      ctx.fillStyle = '#7B5B3A';
+      ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('2. DI LUAR WEWENANG (TOLAK MASUK RUANG TENGAH)', 96, y);
+      y += 42;
+      ctx.fillStyle = '#3D4A43';
+      ctx.font = '400 25px "Plus Jakarta Sans", sans-serif';
+      outItems.slice(0, 6).forEach(item => {
+        const lines = wrapLines('— ' + item, 880);
+        lines.forEach(l => { ctx.fillText(l, 96, y); y += 36; });
+        y += 8;
+      });
+
+      ctx.fillStyle = '#526058';
+      ctx.font = 'italic 24px "Newsreader", Georgia, serif';
+      ctx.fillText('“Kepala yang tenang adalah ruang kerja yang bersih dari perkara yang bukan haknya.”', 96, 1210);
+      ctx.font = '400 18px "JetBrains Mono", monospace';
+      ctx.fillText('ahmadizzuddinalqosam.github.io/kepala-tenang.html', 96, 1258);
+
+      const link = document.createElement('a');
+      link.download = 'Kartu-Kejernihan-Kepala.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // 6. Tool 2: Arsitektur Kamar Peran + 60s Ritual Timer
+    const ROOMS = [
+      {
+        name: 'Meja Makan Keluarga',
+        leave: 'Nada bicara administratif, tenggat waktu proyek, kacamata editor, dan keinginan menilai setiap kalimat pasangan atau saudara.',
+        bring: 'Kehadiran utuh sebagai suami, anak, dan saudara kandung. Telinga yang mendengar tanpa buru-buru mengoreksi.',
+        mantra: 'Laptop sudah tertutup. Di meja ini tidak ada atasan, tidak ada bawahan, hanya rumah.'
+      },
+      {
+        name: 'Ruang Kerja & Hukum',
+        leave: 'Beban perasaan pribadi, prasangka, dan keinginan menyenangkan semua pihak di luar batas aturan.',
+        bring: 'Ketelitian dingin, kejelasan batas wewenang, dokumentasi rapi, dan ketegasan yang tetap beradab.',
+        mantra: 'Periksa wewenang lebih dulu sebelum memikul perkara yang bukan haknya.'
+      },
+      {
+        name: 'Ruang Karya Mandiri',
+        leave: 'Tergesa-gesa mengejar validasi luar, membandingkan diri dengan panggung orang lain, atau menumpuk ide tanpa diselesaikan.',
+        bring: 'Disiplin menyelesaikan satu karya sampai matang, jujur pada akar nilai, dan merapikan arsip agar mudah diteruskan.',
+        mantra: 'Satu karya yang tuntas dan jernih lebih berharga daripada sepuluh rencana yang setengah matang.'
+      },
+      {
+        name: 'Ruang Sunyi Pribadi',
+        leave: 'Notifikasi ponsel, berita riuh, dan tuntutan untuk selalu punya jawaban atas segala masalah dunia.',
+        bring: 'Kejujuran mengakui lelah, istirahat yang cukup bagi raga, dan doa yang tidak terburu-buru.',
+        mantra: 'Menarik diri sejenak bukan lari dari amanah, melainkan merawat mesin batin agar tetap waras.'
+      }
+    ];
+
+    const roomTabs = document.getElementById('roomTabs');
+    const roomDetail = document.getElementById('roomDetail');
+    let activeRoom = 0;
+
+    function renderRoom(idx) {
+      activeRoom = idx;
+      const r = ROOMS[idx];
+      roomTabs.querySelectorAll('.room-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+      roomDetail.innerHTML = `
+        <h3>Kamar: ${r.name}</h3>
+        <div class="room-rule leave">
+          <span class="rule-label">Wajib Ditinggalkan di Balik Pintu</span>
+          <p>${r.leave}</p>
+        </div>
+        <div class="room-rule bring">
+          <span class="rule-label">Yang Dibawa Masuk ke Ruangan Ini</span>
+          <p>${r.bring}</p>
+        </div>
+        <p style="font-family:var(--serif);font-style:italic;color:var(--ink-soft);margin-top:10px;">“${r.mantra}”</p>
+      `;
+    }
+
+    ROOMS.forEach((r, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'room-tab' + (idx === 0 ? ' active' : '');
+      btn.textContent = r.name;
+      btn.addEventListener('click', () => renderRoom(idx));
+      roomTabs.appendChild(btn);
+    });
+    renderRoom(0);
+
+    // 60s Ritual Timer
+    let timerLeft = 60;
+    let timerId = null;
+    const timerClock = document.getElementById('timerClock');
+    const timerCue = document.getElementById('timerCue');
+    const startTimerBtn = document.getElementById('startTimerBtn');
+    const CUES = [
+      'Tarik napas pelan... lepaskan ketegangan di bahu dan rahang.',
+      'Gantungkan seragam ruangan sebelumnya di balik pintu.',
+      'Ingat satu wajah yang hendak kamu temui di ruangan berikutnya.',
+      'Siap melangkah masuk dengan kepala jernih dan hati lapang.'
+    ];
+
+    function updateTimerUI() {
+      const m = Math.floor(timerLeft / 60);
+      const s = timerLeft % 60;
+      timerClock.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      if (timerLeft > 45) timerCue.textContent = CUES[0];
+      else if (timerLeft > 25) timerCue.textContent = CUES[1];
+      else if (timerLeft > 5) timerCue.textContent = CUES[2];
+      else timerCue.textContent = CUES[3];
+    }
+
+    startTimerBtn.addEventListener('click', () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        startTimerBtn.textContent = 'Lanjutkan';
+        return;
+      }
+      if (timerLeft <= 0) timerLeft = 60;
+      startTimerBtn.textContent = 'Jeda';
+      timerId = setInterval(() => {
+        timerLeft--;
+        updateTimerUI();
+        if (timerLeft <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          startTimerBtn.textContent = 'Selesai · Mulai Lagi';
+        }
+      }, 1000);
+    });
+
+    document.getElementById('resetTimerBtn').addEventListener('click', () => {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      timerLeft = 60;
+      startTimerBtn.textContent = 'Mulai 60 Detik';
+      updateTimerUI();
+    });
+
+    // 7. Tool 3: Checklist Estafet Arah
+    const ESTAFET_ITEMS = [
+      { id: 'doc', title: 'Peta Dokumen & Berkas Penting Terstruktur', sub: 'Tersimpan rapi dengan nama jelas tanpa kode rahasia yang hanya dimengerti sendiri.' },
+      { id: 'fin', title: 'Alur Keuangan Bisa Dipahami dalam 10 Menit', sub: 'Keluarga inti tahu di mana catatan kas, tagihan rutin, dan tanggungan berada.' },
+      { id: 'work', title: 'Panduan Perawatan Karya & Amanah Tertulis', sub: 'Jika hari ini kita beristirahat, ada langkah jelas untuk meneruskan atau menutupnya dengan rapi.' },
+      { id: 'contact', title: 'Daftar Kontak Kunci Keluarga & Rekan Terpercaya', sub: 'Nomor penting lembaga, dokter, dan kawan tepercaya mudah dijangkau.' },
+      { id: 'note', title: 'Pesan Terbuka untuk Lingkar Terdekat', sub: 'Alasan di balik keputusan penting sudah diceritakan selagi masih sehat dan lapang.' }
+    ];
+
+    let estafetState = JSON.parse(localStorage.getItem('ap_kt_estafet') || '{}');
+    const estafetList = document.getElementById('estafetList');
+
+    function renderEstafet() {
+      localStorage.setItem('ap_kt_estafet', JSON.stringify(estafetState));
+      estafetList.innerHTML = '';
+      let done = 0;
+      ESTAFET_ITEMS.forEach(item => {
+        const checked = !!estafetState[item.id];
+        if (checked) done++;
+        const label = document.createElement('label');
+        label.className = 'check-item';
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} />
+          <span>
+            <span class="check-title">${item.title}</span>
+            <span class="check-sub">${item.sub}</span>
+          </span>
+        `;
+        label.querySelector('input').addEventListener('change', (e) => {
+          estafetState[item.id] = e.target.checked;
+          renderEstafet();
+        });
+        estafetList.appendChild(label);
+      });
+      document.getElementById('estafetScore').textContent = `${done} / ${ESTAFET_ITEMS.length} Terpenuhi`;
+      document.getElementById('estafetFill').style.width = ((done / ESTAFET_ITEMS.length) * 100) + '%';
+    }
+    renderEstafet();
+  </script>
+</body>
+</html>
