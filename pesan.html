@@ -140,7 +140,7 @@
     <h2>3. Ringkasan & Kirim Pesanan</h2>
     <div class="summary-box">
       <div class="total-line">
-        <span>Estimasi Mahar Buku</span>
+        <span>Estimasi Harga Cetak</span>
         <span id="grandTotal">Rp0</span>
       </div>
       <div id="summaryText" class="note">Belum ada buku dipilih. Silakan tekan tombol + pada daftar di atas.</div>
@@ -224,7 +224,7 @@ function buildOrderMessage() {
   const srcLine = sourceTag ? `\nSumber: ${sourceTag}` : "";
   return {
     chosen, total,
-    text: `Halo Arah Pulang Press, saya ingin memesan buku cetak:\n\n${lines}\n\nEstimasi Mahar Buku: ${rp(total)} (belum ongkir Jakarta Barat)\nNama: ${nama}\nKota/Kecamatan: ${kota}\nAlamat: ${alamat}\nCatatan: ${catatan}${srcLine}\n\nMohon info total ongkir dan nomor rekening pembayarannya. Terima kasih.`
+    text: `Halo Arah Pulang Press, saya ingin memesan buku cetak:\n\n${lines}\n\nEstimasi Harga Cetak: ${rp(total)} (belum ongkir Jakarta Barat)\nNama: ${nama}\nKota/Kecamatan: ${kota}\nAlamat: ${alamat}\nCatatan: ${catatan}${srcLine}\n\nMohon info total ongkir dan nomor rekening pembayarannya. Terima kasih.`
   };
 }
 
@@ -261,5 +261,6 @@ function copyOrder() {
 
 render();
 </script>
+<div style="margin:20px auto;max-width:720px;padding:14px 18px;border:1px solid rgba(15,23,42,0.12);border-radius:12px;background:#FAF7F2;font-size:13px;line-height:1.65;color:#334155;"><strong style="color:#0F172A;">Dukungan Sukarela Gerakan Arah Pulang:</strong> Ingin mendukung keberlanjutan riset dan penulisan tanpa membeli buku? Jalur dukungan sukarela terbuka terpisah dari transaksi niaga buku — cukup hubungi kontak resmi kami di atas.</div>
 </body>
 </html>
