@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sebuah Kecerdasan Buatan — Audio Manifesto &amp; Cek Mandiri Sindrom AI | Arah Pulang</title>
+  <meta name="description" content="Pendamping resmi buku Sebuah Kecerdasan Buatan karya Ahmad Izzuddin Al Qosam, S.H. — Narasi Audio Manifesto, 6 Pilar Filsafat AI, Cek Mandiri Sindrom AI (10 Pertanyaan), dan Timer Jeda Tanpa Layar 5 Menit.">
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/sebuah-kecerdasan-buatan.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sebuah Kecerdasan Buatan — Manifesto Nalar Manusia di Era Mesin">
+  <meta property="og:description" content="Narasi Audio Manifesto, 6 Pilar Filsafat AI, Cek Mandiri Sindrom AI, dan 5 Prinsip Rem Batin.">
+  <meta property="og:url" content="https://ahmadizzuddinalqosam.github.io/sebuah-kecerdasan-buatan.html">
+  <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/buku-ai-front-v5.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #111317;
+      --obsidian-card: #181B22;
+      --obsidian-line: rgba(255, 255, 255, 0.14);
+      --log-paper: #F2F3F5;
+      --white: #FFFFFF;
+      --ink: #14171D;
+      --ink-soft: #2D323C;
+      --muted: #525B68;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-tint: #FEF3C7;
+      --border: #CBD5E1;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--log-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* SINGLE-ROW STICKY NAV (360px SAFE) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(17, 19, 23, 0.96);
+      color: var(--white);
+      border-bottom: 2px solid var(--amber);
+      backdrop-filter: blur(6px);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-sys {
+      color: var(--amber);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #CBD5E1;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--amber);
+      color: var(--obsidian);
+      padding: 5px 10px;
+      border-bottom: none;
+      font-weight: 700;
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: #FBBF24;
+      color: var(--obsidian);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* OBSIDIAN TERMINAL HERO */
+    .hero {
+      background-color: var(--obsidian);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--white);
+      padding: 44px 0 56px;
+      border-bottom: 3px solid var(--amber);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--obsidian-line);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta .kicker { color: var(--amber); }
+    .hero-meta .code { color: #94A3B8; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .prompt-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #94A3B8;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 6.2vw, 68px);
+      font-weight: 700;
+      line-height: 0.96;
+      color: var(--white);
+    }
+
+    .buatan-block {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--amber);
+      color: var(--obsidian);
+      font-family: var(--font-mono);
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 6px 18px;
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      margin-top: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    .hero-quote {
+      margin-top: 20px;
+      padding-left: 16px;
+      border-left: 3px solid var(--amber);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.45;
+      color: #CBD5E1;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--obsidian);
+      border-color: var(--amber);
+    }
+
+    .btn-amber:hover { background: #FBBF24; }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .btn-dark {
+      background: var(--obsidian);
+      color: var(--white);
+      border-color: var(--obsidian);
+    }
+
+    .btn-dark:hover { background: #232730; }
+
+    .btn-outline-dark {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* COVER STAGE */
+    .cover-stage {
+      background: var(--obsidian-card);
+      border: 1px solid var(--obsidian-line);
+      padding: 14px;
+    }
+
+    .cover-frame {
+      background: var(--obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      aspect-ratio: 148.5 / 210;
+      overflow: hidden;
+    }
+
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cover-tab {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #CBD5E1;
+      cursor: pointer;
+    }
+
+    .cover-tab.active {
+      background: var(--amber);
+      color: var(--obsidian);
+      border-color: var(--amber);
+    }
+
+    /* SECTIONS ON LOG PAPER */
+    .sec {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .sec-desc {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* AUDIO BRIEFINGS */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .audio-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--obsidian);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .audio-card.is-playing {
+      border-top-color: var(--amber);
+      box-shadow: 0 8px 24px rgba(17, 19, 23, 0.08);
+    }
+
+    .audio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border-bottom: 1px solid var(--log-paper);
+      padding-bottom: 8px;
+    }
+
+    .audio-code { font-weight: 700; color: var(--amber-dark); }
+    .audio-dur { color: var(--muted); }
+
+    .audio-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-top: 6px;
+    }
+
+    .audio-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      background: var(--obsidian);
+      color: var(--white);
+      border: 1px solid var(--obsidian);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-card.is-playing .play-btn {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--obsidian);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--log-paper);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 6 PILAR GRID */
+    .pilar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .pilar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      padding: 18px 20px;
+    }
+
+    .pilar-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pilar-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .pilar-text {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* DIAGNOSTIC QUIZ */
+    .quiz-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--obsidian);
+      padding: 24px;
+    }
+
+    .q-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--log-paper);
+    }
+
+    .q-item:last-of-type { border-bottom: none; }
+
+    .q-label {
+      display: block;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scale label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--log-paper);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .scale input { accent-color: var(--amber-dark); }
+
+    .scale label:has(input:checked) {
+      background: var(--obsidian);
+      color: var(--amber);
+      border-color: var(--obsidian);
+      font-weight: 700;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-left: 4px solid var(--obsidian);
+    }
+
+    .result-panel.show { display: block; }
+    .result-panel h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .res-safe { background: var(--ok-bg); border-left-color: var(--ok); }
+    .res-warn { background: var(--amber-tint); border-left-color: var(--amber-dark); }
+    .res-danger { background: var(--danger-bg); border-left-color: var(--danger); }
+
+    /* 5 PRINSIP REM BATIN & TIMER 5 MENIT */
+    .timer-bar {
+      background: var(--obsidian);
+      color: var(--white);
+      border-left: 5px solid var(--amber);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .timer-clock {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+      min-width: 96px;
+    }
+
+    .rem-list {
+      border-top: 2px solid var(--obsidian);
+    }
+
+    .rem-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: 16px;
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      align-items: baseline;
+    }
+
+    .rem-row:nth-child(even) { background: #F8F9FA; }
+
+    .rem-num {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--amber-dark);
+    }
+
+    .rem-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .rem-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* ORDER BAND */
+    .order-band {
+      background: var(--obsidian);
+      color: var(--white);
+      border-top: 3px solid var(--amber);
+      padding: 38px 28px;
+      margin: 48px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .order-band h2 {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .order-band p {
+      color: #CBD5E1;
+      max-width: 560px;
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 0 44px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .foot-links a:hover { color: var(--amber-dark); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .cover-stage { max-width: 340px; }
+      .audio-grid { grid-template-columns: 1fr; }
+      .scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rem-row { grid-template-columns: 58px 1fr; }
+      .rem-desc { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-sys">SYS://03</span>
+        <span>ARAH PULANG</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Halaman">
+        <a href="./index.html">Beranda</a>
+        <a href="#audio">Audio</a>
+        <a href="#pilar">6 Pilar</a>
+        <a href="#cek-ai">Cek Sindrom AI</a>
+        <a href="#rem">Rem Batin</a>
+        <a href="./pesan.html" class="nav-cta">Pesan Buku</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-meta">
+          <span class="kicker">MANIFESTO NALAR MANUSIA DI ERA MESIN</span>
+          <span class="code">LOG // 03 &middot; ARAH PULANG PRESS</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="prompt-tag">&gt; COMPUTATION &ne; CONSCIOUSNESS</div>
+            <h1 class="hero-title">Sebuah<br>Kecerdasan</h1>
+            <div>
+              <span class="buatan-block">[ BUATAN ]</span>
+            </div>
+            <p class="hero-sub">Menggugat Makna, Kesadaran &amp; Kendali Manusia</p>
+            <blockquote class="hero-quote">
+              &ldquo;Mesin makin cepat menjawab segala hal, sementara manusia kian lupa pertanyaan apa yang sungguh penting.&rdquo;
+            </blockquote>
+            <div class="hero-actions">
+              <a href="#cek-ai" class="btn btn-amber">Cek Mandiri Sindrom AI</a>
+              <a href="#audio" class="btn btn-outline-light">Putar Audio Manifesto</a>
+              <a href="./pesan.html" class="btn btn-outline-light">Pesan Edisi Cetak</a>
+            </div>
+          </div>
+
+          <div class="cover-stage">
+            <div class="cover-frame">
+              <img id="coverImg" src="./buku-ai-front-v5.jpg?v=20261212v5" alt="Sampul Depan Buku Sebuah Kecerdasan Buatan">
+            </div>
+            <div class="cover-tabs">
+              <button type="button" class="cover-tab active" id="tabFront" onclick="setCover('front')">Sampul Depan</button>
+              <button type="button" class="cover-tab" id="tabBack" onclick="setCover('back')">Sampul Belakang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO MANIFESTO & REM BATIN -->
+    <section class="sec" id="audio">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">01 // Narasi Suara</div>
+            <h2 class="sec-title">Dengarkan Manifesto &amp; Rem Batin</h2>
+          </div>
+          <p class="sec-desc">Dua rekaman ringkas untuk mengembalikan jarak pandang di tengah banjir notifikasi dan kecepatan layar.</p>
+        </div>
+
+        <div class="audio-grid">
+          <article class="audio-card" id="card-01">
+            <div>
+              <div class="audio-top">
+                <span class="audio-code">TRACK 01 &middot; PROLOG</span>
+                <span class="audio-dur" id="dur-01">01:03</span>
+              </div>
+              <h3 class="audio-title">Melampaui Alat &amp; Portal Waktu</h3>
+              <p class="audio-note">Mengapa kecerdasan buatan bisa menjadi cermin paling jujur di tangan pengalaman matang, atau ruang gema di tangan ego.</p>
+            </div>
+            <div class="audio-controls">
+              <button type="button" class="play-btn" id="btn-01" onclick="toggleAudio('01')" aria-label="Putar Track 01">&#9654;</button>
+              <div class="progress-wrap">
+                <div class="progress-bar" onclick="seekAudio(event, '01')">
+                  <div class="progress-fill" id="fill-01"></div>
+                </div>
+                <div class="time-row">
+                  <span id="cur-01">00:00</span>
+                  <span id="tot-01">01:03</span>
+                </div>
+              </div>
+            </div>
+            <audio id="audio-01" src="./kecerdasan-buatan-01.mp3" preload="none"></audio>
+          </article>
+
+          <article class="audio-card" id="card-02">
+            <div>
+              <div class="audio-top">
+                <span class="audio-code">TRACK 02 &middot; PANDUAN</span>
+                <span class="audio-dur" id="dur-02">01:07</span>
+              </div>
+              <h3 class="audio-title">Lima Prinsip Rem Batin</h3>
+              <p class="audio-note">Panduan menata kedaulatan akal, verifikasi lapangan, arsip mandiri, etika ekologis, hingga jam mati layar malam hari.</p>
+            </div>
+            <div class="audio-controls">
+              <button type="button" class="play-btn" id="btn-02" onclick="toggleAudio('02')" aria-label="Putar Track 02">&#9654;</button>
+              <div class="progress-wrap">
+                <div class="progress-bar" onclick="seekAudio(event, '02')">
+                  <div class="progress-fill" id="fill-02"></div>
+                </div>
+                <div class="time-row">
+                  <span id="cur-02">00:00</span>
+                  <span id="tot-02">01:07</span>
+                </div>
+              </div>
+            </div>
+            <audio id="audio-02" src="./kecerdasan-buatan-02.mp3" preload="none"></audio>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 PILAR FILSAFAT AI -->
+    <section class="sec" id="pilar">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">02 // Peta Gagasan</div>
+            <h2 class="sec-title">Enam Pilar Nalar Era Mesin</h2>
+          </div>
+          <p class="sec-desc">Ringkasan enam pokok bahasan buku cetak agar pembaca bisa menimbang posisi teknologinya secara jernih.</p>
+        </div>
+
+        <div class="pilar-grid">
+          <article class="pilar-card">
+            <div class="pilar-code">PILAR 01</div>
+            <h3 class="pilar-title">Portal Percepatan Waktu</h3>
+            <p class="pilar-text">AI memadatkan proses riset dan eksekusi bertahun-tahun menjadi hitungan jam. Namun kecepatan tanpa arah justru mempercepat kesesatan dan kelelahan batin.</p>
+          </article>
+
+          <article class="pilar-card">
+            <div class="pilar-code">PILAR 02</div>
+            <h3 class="pilar-title">Cermin Kejujuran Pengalaman</h3>
+            <p class="pilar-text">Di tangan orang yang matang pengalaman dan jujur pada kenyataan, AI menjadi cermin bebas basa-basi. Di tangan ego dangkal, ia hanya memperbesar ilusi.</p>
+          </article>
+
+          <article class="pilar-card">
+            <div class="pilar-code">PILAR 03</div>
+            <h3 class="pilar-title">Komersialitas Arsitektur</h3>
+            <p class="pilar-text">Tidak ada mesin yang netral. Batas sensor, kurasi data, dan gaya jawaban tunduk pada agenda bisnis pemilik server&mdash;sehingga kedaulatan arsip mandiri adalah keharusan.</p>
+          </article>
+
+          <article class="pilar-card">
+            <div class="pilar-code">PILAR 04</div>
+            <h3 class="pilar-title">Ekologi &amp; &ldquo;Sungai Mengering&rdquo;</h3>
+            <p class="pilar-text">Pusat data raksasa menyedot listrik dan air pendingin dalam skala besar. Peringatan ekologis ini mengingatkan kita agar tidak rakus memproduksi sampah digital.</p>
+          </article>
+
+          <article class="pilar-card">
+            <div class="pilar-code">PILAR 05</div>
+            <h3 class="pilar-title">Qiyasan Fitnah Akhir Zaman</h3>
+            <p class="pilar-text">Bukan vonis teologis harfiah, melainkan pembacaan pola fitnah: realitas tiruan yang melenakan (qiyasan Dajjal) dan ekspansi yang menjebol pagar kendali (qiyasan Ya&rsquo;juj Ma&rsquo;juj).</p>
+          </article>
+
+          <article class="pilar-card">
+            <div class="pilar-code">PILAR 06</div>
+            <h3 class="pilar-title">Anatomi 6 Penyakit Sindrom AI</h3>
+            <p class="pilar-text">Enam gejala yang wajib diwaspadai: Delusi Validasi, Atrofi Nalar, Ilusi Kedalaman, Hiper-Akselerasi, Solitude Digital, dan hilangnya Rem Spiritual.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CEK MANDIRI SINDROM AI -->
+    <section class="sec" id="cek-ai">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">03 // Audit Diri</div>
+            <h2 class="sec-title">Cek Mandiri: Indeks Sindrom AI</h2>
+          </div>
+          <p class="sec-desc">Jawab dengan jujur sesuai kebiasaan Anda dalam 30 hari terakhir (1 = Tidak Pernah, 5 = Sangat Sering). Jawaban tersimpan lokal di perangkat Anda.</p>
+        </div>
+
+        <div class="quiz-box">
+          <form id="aiQuiz">
+            <div id="questionsContainer"></div>
+            <div class="quiz-actions">
+              <button type="submit" class="btn btn-amber">Hitung Skor &amp; Rekomendasi Rem Batin</button>
+              <button type="button" class="btn btn-outline-dark" onclick="resetQuiz()">Ulangi Kuesioner</button>
+            </div>
+          </form>
+          <div id="resultPanel" class="result-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 PRINSIP REM BATIN & JEDA 5 MENIT -->
+    <section class="sec" id="rem">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">04 // Protokol Kedaulatan</div>
+            <h2 class="sec-title">Lima Prinsip Rem Batin Ber-AI</h2>
+          </div>
+          <p class="sec-desc">Terapkan lima jangkar berikut sebelum dan sesudah membuka layar kerja.</p>
+        </div>
+
+        <div class="timer-bar">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);">Latihan Harian &middot; Jeda Tanpa Layar</div>
+            <div style="font-size:15px;margin-top:3px;">Letakkan ponsel dan matikan layar selama 5 menit untuk mengembalikan kendali perhatian.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span class="timer-clock" id="jedaDisplay">05:00</span>
+            <button type="button" class="btn btn-amber" onclick="startJeda()">Mulai Jeda</button>
+            <button type="button" class="btn btn-outline-light" onclick="resetJeda()">Reset</button>
+          </div>
+        </div>
+
+        <div class="rem-list">
+          <div class="rem-row">
+            <span class="rem-num">REM 01</span>
+            <span class="rem-title">Kedaulatan Manusia</span>
+            <span class="rem-desc">AI adalah mitra bedah pola, bukan pengganti akal, nurani, maupun sanad keilmuan.</span>
+          </div>
+          <div class="rem-row">
+            <span class="rem-num">REM 02</span>
+            <span class="rem-title">Uji Pengalaman Nyata</span>
+            <span class="rem-desc">Verifikasi keluaran mesin dengan realitas lapangan dan rujukan primer sebelum diyakini.</span>
+          </div>
+          <div class="rem-row">
+            <span class="rem-num">REM 03</span>
+            <span class="rem-title">Kedaulatan Arsip</span>
+            <span class="rem-desc">Simpan memori dan dokumen induk di ruang mandiri agar tidak tersandera satu vendor.</span>
+          </div>
+          <div class="rem-row">
+            <span class="rem-num">REM 04</span>
+            <span class="rem-title">Etika Ekologis</span>
+            <span class="rem-desc">Gunakan daya komputasi secara terarah untuk karya yang jernih dan bermanfaat nyata.</span>
+          </div>
+          <div class="rem-row">
+            <span class="rem-num">REM 05</span>
+            <span class="rem-title">Rem Spiritual</span>
+            <span class="rem-desc">Tetapkan jam mati layar setiap malam; kunci hati pada <em>Laa haula wa laa quwwata illa billah</em>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="order-band">
+        <div>
+          <h2>Miliki Edisi Cetak A5 Lengkapnya</h2>
+          <p>Laman ini adalah pendamping audio dan alat uji mandiri resmi untuk buku <strong>Sebuah Kecerdasan Buatan</strong>. Naskah lengkap diterbitkan dalam edisi cetak terbatas Arah Pulang Press.</p>
+        </div>
+        <a href="./pesan.html" class="btn btn-amber">Pesan Buku Cetak</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>&copy; Arah Pulang Press &middot; Ahmad Izzuddin Al Qosam, S.H.</div>
+      <div class="foot-links">
+        <a href="./index.html">Beranda</a>
+        <a href="./pintu-pulang.html">Pintu Pulang</a>
+        <a href="./mendobrak-pola.html">Mendobrak Pola</a>
+        <a href="./kepala-tenang.html">Di Balik Kepala yang Tenang</a>
+        <a href="./pesan.html">Pesan Buku</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* COVER TOGGLE */
+    function setCover(side) {
+      const img = document.getElementById('coverImg');
+      const tf = document.getElementById('tabFront');
+      const tb = document.getElementById('tabBack');
+      if (side === 'front') {
+        img.src = './buku-ai-front-v5.jpg?v=20261212v5';
+        img.alt = 'Sampul Depan Buku Sebuah Kecerdasan Buatan';
+        tf.classList.add('active');
+        tb.classList.remove('active');
+      } else {
+        img.src = './buku-ai-back-v5.jpg?v=20261212v5';
+        img.alt = 'Sampul Belakang Buku Sebuah Kecerdasan Buatan';
+        tb.classList.add('active');
+        tf.classList.remove('active');
+      }
+    }
+
+    /* AUDIO PLAYER */
+    const tracks = ['01', '02'];
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function toggleAudio(id) {
+      const target = document.getElementById('audio-' + id);
+      tracks.forEach(t => {
+        if (t !== id) {
+          const other = document.getElementById('audio-' + t);
+          if (!other.paused) {
+            other.pause();
+            document.getElementById('btn-' + t).innerHTML = '&#9654;';
+            document.getElementById('card-' + t).classList.remove('is-playing');
+          }
+        }
+      });
+      if (target.paused) {
+        target.play().catch(() => {});
+        document.getElementById('btn-' + id).innerHTML = '&#10074;&#10074;';
+        document.getElementById('card-' + id).classList.add('is-playing');
+      } else {
+        target.pause();
+        document.getElementById('btn-' + id).innerHTML = '&#9654;';
+        document.getElementById('card-' + id).classList.remove('is-playing');
+      }
+    }
+
+    function seekAudio(ev, id) {
+      const a = document.getElementById('audio-' + id);
+      if (!a.duration) return;
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      a.currentTime = ratio * a.duration;
+    }
+
+    tracks.forEach(id => {
+      const a = document.getElementById('audio-' + id);
+      a.addEventListener('timeupdate', () => {
+        document.getElementById('cur-' + id).textContent = fmtTime(a.currentTime);
+        if (a.duration) {
+          document.getElementById('tot-' + id).textContent = fmtTime(a.duration);
+          document.getElementById('fill-' + id).style.width = ((a.currentTime / a.duration) * 100) + '%';
+        }
+      });
+      a.addEventListener('ended', () => {
+        document.getElementById('btn-' + id).innerHTML = '&#9654;';
+        document.getElementById('card-' + id).classList.remove('is-playing');
+      });
+    });
+
+    /* SINDROM AI DIAGNOSTIC (10 QUESTIONS + LOCALSTORAGE) */
+    const QUIZ_KEY = 'ai_sindrom_quiz_v1';
+    const questions = [
+      '1. Saya merasa lebih puas berdiskusi dengan AI daripada manusia karena AI jarang membantah atau menyinggung ego saya.',
+      '2. Saya langsung meminta jawaban ke AI sebelum mencoba berpikir dan mengurai masalah sendiri terlebih dahulu.',
+      '3. Saya merasa sudah menguasai suatu topik hanya karena berhasil menyusun ringkasan panjang lewat AI dalam hitungan detik.',
+      '4. Kecepatan AI justru membuat saya terus menambah target kerja baru hingga lelah batin dan kehilangan waktu tenang.',
+      '5. Saat menghadapi masalah pribadi atau keluarga, saya lebih dulu curhat ke AI dibanding berbicara jujur dengan pasangan/keluarga/guru.',
+      '6. Saya jarang memeriksa ulang (verifikasi sumber primer) atas fakta, ayat, atau aturan hukum yang diberikan AI.',
+      '7. Seluruh catatan penting dan ingatan proyek saya hanya tersimpan di riwayat chat AI tanpa arsip mandiri yang terstruktur.',
+      '8. Saya merasa gelisah atau buntu total apabila tidak bisa mengakses AI selama satu hari kerja penuh.',
+      '9. Saya sering menghasilkan banyak konten/dokumen dengan AI tanpa menakar apakah karya itu benar-benar bermanfaat bagi sesama.',
+      '10. Saya lupa menetapkan jam mati layar malam hari sehingga pikiran terus terpacu oleh layar menjelang tidur.'
+    ];
+    const labels = ['1 · Tidak Pernah', '2 · Jarang', '3 · Kadang', '4 · Sering', '5 · Sangat Sering'];
+
+    let savedAnswers = {};
+    try { savedAnswers = JSON.parse(localStorage.getItem(QUIZ_KEY) || '{}') || {}; } catch (e) { savedAnswers = {}; }
+
+    const container = document.getElementById('questionsContainer');
+    questions.forEach((q, idx) => {
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      let opts = '';
+      for (let v = 1; v <= 5; v++) {
+        const checked = savedAnswers['q' + idx] === v ? 'checked' : '';
+        opts += `<label><input type="radio" name="q${idx}" value="${v}" ${v === 1 ? 'required' : ''} ${checked} onchange="saveAns(${idx},${v})"> ${labels[v - 1]}</label>`;
+      }
+      div.innerHTML = `<span class="q-label">${q}</span><div class="scale">${opts}</div>`;
+      container.appendChild(div);
+    });
+
+    function saveAns(idx, val) {
+      savedAnswers['q' + idx] = val;
+      try { localStorage.setItem(QUIZ_KEY, JSON.stringify(savedAnswers)); } catch (e) {}
+    }
+
+    function showScore(total) {
+      const panel = document.getElementById('resultPanel');
+      panel.className = 'result-panel show';
+      if (total <= 20) {
+        panel.classList.add('res-safe');
+        panel.innerHTML = `<h3>Skor Anda: ${total} / 50 — Zona Sehat &amp; Berdaulat</h3><p>Anda memosisikan AI secara proporsional sebagai akselerator waktu tanpa kehilangan kedaulatan akal dan ketenangan hati. Pertahankan disiplin verifikasi pengalaman nyata, arsip mandiri, dan jam mati layar.</p>`;
+      } else if (total <= 35) {
+        panel.classList.add('res-warn');
+        panel.innerHTML = `<h3>Skor Anda: ${total} / 50 — Zona Waspada Ketergantungan</h3><p>Mulai muncul gejala awal Sindrom AI (seperti pengalihan nalar atau hiper-akselerasi). Terapkan aturan jeda: rumuskan kerangka pikir manual selama 10 menit sebelum membuka AI, dan aktifkan jam mati layar malam hari.</p>`;
+      } else {
+        panel.classList.add('res-danger');
+        panel.innerHTML = `<h3>Skor Anda: ${total} / 50 — Zona Merah Sindrom AI (Wajib Rem Batin)</h3><p>Ketergantungan kognitif dan emosional terhadap mesin sudah tinggi. Ambil puasa layar 24 jam, kembalikan dialog ke keluarga dan guru nyata, pindahkan memori penting ke arsip mandiri, dan pulangkan hati pada <em>Laa haula wa laa quwwata illa billah</em>.</p>`;
+      }
+    }
+
+    document.getElementById('aiQuiz').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let total = 0;
+      for (let i = 0; i < questions.length; i++) {
+        const val = document.querySelector(`input[name="q${i}"]:checked`);
+        if (val) total += parseInt(val.value, 10);
+      }
+      showScore(total);
+      document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    function resetQuiz() {
+      savedAnswers = {};
+      try { localStorage.removeItem(QUIZ_KEY); } catch (e) {}
+      document.getElementById('aiQuiz').reset();
+      const panel = document.getElementById('resultPanel');
+      panel.className = 'result-panel';
+      panel.innerHTML = '';
+    }
+
+    /* TIMER JEDA 5 MENIT */
+    let secJeda = 300, jedaId = null;
+    function drawJeda() {
+      const m = String(Math.floor(secJeda / 60)).padStart(2, '0');
+      const s = String(secJeda % 60).padStart(2, '0');
+      document.getElementById('jedaDisplay').textContent = m + ':' + s;
+    }
+    function startJeda() {
+      if (jedaId) return;
+      jedaId = setInterval(() => {
+        if (secJeda > 0) {
+          secJeda--;
+          drawJeda();
+        } else {
+          clearInterval(jedaId);
+          jedaId = null;
+          alert('Alhamdulillah. 5 menit jeda tanpa layar selesai. Kembalilah ke meja kerja dengan niat yang jernih.');
+        }
+      }, 1000);
+    }
+    function resetJeda() {
+      clearInterval(jedaId);
+      jedaId = null;
+      secJeda = 300;
+      drawJeda();
+    }
+  </script>
+</body>
+</html>
