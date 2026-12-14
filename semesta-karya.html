@@ -45,7 +45,7 @@ body {
 .nav-links a:hover { color: var(--navy); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 0.9rem;
+  border-radius: 3px; padding: 11px 20px; font-weight: 700; font-size: 0.9rem;
   text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: 0.2s ease;
   font-family: inherit;
 }
@@ -60,7 +60,7 @@ body {
   display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem;
   font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--terra); border: 1px solid rgba(184,90,58,0.4);
-  padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+  padding: 5px 12px; border-radius: 3px; margin-bottom: 16px;
 }
 .hero-grid {
   display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center;
@@ -363,6 +363,22 @@ footer {
           <p>Punya satu folder gagasan yang ingin segera dibangun utuh lintas medium? Mari bedah bersama dari awal.</p>
         </div>
         <button class="btn btn-outline" onclick="openModal()">Ajukan Konsultasi</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="audio-pengantar" style="margin-top:44px; padding:28px 24px; background:var(--paper-alt); border:1px solid var(--line); border-radius:4px;">
+    <div class="panel-tag">Kanal Suara • Ringkasan Audio</div>
+    <h2 style="margin-bottom:8px;">Dengarkan Pengantar Semesta Karya</h2>
+    <p class="sec-sub" style="margin-bottom:18px;">Dua trek audio singkat untuk memahami bagaimana satu gagasan inti diturunkan menjadi buku induk, laman interaktif, hingga sistem karya lintas medium.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+      <div style="background:var(--card); border:1px solid var(--line); border-radius:4px; padding:16px;">
+        <div style="font-weight:700; font-size:0.95rem; color:var(--navy); margin-bottom:8px;">01 • Kuburan Catatan di Ponsel Kita</div>
+        <audio controls preload="none" src="./semesta-karya-01.mp3" style="width:100%;"></audio>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--line); border-radius:4px; padding:16px;">
+        <div style="font-weight:700; font-size:0.95rem; color:var(--navy); margin-bottom:8px;">02 • 3 Tangga Eksekusi dari Satu Gagasan</div>
+        <audio controls preload="none" src="./semesta-karya-02.mp3" style="width:100%;"></audio>
       </div>
     </div>
   </section>
