@@ -162,6 +162,7 @@
 
 <script>
 const ITEMS = [
+  { id: "PKT6", name: "Paket Lengkap 6 Buku Arah Pulang Press (Hemat Rp41.000)", meta: "Lini 1–6 Utuh: PULANG, Mendobrak Pola, Kecerdasan Buatan, Kompas Lembaga, Semesta Karya, & Di Balik Kepala yang Tenang", price: 259000 },
   { id: "PKT4", name: "Paket Lengkap 4 Buku Utama (Hemat Rp23.000)", meta: "PULANG + Mendobrak Pola + Kecerdasan Buatan + Kompas Lembaga", price: 149000 },
   { id: "AP01", name: "01. PULANG (+ Enam Pintu Sunyi)", meta: "40 hlm · ISO A5 Booklet Lapis Mika Bening", price: 49000 },
   { id: "AP02", name: "02. Mendobrak Sebuah Pola & Seni Menikmati Ketidaknyamanan", meta: "36 hlm · ISO A5 Booklet Lapis Mika Bening", price: 45000 },
@@ -178,7 +179,7 @@ ITEMS.forEach(i => qty[i.id] = 0);
 const params = new URLSearchParams(window.location.search);
 const sourceTag = (params.get("src") || "").trim();
 const produkParam = (params.get("produk") || sourceTag || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-const matchMap = { AP01: "AP01", AP02: "AP02", AP03: "AP03", AP04: "AP04", AP05: "AP05", AP06: "AP06", PKT4: "PKT4" };
+const matchMap = { AP01: "AP01", AP02: "AP02", AP03: "AP03", AP04: "AP04", AP05: "AP05", AP06: "AP06", PKT4: "PKT4", PKT6: "PKT6" };
 Object.keys(matchMap).forEach(k => {
   if (produkParam.includes(k)) { qty[matchMap[k]] = 1; }
 });
