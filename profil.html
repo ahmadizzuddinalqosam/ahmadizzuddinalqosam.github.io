@@ -438,7 +438,7 @@
       color: #9E2626; border-bottom: 1px solid #9E2626; padding-bottom: 2px;
     }
 
-    /* V19: Portal Lintas-Indra Strip (Anti-Buntung) */
+    /* V19: Portal Lintas-Indra Strip (Utuh & Berfungsi Penuh) */
     .portal-bridge {
       margin-top: 26px; padding: clamp(18px, 2.6vw, 26px);
       background: #FFFFFF; border: 1px solid var(--line-strong);
@@ -510,6 +510,29 @@
     }
     .hidden-craft-profil.is-revealed { opacity: 1; transform: translateY(0); }
 
+  
+    /* Bilingual CV Filter Bar */
+    .cv-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; margin-bottom: 4px;
+    }
+    .cv-tab {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink-2);
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .cv-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .cv-tab.is-active { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
+    .cv-lang-pill {
+      display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; padding: 2px 7px; border-radius: 4px; margin-right: 6px;
+      vertical-align: middle;
+    }
+    .cv-lang-id { background: rgba(158, 38, 38, 0.10); color: #9E2626; }
+    .cv-lang-en { background: rgba(140, 90, 43, 0.14); color: #70451E; }
+    .bio-card[data-cv-lang].is-hidden { display: none; }
+
   </style>
 </head>
 <body>
@@ -552,7 +575,7 @@
               Pendidik, pengelola bidang pendidikan, penulis independen, dan penggerak ruang dialog berbasis di Jakarta Barat. Berangkat dari studi <strong data-proof>S1 Hukum Keluarga Islam (S.H.)</strong> di <strong data-proof>UIN Sultan Maulana Hasanuddin Banten</strong> (2017–2023) serta akar jurnalistik sejak <strong data-proof>MAN 1 Jakarta</strong>, ia memadukan ketajaman membaca struktur aturan dengan bahasa manusiawi yang membumi.
             </p>
             <div class="hero-actions">
-              <a class="btn-primary" href="#cv">Unduh CV (ATS &amp; Kreatif) ↓</a>
+              <a class="btn-primary" href="#cv">Unduh CV (ID &amp; EN) ↓</a>
               <a class="btn-outline" href="#bio">Salin Bio 1-Klik</a>
               <button class="btn-outline" type="button" id="openContactHero">Hubungi Langsung</button>
             </div>
@@ -856,37 +879,72 @@
 
     </section>
 
-    <!-- ACT 06: LAMPIRAN CURRICULUM VITAE (2 VERSI: ATS & KREATIF) -->
+    <!-- ACT 06: LAMPIRAN CURRICULUM VITAE (BILINGUAL ID & EN · ATS & KREATIF) -->
     <section class="act" id="cv">
       <div class="container">
-        <span class="eyebrow">05 · Lampiran Curriculum Vitae Resmi (Edisi Desember 2026)</span>
-        <h2 class="act-title">Pilih Format CV <em>Sesuai Kebutuhan</em></h2>
+        <span class="eyebrow">05 · Lampiran Curriculum Vitae Resmi (Edisi Desember 2026 · ID &amp; EN)</span>
+        <h2 class="act-title">Pilih Format &amp; Bahasa CV <em>Sesuai Kebutuhan</em></h2>
+
+        <div class="cv-filter-bar" role="tablist" aria-label="Filter bahasa Curriculum Vitae">
+          <button class="cv-tab is-active" type="button" role="tab" aria-selected="true" data-cv-filter="all">Semua · All (4)</button>
+          <button class="cv-tab" type="button" role="tab" aria-selected="false" data-cv-filter="id">Bahasa Indonesia (2)</button>
+          <button class="cv-tab" type="button" role="tab" aria-selected="false" data-cv-filter="en">English Edition (2)</button>
+        </div>
+
         <div class="bio-grid">
-          <div class="bio-card">
+          <div class="bio-card" data-cv-lang="id">
             <div>
               <div class="bio-top">
-                <span class="bio-tag">Versi ATS · 1 Kolom Bersih</span>
+                <span class="bio-tag"><span class="cv-lang-pill cv-lang-id">ID</span>Versi ATS · 1 Kolom Bersih</span>
                 <span class="bio-len">2 Halaman A4 · PDF</span>
               </div>
               <p class="bio-body">Format satu kolom murni tanpa foto, tabel tata letak, atau elemen grafis agar terbaca sempurna oleh sistem seleksi otomatis (ATS), tim HRD, lembaga pendidikan formal, maupun pengajuan administrasi resmi.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-              <a class="btn-primary" href="./CV_ATS_Ahmad_Izzuddin_Al_Qosam_SH_2026.pdf" target="_blank" rel="noopener">Unduh CV ATS (PDF) ↗</a>
+              <a class="btn-primary" href="./CV_ATS_Ahmad_Izzuddin_Al_Qosam_SH_2026.pdf" target="_blank" rel="noopener">Unduh CV ATS ID (PDF) ↗</a>
               <a class="btn-outline" href="https://drive.google.com/file/d/1on5bu38l28IylsC2pPK1FUzmeu22KO1R/view?usp=drivesdk" target="_blank" rel="noopener">Buka di Drive ↗</a>
             </div>
           </div>
 
-          <div class="bio-card">
+          <div class="bio-card" data-cv-lang="id">
             <div>
               <div class="bio-top">
-                <span class="bio-tag">Versi Kreatif · Archival Editorial</span>
+                <span class="bio-tag"><span class="cv-lang-pill cv-lang-id">ID</span>Versi Kreatif · Archival Editorial</span>
                 <span class="bio-len">2 Halaman A4 · PDF</span>
               </div>
               <p class="bio-body">Edisi visual terang (100% Daylight Ivory) yang memuat potret otentik dan peta topologi 4 jalur karya menuju 1 poros nyata. Ideal untuk panitia acara, kolaborasi lintas lembaga, penerbit, dan pembaca publik.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-              <a class="btn-primary" href="./CV_Kreatif_Ahmad_Izzuddin_Al_Qosam_SH_2026.pdf" target="_blank" rel="noopener">Unduh CV Kreatif (PDF) ↗</a>
+              <a class="btn-primary" href="./CV_Kreatif_Ahmad_Izzuddin_Al_Qosam_SH_2026.pdf" target="_blank" rel="noopener">Unduh CV Kreatif ID (PDF) ↗</a>
               <a class="btn-outline" href="https://drive.google.com/file/d/1CgkhZOxxlsIFVtG0Dw4rM15_acDOkOaW/view?usp=drivesdk" target="_blank" rel="noopener">Buka di Drive ↗</a>
+            </div>
+          </div>
+
+          <div class="bio-card" data-cv-lang="en">
+            <div>
+              <div class="bio-top">
+                <span class="bio-tag"><span class="cv-lang-pill cv-lang-en">EN</span>ATS Edition · Pure Single-Column</span>
+                <span class="bio-len">2 Pages A4 · PDF</span>
+              </div>
+              <p class="bio-body">Clean, machine-parseable English resume with zero photos, graphics, or layout tables—calibrated for international HR teams, global NGOs, scholarship committees, and automated applicant tracking systems.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <a class="btn-primary" href="./CV_ATS_EN_Ahmad_Izzuddin_Al_Qosam_SH_2026.pdf" target="_blank" rel="noopener">Download ATS CV EN (PDF) ↗</a>
+              <a class="btn-outline" href="https://drive.google.com/file/d/1X9QW07Ko6D4xTIbiHfq_w_F7-wfMwo0M/view?usp=drivesdk" target="_blank" rel="noopener">Open in Drive ↗</a>
+            </div>
+          </div>
+
+          <div class="bio-card" data-cv-lang="en">
+            <div>
+              <div class="bio-top">
+                <span class="bio-tag"><span class="cv-lang-pill cv-lang-en">EN</span>Creative Edition · Archival Dossier</span>
+                <span class="bio-len">2 Pages A4 · PDF</span>
+              </div>
+              <p class="bio-body">100% Daylight Ivory editorial dossier featuring an authentic stage portrait and a 4-track work topology map. Designed for international conference hosts, publishers, and cross-border institutional partners.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <a class="btn-primary" href="./CV_Creative_EN_Ahmad_Izzuddin_Al_Qosam_SH_2026.pdf" target="_blank" rel="noopener">Download Creative CV EN (PDF) ↗</a>
+              <a class="btn-outline" href="https://drive.google.com/file/d/1DzVjKakN36xd9aP5WCJUM0SQFCZRjFZC/view?usp=drivesdk" target="_blank" rel="noopener">Open in Drive ↗</a>
             </div>
           </div>
         </div>
@@ -1086,6 +1144,25 @@
         window.addEventListener('scroll', checkP, { passive: true });
         checkP();
       }
+
+
+      // Bilingual CV Filter Switcher
+      const cvTabs = document.querySelectorAll('[data-cv-filter]');
+      const cvCards = document.querySelectorAll('[data-cv-lang]');
+      cvTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-cv-filter');
+          cvTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cvCards.forEach((card) => {
+            const match = target === 'all' || card.getAttribute('data-cv-lang') === target;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
 
     })();
   </script>
