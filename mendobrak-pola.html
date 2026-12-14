@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mendobrak Sebuah Pola — Pendamping Audio &amp; 30-Day Friction Breaker | Arah Pulang</title>
+  <meta name="description" content="Ruang praktik buku Mendobrak Sebuah Pola &amp; Seni Menikmati Ketidaknyamanan karya Ahmad Izzuddin Al Qosam, S.H. — Audio Panduan Pagi &amp; Malam, 30-Day Friction Breaker Tracker, dan Kotak P3K Batin 7 Dalil.">
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/mendobrak-pola.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mendobrak Sebuah Pola — Ruang Praktik 30 Hari &amp; Audio Panduan">
+  <meta property="og:description" content="Audio Panduan Pagi &amp; Malam, 30-Day Friction Breaker Tracker, Timer Mikro 2 Menit, dan Kotak P3K Batin 7 Dalil.">
+  <meta property="og:url" content="https://ahmadizzuddinalqosam.github.io/mendobrak-pola.html">
+  <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/buku-pola-front-v5.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F4EE;
+      --paper-alt: #ECE8DE;
+      --white: #FFFFFF;
+      --ink: #111111;
+      --ink-soft: #2E2E2E;
+      --muted: #5A5750;
+      --vermilion: #D6331E;
+      --vermilion-dark: #B12513;
+      --vermilion-tint: #FCECE9;
+      --grid-line: rgba(17, 17, 17, 0.055);
+      --border: #111111;
+      --border-soft: rgba(17, 17, 17, 0.22);
+      --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* SINGLE-ROW STICKY NAV (360px SAFE) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 244, 238, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      background: var(--vermilion);
+      color: var(--white);
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--vermilion);
+      border-bottom-color: var(--vermilion);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--ink);
+      color: var(--white);
+      padding: 5px 10px;
+      border-bottom: none;
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: var(--vermilion);
+      color: var(--white);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* FRACTURE DIVIDER */
+    .fracture-rule {
+      width: 100%;
+      border: 0;
+      border-top: 2px dashed var(--vermilion);
+      margin: 0;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 44px 0 52px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta .series-code { color: var(--vermilion); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6.2vw, 72px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .pola-stamp {
+      display: inline-block;
+      background: var(--vermilion);
+      color: var(--white);
+      padding: 4px 16px 6px;
+      margin-top: 8px;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-sub {
+      display: inline-block;
+      margin-top: 20px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-quote {
+      margin-top: 22px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--vermilion);
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s, color 0.12s;
+    }
+
+    .btn:active { transform: translate(2px, 2px); }
+
+    .btn-primary {
+      background: var(--vermilion);
+      color: var(--white);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-primary:hover { background: var(--vermilion-dark); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 4px 4px 0 var(--vermilion);
+    }
+
+    .btn-dark:hover { background: #262626; }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* COVER STAGE */
+    .cover-stage {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+      padding: 14px;
+    }
+
+    .cover-frame {
+      position: relative;
+      background: var(--paper-alt);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      aspect-ratio: 148.5 / 210;
+    }
+
+    .cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cover-tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .cover-tab.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* SECTION HEADERS */
+    .sec {
+      padding: 56px 0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .sec-desc {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* AUDIO DECK */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .audio-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .audio-card.is-playing {
+      border-color: var(--vermilion);
+      box-shadow: 5px 5px 0 var(--vermilion);
+    }
+
+    .audio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .audio-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--vermilion);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .audio-dur {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--paper-alt);
+      padding: 2px 8px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .audio-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.12;
+      margin-bottom: 6px;
+    }
+
+    .audio-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: var(--ink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-card.is-playing .play-btn {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--paper-alt);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--vermilion);
+      transition: width 0.1s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .cue-box {
+      background: var(--paper);
+      border-left: 3px solid var(--ink);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .cue-box strong {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 2px;
+      color: var(--vermilion);
+    }
+
+    /* 5 CHAPTERS INDEX */
+    .chapter-list {
+      border-top: 2px solid var(--ink);
+    }
+
+    .chapter-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 18px;
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.72);
+      align-items: baseline;
+    }
+
+    .chapter-row:nth-child(even) {
+      background: rgba(246, 244, 238, 0.85);
+    }
+
+    .ch-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--vermilion);
+    }
+
+    .ch-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .ch-pilar {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 30-DAY TRACKER */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-cell {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+
+    .kpi-val.accent { color: var(--vermilion); }
+
+    .tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .timer-drawer {
+      display: none;
+      background: var(--ink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-left: 6px solid var(--vermilion);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .timer-drawer.open { display: flex; }
+
+    .timer-clock {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 700;
+      color: #FFD166;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .table-frame {
+      overflow-x: auto;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    thead th {
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 12px 8px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    thead th:last-child {
+      text-align: left;
+      padding-left: 14px;
+      border-right: none;
+    }
+
+    tbody td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      border-right: 1px solid rgba(17, 17, 17, 0.08);
+      font-size: 13px;
+    }
+
+    tbody tr:nth-child(even) { background: var(--paper); }
+
+    tbody td:first-child {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody td:last-child { border-right: none; }
+
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--vermilion);
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 2px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--vermilion);
+    }
+
+    .score-badge {
+      display: inline-block;
+      min-width: 38px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--ink);
+      background: var(--paper-alt);
+      color: var(--ink);
+    }
+
+    .score-badge.full {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: var(--white);
+    }
+
+    /* P3K BATIN 7 DALIL */
+    .p3k-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .reset60-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reset60-clock {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--vermilion);
+      min-width: 68px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p3k-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .p3k-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .p3k-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 8px;
+    }
+
+    .p3k-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--vermilion);
+      text-transform: uppercase;
+    }
+
+    .p3k-src {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .p3k-state {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .p3k-body {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .p3k-reset {
+      background: var(--vermilion-tint);
+      border-left: 3px solid var(--vermilion);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* ORDER BAND */
+    .order-band {
+      background: var(--ink);
+      color: var(--white);
+      padding: 40px 28px;
+      margin: 48px 0;
+      border: 2px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--vermilion);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .order-band h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .order-band p {
+      color: #D7D3C9;
+      max-width: 560px;
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 0 44px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .foot-links a:hover { color: var(--vermilion); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .cover-stage { max-width: 340px; }
+      .audio-grid { grid-template-columns: 1fr; }
+      .chapter-row { grid-template-columns: 56px 1fr; }
+      .ch-pilar { grid-column: 1 / -1; }
+      .kpi-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-tag">// 02</span>
+        <span>ARAH PULANG</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Halaman">
+        <a href="./index.html">Beranda</a>
+        <a href="#audio">Audio</a>
+        <a href="#tracker">30 Hari</a>
+        <a href="#p3k">P3K Batin</a>
+        <a href="./pesan.html" class="nav-cta">Pesan Buku</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-meta">
+          <span>REFLEKSI POLA PIKIR &amp; KESADARAN DIRI</span>
+          <span class="series-code">ARAH PULANG // BUKU 02</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">
+              MENDOBRAK<br>
+              SEBUAH<br>
+              <span class="pola-stamp">POLA</span>
+            </h1>
+            <div>
+              <span class="hero-sub">&amp; Seni Menikmati Ketidaknyamanan</span>
+            </div>
+            <blockquote class="hero-quote">
+              &ldquo;Zona nyaman jarang terasa seperti penjara &mdash; sampai kita sadar tidak ada lagi ruang untuk bertumbuh di dalamnya.&rdquo;
+            </blockquote>
+            <div class="hero-actions">
+              <a href="#tracker" class="btn btn-primary">Mulai Tracker 30 Hari</a>
+              <a href="#audio" class="btn btn-dark">Putar Audio Pagi &amp; Malam</a>
+              <a href="./pesan.html" class="btn btn-ghost">Pesan Edisi Cetak</a>
+            </div>
+          </div>
+
+          <div class="cover-stage">
+            <div class="cover-frame">
+              <img id="coverImg" src="./buku-pola-front-v5.jpg?v=20261212v5" alt="Sampul Depan Buku Mendobrak Sebuah Pola">
+            </div>
+            <div class="cover-controls">
+              <button type="button" class="cover-tab active" id="tabFront" onclick="setCover('front')">Sampul Depan</button>
+              <button type="button" class="cover-tab" id="tabBack" onclick="setCover('back')">Sampul Belakang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="fracture-rule">
+
+    <!-- AUDIO PANDUAN PAGI & MALAM -->
+    <section class="sec" id="audio">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">01 // Panduan Suara Harian</div>
+            <h2 class="sec-title">Audio Pagi &amp; Malam</h2>
+          </div>
+          <p class="sec-desc">Dua rekaman singkat untuk mengunci postur sebelum hari dimulai dan merapikan evaluasi sebelum tidur. Putar langsung tanpa unduhan tambahan.</p>
+        </div>
+
+        <div class="audio-grid">
+          <article class="audio-card" id="card-pagi">
+            <div>
+              <div class="audio-top">
+                <span class="audio-code">TRACK 01 &middot; PAGI</span>
+                <span class="audio-dur">01:22</span>
+              </div>
+              <h3 class="audio-title" style="margin-top:12px;">Reset &amp; Postur Shabab</h3>
+              <p class="audio-note">Menata napas, menegakkan bahu, dan mematahkan inersia pagi sebelum layar ponsel mengambil alih fokus.</p>
+            </div>
+
+            <div class="audio-controls">
+              <button type="button" class="play-btn" id="btn-pagi" onclick="toggleAudio('pagi')" aria-label="Putar Audio Pagi">&#9654;</button>
+              <div class="progress-wrap">
+                <div class="progress-bar" onclick="seekAudio(event, 'pagi')">
+                  <div class="progress-fill" id="fill-pagi"></div>
+                </div>
+                <div class="time-row">
+                  <span id="cur-pagi">00:00</span>
+                  <span id="tot-pagi">01:22</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cue-box">
+              <strong>Aksi Setelah Mendengar</strong>
+              Berdiri tegap, sebut 1 tugas paling enggan hari ini, lalu mulai versi 2 menitnya.
+            </div>
+            <audio id="audio-pagi" src="./mendobrak-pagi.mp3" preload="none"></audio>
+          </article>
+
+          <article class="audio-card" id="card-malam">
+            <div>
+              <div class="audio-top">
+                <span class="audio-code">TRACK 02 &middot; MALAM</span>
+                <span class="audio-dur">01:12</span>
+              </div>
+              <h3 class="audio-title" style="margin-top:12px;">Audit &amp; Syukur Malam</h3>
+              <p class="audio-note">Menutup hari tanpa menghakimi diri, mencatat kemenangan kecil, dan menyiapkan medan untuk esok pagi.</p>
+            </div>
+
+            <div class="audio-controls">
+              <button type="button" class="play-btn" id="btn-malam" onclick="toggleAudio('malam')" aria-label="Putar Audio Malam">&#9654;</button>
+              <div class="progress-wrap">
+                <div class="progress-bar" onclick="seekAudio(event, 'malam')">
+                  <div class="progress-fill" id="fill-malam"></div>
+                </div>
+                <div class="time-row">
+                  <span id="cur-malam">00:00</span>
+                  <span id="tot-malam">01:12</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cue-box">
+              <strong>Aksi Setelah Mendengar</strong>
+              Centang baris hari ini di Tracker 30 Hari dan siapkan satu hal kecil untuk besok pagi.
+            </div>
+            <audio id="audio-malam" src="./mendobrak-malam.mp3" preload="none"></audio>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETA 5 BAB BUKU -->
+    <section class="sec" id="bab">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">02 // Struktur Naskah</div>
+            <h2 class="sec-title">5 Bab Pematah Pola</h2>
+          </div>
+          <p class="sec-desc">Ringkasan arsitektur buku cetak sebagai kompas sebelum masuk ke latihan harian 30 hari.</p>
+        </div>
+
+        <div class="chapter-list">
+          <div class="chapter-row">
+            <span class="ch-num">BAB 01</span>
+            <span class="ch-title">Ilusi Orang Kuat</span>
+            <span class="ch-pilar">Pilar 1: Keseimbangan &amp; Kejujuran Emosi &mdash; berhenti berpura-pura kebal agar energi tidak bocor.</span>
+          </div>
+          <div class="chapter-row">
+            <span class="ch-num">BAB 02</span>
+            <span class="ch-title">Anatomi Langkah Pejuang</span>
+            <span class="ch-pilar">Pilar 2: Vitalitas &amp; Postur Pejuang &mdash; mengubah tubuh dan gerak kecil menjadi pengungkit mental.</span>
+          </div>
+          <div class="chapter-row">
+            <span class="ch-num">BAB 03</span>
+            <span class="ch-title">Kotak P3K Saat Prinsip Goyah</span>
+            <span class="ch-pilar">Pilar 3: Jangkar Psikologis &amp; Manajemen Mood &mdash; 7 dalil darurat saat dada sempit dan rencana gagal.</span>
+          </div>
+          <div class="chapter-row">
+            <span class="ch-num">BAB 04</span>
+            <span class="ch-title">Mematahkan Sabotase Otak</span>
+            <span class="ch-pilar">Pilar 4: Mekanika Penaklukan Ego &mdash; mengenali alasan halus yang menyamar sebagai logika aman.</span>
+          </div>
+          <div class="chapter-row">
+            <span class="ch-num">BAB 05</span>
+            <span class="ch-title">Arsitektur Hari &amp; Seni Menjaga Nyala</span>
+            <span class="ch-pilar">Pilar 5: Desain Lingkungan &amp; Akuntabilitas &mdash; membangun sistem harian yang tahan bosan.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-DAY FRICTION BREAKER TRACKER -->
+    <section class="sec" id="tracker">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">03 // Praktik Kinestetik</div>
+            <h2 class="sec-title">30-Day Friction Breaker</h2>
+          </div>
+          <p class="sec-desc">Seluruh centang dan catatan kemenangan kecil tersimpan otomatis di peramban perangkat Anda secara privat (tanpa akun atau server).</p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-label">Total Skor 30 Hari</div>
+            <div class="kpi-val" id="totalScore">0 / 150</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Hari Aktif Terisi</div>
+            <div class="kpi-val" id="activeDays">0 / 30</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Konsistensi</div>
+            <div class="kpi-val accent" id="pctScore">0%</div>
+          </div>
+        </div>
+
+        <div class="tools-bar">
+          <button type="button" class="btn btn-primary" onclick="toggleTimer()">Timer Mikro 2 Menit</button>
+          <a href="#p3k" class="btn btn-dark">Buka P3K Batin (7 Dalil)</a>
+          <button type="button" class="btn btn-ghost" onclick="exportCSV()">Unduh Rekap CSV</button>
+          <button type="button" class="btn btn-ghost" onclick="resetAll()">Reset Data</button>
+        </div>
+
+        <div class="timer-drawer" id="timerBox">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#FF8B7A;">Tuas 1 &middot; Target Mikro 2 Menit</div>
+            <div style="font-size:15px;margin-top:4px;">&ldquo;Aku memilih memulai versi paling kecilnya selama 2 menit sekarang.&rdquo;</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span class="timer-clock" id="timerDisplay">02:00</span>
+            <button type="button" class="btn btn-primary" id="btnStart2m" onclick="startTimer()">Mulai</button>
+            <button type="button" class="btn btn-ghost" onclick="resetTimer()">Ulang</button>
+          </div>
+        </div>
+
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>Hari</th>
+                <th title="Target Mikro 2 Menit">1. Mikro 2M</th>
+                <th title="Langkah Tegap &amp; Postur Shabab">2. Shabab</th>
+                <th title="Reset Syukur Pagi">3. Syukur</th>
+                <th title="Identitas Aku Memilih">4. Memilih</th>
+                <th title="Siapkan Lingkungan Malam">5. Malam</th>
+                <th>Skor</th>
+                <th>Catatan Kemenangan Kecil</th>
+              </tr>
+            </thead>
+            <tbody id="trackerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- KOTAK P3K BATIN — 7 DALIL DARURAT -->
+    <section class="sec" id="p3k">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">04 // Jangkar Darurat</div>
+            <h2 class="sec-title">Kotak P3K Batin &mdash; 7 Dalil</h2>
+          </div>
+          <p class="sec-desc">Buka saat mood runtuh, rencana gagal, atau dada terasa sempit. Pilih kondisi yang sesuai lalu tekan Timer Reset 60 Detik.</p>
+        </div>
+
+        <div class="p3k-toolbar">
+          <div style="font-size:14px;font-weight:600;">Timer Reset 60 Detik &mdash; Jeda Sadar Sebelum Bereaksi</div>
+          <div class="reset60-wrap">
+            <span class="reset60-clock" id="reset60Display">01:00</span>
+            <button type="button" class="btn btn-primary" onclick="startReset60()">Mulai 60 Detik</button>
+            <button type="button" class="btn btn-ghost" onclick="stopReset60()">Ulang</button>
+          </div>
+        </div>
+
+        <div class="p3k-grid">
+          <article class="p3k-card">
+            <div>
+              <div class="p3k-head">
+                <span class="p3k-idx">KARTU 01 &middot; DEFINISI HIDUP BAIK</span>
+                <span class="p3k-src">QS. An-Nahl: 97</span>
+              </div>
+              <h3 class="p3k-state" style="margin-top:10px;">Saat hidup terasa &lsquo;salah&rsquo; karena sedang berat</h3>
+              <p class="p3k-body" style="margin-top:6px;">Hayatan thayyibah bukan berarti tanpa gesekan, melainkan hati yang cukup (qana&rsquo;ah) dan tenang di tengah amal baik.</p>
+            </div>
+            <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Tarik napas, lanjutkan 1 amal baik kecil.</div>
+          </article>
+
+          <article class="p3k-card">
+            <div>
+              <div class="p3k-head">
+                <span class="p3k-idx">KARTU 02 &middot; KEMUDAHAN BERSAMAAN</span>
+                <span class="p3k-src">QS. Asy-Syarh: 5&ndash;6</span>
+              </div>
+              <h3 class="p3k-state" style="margin-top:10px;">Saat masalah terasa tak kunjung selesai</h3>
+              <p class="p3k-body" style="margin-top:6px;">Kemudahan hadir BERSAMA (ma&rsquo;a) kesulitan, bukan baru muncul setelah masalah selesai seratus persen.</p>
+            </div>
+            <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Sebutkan 1 kemudahan kecil yang ada hari ini.</div>
+          </article>
+
+          <article class="p3k-card">
+            <div>
+              <div class="p3k-head">
+                <span class="p3k-idx">KARTU 03 &middot; JALAN KELUAR TAK TERDUGA</span>
+                <span class="p3k-src">QS. At-Talaq: 2&ndash;3</span>
+              </div>
+              <h3 class="p3k-state" style="margin-top:10px;">Saat panik &amp; overthinking masa depan</h3>
+              <p class="p3k-body" style="margin-top:6px;">Bagianmu adalah menjaga kejujuran langkah hari ini (takwa); bagian Allah membuka pintu dari arah tak disangka-sangka.</p>
+            </div>
+            <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Tutup skenario liar; kerjakan 1 langkah jujur.</div>
+          </article>
+
+          <article class="p3k-card">
+            <div>
+              <div class="p3k-head">
+                <span class="p3k-idx">KARTU 04 &middot; PRESISI BEBAN</span>
+                <span class="p3k-src">QS. Al-Baqarah: 286</span>
+              </div>
+              <h3 class="p3k-state" style="margin-top:10px;">Saat merasa tidak sanggup lagi bertahan</h3>
+              <p class="p3k-body" style="margin-top:6px;">Allah tidak membebani suatu jiwa melainkan sesuai kesanggupannya. Rasa berat adalah tanda kapasitas jiwamu sedang dilebarkan.</p>
+            </div>
+            <div class="p3k-reset"><strong>Reset 60 Detik:</strong> &ldquo;Beban ini datang karena aku sanggup memikulnya.&rdquo;</div>
+          </article>
+
+          <article class="p3k-card">
+            <div>
+              <div class="p3k-head">
+                <span class="p3k-idx">KARTU 05 &middot; FORMULA ANTI-RUGI</span>
+                <span class="p3k-src">HR. Muslim No. 2999</span>
+              </div>
+              <h3 class="p3k-state" style="margin-top:10px;">Saat kecewa berat karena rencana gagal</h3>
+              <p class="p3k-body" style="margin-top:6px;">Urusan mukmin seluruhnya baik: saat lapang ia bersyukur (menang), saat sempit ia bersabar (tetap menang).</p>
+            </div>
+            <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Ubah kecewa jadi sabar sadar agar tetap menang.</div>
+          </article>
+
+          <article class="p3k-card">
+            <div>
+              <div class="p3k-head">
+                <span class="p3k-idx">KARTU 06 &middot; HAPUS KATA &lsquo;SEANDAINYA&rsquo;</span>
+                <span class="p3k-src">HR. Muslim No. 2664</span>
+              </div>
+              <h3 class="p3k-state" style="margin-top:10px;">Saat terjebak penyesalan masa lalu</h3>
+              <p class="p3k-body" style="margin-top:6px;">Jangan ucapkan &lsquo;seandainya&rsquo; yang membuka pintu setan. Ucapkan: Qaddarallahu wa ma sya&rsquo;a fa&rsquo;al, lalu fokus ke hal bermanfaat.</p>
+            </div>
+            <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Gunting masa lalu; pilih 1 aksi bermanfaat sekarang.</div>
+          </article>
+
+          <article class="p3k-card">
+            <div>
+              <div class="p3k-head">
+                <span class="p3k-idx">KARTU 07 &middot; RESET BAHAGIA INSTAN</span>
+                <span class="p3k-src">HR. At-Tirmidzi No. 2346</span>
+              </div>
+              <h3 class="p3k-state" style="margin-top:10px;">Saat iri &amp; minder melihat layar ponsel</h3>
+              <p class="p3k-body" style="margin-top:6px;">Siapa yang pagi ini aman di tempat tinggal, sehat badannya, dan punya makanan hari ini &mdash; seolah seluruh dunia dikumpulkan untuknya.</p>
+            </div>
+            <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Letakkan HP 10 menit; syukuri Aman-Sehat-Makan.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="order-band">
+        <div>
+          <h2>Miliki Edisi Cetak A5 Lengkapnya</h2>
+          <p>Halaman ini adalah pendamping praktik dan audio resmi untuk pembaca <strong>Mendobrak Sebuah Pola &amp; Seni Menikmati Ketidaknyamanan</strong>. Naskah lengkap diterbitkan khusus dalam edisi cetak terbatas Arah Pulang Press.</p>
+        </div>
+        <a href="./pesan.html" class="btn btn-primary">Pesan Buku Cetak</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>&copy; Arah Pulang Press &middot; Ahmad Izzuddin Al Qosam, S.H.</div>
+      <div class="foot-links">
+        <a href="./index.html">Beranda</a>
+        <a href="./pintu-pulang.html">Pintu Pulang</a>
+        <a href="./kepala-tenang.html">Di Balik Kepala yang Tenang</a>
+        <a href="./pesan.html">Pesan Buku</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* COVER TOGGLE */
+    function setCover(side) {
+      const img = document.getElementById('coverImg');
+      const tf = document.getElementById('tabFront');
+      const tb = document.getElementById('tabBack');
+      if (side === 'front') {
+        img.src = './buku-pola-front-v5.jpg?v=20261212v5';
+        img.alt = 'Sampul Depan Buku Mendobrak Sebuah Pola';
+        tf.classList.add('active');
+        tb.classList.remove('active');
+      } else {
+        img.src = './buku-pola-back-v5.jpg?v=20261212v5';
+        img.alt = 'Sampul Belakang Buku Mendobrak Sebuah Pola';
+        tb.classList.add('active');
+        tf.classList.remove('active');
+      }
+    }
+
+    /* AUDIO PLAYER (PAGI & MALAM) */
+    const tracks = ['pagi', 'malam'];
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function toggleAudio(id) {
+      const target = document.getElementById('audio-' + id);
+      tracks.forEach(t => {
+        if (t !== id) {
+          const other = document.getElementById('audio-' + t);
+          if (!other.paused) {
+            other.pause();
+            document.getElementById('btn-' + t).innerHTML = '&#9654;';
+            document.getElementById('card-' + t).classList.remove('is-playing');
+          }
+        }
+      });
+      if (target.paused) {
+        target.play().catch(() => {});
+        document.getElementById('btn-' + id).innerHTML = '&#10074;&#10074;';
+        document.getElementById('card-' + id).classList.add('is-playing');
+      } else {
+        target.pause();
+        document.getElementById('btn-' + id).innerHTML = '&#9654;';
+        document.getElementById('card-' + id).classList.remove('is-playing');
+      }
+    }
+
+    function seekAudio(ev, id) {
+      const a = document.getElementById('audio-' + id);
+      if (!a.duration) return;
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      a.currentTime = ratio * a.duration;
+    }
+
+    tracks.forEach(id => {
+      const a = document.getElementById('audio-' + id);
+      a.addEventListener('timeupdate', () => {
+        document.getElementById('cur-' + id).textContent = fmtTime(a.currentTime);
+        if (a.duration) {
+          document.getElementById('tot-' + id).textContent = fmtTime(a.duration);
+          document.getElementById('fill-' + id).style.width = ((a.currentTime / a.duration) * 100) + '%';
+        }
+      });
+      a.addEventListener('ended', () => {
+        document.getElementById('btn-' + id).innerHTML = '&#9654;';
+        document.getElementById('card-' + id).classList.remove('is-playing');
+      });
+    });
+
+    /* OPTIONAL SOFT CHIME */
+    function softChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.95);
+      } catch (e) {}
+    }
+
+    /* 30-DAY TRACKER (PRESERVES ORIGINAL KEY smk_30day_tracker_v1) */
+    const KEY = 'smk_30day_tracker_v1';
+    let state = null;
+    try {
+      state = JSON.parse(localStorage.getItem(KEY) || 'null');
+    } catch (e) {
+      state = null;
+    }
+    if (!Array.isArray(state) || state.length !== 30) {
+      state = Array.from({length: 30}, () => ({c: [false, false, false, false, false], note: ''}));
+    }
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      updateStats();
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function render() {
+      const tb = document.getElementById('trackerBody');
+      tb.innerHTML = '';
+      state.forEach((row, idx) => {
+        const sc = row.c.filter(Boolean).length;
+        const tr = document.createElement('tr');
+        const checks = row.c.map((v, ci) =>
+          `<td><input type="checkbox" aria-label="Hari ${idx+1} Tuas ${ci+1}" ${v ? 'checked' : ''} onchange="toggleCheck(${idx},${ci},this.checked)"></td>`
+        ).join('');
+        tr.innerHTML =
+          `<td>H-${String(idx + 1).padStart(2, '0')}</td>` +
+          checks +
+          `<td><span class="score-badge ${sc === 5 ? 'full' : ''}" id="sc-${idx}">${sc}/5</span></td>` +
+          `<td><input type="text" value="${escapeAttr(row.note)}" placeholder="Kemenangan kecil hari ini..." oninput="updateNote(${idx},this.value)"></td>`;
+        tb.appendChild(tr);
+      });
+      updateStats();
+    }
+
+    function toggleCheck(i, ci, val) {
+      state[i].c[ci] = val;
+      const sc = state[i].c.filter(Boolean).length;
+      const badge = document.getElementById('sc-' + i);
+      badge.textContent = sc + '/5';
+      badge.className = 'score-badge' + (sc === 5 ? ' full' : '');
+      save();
+    }
+
+    function updateNote(i, val) {
+      state[i].note = val;
+      save();
+    }
+
+    function updateStats() {
+      let total = 0, active = 0;
+      state.forEach(r => {
+        const sc = r.c.filter(Boolean).length;
+        total += sc;
+        if (sc > 0) active++;
+      });
+      document.getElementById('totalScore').textContent = total + ' / 150';
+      document.getElementById('activeDays').textContent = active + ' / 30';
+      document.getElementById('pctScore').textContent = Math.round((total / 150) * 100) + '%';
+    }
+
+    /* TIMER 2 MENIT */
+    let secLeft = 120, timerId = null;
+    function toggleTimer() {
+      document.getElementById('timerBox').classList.toggle('open');
+    }
+    function drawTimer() {
+      const m = String(Math.floor(secLeft / 60)).padStart(2, '0');
+      const s = String(secLeft % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = m + ':' + s;
+    }
+    function startTimer() {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (secLeft > 0) {
+          secLeft--;
+          drawTimer();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+          softChime();
+          alert('Alhamdulillah! 2 menit terlewati. Rasakan rasa lega selama 10 detik, lalu lanjutkan bila siap.');
+        }
+      }, 1000);
+    }
+    function resetTimer() {
+      clearInterval(timerId);
+      timerId = null;
+      secLeft = 120;
+      drawTimer();
+    }
+
+    /* TIMER P3K RESET 60 DETIK */
+    let sec60 = 60, timer60 = null;
+    function drawReset60() {
+      const m = String(Math.floor(sec60 / 60)).padStart(2, '0');
+      const s = String(sec60 % 60).padStart(2, '0');
+      document.getElementById('reset60Display').textContent = m + ':' + s;
+    }
+    function startReset60() {
+      if (timer60) return;
+      timer60 = setInterval(() => {
+        if (sec60 > 0) {
+          sec60--;
+          drawReset60();
+        } else {
+          clearInterval(timer60);
+          timer60 = null;
+          softChime();
+        }
+      }, 1000);
+    }
+    function stopReset60() {
+      clearInterval(timer60);
+      timer60 = null;
+      sec60 = 60;
+      drawReset60();
+    }
+
+    /* EXPORT CSV & RESET */
+    function exportCSV() {
+      let csv = 'Hari,Mikro_2M,Postur_Shabab,Syukur_Pagi,Aku_Memilih,Siapkan_Malam,Skor,Catatan\n';
+      state.forEach((r, i) => {
+        const sc = r.c.filter(Boolean).length;
+        csv += `Hari ${i+1},${r.c.map(v => v ? 1 : 0).join(',')},${sc},"${(r.note || '').replace(/"/g, '""')}"\n`;
+      });
+      const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Rekap_30_Day_Friction_Breaker.csv';
+      a.click();
+    }
+
+    function resetAll() {
+      if (!confirm('Hapus seluruh centang dan mulai ulang dari Hari 1?')) return;
+      state = Array.from({length: 30}, () => ({c: [false, false, false, false, false], note: ''}));
+      save();
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
