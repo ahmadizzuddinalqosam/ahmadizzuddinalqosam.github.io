@@ -921,7 +921,7 @@
                 <span class="audio-code">TRACK 01 &middot; PAGI</span>
                 <span class="audio-dur">01:22</span>
               </div>
-              <h3 class="audio-title" style="margin-top:12px;">Reset &amp; Postur Shabab</h3>
+              <h3 class="audio-title" style="margin-top:12px;">Reset &amp; Postur Tegap</h3>
               <p class="audio-note">Menata napas, menegakkan bahu, dan mematahkan inersia pagi sebelum layar ponsel mengambil alih fokus.</p>
             </div>
 
@@ -1070,7 +1070,7 @@
               <tr>
                 <th>Hari</th>
                 <th title="Target Mikro 2 Menit">1. Mikro 2M</th>
-                <th title="Langkah Tegap &amp; Postur Shabab">2. Shabab</th>
+                <th title="Langkah Tegap &amp; Postur Pagi">2. Postur</th>
                 <th title="Reset Syukur Pagi">3. Syukur</th>
                 <th title="Identitas Aku Memilih">4. Memilih</th>
                 <th title="Siapkan Lingkungan Malam">5. Malam</th>
@@ -1136,7 +1136,7 @@
                 <span class="p3k-src">QS. At-Talaq: 2&ndash;3</span>
               </div>
               <h3 class="p3k-state" style="margin-top:10px;">Saat panik &amp; overthinking masa depan</h3>
-              <p class="p3k-body" style="margin-top:6px;">Bagianmu adalah menjaga kejujuran langkah hari ini (takwa); bagian Allah membuka pintu dari arah tak disangka-sangka.</p>
+              <p class="p3k-body" style="margin-top:6px;">Bagianmu adalah menjaga kejujuran langkah hari ini; bagian yang di luar kendalimu akan terbuka dari arah yang tak disangka-sangka.</p>
             </div>
             <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Tutup skenario liar; kerjakan 1 langkah jujur.</div>
           </article>
@@ -1148,7 +1148,7 @@
                 <span class="p3k-src">QS. Al-Baqarah: 286</span>
               </div>
               <h3 class="p3k-state" style="margin-top:10px;">Saat merasa tidak sanggup lagi bertahan</h3>
-              <p class="p3k-body" style="margin-top:6px;">Allah tidak membebani suatu jiwa melainkan sesuai kesanggupannya. Rasa berat adalah tanda kapasitas jiwamu sedang dilebarkan.</p>
+              <p class="p3k-body" style="margin-top:6px;">Tidak ada beban hidup yang turun melampaui daya sanggupmu. Rasa berat yang kamu pikul hari ini adalah tanda kapasitas jiwamu sedang dilebarkan.</p>
             </div>
             <div class="p3k-reset"><strong>Reset 60 Detik:</strong> &ldquo;Beban ini datang karena aku sanggup memikulnya.&rdquo;</div>
           </article>
@@ -1172,7 +1172,7 @@
                 <span class="p3k-src">HR. Muslim No. 2664</span>
               </div>
               <h3 class="p3k-state" style="margin-top:10px;">Saat terjebak penyesalan masa lalu</h3>
-              <p class="p3k-body" style="margin-top:6px;">Jangan ucapkan &lsquo;seandainya&rsquo; yang membuka pintu setan. Ucapkan: Qaddarallahu wa ma sya&rsquo;a fa&rsquo;al, lalu fokus ke hal bermanfaat.</p>
+              <p class="p3k-body" style="margin-top:6px;">Berhenti mengulang kata &lsquo;seandainya&rsquo; yang hanya menguras tenaga. Terima kenyataan yang sudah terjadi, tarik napas, lalu arahkan langkah ke hal nyata yang masih bisa diperbaiki hari ini.</p>
             </div>
             <div class="p3k-reset"><strong>Reset 60 Detik:</strong> Gunting masa lalu; pilih 1 aksi bermanfaat sekarang.</div>
           </article>
@@ -1198,7 +1198,7 @@
           <h2>Miliki Edisi Cetak A5 Lengkapnya</h2>
           <p>Halaman ini adalah pendamping praktik dan audio resmi untuk pembaca <strong>Mendobrak Sebuah Pola &amp; Seni Menikmati Ketidaknyamanan</strong>. Naskah lengkap diterbitkan khusus dalam edisi cetak terbatas Arah Pulang Press.</p>
         </div>
-        <a href="./pesan.html" class="btn btn-primary">Pesan Buku Cetak</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="./pesan.html" class="btn btn-primary">Pesan Buku Cetak</a><a href="https://wa.me/?text=Ruang%20jeda%20dan%20pelacak%2030%20hari%20buku%20Mendobrak%20Sebuah%20Pola%20%E2%80%94%20https%3A%2F%2Fahmadizzuddinalqosam.github.io%2Fmendobrak-pola.html" target="_blank" rel="noopener noreferrer" class="btn" style="background:transparent;color:#FFFFFF;border:1.5px solid rgba(255,255,255,0.45);">Bagikan via WhatsApp</a></div>
       </section>
     </div>
   </main>
@@ -1450,7 +1450,7 @@
 
     /* EXPORT CSV & RESET */
     function exportCSV() {
-      let csv = 'Hari,Mikro_2M,Postur_Shabab,Syukur_Pagi,Aku_Memilih,Siapkan_Malam,Skor,Catatan\n';
+      let csv = 'Hari,Mikro_2M,Postur_Tegap,Syukur_Pagi,Aku_Memilih,Siapkan_Malam,Skor,Catatan\n';
       state.forEach((r, i) => {
         const sc = r.c.filter(Boolean).length;
         csv += `Hari ${i+1},${r.c.map(v => v ? 1 : 0).join(',')},${sc},"${(r.note || '').replace(/"/g, '""')}"\n`;
