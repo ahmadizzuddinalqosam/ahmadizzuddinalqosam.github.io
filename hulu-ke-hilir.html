@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mengapa Semua Ini Dibangun — Audit Hulu-ke-Hilir 15 Menit | Arah Pulang Press</title>
+  <meta name="description" content="Ruang praktik interaktif buku ketujuh Arah Pulang Press: Mengapa Semua Ini Dibangun karya Ahmad Izzuddin Al Qosam, S.H. — Audit Hulu-ke-Hilir 15 Menit, Timer 2 Menit, dan Peta 6 Lapisan." />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/hulu-ke-hilir.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mengapa Semua Ini Dibangun — Audit Hulu-ke-Hilir 15 Menit" />
+  <meta property="og:description" content="Uji keutuhan 6 lapisan dari hulu nalar hingga hilir warisan secara interaktif. Pendamping resmi buku ketujuh Arah Pulang Press." />
+  <meta property="og:url" content="https://ahmadizzuddinalqosam.github.io/hulu-ke-hilir.html" />
+  <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/buku-hulu-hilir-front.jpg" />
+  <meta name="theme-color" content="#161E24" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --slate: #161E24;
+      --slate-deep: #0F151A;
+      --slate-mid: #24313B;
+      --gold: #B5742A;
+      --gold-dark: #8A5418;
+      --gold-light: #E2AA63;
+      --cream: #F8F5EE;
+      --cream-alt: #EFEAE0;
+      --card: #FFFFFF;
+      --ink: #161E24;
+      --ink-soft: #33404B;
+      --muted: #52616D;
+      --line: rgba(22, 30, 36, 0.14);
+      --line-strong: rgba(22, 30, 36, 0.28);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-serif: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--cream); color: var(--ink); overflow-x: clip; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background-color: #161E24;
+      color: #F8F5EE;
+      border-bottom: 2px solid var(--gold);
+    }
+    .topbar-inner {
+      max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #F8F5EE; white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%; background-color: var(--gold-light);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 16px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 600; color: #D7DEE3; white-space: nowrap;
+      padding: 4px 2px; border-bottom: 2px solid transparent; transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #F8F5EE; border-bottom-color: var(--gold-light); }
+    .nav-links a.nav-cta {
+      background-color: var(--gold-dark); color: #FFFFFF; padding: 6px 12px; border-radius: 6px;
+      border-bottom: none;
+    }
+    .nav-links a.nav-cta:hover { background-color: var(--gold-dark); }
+
+    /* HERO */
+    .hero {
+      padding: 48px 0 54px;
+      background-color: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.75fr);
+      gap: 40px; align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold-dark); background-color: #EFE5D4;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+      line-height: 1.08; letter-spacing: -0.02em; color: var(--slate);
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--gold-dark); }
+    .hero-sub {
+      font-family: var(--font-serif); font-size: 1.25rem; font-style: italic;
+      color: var(--ink-soft); margin-bottom: 18px; line-height: 1.45;
+    }
+    .hero-lead {
+      font-size: 0.98rem; color: var(--muted); max-width: 56ch; margin-bottom: 24px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+      border: 1.5px solid transparent; transition: background-color 0.18s, transform 0.12s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-dark { background-color: var(--slate); color: #F8F5EE; }
+    .btn-dark:hover { background-color: var(--slate-mid); }
+    .btn-gold { background-color: var(--gold-dark); color: #FFFFFF; }
+    .btn-gold:hover { background-color: #6F4211; }
+    .btn-outline { background-color: transparent; color: var(--slate); border-color: var(--slate); }
+    .btn-outline:hover { background-color: var(--slate); color: #F8F5EE; }
+
+    .cover-frame {
+      background-color: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 18px 38px rgba(22, 30, 36, 0.12);
+      max-width: 310px;
+      margin: 0 auto;
+    }
+    .cover-frame img { border-radius: 6px; width: 100%; }
+    .cover-cap {
+      margin-top: 10px; font-size: 0.76rem; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* SECTIONS */
+    section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+    .sec-kicker {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 8px;
+    }
+    h2 {
+      font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.15; color: var(--slate); margin-bottom: 10px;
+    }
+    .sec-lead { color: var(--muted); max-width: 64ch; margin-bottom: 26px; font-size: 0.96rem; }
+
+    /* RIVER MAP STRIP */
+    .river-band {
+      background-color: #161E24;
+      color: #F8F5EE;
+      border-top: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+    }
+    .river-band h2 { color: #F8F5EE; }
+    .river-band .sec-kicker { color: var(--gold-light); }
+    .river-band .sec-lead { color: #D0D8DE; }
+    .layer-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .layer-card {
+      background-color: #1F2A33;
+      border: 1px solid rgba(226, 170, 99, 0.32);
+      border-radius: 10px; padding: 18px;
+    }
+    .layer-num {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--gold-light); text-transform: uppercase; margin-bottom: 6px;
+    }
+    .layer-card h3 {
+      font-family: var(--font-display); font-size: 1.12rem; color: #F8F5EE; margin-bottom: 6px;
+    }
+    .layer-card p { font-size: 0.88rem; color: #D7DEE3; line-height: 1.55; }
+
+    /* INTERACTIVE AUDIT 15 MENIT */
+    .audit-shell {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+      gap: 24px; align-items: start;
+    }
+    .audit-list { display: flex; flex-direction: column; gap: 14px; }
+    .audit-item {
+      background-color: var(--card); border: 1px solid var(--line);
+      border-radius: 10px; padding: 16px 18px;
+    }
+    .audit-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin-bottom: 6px;
+    }
+    .audit-title { font-weight: 700; font-size: 0.96rem; color: var(--slate); }
+    .audit-val {
+      font-weight: 700; font-size: 0.88rem; color: var(--gold-dark);
+      background-color: #F5ECDC; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .audit-q { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .score-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .score-btn {
+      padding: 8px 4px; border-radius: 6px; border: 1.5px solid var(--line-strong);
+      background-color: var(--cream); color: var(--slate); font-weight: 700; font-size: 0.88rem;
+      transition: all 0.14s;
+    }
+    .score-btn:hover { border-color: var(--gold-dark); }
+    .score-btn.active {
+      background-color: var(--slate); color: #F8F5EE; border-color: var(--slate);
+    }
+
+    .result-panel {
+      position: sticky; top: 74px;
+      background-color: #161E24; color: #F8F5EE;
+      border-radius: 12px; padding: 22px; border-top: 4px solid var(--gold);
+    }
+    .res-score-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-bottom: 1px solid rgba(248, 245, 238, 0.16); padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .res-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+    .res-max { font-size: 0.85rem; color: #C5CFD6; }
+    .res-badge {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; background-color: #24313B; color: var(--gold-light);
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .res-text { font-size: 0.9rem; color: #E4E9EC; line-height: 1.58; margin-bottom: 14px; }
+    .res-focus {
+      background-color: #1F2B34; border-left: 3px solid var(--gold-light);
+      padding: 10px 12px; font-size: 0.84rem; color: #F2EEE6; margin-bottom: 16px; border-radius: 4px;
+    }
+    .bars { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+    .bar-row { display: grid; grid-template-columns: 78px 1fr 24px; align-items: center; gap: 8px; font-size: 0.75rem; color: #D7DEE3; }
+    .bar-track { height: 7px; background-color: #263440; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background-color: var(--gold-light); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* TIMER 2 MENIT */
+    .timer-box {
+      background-color: var(--card); border: 1.5px solid var(--gold);
+      border-radius: 12px; padding: 24px;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr); gap: 24px; align-items: center;
+    }
+    .timer-clock {
+      text-align: center; background-color: #161E24; color: #F8F5EE;
+      border-radius: 10px; padding: 22px 16px;
+    }
+    .clock-digits {
+      font-family: var(--font-display); font-size: 3rem; font-weight: 700;
+      color: var(--gold-light); letter-spacing: 0.04em; margin-bottom: 12px;
+    }
+    .timer-select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong);
+      border-radius: 8px; background-color: var(--cream); color: var(--ink);
+      font-family: inherit; font-size: 0.92rem; margin: 10px 0 14px;
+    }
+
+    /* QUOTES */
+    .quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .q-card {
+      background-color: var(--card); border: 1px solid var(--line);
+      border-left: 4px solid var(--gold); border-radius: 10px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .q-text {
+      font-family: var(--font-serif); font-size: 1.12rem; font-style: italic;
+      color: var(--slate); line-height: 1.48;
+    }
+    .q-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .q-meta { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .q-copy {
+      font-size: 0.76rem; font-weight: 700; color: var(--slate);
+      background-color: var(--cream-alt); border: 1px solid var(--line-strong);
+      padding: 5px 10px; border-radius: 6px;
+    }
+    .q-copy:hover { background-color: var(--slate); color: #F8F5EE; }
+
+    /* FOOTER CTA */
+    .cta-panel {
+      background-color: #161E24; color: #F8F5EE;
+      border-radius: 14px; padding: 30px 26px; border-top: 4px solid var(--gold);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .cta-panel h2 { color: #F8F5EE; margin-bottom: 6px; }
+    .cta-panel p { color: #D7DEE3; max-width: 54ch; font-size: 0.94rem; }
+
+    footer {
+      padding: 28px 0 44px; text-align: center;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      background-color: #161E24; color: #F8F5EE; border: 1.5px solid var(--gold-light);
+      padding: 10px 16px; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+      display: none; box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .audit-shell, .timer-box { grid-template-columns: 1fr; }
+      .layer-grid { grid-template-columns: 1fr; }
+      .quote-grid { grid-template-columns: 1fr; }
+      .result-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-dot"></span>
+      <span>Arah Pulang · Lini 07</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi Lini 07">
+      <a href="#peta-enam">6 Lapisan</a>
+      <a href="#audit-15">Audit 15 Menit</a>
+      <a href="#timer-2m">Langkah 2 Menit</a>
+      <a href="#kutipan">Kutipan</a>
+      <a class="nav-cta" href="./pesan.html?produk=AP07">Pesan Buku</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Buku Ketujuh · Seri Arah Pulang Press</span>
+        <h1>Mengapa Semua Ini <span>Dibangun</span></h1>
+        <p class="hero-sub">Alasan dari Hulu ke Hilir: Dari Kepala yang Resah hingga Warisan yang Bernapas</p>
+        <p class="hero-lead">Banyak bangunan besar runtuh bukan karena kurang tenaga, melainkan karena hulu dan hilirnya tidak pernah tersambung. Gunakan ruang praktik ini untuk menguji enam lapisan kehidupan, karya, dan lembaga Anda secara jujur dalam lima belas menit.</p>
+        <div class="btn-row">
+          <a class="btn btn-dark" href="#audit-15">Mulai Audit 15 Menit</a>
+          <a class="btn btn-gold" href="./pesan.html?produk=AP07">Pesan Edisi Cetak (Non-Gratis)</a>
+          <a class="btn btn-outline" href="./index.html#meja-buku">Katalog 7 Buku</a>
+        </div>
+      </div>
+      <div class="cover-frame">
+        <img src="./buku-hulu-hilir-front.jpg" alt="Sampul Buku Mengapa Semua Ini Dibangun — Arah Pulang Press" width="600" height="848" />
+        <div class="cover-cap">
+          <span>ISO A5 · 32 Halaman</span>
+          <strong>Edisi Cetak Mandiri</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="peta-enam" class="river-band">
+    <div class="wrap">
+      <div class="sec-kicker">Arsitektur Aliran · Bab 01 hingga Bab 06</div>
+      <h2>Enam Lapisan Alasan dari Hulu ke Hilir</h2>
+      <p class="sec-lead">Setiap lapisan menopang lapisan sesudahnya. Melompati urutan membuat bangunan cepat lelah dan mudah retak saat diuji waktu.</p>
+      <div class="layer-grid">
+        <article class="layer-card">
+          <div class="layer-num">01 · Hulu Nalar</div>
+          <h3>Kepala yang Tenang</h3>
+          <p>Berhenti berlari di arah yang keliru sebelum menambah kecepatan. Menetapkan ukuran cukup agar keputusan tidak lahir dari cemas.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-num">02 · Otot Pelaksana</div>
+          <h3>Langkah 2 Menit &amp; Nalar</h3>
+          <p>Memecah penundaan menjadi kebiasaan kecil harian sambil menjaga kendali penuh nurani manusia di era mesin pintar.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-num">03 · Jembatan Sistem</div>
+          <h3>Tata Kelola yang Adil</h3>
+          <p>Merapikan peran, arsip, dan alur kerja agar niat baik tidak membakar habis tenaga orang-orang paling tulus di tim Anda.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-num">04 · Hilir Karya</div>
+          <h3>Karya Nyata &amp; Mandiri</h3>
+          <p>Menurunkan gagasan ke kertas, ruang fisik, dan jalur kemandirian ekonomi yang jujur agar manfaat tidak berhenti di edisi pertama.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-num">05 · Pagar Batas</div>
+          <h3>Pemisahan Peran &amp; Kas</h3>
+          <p>Memisahkan empat kantong kas dan batas wewenang secara terang agar kepercayaan tidak pernah retak oleh salah sangka.</p>
+        </article>
+        <article class="layer-card">
+          <div class="layer-num">06 · Uji Waktu</div>
+          <h3>Warisan 10 Tahun</h3>
+          <p>Memastikan apa yang dibangun hari ini menjadi estafet yang ringan bagi keluarga dan generasi berikutnya, bukan beban baru.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit-15">
+    <div class="wrap">
+      <div class="sec-kicker">Lampiran 01 Interaktif · Ruang Uji Nyata</div>
+      <h2>Audit Hulu-ke-Hilir 15 Menit</h2>
+      <p class="sec-lead">Beri nilai jujur dari <strong>1</strong> (belum ada/rapuh) hingga <strong>5</strong> (rapi &amp; berjalan konsisten) untuk kondisi hidup, keluarga, atau lembaga Anda saat ini. Skor tersimpan otomatis di peramban Anda.</p>
+
+      <div class="audit-shell">
+        <div class="audit-list" id="auditList"></div>
+
+        <aside class="result-panel" aria-live="polite">
+          <div class="res-score-row">
+            <div>
+              <div style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:#C5CFD6;">Total Skor Aliran</div>
+              <div class="res-num" id="totalScore">18</div>
+            </div>
+            <div class="res-max">dari 30 poin</div>
+          </div>
+          <div class="res-badge" id="verdictBadge">Fondasi Sedang Terbentuk</div>
+          <p class="res-text" id="verdictText">Fondasi sudah mulai terbentuk; fokus perkuat Lapisan 03 (tata kelola sistem) agar tenaga harian tidak bocor.</p>
+          <div class="res-focus" id="lowestFocus">Prioritas perbaikan pekan ini: ...</div>
+          <div class="bars" id="barsWrap"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" id="copyAuditBtn" style="width:100%;">Salin Ringkasan Hasil Audit</button>
+            <button type="button" class="btn btn-outline" id="resetAuditBtn" style="width:100%; border-color:#C5CFD6; color:#F8F5EE;">Atur Ulang Skor</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="timer-2m" style="background-color:#EFEAE0;">
+    <div class="wrap">
+      <div class="sec-kicker">Penggerak Otot Pelaksana · Bab 02</div>
+      <h2>Timer Langkah Dua Menit</h2>
+      <p class="sec-lead">Jangan biarkan hasil audit berhenti sebagai bacaan. Pilih satu latihan dua menit dari buku ini, nyalakan pengukur waktu 120 detik, dan kerjakan sekarang juga.</p>
+
+      <div class="timer-box">
+        <div>
+          <label for="exSelect" style="font-size:0.84rem; font-weight:700; color:#161E24;">Pilih Latihan Dua Menit Hari Ini:</label>
+          <select id="exSelect" class="timer-select">
+            <option value="Bab 01: Tulis 3 kegiatan paling menyita energi pekan ini, tandai (A) sesuai arah atau (B) sekadar sungkan, lalu potong satu kegiatan (B).">Bab 01 — Uji Kejernihan Hulu (Potong 1 Kesibukan Sungkan)</option>
+            <option value="Bab 02: Pilih 1 tugas yang tertunda >7 hari, kecilkan langkah awalnya jadi 120 detik (cukup buat judul berkas & 3 poin kerangka).">Bab 02 — Pecah Satu Penundaan (Mulai 120 Detik)</option>
+            <option value="Bab 03: Tulis 1 lembar aturan ringkas untuk pertanyaan yang paling sering berulang di rumah atau tim agar tidak bergantung pada ingatan 1 orang.">Bab 03 — Kunci Satu Titik Bocor Sistem</option>
+            <option value="Bab 04: Tentukan 1 bentuk fisik/digital paling sederhana dari gagasan Anda agar bisa disentuh dan diuji orang lain.">Bab 04 — Uji Bentuk Nyata Gagasan</option>
+            <option value="Bab 05: Buat minimal 2 pos catatan keuangan terpisah hari ini (Rumah Tangga vs Karya/Lembaga) dan 1 batas jam kerja.">Bab 05 — Periksa Kebocoran Batas Kas &amp; Peran</option>
+            <option value="Bab 06: Tulis 2 kalimat kompas tentang nilai apa yang paling ingin Anda pastikan tetap hidup 10 tahun dari hari ini.">Bab 06 — Surat Kompas untuk 10 Tahun Mendatang</option>
+          </select>
+          <p id="exDesc" style="font-size:0.92rem; color:#33404B; background:#F8F5EE; padding:12px 14px; border-left:3px solid #B5742A; border-radius:4px;"></p>
+        </div>
+        <div class="timer-clock">
+          <div style="font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:#C5CFD6; margin-bottom:4px;">Pengukur 120 Detik</div>
+          <div class="clock-digits" id="clockDigits">02:00</div>
+          <div class="btn-row" style="justify-content:center;">
+            <button type="button" class="btn btn-gold" id="startTimerBtn">Mulai 2 Menit</button>
+            <button type="button" class="btn btn-outline" id="resetTimerBtn" style="border-color:#C5CFD6; color:#F8F5EE;">Ulang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kutipan">
+    <div class="wrap">
+      <div class="sec-kicker">Kutipan Kunci · Siap Dibagikan</div>
+      <h2>Enam Kalimat Jangkar dari Buku Ini</h2>
+      <p class="sec-lead">Gagasan yang dibicarakan bersama pasangan, sahabat, atau rekan kerja jauh lebih mudah berubah menjadi kebiasaan nyata.</p>
+      <div class="quote-grid" id="quoteGrid"></div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none;">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <div class="sec-kicker" style="color:#E2AA63;">Edisi Cetak Mandiri · Non-Gratis</div>
+          <h2>Miliki Edisi Cetak Lengkap 32 Halaman</h2>
+          <p>Buku fisik ISO A5 berlapis mika bening lengkap dengan ruang tulis <em>Catatan Praktik Saya</em> di tiap bab, lembar <em>Audit Hulu-ke-Hilir 15 Menit</em>, dan <em>Peta 7 Buku Resmi Arah Pulang Press</em>.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="./pesan.html?produk=AP07">Pesan Buku ke-7 (Rp49.000)</a>
+          <a class="btn btn-outline" style="border-color:#F8F5EE; color:#F8F5EE;" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%20Press%2C%20saya%20ingin%20memesan%20Buku%20ke-7%20Mengapa%20Semua%20Ini%20Dibangun." target="_blank" rel="noopener">Tanya via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Arah Pulang Press</strong> · Ahmad Izzuddin Al Qosam, S.H. · Rawa Buaya, Cengkareng, Jakarta Barat<br />
+    WA: 0851-7110-8518 · IG: @izzuddin29_ · Surel: ahmadizzuddinalqosam@gmail.com
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const LAYERS = [
+  { id: 'L1', short: '01. Hulu', title: '01. Hulu Nalar & Ketenangan', q: 'Saya tahu 3 prioritas utama tahun ini dan berani menolak kesibukan di luar arah tersebut.' },
+  { id: 'L2', short: '02. Otot', title: '02. Otot Pelaksana & Kedaulatan', q: 'Saya punya ritual langkah 2 menit harian dan tidak menyerahkan keputusan inti kepada mesin.' },
+  { id: 'L3', short: '03. Sistem', title: '03. Jembatan Sistem & Tata Kelola', q: 'Alur kerja, peran, dan arsip utama sudah tertulis rapi sehingga tidak lumpuh saat satu orang absen.' },
+  { id: 'L4', short: '04. Karya', title: '04. Hilir Karya & Kemandirian', q: 'Gagasan utama sudah turun menjadi karya nyata bermutu dan memiliki jalur kemandirian yang sehat.' },
+  { id: 'L5', short: '05. Batas', title: '05. Pagar Batas Peran & Kas', q: 'Kas rumah tangga, kas karya/usaha, dan kas amanah lembaga sudah terpisah rapi dan transparan.' },
+  { id: 'L6', short: '06. Waktu', title: '06. Uji Waktu & Warisan 10 Tahun', q: 'Apa yang saya bangun hari ini tetap berguna dan dapat diteruskan orang lain 10 tahun lagi.' }
+];
+
+const QUOTES = [
+  { bab: 'Bab 01 · Hulu Nalar', text: '“Tidak ada gunanya mempercepat langkah jika arahnya belum pernah diperiksa. Berhenti sejenak untuk pulang ke kepala yang jernih bukan tanda kemunduran—itu adalah awal dari setiap bangunan yang awet.”' },
+  { bab: 'Bab 02 · Otot Pelaksana', text: '“Teknologi boleh mempercepat langkah kaki kita, tetapi hanya kebiasaan kecil dan nurani manusia yang memastikan kita tidak tersesat lebih cepat.”' },
+  { bab: 'Bab 03 · Jembatan Sistem', text: '“Niat baik menyalakan api di awal perjalanan, tetapi tata kelola yang jujurlah yang menjaga api itu tetap hangat tanpa membakar tangan orang-orang tulus di sekitarnya.”' },
+  { bab: 'Bab 04 · Hilir Karya', text: '“Gagasan yang hanya hidup di kepala adalah potensi; gagasan yang turun ke kertas dengan mutu tinggi dan kemandirian yang jujur adalah manfaat yang bisa diwariskan.”' },
+  { bab: 'Bab 05 · Pagar Batas', text: '“Memisahkan kas dan memperjelas batas peran bukan tanda kurang percaya. Justru itulah cara paling jujur agar kepercayaan tidak pernah mati oleh salah sangka.”' },
+  { bab: 'Bab 06 · Uji Waktu', text: '“Kita tidak membangun semua ini untuk mendapat tepuk tangan hari ini. Kita membangunnya agar kelak, saat kita tidak lagi berada di ruangan, peta yang jernih tetap menuntun langkah orang-orang yang kita cintai.”' }
+];
+
+const STORAGE_KEY = 'arah_pulang_audit_hulu_hilir_v1';
+let scores = { L1: 3, L2: 3, L3: 3, L4: 3, L5: 3, L6: 3 };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved && typeof saved === 'object') scores = { ...scores, ...saved };
+} catch (e) {}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => { t.style.display = 'none'; }, 2400);
+}
+
+function renderAudit() {
+  const list = document.getElementById('auditList');
+  list.innerHTML = LAYERS.map(l => `
+    <div class="audit-item">
+      <div class="audit-head">
+        <div class="audit-title">${l.title}</div>
+        <div class="audit-val">Skor: ${scores[l.id]}/5</div>
+      </div>
+      <p class="audit-q">${l.q}</p>
+      <div class="score-btns" role="group" aria-label="Skor ${l.title}">
+        ${[1,2,3,4,5].map(v => `
+          <button type="button" class="score-btn ${scores[l.id] === v ? 'active' : ''}" data-layer="${l.id}" data-val="${v}">${v}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.score-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      scores[btn.dataset.layer] = Number(btn.dataset.val);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(scores)); } catch (e) {}
+      renderAudit();
+      updateResult();
+    });
+  });
+}
+
+function updateResult() {
+  const vals = LAYERS.map(l => ({ ...l, val: scores[l.id] }));
+  const total = vals.reduce((a, b) => a + b.val, 0);
+  document.getElementById('totalScore').textContent = total;
+
+  let badge = '', desc = '';
+  if (total <= 14) {
+    badge = 'Tahap Perapian Hulu & Batas (6–14)';
+    desc = 'Fokus rapikan Lapisan 01 (kejernihan prioritas) dan Lapisan 05 (pemisahan kas & peran) terlebih dahulu sebelum menambah proyek baru.';
+  } else if (total <= 22) {
+    badge = 'Fondasi Sudah Terbentuk (15–22)';
+    desc = 'Arah dasar sudah terlihat; perkuat Lapisan 03 (aturan kerja & arsip bersama) agar tenaga harian tidak bocor memadamkan masalah berulang.';
+  } else {
+    badge = 'Aliran Hulu-Hilir Sehat (23–30)';
+    desc = 'Enam lapisan sudah saling menopang dengan baik; jaga konsistensi hilir karya dan mulai siapkan estafet bagi keluarga atau generasi penerus.';
+  }
+  document.getElementById('verdictBadge').textContent = badge;
+  document.getElementById('verdictText').textContent = desc;
+
+  const lowest = [...vals].sort((a, b) => a.val - b.val)[0];
+  document.getElementById('lowestFocus').innerHTML = `<strong>Titik paling rawan saat ini:</strong> ${lowest.title} (${lowest.val}/5). Mulai perbaikan 7 hari ke depan dari lapisan ini terlebih dahulu.`;
+
+  document.getElementById('barsWrap').innerHTML = vals.map(l => `
+    <div class="bar-row">
+      <span>${l.short}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(l.val/5)*100}%;"></div></div>
+      <span style="text-align:right; font-weight:700;">${l.val}</span>
+    </div>
+  `).join('');
+}
+
+document.getElementById('copyAuditBtn').addEventListener('click', () => {
+  const total = Object.values(scores).reduce((a, b) => a + b, 0);
+  const lowest = [...LAYERS].sort((a, b) => scores[a.id] - scores[b.id])[0];
+  const txt = [
+    'HASIL AUDIT HULU-KE-HILIR 15 MENIT (Buku ke-7 Arah Pulang Press)',
+    ...LAYERS.map(l => `- ${l.title}: ${scores[l.id]}/5`),
+    `Total Skor: ${total}/30`,
+    `Prioritas 7 Hari ke Depan: ${lowest.title} (${scores[lowest.id]}/5)`,
+    'Sumber: https://ahmadizzuddinalqosam.github.io/hulu-ke-hilir.html'
+  ].join('\n');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Ringkasan hasil audit berhasil disalin.'));
+  } else {
+    showToast('Ringkasan siap dicatat manual.');
+  }
+});
+
+document.getElementById('resetAuditBtn').addEventListener('click', () => {
+  scores = { L1: 3, L2: 3, L3: 3, L4: 3, L5: 3, L6: 3 };
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  renderAudit();
+  updateResult();
+  showToast('Skor audit diatur ulang ke awal.');
+});
+
+// Timer 2 Menit
+const exSelect = document.getElementById('exSelect');
+const exDesc = document.getElementById('exDesc');
+function syncEx() { exDesc.textContent = exSelect.value; }
+exSelect.addEventListener('change', syncEx);
+syncEx();
+
+let remSec = 120, timerId = null;
+const clockEl = document.getElementById('clockDigits');
+const startBtn = document.getElementById('startTimerBtn');
+function drawClock() {
+  const m = String(Math.floor(remSec / 60)).padStart(2, '0');
+  const s = String(remSec % 60).padStart(2, '0');
+  clockEl.textContent = `${m}:${s}`;
+}
+startBtn.addEventListener('click', () => {
+  if (timerId) {
+    clearInterval(timerId); timerId = null;
+    startBtn.textContent = 'Lanjutkan';
+    return;
+  }
+  if (remSec <= 0) remSec = 120;
+  startBtn.textContent = 'Jeda';
+  timerId = setInterval(() => {
+    remSec--;
+    drawClock();
+    if (remSec <= 0) {
+      clearInterval(timerId); timerId = null;
+      startBtn.textContent = 'Selesai · Mulai Lagi';
+      showToast('120 detik tuntas! Langkah pertama berhasil dibuka.');
+    }
+  }, 1000);
+});
+document.getElementById('resetTimerBtn').addEventListener('click', () => {
+  clearInterval(timerId); timerId = null; remSec = 120;
+  drawClock(); startBtn.textContent = 'Mulai 2 Menit';
+});
+
+// Quotes
+document.getElementById('quoteGrid').innerHTML = QUOTES.map((q, idx) => `
+  <article class="q-card">
+    <p class="q-text">${q.text}</p>
+    <div class="q-foot">
+      <span class="q-meta">${q.bab}</span>
+      <button type="button" class="q-copy" data-idx="${idx}">Salin Kutipan</button>
+    </div>
+  </article>
+`).join('');
+
+document.querySelectorAll('.q-copy').forEach(b => {
+  b.addEventListener('click', () => {
+    const q = QUOTES[Number(b.dataset.idx)];
+    const full = `${q.text} — Ahmad Izzuddin Al Qosam, S.H. (Mengapa Semua Ini Dibangun, Arah Pulang Press)`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(full).then(() => showToast('Kutipan disalin — siap dibagikan.'));
+    }
+  });
+});
+
+renderAudit();
+updateResult();
+</script>
+</body>
+</html>
