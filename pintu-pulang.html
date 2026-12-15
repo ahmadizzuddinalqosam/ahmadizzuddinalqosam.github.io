@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,9 +60,9 @@
         --radius-sm: 10px;
         --radius-md: 16px;
         --radius-lg: 22px;
-        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-display: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
         --font-serif: 'Cormorant Garamond', Georgia, serif;
-        --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         --max-w: 880px;
       }
     }
@@ -204,7 +204,7 @@
         flex: 0 0 auto;
         min-height: 44px;
         padding: 8px 14px;
-        border-radius: 3px;
+        border-radius: 999px;
         border: 1px solid var(--border-hairline);
         background: var(--bg-card);
         color: var(--ink-secondary);
@@ -339,7 +339,7 @@
       .soft-btn {
         min-height: 40px;
         padding: 8px 14px;
-        border-radius: 3px;
+        border-radius: 999px;
         border: 1px solid var(--border-hairline);
         background: var(--bg-canvas);
         color: var(--ink-secondary);
@@ -518,7 +518,7 @@
         justify-content: center;
         min-height: 44px;
         padding: 10px 18px;
-        border-radius: 3px;
+        border-radius: 999px;
         background: var(--ink-primary);
         color: #FAF7F2;
         text-decoration: none;
@@ -535,7 +535,7 @@
         justify-content: center;
         min-height: 44px;
         padding: 10px 18px;
-        border-radius: 3px;
+        border-radius: 999px;
         border: 1px solid var(--border-strong);
         background: var(--bg-card);
         color: var(--ink-primary);
@@ -594,7 +594,7 @@
         color: var(--ink-primary);
         border: 1px solid var(--border-hairline);
         padding: 6px 12px;
-        border-radius: 3px;
+        border-radius: 999px;
         font-size: 0.76rem;
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -828,7 +828,7 @@
         min-height: 42px;
         padding: 8px 12px;
         border: 1px solid var(--border-strong);
-        border-radius: 3px;
+        border-radius: 999px;
         background: var(--bg-canvas);
         color: var(--ink-primary);
         font-family: var(--font-sans);
@@ -1174,6 +1174,7 @@
         els.trackName.textContent = "Monolog " + found.kicker.split(" · ")[0] + " — " + found.title;
         els.audioErrorBox.hidden = true;
         els.audio.src = found.audio;
+        els.audio.load();
         const drvLink = document.getElementById("driveAudioLink");
         if (drvLink && found.audioFallback) drvLink.href = found.audioFallback;
         const idxNow = DOORS.findIndex(function (d) { return d.id === found.id; });
@@ -1241,6 +1242,7 @@
       /* Audio Events */
       els.playToggle.addEventListener("click", function () {
         if (els.audio.paused) {
+          if (els.audio.readyState === 0) els.audio.load();
           els.audio.play().then(function () {
             setPlayIcon(true);
           }).catch(function () {
@@ -1647,7 +1649,7 @@
 
           // Kicker & Door Identity
           ctx.fillStyle = "#8C5A2B";
-          ctx.font = "600 22px 'IBM Plex Sans', -apple-system, sans-serif";
+          ctx.font = "600 22px Inter, -apple-system, sans-serif";
           ctx.fillText("KARTU REFLEKSI · " + currentDoor.kicker.toUpperCase(), 116, 152);
 
           ctx.fillStyle = "#1F1C18";
@@ -1676,7 +1678,7 @@
           ctx.strokeRect(116, boxTop, 848, 430);
 
           ctx.fillStyle = "#8C5A2B";
-          ctx.font = "600 18px 'IBM Plex Sans', sans-serif";
+          ctx.font = "600 18px Inter, sans-serif";
           ctx.fillText("CATATAN PRIBADI PEMBACA", 156, boxTop + 52);
 
           ctx.fillStyle = "#1F1C18";
@@ -1687,12 +1689,12 @@
           const sigName = (author && author.value.trim()) ? author.value.trim() : "Pembaca Arah Pulang";
           const todayStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
           ctx.fillStyle = "#4A443B";
-          ctx.font = "600 22px 'IBM Plex Sans', sans-serif";
+          ctx.font = "600 22px Inter, sans-serif";
           ctx.fillText("— " + sigName + " · " + todayStr, 156, boxTop + 392);
 
           // Footer colophon
           ctx.fillStyle = "#665E52";
-          ctx.font = "500 20px 'IBM Plex Sans', sans-serif";
+          ctx.font = "500 20px Inter, sans-serif";
           ctx.fillText("Enam Pintu Sunyi · Pendamping Buku PULANG — Arah Pulang Press", 116, 1212);
           ctx.fillStyle = "#8C5A2B";
           ctx.font = "600 22px Georgia, serif";
