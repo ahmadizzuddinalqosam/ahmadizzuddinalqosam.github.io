@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pemesanan Resmi — Ahmad Izzuddin Al Qosam, S.H. | Arah Pulang Press</title>
-<meta name="description" content="Pemesanan resmi 6 buku edisi cetak terbatas Arah Pulang Press karya Ahmad Izzuddin Al Qosam, S.H.">
+<meta name="description" content="Pemesanan resmi 7 buku edisi cetak terbatas Arah Pulang Press karya Ahmad Izzuddin Al Qosam, S.H.">
 <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/pesan.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pemesanan Resmi — Arah Pulang Press">
-<meta property="og:description" content="Pesan edisi cetak terbatas 6 buku Arah Pulang Press karya Ahmad Izzuddin Al Qosam, S.H.">
+<meta property="og:description" content="Pesan edisi cetak terbatas 7 buku Arah Pulang Press karya Ahmad Izzuddin Al Qosam, S.H.">
 <meta property="og:image" content="https://ahmadizzuddinalqosam.github.io/foto-buku-pulang-meja.jpg">
 <style>
   :root {
@@ -168,6 +168,7 @@
 
 <script>
 const ITEMS = [
+  { id: "PKT7", name: "Paket Lengkap 7 Buku Arah Pulang Press (Hemat Rp50.000)", meta: "Lini 1–7 Utuh: PULANG hingga Mengapa Semua Ini Dibangun (Edisi ISO A5 Mika Bening)", price: 299000 },
   { id: "PKT6", name: "Paket Lengkap 6 Buku Arah Pulang Press (Hemat Rp41.000)", meta: "Lini 1–6 Utuh: PULANG, Mendobrak Pola, Kecerdasan Buatan, Kompas Lembaga, Semesta Karya, & Di Balik Kepala yang Tenang", price: 259000 },
   { id: "PKT4", name: "Paket Lengkap 4 Buku Utama (Hemat Rp23.000)", meta: "PULANG + Mendobrak Pola + Kecerdasan Buatan + Kompas Lembaga", price: 149000 },
   { id: "AP01", name: "01. PULANG (+ Enam Pintu Sunyi)", meta: "40 hlm · ISO A5 Booklet Lapis Mika Bening", price: 49000 },
@@ -175,7 +176,8 @@ const ITEMS = [
   { id: "AP03", name: "03. Sebuah Kecerdasan Buatan", meta: "24 hlm · ISO A5 Booklet Lapis Mika Bening", price: 39000 },
   { id: "AP04", name: "04. Kompas Lembaga", meta: "24 hlm · ISO A5 Booklet Lapis Mika Bening", price: 39000 },
   { id: "AP05", name: "05. Dari Satu Gagasan Menjadi Semesta Karya", meta: "16 hlm (Edisi Ringkas) · Sekuel Sebuah Kecerdasan Buatan", price: 79000 },
-  { id: "AP06", name: "06. Di Balik Kepala yang Tenang", meta: "16 hlm (Edisi Khusus) · Peta Pikiran & Arsitektur Peran", price: 49000 }
+  { id: "AP06", name: "06. Di Balik Kepala yang Tenang", meta: "32 hlm · ISO A5 Booklet · Peta Pikiran & Arsitektur Peran", price: 49000 },
+  { id: "AP07", name: "07. Mengapa Semua Ini Dibangun", meta: "32 hlm · ISO A5 Booklet · Alasan dari Hulu ke Hilir + Audit 15 Menit", price: 49000 }
 ];
 
 const qty = {};
@@ -185,7 +187,7 @@ ITEMS.forEach(i => qty[i.id] = 0);
 const params = new URLSearchParams(window.location.search);
 const sourceTag = (params.get("src") || "").trim();
 const produkParam = (params.get("produk") || sourceTag || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-const matchMap = { AP01: "AP01", AP02: "AP02", AP03: "AP03", AP04: "AP04", AP05: "AP05", AP06: "AP06", PKT4: "PKT4", PKT6: "PKT6" };
+const matchMap = { AP01: "AP01", AP02: "AP02", AP03: "AP03", AP04: "AP04", AP05: "AP05", AP06: "AP06", AP07: "AP07", PKT4: "PKT4", PKT6: "PKT6", PKT7: "PKT7" };
 Object.keys(matchMap).forEach(k => {
   if (produkParam.includes(k)) { qty[matchMap[k]] = 1; }
 });
