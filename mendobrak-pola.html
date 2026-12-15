@@ -942,7 +942,7 @@
               <strong>Aksi Setelah Mendengar</strong>
               Berdiri tegap, sebut 1 tugas paling enggan hari ini, lalu mulai versi 2 menitnya.
             </div>
-            <audio id="audio-pagi" src="./mendobrak-pagi.mp3" preload="none"></audio>
+            <audio id="audio-pagi" src="./mendobrak-pagi.mp3" preload="metadata"></audio>
           </article>
 
           <article class="audio-card" id="card-malam">
@@ -972,7 +972,7 @@
               <strong>Aksi Setelah Mendengar</strong>
               Centang baris hari ini di Tracker 30 Hari dan siapkan satu hal kecil untuk besok pagi.
             </div>
-            <audio id="audio-malam" src="./mendobrak-malam.mp3" preload="none"></audio>
+            <audio id="audio-malam" src="./mendobrak-malam.mp3" preload="metadata"></audio>
           </article>
         </div>
       </div>
@@ -1257,9 +1257,24 @@
         }
       });
       if (target.paused) {
-        target.play().catch(() => {});
-        document.getElementById('btn-' + id).innerHTML = '&#10074;&#10074;';
-        document.getElementById('card-' + id).classList.add('is-playing');
+        const btnEl = document.getElementById('btn-' + id);
+        const cardEl = document.getElementById('card-' + id);
+        const curEl = document.getElementById('cur-' + id);
+        if (target.readyState === 0) target.load();
+        const p = target.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            btnEl.innerHTML = '&#10074;&#10074;';
+            cardEl.classList.add('is-playing');
+          }).catch(() => {
+            btnEl.innerHTML = '&#9654;';
+            cardEl.classList.remove('is-playing');
+            if (curEl) curEl.textContent = 'Gagal putar';
+          });
+        } else {
+          btnEl.innerHTML = '&#10074;&#10074;';
+          cardEl.classList.add('is-playing');
+        }
       } else {
         target.pause();
         document.getElementById('btn-' + id).innerHTML = '&#9654;';
