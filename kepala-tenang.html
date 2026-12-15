@@ -1108,7 +1108,7 @@
       audioGrid.appendChild(card);
 
       const audio = new Audio(t.file);
-      audio.preload = 'none';
+      audio.preload = 'metadata';
       audioEls[t.id] = audio;
 
       const seek = card.querySelector('#seek-' + t.id);
@@ -1141,15 +1141,17 @@
           prevCard.querySelector('.play-btn').textContent = '▶';
         }
         if (audio.paused) {
-          audio.play().catch(() => {
+          if (audio.readyState === 0) audio.load();
+          audio.play().then(() => {
+            btn.textContent = '❚❚';
+            card.classList.add('playing');
+            activeTrackId = t.id;
+          }).catch(() => {
             btn.textContent = '▶';
             card.classList.remove('playing');
             activeTrackId = null;
-            cur.textContent = 'Offline/MP3';
+            cur.textContent = 'Ketuk ulang';
           });
-          btn.textContent = '❚❚';
-          card.classList.add('playing');
-          activeTrackId = t.id;
         } else {
           audio.pause();
           btn.textContent = '▶';
@@ -1190,6 +1192,7 @@
     function startClock() {
       if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
+      if (actx.state === 'suspended') actx.resume();
       let tick = true;
       const playTick = () => {
         const now = actx.currentTime;
@@ -1211,6 +1214,7 @@
 
     function startRain() {
       if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
       if (actx.state === 'suspended') actx.resume();
       const bufferSize = actx.sampleRate * 2;
       const buffer = actx.createBuffer(1, bufferSize, actx.sampleRate);
