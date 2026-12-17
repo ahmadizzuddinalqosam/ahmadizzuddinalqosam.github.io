@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Kompas Lembaga — Buku AP04 | Arah Pulang</title>
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE4;
+      --ink: #1A242E;
+      --ink-muted: #4A5562;
+      --border: #D6D2C7;
+      --accent: #1B3B5A;
+      --accent-hover: #132A42;
+      --accent-soft: #E8EFF5;
+      --teal: #1E5450;
+      --teal-soft: #E7F2F1;
+      --warn: #8A4B16;
+      --warn-soft: #FBF1E6;
+      --danger: #8A2C2C;
+      --danger-soft: #FBEAEA;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(26, 36, 46, 0.06);
+      --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .sound-btn:hover { background: var(--surface-alt); border-color: var(--accent); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-kicker {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      max-width: 72ch;
+    }
+
+    .progress-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: var(--shadow);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+    .q-card.answered {
+      border-color: var(--accent);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .q-pillar {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-pillar.cash {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .q-title {
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.4;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--sans);
+      font-size: 0.9125rem;
+      line-height: 1.45;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .opt-btn.selected {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .opt-score {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      background: rgba(27, 59, 90, 0.12);
+      color: var(--accent);
+      margin-top: 1px;
+    }
+    .opt-btn.selected .opt-score {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    .validation-msg {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid #E3B5B5;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .result-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .result-panel.visible { display: block; }
+
+    .result-top {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .score-ring {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto;
+    }
+    .score-ring svg {
+      transform: rotate(-90deg);
+      width: 140px;
+      height: 140px;
+    }
+    .score-ring-val {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .score-ring-val strong {
+      font-family: var(--serif);
+      font-size: 2.1rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .score-ring-val span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .status-low { background: var(--danger-soft); color: var(--danger); }
+    .status-mid { background: var(--warn-soft); color: var(--warn); }
+    .status-high { background: var(--teal-soft); color: var(--teal); }
+
+    .result-summary h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .result-summary p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .pillar-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .pillar-box-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .mini-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .mini-bar-fill.teal { background: var(--teal); }
+
+    .priority-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .priority-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+    .priority-title {
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .priority-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .cta-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .cta-text span {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--teal);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.925rem;
+      padding: 13px 20px;
+      border-radius: 10px;
+      min-height: 48px;
+      transition: background 0.15s ease;
+    }
+    .wa-btn:hover { background: #163E3B; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 16px 14px 48px; }
+      .hero { padding: 20px 18px; }
+      .q-card { padding: 18px 16px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .result-panel { padding: 20px 16px; }
+      .result-top { grid-template-columns: 1fr; text-align: center; gap: 16px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .wa-btn, .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-tag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <span>Arah Pulang · Buku AP04</span>
+      </div>
+      <button type="button" class="sound-btn" id="soundToggle" aria-pressed="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <span id="soundLabel">Suara Lembut: Aktif</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <p class="hero-kicker">Diagnosis Cepat Tata Kelola &amp; Arus Kas</p>
+      <h1>Simulasi Kompas Lembaga</h1>
+      <p>Ukur tingkat ketertiban tata kelola dan kesehatan arus kas lembaga melalui 8 indikator utama. Jawab sesuai kondisi nyata hari ini untuk mendapatkan skor kesiapan serta 1 langkah perbaikan paling mendesak.</p>
+    </section>
+
+    <div class="progress-bar-wrap" aria-live="polite">
+      <div class="progress-meta">
+        <span id="progressText">0 dari 8 indikator terjawab</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="validation-msg" id="validationMsg" role="alert">
+      Mohon lengkapi seluruh 8 indikator terlebih dahulu agar skor kesiapan dapat dihitung secara akurat.
+    </div>
+
+    <main id="questionList" class="question-list" aria-label="Daftar 8 pertanyaan diagnosis lembaga"></main>
+
+    <div class="actions-row">
+      <button type="button" class="btn-primary" id="calcBtn">Hitung Skor Kesiapan Lembaga</button>
+      <button type="button" class="btn-secondary" id="resetBtn">Ulangi Diagnosis</button>
+    </div>
+
+    <section class="result-panel" id="resultPanel" aria-live="polite">
+      <div class="result-top">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#E5E1D8" stroke-width="10"></circle>
+            <circle id="scoreArc" cx="60" cy="60" r="52" fill="none" stroke="#1B3B5A" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+          </svg>
+          <div class="score-ring-val">
+            <strong id="totalScoreNum">0</strong>
+            <span>dari 100</span>
+          </div>
+        </div>
+        <div class="result-summary">
+          <span class="status-badge" id="statusBadge">Status</span>
+          <h2 id="statusHeadline">Hasil Diagnosis Kesiapan</h2>
+          <p id="statusDesc"></p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-box">
+          <div class="pillar-box-head">
+            <span>Pilar Tata Kelola</span>
+            <span id="govScoreText">0/100</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill" id="govBar" style="width:0%"></div></div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-box-head">
+            <span>Pilar Arus Kas</span>
+            <span id="cashScoreText">0/100</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill teal" id="cashBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="priority-box">
+        <p class="priority-label">Rekomendasi 1 Langkah Perbaikan Prioritas</p>
+        <h3 class="priority-title" id="priorityTitle"></h3>
+        <p class="priority-desc" id="priorityAction"></p>
+      </div>
+
+      <div class="cta-box">
+        <div class="cta-text">
+          <strong>Lanjutkan dengan Buku AP04 — Kompas Lembaga</strong>
+          <span>Kirim hasil diagnosis singkat Anda melalui WhatsApp resmi dengan kode [B4].</span>
+        </div>
+        <a id="waLink" class="wa-btn" href="https://wa.me/6285171108518?text=%5BB4%5D%20Halo%20Arah%20Pulang%2C%20saya%20ingin%20berdiskusi%20tentang%20Buku%20AP04%20Kompas%20Lembaga." target="_blank" rel="noopener noreferrer">
+          Hubungi via WhatsApp [B4]
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Ahmad Izzuddin Al Qosam, S.H.</strong> — Arah Pulang · Panduan Pendamping Buku AP04
+      </div>
+      <div>
+        WA: <a href="https://wa.me/6285171108518?text=%5BB4%5D%20Halo%20Arah%20Pulang%2C%20saya%20ingin%20info%20Kompas%20Lembaga." target="_blank" rel="noopener noreferrer">0851-7110-8518</a> ·
+        IG: <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">@izzuddin29_</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let soundOn = true;
+      let audioCtx = null;
+
+      function playChime(notes) {
+        if (!soundOn) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          (notes || [523.25, 659.25]).forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.09);
+            gain.gain.linearRampToValueAtTime(0.055, now + idx * 0.09 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.9);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.95);
+          });
+        } catch (e) {}
+      }
+
+      const QUESTIONS = [
+        {
+          id: 'q1',
+          pillar: 'cash',
+          pillarLabel: 'Arus Kas',
+          title: 'Pemisahan rekening kas lembaga dengan rekening pribadi pengurus',
+          options: [
+            { score: 1, text: 'Masih tercampur di rekening pribadi tanpa batas tegas' },
+            { score: 2, text: 'Rekening pribadi khusus, belum atas nama lembaga' },
+            { score: 3, text: 'Sudah terpisah, sesekali masih talangan manual' },
+            { score: 4, text: 'Terpisah penuh atas nama lembaga dengan aturan jelas' }
+          ],
+          priorityTitle: 'Pisahkan Rekening Kas Lembaga Pekan Ini',
+          priorityAction: 'Tetapkan 1 rekening khusus operasional lembaga dan hentikan transaksi lintas rekening pribadi. Catat saldo awal per hari ini sebagai titik nol pembukuan bersih.'
+        },
+        {
+          id: 'q2',
+          pillar: 'cash',
+          pillarLabel: 'Arus Kas',
+          title: 'Kedisiplinan pencatatan pemasukan, pengeluaran, dan bukti transaksi',
+          options: [
+            { score: 1, text: 'Dicatat hanya saat dibutuhkan atau diingat saja' },
+            { score: 2, text: 'Dicatat bulanan, sebagian nota belum terkumpul rapi' },
+            { score: 3, text: 'Dicatat mingguan, namun belum rekonsiliasi saldo bank' },
+            { score: 4, text: 'Dicatat rutin lengkap dengan bukti dan cocok dengan mutasi' }
+          ],
+          priorityTitle: 'Terapkan Tutup Buku Mingguan Berbukti',
+          priorityAction: 'Jadwalkan 30 menit setiap Jumat sore untuk mencocokkan catatan kas dengan mutasi rekening serta menyimpan foto setiap nota dalam satu folder bulanan.'
+        },
+        {
+          id: 'q3',
+          pillar: 'cash',
+          pillarLabel: 'Arus Kas',
+          title: 'Ketersediaan dana cadangan operasional lembaga',
+          options: [
+            { score: 1, text: 'Belum ada cadangan; kas habis mengikuti kebutuhan bulanan' },
+            { score: 2, text: 'Cukup untuk kurang dari 1 bulan biaya operasional dasar' },
+            { score: 3, text: 'Tersedia cadangan untuk 1 hingga 3 bulan operasional' },
+            { score: 4, text: 'Tersedia cadangan di atas 3 bulan di pos terpisah' }
+          ],
+          priorityTitle: 'Bentuk Pos Dana Cadangan 10 Persen',
+          priorityAction: 'Sisihkan minimal 10% dari setiap pemasukan bersih ke pos cadangan terpisah sampai terkumpul penyangga minimal 3 bulan biaya operasional tetap.'
+        },
+        {
+          id: 'q4',
+          pillar: 'gov',
+          pillarLabel: 'Tata Kelola',
+          title: 'Kejelasan struktur peran, tugas, dan batas wewenang pengurus',
+          options: [
+            { score: 1, text: 'Semua dikerjakan bergantian tanpa pembagian tertulis' },
+            { score: 2, text: 'Ada pembagian lisan, namun sering tumpang tindih saat sibuk' },
+            { score: 3, text: 'Pembagian tertulis sudah ada, belum dievaluasi berkala' },
+            { score: 4, text: 'Setiap peran punya mandat tertulis dan indikator kerja jelas' }
+          ],
+          priorityTitle: 'Tulis Lembar Mandat 1 Halaman per Peran',
+          priorityAction: 'Susun daftar tanggung jawab inti dan batas kewenangan setiap pengurus dalam 1 halaman ringkas lalu sepakati bersama dalam rapat kerja terdekat.'
+        },
+        {
+          id: 'q5',
+          pillar: 'gov',
+          pillarLabel: 'Tata Kelola',
+          title: 'Mekanisme persetujuan pengeluaran di atas batas tertentu',
+          options: [
+            { score: 1, text: 'Satu orang dapat langsung mencairkan tanpa persetujuan lain' },
+            { score: 2, text: 'Konfirmasi lisan lewat pesan singkat tanpa batas nominal baku' },
+            { score: 3, text: 'Ada batas nominal persetujuan, tetapi belum selalu diikuti' },
+            { score: 4, text: 'Berlaku persetujuan berlapis tertulis sesuai ambang nominal' }
+          ],
+          priorityTitle: 'Tetapkan Ambang Persetujuan Ganda',
+          priorityAction: 'Tentukan nominal batas pengeluaran yang wajib disetujui minimal dua penanggung jawab (misalnya Ketua dan Bendahara) sebelum dana dicairkan.'
+        },
+        {
+          id: 'q6',
+          pillar: 'gov',
+          pillarLabel: 'Tata Kelola',
+          title: 'Keterbukaan laporan keuangan dan capaian kerja berkala',
+          options: [
+            { score: 1, text: 'Laporan baru dibuat jika ada pihak yang meminta' },
+            { score: 2, text: 'Dibuat setahun sekali dalam format ringkasan umum' },
+            { score: 3, text: 'Disampaikan per kuartal kepada internal pengurus' },
+            { score: 4, text: 'Disampaikan rutin bulanan/kuartalan secara rapi dan mudah dibaca' }
+          ],
+          priorityTitle: 'Terbitkan Ringkasan Laporan 1 Lembar Bulanan',
+          priorityAction: 'Buat templat laporan 1 lembar berisi saldo awal, pemasukan, pengeluaran utama, saldo akhir, dan 3 capaian program untuk dibagikan setiap tanggal 5.'
+        },
+        {
+          id: 'q7',
+          pillar: 'cash',
+          pillarLabel: 'Arus Kas',
+          title: 'Kemandirian dan keberagaman sumber pemasukan lembaga',
+          options: [
+            { score: 1, text: 'Bergantung lebih dari 80% pada satu donatur atau satu sumber' },
+            { score: 2, text: 'Ada 2 sumber pemasukan, namun belum stabil setiap bulan' },
+            { score: 3, text: 'Memiliki beberapa sumber rutin meski belum menutup seluruh biaya' },
+            { score: 4, text: 'Sumber pemasukan beragam dan terencana menutup biaya inti' }
+          ],
+          priorityTitle: 'Rancang 1 Sumber Pemasukan Berulang Baru',
+          priorityAction: 'Kurangi ketergantungan pada satu penyandang dana dengan menyiapkan 1 skema iuran rutin, kemitraan terukur, atau layanan bernilai tambah dalam 30 hari.'
+        },
+        {
+          id: 'q8',
+          pillar: 'gov',
+          pillarLabel: 'Tata Kelola',
+          title: 'Kerapian arsip aset, dokumen hukum, dan kesiapan serah terima',
+          options: [
+            { score: 1, text: 'Dokumen tersebar di perangkat pribadi masing-masing pengurus' },
+            { score: 2, text: 'Sebagian terkumpul, belum ada daftar inventaris aset resmi' },
+            { score: 3, text: 'Arsip digital terpusat, namun akses belum terdokumentasi rapi' },
+            { score: 4, text: 'Arsip terpusat, daftar aset mutakhir, dan siap serah terima kapan saja' }
+          ],
+          priorityTitle: 'Pusatkan Arsip Induk & Daftar Inventaris Aset',
+          priorityAction: 'Kumpulkan seluruh dokumen legal, akun resmi, dan daftar aset ke satu penyimpanan terpusat milik lembaga dengan hak akses berjenjang.'
+        }
+      ];
+
+      const answers = {};
+      const listEl = document.getElementById('questionList');
+      const progressText = document.getElementById('progressText');
+      const progressPct = document.getElementById('progressPct');
+      const progressFill = document.getElementById('progressFill');
+      const validationMsg = document.getElementById('validationMsg');
+      const resultPanel = document.getElementById('resultPanel');
+
+      function renderQuestions() {
+        listEl.innerHTML = '';
+        QUESTIONS.forEach(function (q, index) {
+          const card = document.createElement('article');
+          card.className = 'q-card' + (answers[q.id] ? ' answered' : '');
+          card.id = 'card-' + q.id;
+
+          const optsHtml = q.options.map(function (opt) {
+            const isSelected = answers[q.id] === opt.score;
+            return '<button type="button" class="opt-btn' + (isSelected ? ' selected' : '') + '" data-qid="' + q.id + '" data-score="' + opt.score + '" aria-pressed="' + isSelected + '">' +
+              '<span class="opt-score">' + opt.score + '</span>' +
+              '<span>' + opt.text + '</span>' +
+            '</button>';
+          }).join('');
+
+          card.innerHTML =
+            '<div class="q-head">' +
+              '<span class="q-num">Indikator ' + (index + 1) + ' dari 8</span>' +
+              '<span class="q-pillar ' + q.pillar + '">' + q.pillarLabel + '</span>' +
+            '</div>' +
+            '<h2 class="q-title">' + q.title + '</h2>' +
+            '<div class="options-grid">' + optsHtml + '</div>';
+
+          listEl.appendChild(card);
+        });
+      }
+
+      function updateProgress() {
+        const count = Object.keys(answers).length;
+        const pct = Math.round((count / QUESTIONS.length) * 100);
+        progressText.textContent = count + ' dari ' + QUESTIONS.length + ' indikator terjawab';
+        progressPct.textContent = pct + '%';
+        progressFill.style.width = pct + '%';
+      }
+
+      listEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('.opt-btn');
+        if (!btn) return;
+        const qid = btn.getAttribute('data-qid');
+        const score = parseInt(btn.getAttribute('data-score'), 10);
+        answers[qid] = score;
+        validationMsg.style.display = 'none';
+
+        const card = document.getElementById('card-' + qid);
+        card.classList.add('answered');
+        card.querySelectorAll('.opt-btn').forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle('selected', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        updateProgress();
+        playChime([440 + score * 40]);
+      });
+
+      function computeResult() {
+        const answeredCount = Object.keys(answers).length;
+        if (answeredCount < QUESTIONS.length) {
+          validationMsg.style.display = 'block';
+          const missing = QUESTIONS.find(function (q) { return !answers[q.id]; });
+          if (missing) {
+            const el = document.getElementById('card-' + missing.id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        let totalRaw = 0;
+        let govRaw = 0;
+        let cashRaw = 0;
+        let lowestQ = QUESTIONS[0];
+        let lowestScore = 5;
+
+        QUESTIONS.forEach(function (q) {
+          const s = answers[q.id];
+          totalRaw += s;
+          if (q.pillar === 'gov') govRaw += s;
+          else cashRaw += s;
+          if (s < lowestScore) {
+            lowestScore = s;
+            lowestQ = q;
+          }
+        });
+
+        const totalPct = Math.round((totalRaw / 32) * 100);
+        const govPct = Math.round((govRaw / 16) * 100);
+        const cashPct = Math.round((cashRaw / 16) * 100);
+
+        document.getElementById('totalScoreNum').textContent = totalPct;
+        const circumference = 326.73;
+        document.getElementById('scoreArc').style.strokeDashoffset = (circumference * (1 - totalPct / 100)).toFixed(2);
+
+        const badge = document.getElementById('statusBadge');
+        const headline = document.getElementById('statusHeadline');
+        const desc = document.getElementById('statusDesc');
+
+        badge.className = 'status-badge';
+        if (totalPct < 50) {
+          badge.classList.add('status-low');
+          badge.textContent = 'Fondasi Perlu Penertiban Segera';
+          headline.textContent = 'Tata Kelola dan Kas Masih Rawan Terganggu';
+          desc.textContent = 'Lembaga masih bertumpu pada kebiasaan informal. Fokuskan energi bulan ini pada penertiban dasar sebelum menambah program baru.';
+        } else if (totalPct < 75) {
+          badge.classList.add('status-mid');
+          badge.textContent = 'Bertumbuh & Perlu Konsistensi';
+          headline.textContent = 'Arah Sudah Terbentuk, Disiplin Sistem Perlu Dikuatkan';
+          desc.textContent = 'Sebagian prosedur sudah berjalan, namun celah kecil pada pencatatan atau wewenang masih berisiko menghambat keberlanjutan.';
+        } else {
+          badge.classList.add('status-high');
+          badge.textContent = 'Tertib & Siap Tumbuh';
+          headline.textContent = 'Struktur dan Arus Kas Berada di Jalur Sehat';
+          desc.textContent = 'Fondasi tata kelola lembaga sudah kuat. Pertahankan ritme audit internal dan rapikan satu celah terkecil agar siap beregenerasi.';
+        }
+
+        document.getElementById('govScoreText').textContent = govPct + '/100';
+        document.getElementById('govBar').style.width = govPct + '%';
+        document.getElementById('cashScoreText').textContent = cashPct + '/100';
+        document.getElementById('cashBar').style.width = cashPct + '%';
+
+        document.getElementById('priorityTitle').textContent = lowestQ.priorityTitle;
+        document.getElementById('priorityAction').textContent = lowestQ.priorityAction;
+
+        const waMsg = '[B4] Halo Arah Pulang, saya baru menyelesaikan Simulasi Kompas Lembaga. Skor kesiapan lembaga kami: ' + totalPct + '/100 (Tata Kelola ' + govPct + ', Arus Kas ' + cashPct + '). Langkah prioritas: ' + lowestQ.priorityTitle + '. Saya ingin mengetahui lebih lanjut tentang Buku AP04.';
+        document.getElementById('waLink').href = 'https://wa.me/6285171108518?text=' + encodeURIComponent(waMsg);
+
+        resultPanel.classList.add('visible');
+        playChime([523.25, 659.25, 783.99]);
+        resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      document.getElementById('calcBtn').addEventListener('click', computeResult);
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        Object.keys(answers).forEach(function (k) { delete answers[k]; });
+        validationMsg.style.display = 'none';
+        resultPanel.classList.remove('visible');
+        renderQuestions();
+        updateProgress();
+        playChime([392.0]);
+      });
+
+      document.getElementById('soundToggle').addEventListener('click', function () {
+        soundOn = !soundOn;
+        this.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        document.getElementById('soundLabel').textContent = soundOn ? 'Suara Lembut: Aktif' : 'Suara Lembut: Senyap';
+        if (soundOn) playChime([523.25, 659.25]);
+      });
+
+      renderQuestions();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
