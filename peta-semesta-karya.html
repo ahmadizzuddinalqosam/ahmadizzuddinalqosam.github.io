@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Semesta Karya — Buku AP05 | Arah Pulang</title>
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE3;
+      --ink: #1C2522;
+      --ink-muted: #4A5651;
+      --border: #D5D0C4;
+      --accent: #1E4D40;
+      --accent-hover: #15392F;
+      --accent-soft: #E6F0EC;
+      --ochre: #7A4E1D;
+      --ochre-soft: #F7EFE4;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(28, 37, 34, 0.06);
+      --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .sound-btn:hover { background: var(--surface-alt); border-color: var(--accent); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-kicker {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin: 0 0 8px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 70ch;
+    }
+
+    .builder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .text-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .preset-chip {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .preset-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .select-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    .output-wrap {
+      display: none;
+      margin-bottom: 28px;
+    }
+    .output-wrap.visible { display: block; }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .section-sub {
+      margin: 0 0 18px;
+      font-size: 0.925rem;
+      color: var(--ink-muted);
+    }
+
+    .layers-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .layer-tab {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .layer-tab:hover { border-color: var(--accent); }
+    .layer-tab.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .layer-step {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+    .layer-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .layer-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .layer-detail h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .layer-detail p {
+      margin: 0 0 12px;
+      color: var(--ink-muted);
+    }
+    .layer-points {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink);
+    }
+    .layer-points li { margin-bottom: 6px; }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .phase-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .phase-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      margin-bottom: 8px;
+    }
+    .phase-box h4 {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .day-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .day-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.885rem;
+      color: var(--ink);
+    }
+    .day-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .day-item.done span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-left: 8px;
+    }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .cta-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .cta-text span {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.925rem;
+      padding: 13px 20px;
+      border-radius: 10px;
+      min-height: 48px;
+    }
+    .wa-btn:hover { background: var(--accent-hover); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 760px) {
+      .layers-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-grid { grid-template-columns: 1fr; }
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 16px 14px 48px; }
+      .hero, .builder-card, .plan-card, .layer-detail { padding: 18px 16px; }
+      .layers-flow { grid-template-columns: 1fr; }
+      .btn-primary, .btn-secondary, .wa-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-tag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>Arah Pulang · Buku AP05</span>
+      </div>
+      <button type="button" class="sound-btn" id="soundToggle" aria-pressed="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <span id="soundLabel">Suara Lembut: Aktif</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <p class="hero-kicker">Pemetaan Ekosistem 4 Lapis &amp; Rencana 14 Hari</p>
+      <h1>Peta Semesta Karya</h1>
+      <p>Satu gagasan yang jernih tidak perlu berhenti sebagai catatan lepas. Masukkan satu gagasan inti Anda untuk melihat bagaimana ia bertumbuh dari Hulu ke Buku Induk, Lintas Medium, hingga Gravitasi Nilai disertai rencana kerja 14 hari.</p>
+    </section>
+
+    <section class="builder-card" aria-label="Formulir pemetaan gagasan">
+      <label class="field-label" for="ideaInput">Tuliskan 1 Gagasan Inti yang Ingin Anda Bangun</label>
+      <input type="text" id="ideaInput" class="text-input" value="Panduan menata kebiasaan kerja harian tanpa kelelahan" placeholder="Contoh: Catatan praktik pengelolaan keuangan pribadi untuk pemula">
+
+      <div class="presets" aria-label="Contoh gagasan cepat">
+        <button type="button" class="preset-chip" data-idea="Panduan menata kebiasaan kerja harian tanpa kelelahan">Kebiasaan Kerja Tenang</button>
+        <button type="button" class="preset-chip" data-idea="Catatan praktik menulis buku pertama dari arsip harian">Menulis dari Arsip Harian</button>
+        <button type="button" class="preset-chip" data-idea="Kerangka membangun layanan mandiri yang bertahan lama">Layanan Mandiri Tahan Lama</button>
+      </div>
+
+      <div class="controls-grid">
+        <div>
+          <label class="field-label" for="audienceSelect">Penerima Manfaat Utama</label>
+          <select id="audienceSelect" class="select-input">
+            <option value="Pekerja dan perintis mandiri">Pekerja dan perintis mandiri</option>
+            <option value="Pengelola tim dan komunitas">Pengelola tim dan komunitas</option>
+            <option value="Pendidik dan penulis pemula">Pendidik dan penulis pemula</option>
+            <option value="Pembaca umum yang mencari ketenangan">Pembaca umum yang mencari ketenangan</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="paceSelect">Ritme Waktu Harian</label>
+          <select id="paceSelect" class="select-input">
+            <option value="30 menit setiap pagi">30 menit setiap pagi (ringan &amp; konsisten)</option>
+            <option value="60 menit setiap hari">60 menit setiap hari (terukur)</option>
+            <option value="90 menit setiap hari">90 menit setiap hari (intensif)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="generateBtn">Petakan 4 Lapis &amp; Buat Rencana 14 Hari</button>
+    </section>
+
+    <main id="outputWrap" class="output-wrap visible" aria-live="polite">
+      <h2 class="section-heading">Alur 4 Lapis Ekosistem Karya</h2>
+      <p class="section-sub">Pilih tiap lapis di bawah ini untuk melihat peran, bentuk nyata, dan hasil yang perlu dijaga.</p>
+
+      <div class="layers-flow" role="tablist" aria-label="Empat lapis ekosistem karya">
+        <button type="button" class="layer-tab active" data-layer="0" role="tab" aria-selected="true">
+          <span class="layer-step">Lapis 1</span>
+          <span class="layer-name">Hulu</span>
+        </button>
+        <button type="button" class="layer-tab" data-layer="1" role="tab" aria-selected="false">
+          <span class="layer-step">Lapis 2</span>
+          <span class="layer-name">Buku Induk</span>
+        </button>
+        <button type="button" class="layer-tab" data-layer="2" role="tab" aria-selected="false">
+          <span class="layer-step">Lapis 3</span>
+          <span class="layer-name">Lintas Medium</span>
+        </button>
+        <button type="button" class="layer-tab" data-layer="3" role="tab" aria-selected="false">
+          <span class="layer-step">Lapis 4</span>
+          <span class="layer-name">Gravitasi Nilai</span>
+        </button>
+      </div>
+
+      <article class="layer-detail" id="layerDetail"></article>
+
+      <section class="plan-card">
+        <div class="plan-header">
+          <div>
+            <h2 class="section-heading" style="margin-bottom:4px;">Rencana Kerja 14 Hari</h2>
+            <p class="section-sub" id="planMeta" style="margin:0;"></p>
+          </div>
+          <div>
+            <button type="button" class="btn-secondary" id="copyPlanBtn">Salin Rencana 14 Hari</button>
+            <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="plan-grid" id="planGrid"></div>
+      </section>
+
+      <div class="cta-box">
+        <div class="cta-text">
+          <strong>Pelajari Arsitektur Lengkap di Buku AP05 — Semesta Karya</strong>
+          <span>Kirim ringkasan gagasan Anda ke WhatsApp resmi dengan kode [B5].</span>
+        </div>
+        <a id="waLink" class="wa-btn" href="https://wa.me/6285171108518?text=%5BB5%5D%20Halo%20Arah%20Pulang%2C%20saya%20ingin%20tahu%20tentang%20Buku%20AP05%20Semesta%20Karya." target="_blank" rel="noopener noreferrer">
+          Lanjut via WhatsApp [B5]
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div>
+        <strong>Ahmad Izzuddin Al Qosam, S.H.</strong> — Arah Pulang · Pendamping Buku AP05
+      </div>
+      <div>
+        WA: <a href="https://wa.me/6285171108518?text=%5BB5%5D%20Halo%20Arah%20Pulang%2C%20saya%20ingin%20info%20Buku%20AP05." target="_blank" rel="noopener noreferrer">0851-7110-8518</a> ·
+        IG: <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">@izzuddin29_</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let soundOn = true;
+      let audioCtx = null;
+      let activeLayer = 0;
+      let currentLayers = [];
+      let currentPlanText = '';
+
+      function playChime(notes) {
+        if (!soundOn) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          (notes || [440, 554.37]).forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+            gain.gain.linearRampToValueAtTime(0.05, now + idx * 0.08 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.85);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.9);
+          });
+        } catch (e) {}
+      }
+
+      const ideaInput = document.getElementById('ideaInput');
+      const audienceSelect = document.getElementById('audienceSelect');
+      const paceSelect = document.getElementById('paceSelect');
+      const layerDetail = document.getElementById('layerDetail');
+      const planGrid = document.getElementById('planGrid');
+      const planMeta = document.getElementById('planMeta');
+      const waLink = document.getElementById('waLink');
+
+      function buildModel() {
+        const idea = (ideaInput.value || '').trim() || 'Panduan menata kebiasaan kerja harian tanpa kelelahan';
+        const audience = audienceSelect.value;
+        const pace = paceSelect.value;
+
+        currentLayers = [
+          {
+            title: 'Lapis 1 · Hulu (Akar Gagasan)',
+            desc: 'Menjernihkan pertanyaan paling mendasar di balik "' + idea + '" agar tidak melebar ke hal yang bukan urusan Anda.',
+            points: [
+              'Masalah nyata yang dijawab untuk ' + audience.toLowerCase() + '.',
+              'Satu kalimat janji manfaat yang jujur dan dapat diuji dalam praktik sehari-hari.',
+              'Daftar 3 hal yang sengaja tidak dibahas agar ruang karya tetap tenang dan fokus.'
+            ]
+          },
+          {
+            title: 'Lapis 2 · Buku Induk (Poros Pengetahuan)',
+            desc: 'Menghimpun seluruh pengalaman, prinsip, dan urutan langkah dari "' + idea + '" ke dalam satu rujukan utama yang utuh.',
+            points: [
+              'Bab 1–2: Memahami akar persoalan dan kesalahan umum yang sering berulang.',
+              'Bab 3–4: Kerangka kerja bertahap yang realistis dijalankan pada ritme ' + pace + '.',
+              'Bab 5: Lembar evaluasi mandiri agar pembaca dapat menerapkan tanpa ketergantungan.'
+            ]
+          },
+          {
+            title: 'Lapis 3 · Lintas Medium (Bentuk Turunan)',
+            desc: 'Menurunkan isi Buku Induk menjadi perangkat yang mudah dipakai ulang tanpa harus mengulang riset dari nol.',
+            points: [
+              'Lembar kerja ringkas 1 halaman yang dapat langsung dicetak atau diisi pembaca.',
+              'Alat simulasi interaktif sederhana di peramban untuk membantu pembaca mengambil keputusan.',
+              'Seri catatan singkat 5 bagian yang masing-masing membahas satu langkah nyata.'
+            ]
+          },
+          {
+            title: 'Lapis 4 · Gravitasi Nilai (Daya Tarik Alami)',
+            desc: 'Membagikan potongan manfaat yang utuh sehingga orang yang tepat datang karena merasa terbantu, bukan karena didesak.',
+            points: [
+              'Bagikan 1 contoh nyata atau daftar periksa siap pakai setiap pekan.',
+              'Sertakan jalur komunikasi resmi yang jernih bagi pembaca yang ingin melangkah lebih dalam.',
+              'Kumpulkan pertanyaan pembaca sebagai bahan penyempurnaan edisi berikutnya.'
+            ]
+          }
+        ];
+
+        const phases = [
+          {
+            tag: 'Hari 1 – 3 · Hulu',
+            title: 'Menjernihkan Akar & Batas',
+            days: [
+              'Hari 1: Tulis 1 halaman alasan mengapa "' + idea + '" perlu dirapikan sekarang.',
+              'Hari 2: Kumpulkan 5 pertanyaan paling sering muncul dari ' + audience.toLowerCase() + '.',
+              'Hari 3: Tetapkan 1 kalimat poros gagasan dan 3 topik yang tidak masuk cakupan.'
+            ]
+          },
+          {
+            tag: 'Hari 4 – 7 · Buku Induk',
+            title: 'Menyusun Kerangka & Draf Inti',
+            days: [
+              'Hari 4: Rancang daftar isi 5 bab utama yang mengalir dari masalah ke praktik.',
+              'Hari 5: Tulis draf kasar Bab 1 dan Bab 2 dengan ritme ' + pace + '.',
+              'Hari 6: Tulis draf kasar Bab 3 dan Bab 4 berisi langkah kerja terukur.',
+              'Hari 7: Selesaikan Bab 5 dan rapikan transisi antarbagian agar jernih.'
+            ]
+          },
+          {
+            tag: 'Hari 8 – 11 · Lintas Medium',
+            title: 'Menurunkan Bentuk Pendamping',
+            days: [
+              'Hari 8: Sari-patikan kerangka inti menjadi 1 lembar daftar periksa praktis.',
+              'Hari 9: Pecah poin kunci menjadi 3 tulisan pendek yang berdiri utuh.',
+              'Hari 10: Siapkan 1 halaman panduan ringkas atau alat hitung sederhana.',
+              'Hari 11: Uji baca pada 2 orang dari kalangan ' + audience.toLowerCase() + ' dan catat bagian yang membingungkan.'
+            ]
+          },
+          {
+            tag: 'Hari 12 – 14 · Gravitasi Nilai',
+            title: 'Merapikan & Membagikan dengan Tenang',
+            days: [
+              'Hari 12: Perbaiki bagian yang kurang jelas berdasarkan masukan uji baca.',
+              'Hari 13: Terbitkan 1 catatan bermanfaat yang memuat tautan ke karya utama.',
+              'Hari 14: Evaluasi respons awal dan jadwalkan ritme pemeliharaan pekan berikutnya.'
+            ]
+          }
+        ];
+
+        planMeta.textContent = 'Gagasan: "' + idea + '" · Ritme: ' + pace;
+        planGrid.innerHTML = '';
+        const textLines = ['PETA SEMESTA KARYA (14 HARI)', 'Gagasan: ' + idea, 'Penerima: ' + audience, 'Ritme: ' + pace, ''];
+
+        phases.forEach(function (ph) {
+          const box = document.createElement('div');
+          box.className = 'phase-box';
+          textLines.push(ph.tag + ' — ' + ph.title);
+          const listHtml = ph.days.map(function (d, idx) {
+            textLines.push('  - ' + d);
+            const id = 'chk-' + ph.tag.replace(/\W+/g, '') + '-' + idx;
+            return '<li class="day-item"><input type="checkbox" id="' + id + '"><label for="' + id + '"><span>' + d + '</span></label></li>';
+          }).join('');
+          textLines.push('');
+
+          box.innerHTML =
+            '<span class="phase-tag">' + ph.tag + '</span>' +
+            '<h4>' + ph.title + '</h4>' +
+            '<ul class="day-list">' + listHtml + '</ul>';
+          planGrid.appendChild(box);
+        });
+
+        currentPlanText = textLines.join('\n');
+        renderLayerDetail();
+
+        const waMsg = '[B5] Halo Arah Pulang, saya baru memetakan gagasan "' + idea + '" lewat Peta Semesta Karya (ritme ' + pace + '). Saya ingin mengetahui lebih lanjut tentang Buku AP05 — Semesta Karya.';
+        waLink.href = 'https://wa.me/6285171108518?text=' + encodeURIComponent(waMsg);
+      }
+
+      function renderLayerDetail() {
+        const item = currentLayers[activeLayer];
+        if (!item) return;
+        layerDetail.innerHTML =
+          '<h3>' + item.title + '</h3>' +
+          '<p>' + item.desc + '</p>' +
+          '<ul class="layer-points">' +
+            item.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
+          '</ul>';
+      }
+
+      document.querySelectorAll('.layer-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeLayer = parseInt(this.getAttribute('data-layer'), 10);
+          document.querySelectorAll('.layer-tab').forEach(function (t) {
+            const isActive = t === tab;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+          renderLayerDetail();
+          playChime([493.88 + activeLayer * 55]);
+        });
+      });
+
+      document.querySelectorAll('.preset-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          ideaInput.value = this.getAttribute('data-idea');
+          buildModel();
+          playChime([523.25, 659.25]);
+        });
+      });
+
+      document.getElementById('generateBtn').addEventListener('click', function () {
+        buildModel();
+        playChime([440, 554.37, 659.25]);
+      });
+
+      planGrid.addEventListener('change', function (e) {
+        if (e.target.type === 'checkbox') {
+          e.target.closest('.day-item').classList.toggle('done', e.target.checked);
+          if (e.target.checked) playChime([659.25]);
+        }
+      });
+
+      document.getElementById('copyPlanBtn').addEventListener('click', function () {
+        const fb = document.getElementById('copyFeedback');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentPlanText).then(function () {
+            fb.textContent = 'Rencana tersalin.';
+            playChime([587.33, 880]);
+          }).catch(function () {
+            fallbackCopy(currentPlanText, fb);
+          });
+        } else {
+          fallbackCopy(currentPlanText, fb);
+        }
+      });
+
+      function fallbackCopy(text, fb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); fb.textContent = 'Rencana tersalin.'; } catch (e) { fb.textContent = 'Gagal menyalin otomatis.'; }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('soundToggle').addEventListener('click', function () {
+        soundOn = !soundOn;
+        this.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        document.getElementById('soundLabel').textContent = soundOn ? 'Suara Lembut: Aktif' : 'Suara Lembut: Senyap';
+        if (soundOn) playChime([440, 554.37]);
+      });
+
+      buildModel();
+    })();
+  </script>
+</body>
+</html>
