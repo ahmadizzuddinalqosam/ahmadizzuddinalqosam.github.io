@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Day Friction Breaker — Seni Menikmati Ketidaknyamanan</title>
+  <style>
+    :root {
+      --emerald: #1B4332;
+      --emerald-light: #2D6A4F;
+      --gold: #9C6644;
+      --gold-soft: #C8A26A;
+      --cream: #FAF6F1;
+      --mint: #F1F6F4;
+      --charcoal: #2B2D42;
+      --muted: #6C757D;
+      --border: #D8E2DC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--emerald);
+      color: #fff;
+      padding: 24px 20px;
+      border-bottom: 4px solid var(--gold-soft);
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+    .kicker { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft); font-weight: 700; }
+    h1 { margin: 6px 0 4px; font-size: 26px; }
+    .sub { margin: 0; color: #D8E8DF; font-size: 14px; }
+    .grid-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(27,67,50,0.05);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.06em; }
+    .stat-val { font-size: 28px; font-weight: 800; color: var(--emerald); margin-top: 4px; }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-primary { background: var(--emerald); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: #fff; color: var(--emerald); border: 1.5px solid var(--emerald); }
+    .timer-box {
+      display: none;
+      background: var(--mint);
+      border-left: 5px solid var(--emerald);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .timer-display { font-size: 32px; font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums; }
+    .p3k-panel {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--gold-soft);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .p3k-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 12px; }
+    .p3k-item { background: var(--mint); padding: 12px; border-radius: 8px; border-left: 4px solid var(--emerald); }
+    .p3k-dalil { font-weight: 800; color: var(--emerald); font-size: 13px; }
+    .p3k-gejala { font-size: 12px; color: var(--gold); font-weight: 700; margin: 2px 0 4px; }
+    .p3k-aksi { font-size: 13px; margin: 0; }
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th { background: var(--emerald); color: #fff; padding: 11px 8px; font-size: 13px; text-align: center; }
+    th:last-child { text-align: left; padding-left: 12px; }
+    td { border-bottom: 1px solid var(--border); padding: 8px; text-align: center; font-size: 13px; }
+    tr:nth-child(even) { background: #F8FBF9; }
+    input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--emerald); cursor: pointer; }
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #D0DBD5;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .score-pill {
+      display: inline-block;
+      min-width: 34px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 12px;
+      background: var(--mint);
+      color: var(--emerald);
+    }
+    footer { text-align: center; padding: 24px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="padding:0;">
+      <div class="kicker">Arah Pulang • Pendamping Interaktif Buku</div>
+      <h1>30-Day Friction Breaker Tracker</h1>
+      <p class="sub">Seni Menikmati Ketidaknyamanan — Ahmad Izzuddin Al Qosam, S.H. (Data tersimpan otomatis di browser Anda)</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="grid-top">
+      <div class="card">
+        <div class="stat-label">Total Skor 30 Hari</div>
+        <div class="stat-val" id="totalScore">0 / 150</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Hari Aktif Terisi</div>
+        <div class="stat-val" id="activeDays">0 / 30</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Persentase Konsistensi</div>
+        <div class="stat-val" id="pctScore">0%</div>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <button class="btn-primary" onclick="toggleTimer()">⏱️ Timer Target Mikro 2 Menit</button>
+      <button class="btn-gold" onclick="toggleP3K()">🩺 Tombol Darurat 7 Jangkar Jeda</button>
+      <button class="btn-outline" onclick="exportCSV()">⬇️ Unduh Rekap CSV</button>
+      <button class="btn-outline" onclick="resetAll()">↺ Reset Data</button>
+    </div>
+
+    <div class="timer-box" id="timerBox">
+      <div>
+        <strong style="color:var(--emerald);">Tuas 1: Target Mikro 2 Menit</strong>
+        <div style="font-size:13px;color:var(--muted);">"Aku memilih memulai versi paling kecilnya selama 2 menit sekarang."</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="timer-display" id="timerDisplay">02:00</span>
+        <button class="btn-primary" onclick="startTimer()">Mulai</button>
+        <button class="btn-outline" onclick="resetTimer()">Ulang</button>
+      </div>
+    </div>
+
+    <div class="p3k-panel" id="p3kPanel">
+      <strong style="color:var(--emerald);font-size:16px;">Kotak Jeda & Reset Batin (7 Jangkar) — Pilih Kondisi yang Sedang Anda Rasakan:</strong>
+      <div class="p3k-grid">
+        <div class="p3k-item"><div class="p3k-dalil">Jangkar 01 · Definisi Hidup Baik</div><div class="p3k-gejala">Hidup terasa berat & salah</div><p class="p3k-aksi">Hidup yang baik bukan bebas tekanan, melainkan tetap tenang dan jujur di tengah langkah kecil hari ini.</p></div>
+        <div class="p3k-item"><div class="p3k-dalil">Jangkar 02 · Kemudahan Bersamaan</div><div class="p3k-gejala">Masalah tak kunjung usai</div><p class="p3k-aksi">Cari 1 kemudahan nyata yang tetap hadir BERSAMA kesulitan hari ini.</p></div>
+        <div class="p3k-item"><div class="p3k-dalil">Jangkar 03 · Fokus Bagian Sendiri</div><div class="p3k-gejala">Panik & overthinking</div><p class="p3k-aksi">Tutup skenario liar di kepala; lakukan 1 langkah paling jujur di depan mata.</p></div>
+        <div class="p3k-item"><div class="p3k-dalil">Jangkar 04 · Presisi Kapasitas</div><div class="p3k-gejala">Merasa tidak sanggup lagi</div><p class="p3k-aksi">Anda tidak harus selesai hari ini; cukup bertahan satu langkah kecil.</p></div>
+        <div class="p3k-item"><div class="p3k-dalil">Jangkar 05 · Formula Anti-Rugi</div><div class="p3k-gejala">Kecewa rencana gagal</div><p class="p3k-aksi">Saat lapang bersyukur, saat sempit bersabar dan belajar. Keduanya membentuk ketangguhan.</p></div>
+        <div class="p3k-item"><div class="p3k-dalil">Jangkar 06 · Gunting Penyesalan</div><div class="p3k-gejala">Menyesal 'seandainya'</div><p class="p3k-aksi">Hapus kata 'seandainya', lalu fokus ke 1 langkah nyata yang masih bisa diperbaiki hari ini.</p></div>
+        <div class="p3k-item"><div class="p3k-dalil">Jangkar 07 · Reset Cepat</div><div class="p3k-gejala">Minder lihat layar ponsel</div><p class="p3k-aksi">Letakkan ponsel 10 menit. Syukuri 3 nikmat inti: aman, sehat, cukup hari ini.</p></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hari</th>
+            <th title="Target Mikro 2 Menit">1. Mikro 2M</th>
+            <th title="Langkah Tegap & Postur">2. Postur</th>
+            <th title="Reset Syukur Pagi">3. Syukur</th>
+            <th title="Identitas Aku Memilih">4. Memilih</th>
+            <th title="Siapkan Lingkungan Malam">5. Malam</th>
+            <th>Skor</th>
+            <th>Catatan Kemenangan Kecil</th>
+          </tr>
+        </thead>
+        <tbody id="trackerBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    Ekosistem Buku <strong>Mendobrak Sebuah Pola</strong> • Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang • WA: 0851-7110-8518 • Email: ahmadizzuddinalqosam@gmail.com • IG: @izzuddin29_
+  </footer>
+
+  <script>
+    const KEY = "smk_30day_tracker_v1";
+    let state = JSON.parse(localStorage.getItem(KEY) || "null") || Array.from({length: 30}, () => ({c: [false,false,false,false,false], note: ""}));
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(state)); updateStats(); }
+
+    function render() {
+      const tb = document.getElementById("trackerBody");
+      tb.innerHTML = "";
+      state.forEach((row, idx) => {
+        const sc = row.c.filter(Boolean).length;
+        const tr = document.createElement("tr");
+        let checks = row.c.map((v, ci) => `<td><input type="checkbox" ${v ? "checked" : ""} onchange="toggleCheck(${idx},${ci},this.checked)"></td>`).join("");
+        tr.innerHTML = `<td><strong>H-${idx+1}</strong></td>${checks}<td><span class="score-pill" id="sc-${idx}">${sc}/5</span></td><td><input type="text" value="${(row.note || "").replace(/"/g, '&quot;')}" placeholder="Kemenangan kecil hari ini..." oninput="updateNote(${idx},this.value)"></td>`;
+        tb.appendChild(tr);
+      });
+      updateStats();
+    }
+
+    function toggleCheck(i, ci, val) {
+      state[i].c[ci] = val;
+      document.getElementById("sc-" + i).textContent = state[i].c.filter(Boolean).length + "/5";
+      save();
+    }
+
+    function updateNote(i, val) { state[i].note = val; save(); }
+
+    function updateStats() {
+      let total = 0, active = 0;
+      state.forEach(r => {
+        const sc = r.c.filter(Boolean).length;
+        total += sc;
+        if (sc > 0) active++;
+      });
+      document.getElementById("totalScore").textContent = `${total} / 150`;
+      document.getElementById("activeDays").textContent = `${active} / 30`;
+      document.getElementById("pctScore").textContent = `${Math.round((total / 150) * 100)}%`;
+    }
+
+    function toggleP3K() {
+      const el = document.getElementById("p3kPanel");
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    let secLeft = 120, timerId = null;
+    function toggleTimer() {
+      const el = document.getElementById("timerBox");
+      el.style.display = el.style.display === "flex" ? "none" : "flex";
+    }
+    function drawTimer() {
+      const m = String(Math.floor(secLeft / 60)).padStart(2, "0");
+      const s = String(secLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+    function startTimer() {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (secLeft > 0) { secLeft--; drawTimer(); }
+        else { clearInterval(timerId); timerId = null; alert("Alhamdulillah! 2 menit terlewati. Rasakan rasa lega selama 10 detik!"); }
+      }, 1000);
+    }
+    function resetTimer() { clearInterval(timerId); timerId = null; secLeft = 120; drawTimer(); }
+
+    function exportCSV() {
+      let csv = "Hari,Mikro_2M,Postur_Shabab,Syukur_Pagi,Aku_Memilih,Siapkan_Malam,Skor,Catatan\n";
+      state.forEach((r, i) => {
+        const sc = r.c.filter(Boolean).length;
+        csv += `Hari ${i+1},${r.c.map(v => v ? 1 : 0).join(",")},${sc},"${(r.note || "").replace(/"/g, '""')}"\n`;
+      });
+      const blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Rekap_30_Day_Friction_Breaker.csv";
+      a.click();
+    }
+
+    function resetAll() {
+      if (!confirm("Hapus seluruh centang dan mulai ulang dari Hari 1?")) return;
+      state = Array.from({length: 30}, () => ({c: [false,false,false,false,false], note: ""}));
+      save(); render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
