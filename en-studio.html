@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Izzuddin Al Qosam — Zero-Server Web & Print-Ready Book Studio</title>
+  <meta name="description" content="Fixed-scope Zero-Server Websites with Google Sheets CMS and Print-Ready Non-Fiction Book Layout + QR Web Companions. Built once, owned forever." />
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DD;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #1B3B2B;
+      --accent-hover: #142C20;
+      --amber: #9A3412;
+      --border: #D6CFC2;
+      --radius: 10px;
+      --max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn:hover { background-color: var(--accent-hover); text-decoration: none; color: #FFFFFF; }
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-outline:hover { background-color: var(--surface-alt); color: var(--accent); }
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-top: 0;
+    }
+    h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); max-width: 18ch; margin-bottom: 18px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 62ch; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .proof-item strong { display: block; font-size: 1.25rem; color: var(--accent); font-family: Georgia, serif; }
+    .proof-item span { font-size: 0.88rem; color: var(--muted); }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 12px; }
+    .sec-sub { color: var(--muted); max-width: 64ch; margin-bottom: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.featured { border: 2px solid var(--accent); }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .price { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--accent); margin: 8px 0 4px; }
+    .turnaround { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    .card ul { padding-left: 18px; margin: 0 0 22px; color: var(--ink); font-size: 0.94rem; }
+    .card li { margin-bottom: 8px; }
+    .calc-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      align-items: center;
+    }
+    .calc-controls label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+    .calc-controls input[type="range"] { width: 100%; accent-color: var(--accent); margin-bottom: 16px; }
+    .calc-result {
+      background-color: var(--surface-alt);
+      border-radius: 8px;
+      padding: 22px;
+      border-left: 4px solid var(--accent);
+    }
+    .calc-big { font-family: Georgia, serif; font-size: 2.1rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
+    .guarantee-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    footer {
+      padding: 36px 0;
+      background-color: var(--surface);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 600px) {
+      .hero { padding: 40px 0 36px; }
+      section { padding: 40px 0; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Ahmad Izzuddin Al Qosam — Studio</div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#packages">Fixed Packages</a>
+        <a href="#calculator">SaaS Savings</a>
+        <a href="#guarantee">24h Free Sample</a>
+        <a href="quiet-reset.html">Free Micro-Tool</a>
+        <a href="#contact" class="btn" style="padding: 8px 16px; font-size: 0.86rem;">Request Free Sample</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Independent Production Studio · Remote Worldwide</span>
+        <h1>Zero-Server Websites & Print-Ready Non-Fiction Books. Built Once, Owned Forever.</h1>
+        <p class="lead">
+          Stop paying $200–$600 every year for bloated website builders, and stop paying twice for cheap KDP book files that fail print preview. I build fast static sites powered by Google Sheets and publish-ready non-fiction books paired with interactive QR web companions.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">Claim Your Free 24-Hour Sample</a>
+          <a href="quiet-reset.html" class="btn btn-outline">Try Live Demo: Quiet Reset Tool</a>
+        </div>
+        <div class="proof-strip">
+          <div class="proof-item">
+            <strong>$0 / month</strong>
+            <span>Static hosting + Google Sheets CMS you edit like a spreadsheet</span>
+          </div>
+          <div class="proof-item">
+            <strong>20-Point Preflight</strong>
+            <span>Embedded fonts, gutter & bleed verified before KDP upload</span>
+          </div>
+          <div class="proof-item">
+            <strong>100% Source Ownership</strong>
+            <span>Full editable files delivered; zero vendor lock-in</span>
+          </div>
+          <div class="proof-item">
+            <strong>24-Hour Preview</strong>
+            <span>See Chapter 1 or a live wireframe before you pay a cent</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="wrap">
+        <h2>Fixed-Scope Packages (No Surprise Add-Ons)</h2>
+        <p class="sec-sub">Clear deliverables, written milestones, and full source files handed over at completion. Available via Upwork escrow or direct invoice.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="tag">Package A · Web Systems</div>
+              <h3>Zero-Server Website + Google Sheets CMS</h3>
+              <div class="price">$299</div>
+              <div class="turnaround">One-time · Delivered in 5 days</div>
+              <ul>
+                <li>Fast, mobile-first HTML5 site hosted free on GitHub or Cloudflare Pages</li>
+                <li>Live Google Sheets CMS: update prices, catalog, or links without touching code</li>
+                <li>WCAG-checked readable daylight layout (tested at 1280px & 375px)</li>
+                <li>Built-in lead form connected straight to your Google Sheet</li>
+                <li>Full Git repository & plain-English handover guide</li>
+              </ul>
+            </div>
+            <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Inquiry%20-%20Zero-Server%20Website%20%2B%20Sheets%20CMS" class="btn btn-outline">Book Package A</a>
+          </article>
+
+          <article class="card featured">
+            <div>
+              <div class="tag">Package B · Most Requested</div>
+              <h3>KDP / IngramSpark Non-Fiction Layout + QR Web Companion</h3>
+              <div class="price">$249</div>
+              <div class="turnaround">One-time · Up to 250 pages · Delivered in 5 days</div>
+              <ul>
+                <li>Print-ready PDF formatted for Amazon KDP & IngramSpark (6×9 or 5.5×8.5 in)</li>
+                <li>Clean tables, callout boxes, mirror margins, and K-only black body text</li>
+                <li>1 live HTML5 QR Web Companion page (interactive checklist or workbook) hosted at $0/mo</li>
+                <li>20-Point Preflight Report + 100% First-Pass Approval Guarantee</li>
+                <li>Full source files + 2 free proof-copy typo revision rounds</li>
+              </ul>
+            </div>
+            <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Free%2024h%20Chapter%201%20Sample%20Request" class="btn">Request Free Ch. 1 Sample</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="tag">Package C · Full Author Stack</div>
+              <h3>Complete Non-Fiction Launch Stack</h3>
+              <div class="price">$449</div>
+              <div class="turnaround">One-time · Delivered in 7 days</div>
+              <ul>
+                <li>Everything in Package B (Print PDF + EPUB + 20-Point Preflight)</li>
+                <li>Custom KDP Paperback Cover (front, spine, back) sized to exact page count</li>
+                <li>Author Landing Page + QR Web Companion + Google Sheets Reader Lead Capture</li>
+                <li>Zero monthly server fees & full ownership of every file</li>
+              </ul>
+            </div>
+            <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Inquiry%20-%20Complete%20Author%20Launch%20Stack" class="btn btn-outline">Book Package C</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="wrap">
+        <h2>How Much Is Monthly SaaS Rent Costing You?</h2>
+        <p class="sec-sub">Compare 3 years of recurring site/CMS subscriptions (Webflow, SpreadSimple, Sheet2Site, or paid form builders) against a one-time Zero-Server build.</p>
+        <div class="calc-box">
+          <div class="calc-controls">
+            <label for="monthlyFee">Current Monthly Website + CMS + Form Subscriptions: <strong id="monthlyVal">$29/mo</strong></label>
+            <input type="range" id="monthlyFee" min="12" max="120" step="1" value="29" />
+            <label for="years">Time Horizon: <strong id="yearsVal">3 years</strong></label>
+            <input type="range" id="years" min="1" max="5" step="1" value="3" />
+          </div>
+          <div class="calc-result">
+            <div style="font-size: 0.85rem; color: var(--muted);">Estimated Net Savings with a $299 Zero-Server Build</div>
+            <div class="calc-big" id="savingsOut">$745 saved</div>
+            <div style="font-size: 0.88rem; color: var(--muted);" id="detailOut">3-year SaaS rent: $1,044 vs. $299 one-time build ($0/mo hosting).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guarantee">
+      <div class="wrap">
+        <div class="guarantee-box">
+          <h2>Zero-Risk 24-Hour Free Sample Protocol</h2>
+          <div class="grid-2" style="margin-top: 18px;">
+            <div>
+              <h3>For Non-Fiction Authors</h3>
+              <p>Send your Chapter 1 Word or Google Doc file. Within 24 hours, you receive a formatted print-ready PDF preview of Chapter 1 plus a live sample QR companion card. If the typography and layout do not meet your standard, you pay nothing.</p>
+            </div>
+            <div>
+              <h3>For Solo Founders & Small Teams</h3>
+              <p>Share your existing Google Sheet or product list. Within 24 hours, I send a working 1-link static preview showing your sheet data rendering live on desktop and mobile. Move forward only when you see it work.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="wrap">
+        <h2>Start With a 2-Minute Message</h2>
+        <p class="sec-sub">Based in Jakarta (GMT+7), working async worldwide with clients across the US, UK, Europe, and APAC. Replies within 12 hours.</p>
+        <div class="hero-actions">
+          <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Project%20Brief%20-%20Zero-Server%20Web%20or%20Book%20Layout" class="btn">Email: ahmadizzuddinalqosam@gmail.com</a>
+          <a href="https://wa.me/6285171108518?text=Hi%20Ahmad%2C%20I%20saw%20your%20international%20studio%20page%20and%20would%20like%20to%20request%20a%20free%2024h%20sample." class="btn btn-outline">WhatsApp Direct</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-flex">
+      <div>Ahmad Izzuddin Al Qosam, S.H. · Independent Web & Publishing Studio</div>
+      <div>
+        <a href="quiet-reset.html">Quiet Reset Micro-Tool</a> ·
+        <a href="index.html">Indonesian Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const monthlyEl = document.getElementById('monthlyFee');
+    const yearsEl = document.getElementById('years');
+    const monthlyVal = document.getElementById('monthlyVal');
+    const yearsVal = document.getElementById('yearsVal');
+    const savingsOut = document.getElementById('savingsOut');
+    const detailOut = document.getElementById('detailOut');
+
+    function updateCalc() {
+      const m = Number(monthlyEl.value);
+      const y = Number(yearsEl.value);
+      const totalSaas = m * 12 * y;
+      const net = totalSaas - 299;
+      monthlyVal.textContent = '$' + m + '/mo';
+      yearsVal.textContent = y + (y === 1 ? ' year' : ' years');
+      if (net >= 0) {
+        savingsOut.textContent = '$' + net.toLocaleString('en-US') + ' saved';
+      } else {
+        savingsOut.textContent = 'Break-even in ' + Math.ceil(299 / m) + ' months';
+      }
+      detailOut.textContent = y + '-year SaaS rent: $' + totalSaas.toLocaleString('en-US') + ' vs. $299 one-time build ($0/mo hosting).';
+    }
+    monthlyEl.addEventListener('input', updateCalc);
+    yearsEl.addEventListener('input', updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
