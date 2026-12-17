@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refleksi Hulu ke Hilir — Buku AP07 | Arah Pulang</title>
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FFFFFF;
+      --surface-alt: #EFEBE2;
+      --ink: #1D242B;
+      --ink-muted: #4A545E;
+      --border: #D6D0C4;
+      --accent: #2C3E50;
+      --accent-hover: #1D2B38;
+      --accent-soft: #EAEFF4;
+      --umber: #704224;
+      --umber-soft: #F6ECE4;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(29, 36, 43, 0.06);
+      --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .sound-btn:hover { background: var(--surface-alt); border-color: var(--accent); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--umber);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-kicker {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--umber);
+      margin: 0 0 8px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 70ch;
+    }
+
+    .card-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .step-pill {
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      text-align: center;
+    }
+    .step-pill.filled {
+      border-color: var(--umber);
+      background: var(--umber-soft);
+      color: var(--umber);
+    }
+    .step-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .reflect-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--umber);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .reflect-card h2 {
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      line-height: 1.35;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .card-guide {
+      margin: 0 0 16px;
+      font-size: 0.925rem;
+      color: var(--ink-muted);
+    }
+
+    .starters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .starter-btn {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .starter-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    .reflect-input {
+      width: 100%;
+      min-height: 112px;
+      padding: 14px 16px;
+      font-family: var(--sans);
+      font-size: 0.975rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      resize: vertical;
+      margin-bottom: 18px;
+    }
+    .reflect-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 22px;
+      font-size: 0.925rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 46px;
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .synthesis-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .synthesis-panel.visible { display: block; }
+
+    .synthesis-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--umber);
+      margin: 0 0 8px;
+    }
+    .poros-quote {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      line-height: 1.48;
+      color: var(--ink);
+      background: var(--bg);
+      border-left: 4px solid var(--umber);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 0 0 18px;
+    }
+    .aksi-box {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .aksi-box strong {
+      display: block;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .aksi-box p {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .synth-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .copy-status {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--umber);
+    }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .cta-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .cta-text span {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.925rem;
+      padding: 13px 20px;
+      border-radius: 10px;
+      min-height: 48px;
+    }
+    .wa-btn:hover { background: var(--accent-hover); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 48px; }
+      .hero, .reflect-card, .synthesis-panel { padding: 18px 16px; }
+      .card-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .btn-primary, .btn-secondary, .wa-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-tag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22V8"></path>
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+          <circle cx="12" cy="5" r="3"></circle>
+        </svg>
+        <span>Arah Pulang · Buku AP07</span>
+      </div>
+      <button type="button" class="sound-btn" id="soundToggle" aria-pressed="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <span id="soundLabel">Suara Lembut: Aktif</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <p class="hero-kicker">Latihan 6 Kartu · Menyusuri Akar Niat</p>
+      <h1>Refleksi Hulu ke Hilir</h1>
+      <p>Sebelum melangkah lebih jauh, luangkan beberapa menit untuk memeriksa kembali alasan di balik segala hal yang sedang Anda bangun. Enam kartu ini membantu merangkai satu kalimat poros hidup dan satu aksi nyata dalam 24 jam ke depan.</p>
+    </section>
+
+    <nav class="card-nav" id="cardNav" aria-label="Navigasi 6 kartu refleksi"></nav>
+
+    <main class="reflect-card" id="reflectCard">
+      <div class="card-meta">
+        <span id="cardStepLabel">Kartu 1 dari 6</span>
+        <span id="cardThemeLabel">Hening Sejenak</span>
+      </div>
+      <h2 id="cardQuestion"></h2>
+      <p class="card-guide" id="cardGuide"></p>
+      <div class="starters" id="cardStarters"></div>
+      <label class="sr-only" for="cardAnswer" style="position:absolute;left:-9999px;">Jawaban refleksi</label>
+      <textarea id="cardAnswer" class="reflect-input" placeholder="Tulis jawaban jujur Anda dengan kalimat sederhana..."></textarea>
+
+      <div class="card-actions">
+        <button type="button" class="btn-secondary" id="prevBtn">Kartu Sebelumnya</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="buildNowBtn">Rangkai Poros Sekarang</button>
+          <button type="button" class="btn-primary" id="nextBtn">Kartu Berikutnya</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="synthesis-panel" id="synthesisPanel" aria-live="polite">
+      <p class="synthesis-kicker">Hasil Rangkaian Hulu ke Hilir</p>
+      <blockquote class="poros-quote" id="porosText"></blockquote>
+
+      <div class="aksi-box">
+        <strong>1 Aksi Nyata dalam 24 Jam</strong>
+        <p id="aksiText"></p>
+      </div>
+
+      <div class="synth-actions">
+        <button type="button" class="btn-primary" id="copyBtn">Salin Poros &amp; Aksi Satu Klik</button>
+        <button type="button" class="btn-secondary" id="editAgainBtn">Ubah Jawaban Kartu</button>
+        <span class="copy-status" id="copyStatus"></span>
+      </div>
+
+      <div class="cta-box">
+        <div class="cta-text">
+          <strong>Lanjutkan Perjalanan di Buku AP07 — Mengapa Semua Ini Dibangun</strong>
+          <span>Kirim pesan singkat ke WhatsApp resmi Arah Pulang dengan kode [B7].</span>
+        </div>
+        <a id="waLink" class="wa-btn" href="https://wa.me/6285171108518?text=%5BB7%5D%20Halo%20Arah%20Pulang%2C%20saya%20ingin%20mengetahui%20tentang%20Buku%20AP07%20Mengapa%20Semua%20Ini%20Dibangun." target="_blank" rel="noopener noreferrer">
+          Hubungi via WhatsApp [B7]
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Ahmad Izzuddin Al Qosam, S.H.</strong> — Arah Pulang · Pendamping Buku AP07
+      </div>
+      <div>
+        WA: <a href="https://wa.me/6285171108518?text=%5BB7%5D%20Halo%20Arah%20Pulang%2C%20saya%20ingin%20info%20Buku%20AP07." target="_blank" rel="noopener noreferrer">0851-7110-8518</a> ·
+        IG: <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">@izzuddin29_</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let soundOn = true;
+      let audioCtx = null;
+
+      function playChime(notes) {
+        if (!soundOn) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          (notes || [440, 587.33]).forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+            gain.gain.linearRampToValueAtTime(0.05, now + idx * 0.11 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 1.0);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 1.05);
+          });
+        } catch (e) {}
+      }
+
+      const CARDS = [
+        {
+          theme: 'Hening Sejenak',
+          question: 'Hal apa yang paling banyak menyita tenaga dan pikiran Anda dalam tiga bulan terakhir?',
+          guide: 'Sebutkan apa adanya tanpa menilai benar atau salah.',
+          starters: ['Mengejar banyak target sekaligus', 'Menjaga ritme kerja dan istirahat', 'Menata arah usaha yang mulai tumbuh']
+        },
+        {
+          theme: 'Dorongan Asli',
+          question: 'Jika tidak ada tepuk tangan atau sorotan dari siapa pun, karya atau kebaikan apa yang tetap ingin Anda rawat?',
+          guide: 'Ini membantu memisahkan niat murni dari sekadar dorongan pembuktian.',
+          starters: ['Merawat karya tulis yang jujur dan bermanfaat', 'Membangun sistem kerja yang menenangkan orang lain', 'Berbagi ilmu praktis dengan tenang']
+        },
+        {
+          theme: 'Nilai yang Dijaga',
+          question: 'Satu prinsip apa yang tidak ingin Anda korbankan meski keadaan sedang mendesak?',
+          guide: 'Pilih prinsip yang menjadi pagar saat keputusan sulit datang.',
+          starters: ['Kejujuran dalam setiap janji dan catatan', 'Ketenangan batin dan waktu istirahat yang utuh', 'Keberlanjutan jangka panjang daripada hasil instan']
+        },
+        {
+          theme: 'Manfaat yang Ditinggalkan',
+          question: 'Siapa yang paling terbantu apabila langkah Anda hari ini berjalan dengan tertib dan tulus?',
+          guide: 'Bayangkan penerima manfaat nyata dari ketekunan Anda.',
+          starters: ['Orang-orang terdekat di lingkungan sekitar', 'Rekan kerja dan penerima karya saya', 'Generasi penerus yang membutuhkan teladan tertib']
+        },
+        {
+          theme: 'Beban yang Diletakkan',
+          question: 'Kebiasaan, gengsi, atau kesibukan semu apa yang sebaiknya Anda kurangi mulai pekan ini?',
+          guide: 'Melepaskan satu hal yang tidak perlu sering kali membuka ruang terbesar.',
+          starters: ['Membandingkan kecepatan langkah dengan orang lain', 'Mengiyakan permintaan yang melenceng dari tujuan utama', 'Menunda pekerjaan penting karena hal kecil']
+        },
+        {
+          theme: 'Langkah 24 Jam',
+          question: 'Satu aksi kecil dan nyata apa yang dapat Anda selesaikan dalam 24 jam ke depan sebagai bukti niat itu?',
+          guide: 'Pilih tindakan spesifik yang selesai dalam 15 hingga 45 menit.',
+          starters: ['Menyelesaikan 1 halaman catatan inti pagi besok', 'Merapikan 1 daftar prioritas dan mencoret 2 hal tidak penting', 'Menghubungi 1 orang untuk menuntaskan janji tertunda']
+        }
+      ];
+
+      let currentIndex = 0;
+      const responses = CARDS.map(function () { return ''; });
+      let lastFormattedCopy = '';
+
+      const cardNav = document.getElementById('cardNav');
+      const cardStepLabel = document.getElementById('cardStepLabel');
+      const cardThemeLabel = document.getElementById('cardThemeLabel');
+      const cardQuestion = document.getElementById('cardQuestion');
+      const cardGuide = document.getElementById('cardGuide');
+      const cardStarters = document.getElementById('cardStarters');
+      const cardAnswer = document.getElementById('cardAnswer');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const synthesisPanel = document.getElementById('synthesisPanel');
+
+      function renderNav() {
+        cardNav.innerHTML = '';
+        CARDS.forEach(function (c, i) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-pill' + (i === currentIndex ? ' active' : (responses[i].trim() ? ' filled' : ''));
+          btn.textContent = 'Kartu ' + (i + 1);
+          btn.addEventListener('click', function () {
+            saveCurrent();
+            currentIndex = i;
+            renderCard();
+            playChime([440 + i * 35]);
+          });
+          cardNav.appendChild(btn);
+        });
+      }
+
+      function saveCurrent() {
+        responses[currentIndex] = cardAnswer.value;
+      }
+
+      function renderCard() {
+        const c = CARDS[currentIndex];
+        cardStepLabel.textContent = 'Kartu ' + (currentIndex + 1) + ' dari ' + CARDS.length;
+        cardThemeLabel.textContent = c.theme;
+        cardQuestion.textContent = c.question;
+        cardGuide.textContent = c.guide;
+        cardAnswer.value = responses[currentIndex];
+
+        cardStarters.innerHTML = '';
+        c.starters.forEach(function (st) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'starter-btn';
+          b.textContent = st;
+          b.addEventListener('click', function () {
+            cardAnswer.value = st;
+            responses[currentIndex] = st;
+            renderNav();
+            playChime([523.25]);
+          });
+          cardStarters.appendChild(b);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.textContent = currentIndex === CARDS.length - 1 ? 'Selesai & Rangkai Poros' : 'Kartu Berikutnya';
+        renderNav();
+      }
+
+      function cleanPhrase(str, fallback) {
+        const s = (str || '').trim().replace(/\.+$/, '');
+        return s ? s.charAt(0).toLowerCase() + s.slice(1) : fallback;
+      }
+
+      function buildSynthesis() {
+        saveCurrent();
+        const dorongan = cleanPhrase(responses[1], 'merawat karya yang jujur dan bermanfaat');
+        const nilai = cleanPhrase(responses[2], 'kejujuran serta ketenangan langkah');
+        const manfaat = cleanPhrase(responses[3], 'orang-orang yang membutuhkan');
+        const lepas = cleanPhrase(responses[4], 'kesibukan yang tidak sejalan dengan tujuan');
+        const aksi = (responses[5] || '').trim() || 'Menyelesaikan 1 langkah kecil terpenting selama 30 menit pertama esok pagi.';
+
+        const poros = 'Saya memilih untuk ' + dorongan + ' dengan tetap menjaga ' + nilai + ', agar langkah ini memberi manfaat bagi ' + manfaat + ' sambil melepaskan ' + lepas + '.';
+
+        document.getElementById('porosText').textContent = poros;
+        document.getElementById('aksiText').textContent = aksi;
+        document.getElementById('copyStatus').textContent = '';
+
+        lastFormattedCopy = 'REFLEKSI HULU KE HILIR (ARAH PULANG)\n\nKalimat Poros Hidup:\n' + poros + '\n\n1 Aksi Nyata 24 Jam:\n' + aksi;
+
+        const waMsg = '[B7] Halo Arah Pulang, saya baru menyelesaikan Refleksi Hulu ke Hilir (6 Kartu). Aksi 24 jam saya: ' + aksi + '. Saya ingin mengetahui tentang Buku AP07 — Mengapa Semua Ini Dibangun.';
+        document.getElementById('waLink').href = 'https://wa.me/6285171108518?text=' + encodeURIComponent(waMsg);
+
+        synthesisPanel.classList.add('visible');
+        playChime([440, 554.37, 659.25]);
+        synthesisPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      prevBtn.addEventListener('click', function () {
+        saveCurrent();
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderCard();
+          playChime([392]);
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        saveCurrent();
+        if (currentIndex < CARDS.length - 1) {
+          currentIndex++;
+          renderCard();
+          playChime([493.88]);
+        } else {
+          buildSynthesis();
+        }
+      });
+
+      document.getElementById('buildNowBtn').addEventListener('click', buildSynthesis);
+
+      document.getElementById('editAgainBtn').addEventListener('click', function () {
+        document.getElementById('reflectCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        const status = document.getElementById('copyStatus');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastFormattedCopy).then(function () {
+            status.textContent = 'Poros & aksi tersalin ke papan klip.';
+            playChime([587.33, 880]);
+          }).catch(function () {
+            fallbackCopy(lastFormattedCopy, status);
+          });
+        } else {
+          fallbackCopy(lastFormattedCopy, status);
+        }
+      });
+
+      function fallbackCopy(text, status) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          status.textContent = 'Poros & aksi tersalin ke papan klip.';
+          playChime([587.33, 880]);
+        } catch (e) {
+          status.textContent = 'Silakan salin teks secara manual.';
+        }
+        document.body.removeChild(ta);
+      }
+
+      cardAnswer.addEventListener('input', function () {
+        responses[currentIndex] = cardAnswer.value;
+        renderNav();
+      });
+
+      document.getElementById('soundToggle').addEventListener('click', function () {
+        soundOn = !soundOn;
+        this.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        document.getElementById('soundLabel').textContent = soundOn ? 'Suara Lembut: Aktif' : 'Suara Lembut: Senyap';
+        if (soundOn) playChime([440, 587.33]);
+      });
+
+      renderCard();
+    })();
+  </script>
+</body>
+</html>
