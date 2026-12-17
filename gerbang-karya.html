@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerbang Karya &amp; Solusi — Ahmad Izzuddin Al Qosam, S.H.</title>
+  <meta name="description" content="Pemetaan kebutuhan 2 menit untuk memilih paket Buku Cetak, Maha Karya Studio OS, atau Kompas Lembaga B2B dari Ahmad Izzuddin Al Qosam, S.H. - Arah Pulang.">
+  <style>
+    :root {
+      --bg-page: #F7F3EC;
+      --bg-surface: #FFFDF9;
+      --bg-muted: #EFE9DF;
+      --bg-accent-soft: #F3E5DC;
+      --bg-forest-soft: #E5ECE8;
+      --ink-primary: #1A1816;
+      --ink-secondary: #4A443E;
+      --ink-muted: #6E665D;
+      --accent-rust: #9A4A2E;
+      --accent-rust-hover: #7D3A22;
+      --accent-forest: #2E4A3E;
+      --accent-forest-hover: #21372E;
+      --border-hairline: #DDD4C7;
+      --border-strong: #C4B7A6;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 8px 28px rgba(26, 24, 22, 0.06);
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border-hairline);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-rust);
+    }
+
+    .nav-cta {
+      background-color: var(--accent-forest);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-forest-hover);
+      color: #FFFFFF;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-rust);
+      background-color: var(--bg-accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4.4vw, 46px);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: var(--ink-primary);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      margin: 0 0 26px;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-rust);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-rust-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .btn-forest {
+      background-color: var(--accent-forest);
+      color: #FFFFFF;
+    }
+
+    .btn-forest:hover {
+      background-color: var(--accent-forest-hover);
+      transform: translateY(-1px);
+    }
+
+    .proof-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .proof-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: var(--ink-primary);
+    }
+
+    .proof-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .proof-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .proof-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-forest);
+    }
+
+    .proof-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Section Generic */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 68ch;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.2;
+      margin: 0 0 10px;
+      color: var(--ink-primary);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.28;
+      margin: 0 0 10px;
+      color: var(--ink-primary);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+    }
+
+    /* Diagnostic Quiz */
+    .quiz-section {
+      background-color: var(--bg-muted);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .quiz-shell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .quiz-bar-track {
+      flex: 1;
+      height: 8px;
+      background-color: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .quiz-bar-fill {
+      height: 100%;
+      width: 25%;
+      background-color: var(--accent-rust);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-question-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: var(--ink-primary);
+    }
+
+    .quiz-question-hint {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--accent-rust);
+      background-color: var(--bg-surface);
+    }
+
+    .quiz-opt.selected {
+      border-color: var(--accent-rust);
+      background-color: var(--bg-accent-soft);
+    }
+
+    .quiz-opt-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .quiz-opt-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-result {
+      display: none;
+    }
+
+    .quiz-result.active {
+      display: block;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background-color: var(--bg-forest-soft);
+      color: var(--accent-forest);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .result-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin: 18px 0 22px;
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .meta-pill {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .result-points {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    .result-points li {
+      margin-bottom: 6px;
+    }
+
+    /* Value Ladder Cards */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .offer-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .offer-card.featured {
+      border: 2px solid var(--accent-forest);
+    }
+
+    .offer-tier {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-rust);
+      margin-bottom: 8px;
+    }
+
+    .offer-price {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 10px 0 6px;
+    }
+
+    .offer-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+
+    .offer-list {
+      margin: 0 0 22px;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      flex: 1;
+    }
+
+    .offer-list li {
+      margin-bottom: 8px;
+    }
+
+    .offer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-muted);
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-size: 13.5px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Process & Policy */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .policy-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .policy-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-muted);
+      border-top: 1px solid var(--border-hairline);
+      padding: 36px 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-rust);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .offers-grid,
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .quiz-shell {
+        padding: 22px 18px;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 38px 0 32px;
+      }
+      section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-name">Ahmad Izzuddin Al Qosam, S.H.</span>
+        <span class="brand-sub">Arah Pulang &middot; Gerbang Karya &amp; Solusi</span>
+      </div>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#pemetaan">Pemetaan 2 Menit</a>
+        <a href="#paket">Pilihan Paket</a>
+        <a href="#perbandingan">Perbandingan</a>
+        <a class="nav-cta" href="https://wa.me/6285171108518?text=Assalamu%27alaikum%20Mas%20Izzuddin%2C%20saya%20datang%20dari%20Gerbang%20Karya%20dan%20ingin%20konsultasi%20pilihan%20paket." target="_blank" rel="noopener">Hubungi WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Pintu Resmi Pemesanan &amp; Kemitraan 2026</span>
+          <h1>Pilih Jalur Karya yang Tepat untuk Diri, Keluarga, atau Lembaga Anda</h1>
+          <p class="hero-lead">
+            Halaman ini memetakan kebutuhan Anda dalam dua menit ke jalur yang paling sesuai: seri buku cetak siap baca, sistem kerja mandiri Maha Karya Studio OS, atau penataan lembaga lewat Kompas Lembaga dan cetak kolektif.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pemetaan">Mulai Pemetaan 2 Menit</a>
+            <a class="btn btn-secondary" href="#paket">Lihat Semua Paket</a>
+          </div>
+        </div>
+
+        <aside class="proof-panel" aria-label="Ringkasan Kapasitas">
+          <p class="proof-title">Rekam Karya Terkunci</p>
+          <ul class="proof-list">
+            <li class="proof-item">
+              <span class="proof-num">32+ Judul Buku Siap Cetak</span>
+              <span class="proof-desc">Seri Arah Pulang dan seri keluarga dalam standar cetak ISO A5 rapi.</span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-num">3 Modul Kompas Lembaga</span>
+              <span class="proof-desc">Penataan SDM, administrasi berbasis Google Drive, serta buku dan situs tanpa biaya server.</span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-num">Respon Langsung Pendiri</span>
+              <span class="proof-desc">Setiap pesanan dan konsultasi masuk langsung ke WhatsApp resmi 085171108518.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pemetaan" class="quiz-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Lapis 1 &middot; Pemetaan Kebutuhan Gratis</div>
+          <h2>Tes Pemetaan Cepat 2 Menit</h2>
+          <p class="section-desc">
+            Jawab empat pertanyaan singkat di bawah ini. Sistem akan merekomendasikan satu jalur paling pas lengkap dengan ringkasan pesan WhatsApp siap kirim.
+          </p>
+        </div>
+
+        <div class="quiz-shell">
+          <div id="quizActive">
+            <div class="quiz-progress-wrap">
+              <span id="quizStepLabel">Langkah 1 dari 4</span>
+              <div class="quiz-bar-track" aria-hidden="true">
+                <div id="quizBarFill" class="quiz-bar-fill"></div>
+              </div>
+              <span id="quizPctLabel">25%</span>
+            </div>
+
+            <h3 id="quizQuestion" class="quiz-question-title"></h3>
+            <p id="quizHint" class="quiz-question-hint"></p>
+
+            <div id="quizOptions" class="quiz-options" role="radiogroup"></div>
+
+            <div class="quiz-nav">
+              <button type="button" id="btnPrev" class="btn btn-secondary" style="visibility: hidden;">Kembali</button>
+              <button type="button" id="btnNext" class="btn btn-primary" disabled>Lanjutkan</button>
+            </div>
+          </div>
+
+          <div id="quizResult" class="quiz-result" aria-live="polite">
+            <span id="resBadge" class="result-badge">Rekomendasi Utama</span>
+            <h3 id="resTitle" style="font-size: 26px; margin-bottom: 6px;"></h3>
+            <p id="resSummary" class="section-desc"></p>
+
+            <div class="result-box">
+              <div class="result-meta" id="resMeta"></div>
+              <ul class="result-points" id="resPoints"></ul>
+            </div>
+
+            <div class="hero-actions">
+              <a id="resWaLink" class="btn btn-forest" href="#" target="_blank" rel="noopener">Kirim Hasil Pemetaan ke WhatsApp</a>
+              <a id="resMailLink" class="btn btn-secondary" href="#">Kirim Lewat Email</a>
+              <button type="button" id="btnRestart" class="btn btn-secondary">Ulangi Pemetaan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Lapis 2 hingga Lapis 4 &middot; Jalur Resmi</div>
+          <h2>Tiga Paket Utama yang Siap Dipesan</h2>
+          <p class="section-desc">
+            Semua harga transparan sejak awal. Klik tombol WhatsApp pada paket pilihan Anda untuk langsung membuka pesan terformat dengan kode jalur resmi.
+          </p>
+        </div>
+
+        <div class="offers-grid">
+          <article class="offer-card">
+            <span class="offer-tier">Lapis 2 &middot; Kode [PO1]</span>
+            <h3>Bundel Seri Buku Cetak &amp; Audio</h3>
+            <div class="offer-price">Rp249.000 &ndash; Rp499.000</div>
+            <p class="offer-note">Cocok untuk pembaca pribadi, keluarga, dan hadiah bermakna.</p>
+            <ul class="offer-list">
+              <li>Pilihan bundel 3 hingga 7 judul buku cetak fisik ukuran ISO A5.</li>
+              <li>Audio pendamping untuk menyimak ringkasan bab saat berkendara atau bekerja.</li>
+              <li>Kartu baca dan akses pembaruan katalog cetak resmi.</li>
+              <li>Buku fisik resmi tidak dibagikan gratis guna menjaga mutu produksi.</li>
+            </ul>
+            <div class="offer-actions">
+              <a class="btn btn-primary" href="https://wa.me/6285171108518?text=%5BPO1%5D%20Assalamu%27alaikum%20Mas%20Izzuddin%2C%20saya%20ingin%20memesan%20Bundel%20Seri%20Buku%20Cetak%20%2B%20Audio.%20Mohon%20info%20daftar%20judul%20tersedia%20dan%20cara%20pembayarannya." target="_blank" rel="noopener">Pesan Bundel Buku [PO1]</a>
+              <a class="btn btn-secondary" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=%5BPO1%5D%20Pemesanan%20Bundel%20Buku%20Cetak">Tanya Lewat Email</a>
+            </div>
+          </article>
+
+          <article class="offer-card">
+            <span class="offer-tier">Lapis 3 &middot; Kode [OS1]</span>
+            <h3>Maha Karya Studio OS (Batch 1)</h3>
+            <div class="offer-price">Rp750.000 &ndash; Rp2.500.000</div>
+            <p class="offer-note">Cocok untuk penulis, kreator, praktisi, dan penggerak komunitas.</p>
+            <ul class="offer-list">
+              <li>Sistem kerja terpadu dari naskah mentah menjadi buku siap cetak dan situs statis.</li>
+              <li>Templat kerangka kerja, daftar periksa mutu cetak, dan alur arsip Google Drive.</li>
+              <li>Sesi pendampingan langsung penyusunan karya pertama hingga siap terbit.</li>
+              <li>Kuota dibatasi per angkatan agar setiap peserta tuntas menghasilkan karya nyata.</li>
+            </ul>
+            <div class="offer-actions">
+              <a class="btn btn-primary" href="https://wa.me/6285171108518?text=%5BOS1%5D%20Assalamu%27alaikum%20Mas%20Izzuddin%2C%20saya%20tertarik%20bergabung%20Maha%20Karya%20Studio%20OS%20Batch%201.%20Mohon%20info%20jadwal%20dan%20rincian%20paketnya." target="_blank" rel="noopener">Daftar Studio OS [OS1]</a>
+              <a class="btn btn-secondary" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=%5BOS1%5D%20Pendaftaran%20Maha%20Karya%20Studio%20OS">Tanya Lewat Email</a>
+            </div>
+          </article>
+
+          <article class="offer-card featured">
+            <span class="offer-tier">Lapis 4 &middot; Kode [B2B1]</span>
+            <h3>Kompas Lembaga &amp; Cetak Kolektif</h3>
+            <div class="offer-price">Mulai Rp5.000.000+</div>
+            <p class="offer-note">Cocok untuk sekolah, yayasan, pesantren, dan instansi.</p>
+            <ul class="offer-list">
+              <li><strong>Rapi SDM:</strong> penyusunan draf PKWT, SK, dan SOP operasional lembaga.</li>
+              <li><strong>Rapi Admin:</strong> sistem penerimaan peserta didik, RAPB, dan arsip Drive otomatis.</li>
+              <li><strong>Rapi Buku &amp; Web:</strong> situs profil tanpa biaya server bulanan plus buku co-branding.</li>
+              <li><strong>Cetak Kolektif:</strong> pengadaan 50 hingga 1.000 eksemplar buku untuk santri, wali murid, atau staf.</li>
+            </ul>
+            <div class="offer-actions">
+              <a class="btn btn-forest" href="https://wa.me/6285171108518?text=%5BB2B1%5D%20Assalamu%27alaikum%20Mas%20Izzuddin%2C%20kami%20dari%20lembaga%20ingin%20menjadwalkan%20pembahasan%20Kompas%20Lembaga%20%2F%20Cetak%20Kolektif.%20Mohon%20info%20ketersediaan%20waktu%20diskusi." target="_blank" rel="noopener">Jadwalkan Diskusi B2B [B2B1]</a>
+              <a class="btn btn-secondary" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=%5BB2B1%5D%20Permintaan%20Proposal%20Kompas%20Lembaga">Minta Proposal Email</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="perbandingan" style="background-color: var(--bg-muted); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Ringkasan Keputusan</div>
+          <h2>Perbandingan Cepat Antar Jalur</h2>
+          <p class="section-desc">
+            Gunakan tabel ini bila Anda ingin membandingkan hasil akhir, durasi, dan kisaran investasi sebelum menghubungi kami.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jalur</th>
+                <th>Paling Tepat Untuk</th>
+                <th>Hasil Utama</th>
+                <th>Estimasi Waktu</th>
+                <th>Kisaran Investasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bundel Buku + Audio [PO1]</strong></td>
+                <td>Pembaca pribadi &amp; keluarga</td>
+                <td>3&ndash;7 buku cetak ISO A5 + audio</td>
+                <td>3&ndash;7 hari kerja</td>
+                <td>Rp249.000 &ndash; Rp499.000</td>
+              </tr>
+              <tr>
+                <td><strong>Maha Karya Studio OS [OS1]</strong></td>
+                <td>Penulis, guru, praktisi mandiri</td>
+                <td>Sistem kerja + 1 karya siap terbit</td>
+                <td>2&ndash;4 pekan</td>
+                <td>Rp750.000 &ndash; Rp2.500.000</td>
+              </tr>
+              <tr>
+                <td><strong>Kompas Lembaga [B2B1]</strong></td>
+                <td>Yayasan, sekolah, instansi</td>
+                <td>SOP/SDM, situs web, buku kolektif</td>
+                <td>2&ndash;6 pekan</td>
+                <td>Mulai Rp5.000.000+</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Ketentuan Layanan</div>
+          <h2>Alur Pemesanan Jelas dan Ringkas</h2>
+        </div>
+
+        <div class="policy-grid">
+          <div class="policy-card">
+            <h3>Konfirmasi &amp; Transparansi Biaya</h3>
+            <p>
+              Setiap pesanan dikonfirmasi langsung lewat WhatsApp resmi 085171108518 atau email ahmadizzuddinalqosam@gmail.com. Rincian harga, jadwal pengerjaan, dan batas ruang lingkup disepakati tertulis sebelum pembayaran dilakukan.
+            </p>
+          </div>
+          <div class="policy-card">
+            <h3>Kebijakan Buku Cetak Resmi</h3>
+            <p>
+              Seluruh buku fisik dalam katalog Arah Pulang dan seri keluarga diterbitkan melalui jalur pemesanan resmi berbayar, kemitraan cetak kolektif lembaga, atau pendampingan Kompas Lembaga agar mutu kertas, tata letak, dan distribusi tetap terjaga.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family: var(--font-serif); font-size: 16px; color: var(--ink-primary);">Ahmad Izzuddin Al Qosam, S.H. &mdash; Arah Pulang</strong>
+        <p style="margin: 6px 0 0;">Rawa Buaya, Jakarta Barat &middot; WhatsApp: 085171108518 &middot; Email: ahmadizzuddinalqosam@gmail.com</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://ahmadizzuddinalqosam.github.io/">Beranda Utama</a>
+        <a href="https://ahmadizzuddinalqosam.github.io/profil.html">Profil</a>
+        <a href="https://ahmadizzuddinalqosam.github.io/kompas-lembaga.html">Kompas Lembaga</a>
+        <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener">Instagram @izzuddin29_</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var WA_NUMBER = "6285171108518";
+      var EMAIL_ADDR = "ahmadizzuddinalqosam@gmail.com";
+
+      var questions = [
+        {
+          id: "role",
+          title: "1. Siapa yang paling utama akan memakai karya atau sistem ini?",
+          hint: "Pilih peran yang paling dekat dengan posisi Anda hari ini.",
+          options: [
+            { label: "Diri sendiri atau keluarga inti", sub: "Ingin bahan bacaan dan pegangan praktis di rumah.", score: { po: 3, os: 1, b2b: 0 } },
+            { label: "Penulis, guru, atau praktisi mandiri", sub: "Ingin membangun buku, materi ajar, atau situs pribadi yang rapi.", score: { po: 1, os: 3, b2b: 0 } },
+            { label: "Pimpinan yayasan, sekolah, atau pesantren", sub: "Membutuhkan penataan SDM, administrasi, atau pengadaan buku lembaga.", score: { po: 0, os: 0, b2b: 4 } },
+            { label: "Penggerak komunitas atau panitia acara", sub: "Butuh buku suvenir kolektif atau sistem kerja tim yang tertib.", score: { po: 1, os: 1, b2b: 3 } }
+          ]
+        },
+        {
+          id: "pain",
+          title: "2. Masalah apa yang paling ingin Anda bereskan dalam waktu dekat?",
+          hint: "Fokus pada satu titik yang paling terasa mendesak.",
+          options: [
+            { label: "Butuh bacaan terstruktur yang langsung bisa diamalkan", sub: "Mencari buku cetak rapi tanpa harus menyusun dari nol.", score: { po: 3, os: 0, b2b: 0 } },
+            { label: "Punya banyak ide atau catatan, tetapi macet jadi produk jadi", sub: "Perlu kerangka kerja agar naskah selesai jadi buku dan halaman web.", score: { po: 0, os: 4, b2b: 0 } },
+            { label: "Dokumen SDM, SOP, PPDB, atau arsip lembaga masih tercecer", sub: "Ingin sistem kerja lembaga rapi dan mudah diwariskan ke tim.", score: { po: 0, os: 0, b2b: 4 } },
+            { label: "Ingin mencetak buku edisi khusus untuk puluhan hingga ratusan orang", sub: "Kebutuhan pengadaan buku kolektif dengan logo atau kata pengantar lembaga.", score: { po: 1, os: 0, b2b: 4 } }
+          ]
+        },
+        {
+          id: "horizon",
+          title: "3. Kapan hasil utamanya paling Anda harapkan mulai terpakai?",
+          hint: "Membantu kami menyesuaikan jalur yang paling realistis.",
+          options: [
+            { label: "Pekan ini juga", sub: "Ingin langsung memesan buku siap kirim.", score: { po: 3, os: 0, b2b: 0 } },
+            { label: "Dalam 2 hingga 4 pekan ke depan", sub: "Siap mengikuti alur kerja terpandu sampai karya selesai.", score: { po: 1, os: 3, b2b: 1 } },
+            { label: "Persiapan semester atau tahun ajaran baru", sub: "Penataan administrasi lembaga, situs web, dan buku ajar.", score: { po: 0, os: 1, b2b: 3 } },
+            { label: "Masih menjajaki kebutuhan anggaran", sub: "Butuh rincian tertulis untuk dibahas bersama pasangan atau pengurus.", score: { po: 1, os: 1, b2b: 2 } }
+          ]
+        },
+        {
+          id: "budget",
+          title: "4. Kisaran anggaran yang paling nyaman untuk langkah pertama?",
+          hint: "Semua jalur punya opsi bertahap sesuai prioritas.",
+          options: [
+            { label: "Rp249.000 hingga Rp499.000", sub: "Jalur bundel buku cetak dan audio pendamping.", score: { po: 4, os: 0, b2b: 0 } },
+            { label: "Rp750.000 hingga Rp2.500.000", sub: "Jalur sistem kerja mandiri dan pendampingan Studio OS.", score: { po: 0, os: 4, b2b: 0 } },
+            { label: "Rp5.000.000 ke atas (anggaran lembaga)", sub: "Jalur Kompas Lembaga B2B atau cetak kolektif 50-1.000 buku.", score: { po: 0, os: 0, b2b: 5 } },
+            { label: "Belum pasti, ingin rekomendasi paling hemat dulu", sub: "Kami bantu pilih titik masuk paling tepat guna.", score: { po: 2, os: 2, b2b: 1 } }
+          ]
+        }
+      ];
+
+      var recommendations = {
+        po: {
+          code: "[PO1]",
+          badge: "Rekomendasi Lapis 2 · Kode [PO1]",
+          title: "Bundel Seri Buku Cetak & Audio Pendamping",
+          summary: "Kebutuhan Anda paling cepat terjawab lewat paket buku cetak fisik yang sudah teruji susunannya, lengkap dengan audio pendamping.",
+          price: "Rp249.000 - Rp499.000",
+          eta: "Pengiriman 3-7 hari kerja",
+          points: [
+            "Langsung memperoleh 3 hingga 7 judul pilihan sesuai kebutuhan keluarga atau pribadi.",
+            "Format cetak ISO A5 nyaman dibaca tanpa menatap layar terus-menerus.",
+            "Audio pendamping memudahkan Anda mengulang inti bab di sela aktivitas."
+          ]
+        },
+        os: {
+          code: "[OS1]",
+          badge: "Rekomendasi Lapis 3 · Kode [OS1]",
+          title: "Maha Karya Studio OS (Batch 1)",
+          summary: "Anda sudah punya gagasan atau pengalaman yang layak dibukukan dan dipublikasikan, tetapi membutuhkan sistem kerja agar tuntas tanpa tersendat.",
+          price: "Rp750.000 - Rp2.500.000",
+          eta: "Pendampingan 2-4 pekan",
+          points: [
+            "Alur kerja teruji dari bahan mentah menjadi buku siap cetak dan halaman web ringan.",
+            "Daftar periksa mutu agar naskah dan tampilan tidak terkesan asal jadi.",
+            "Bimbingan langsung sampai minimal satu karya utuh siap dipasarkan."
+          ]
+        },
+        b2b: {
+          code: "[B2B1]",
+          badge: "Rekomendasi Lapis 4 · Kode [B2B1]",
+          title: "Kompas Lembaga B2B & Cetak Kolektif",
+          summary: "Skala kebutuhan Anda berada di level lembaga atau komunitas. Penataan sistem administrasi, web tanpa biaya server, dan cetak kolektif akan memberi dampak paling besar.",
+          price: "Mulai Rp5.000.000+",
+          eta: "Implementasi 2-6 pekan",
+          points: [
+            "Tiga modul siap pakai: Rapi SDM (PKWT, SK, SOP), Rapi Admin (PPDB/RAPB/Drive), dan Rapi Buku & Web.",
+            "Opsi cetak kolektif 50 hingga 1.000 eksemplar dengan penyesuaian identitas lembaga.",
+            "Diawali sesi pemetaan singkat 20 menit untuk menyusun ruang lingkup dan penawaran resmi."
+          ]
+        }
+      };
+
+      var currentStep = 0;
+      var answers = [];
+
+      var quizActive = document.getElementById("quizActive");
+      var quizResult = document.getElementById("quizResult");
+      var stepLabel = document.getElementById("quizStepLabel");
+      var pctLabel = document.getElementById("quizPctLabel");
+      var barFill = document.getElementById("quizBarFill");
+      var qTitle = document.getElementById("quizQuestion");
+      var qHint = document.getElementById("quizHint");
+      var qOptions = document.getElementById("quizOptions");
+      var btnPrev = document.getElementById("btnPrev");
+      var btnNext = document.getElementById("btnNext");
+      var btnRestart = document.getElementById("btnRestart");
+
+      function renderStep() {
+        var q = questions[currentStep];
+        var pct = Math.round(((currentStep + 1) / questions.length) * 100);
+        stepLabel.textContent = "Langkah " + (currentStep + 1) + " dari " + questions.length;
+        pctLabel.textContent = pct + "%";
+        barFill.style.width = pct + "%";
+
+        qTitle.textContent = q.title;
+        qHint.textContent = q.hint;
+        qOptions.innerHTML = "";
+
+        for (var i = 0; i < q.options.length; i++) {
+          (function (idx) {
+            var opt = q.options[idx];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-opt" + (answers[currentStep] === idx ? " selected" : "");
+            btn.setAttribute("role", "radio");
+            btn.setAttribute("aria-checked", answers[currentStep] === idx ? "true" : "false");
+
+            var lbl = document.createElement("span");
+            lbl.className = "quiz-opt-label";
+            lbl.textContent = opt.label;
+
+            var sub = document.createElement("span");
+            sub.className = "quiz-opt-sub";
+            sub.textContent = opt.sub;
+
+            btn.appendChild(lbl);
+            btn.appendChild(sub);
+            btn.addEventListener("click", function () {
+              answers[currentStep] = idx;
+              renderStep();
+            });
+            qOptions.appendChild(btn);
+          })(i);
+        }
+
+        btnPrev.style.visibility = currentStep === 0 ? "hidden" : "visible";
+        btnNext.disabled = typeof answers[currentStep] === "undefined";
+        btnNext.textContent = currentStep === questions.length - 1 ? "Lihat Rekomendasi" : "Lanjutkan";
+      }
+
+      function showResult() {
+        var totals = { po: 0, os: 0, b2b: 0 };
+        var summaryLines = [];
+
+        for (var i = 0; i < questions.length; i++) {
+          var chosen = questions[i].options[answers[i]];
+          totals.po += chosen.score.po;
+          totals.os += chosen.score.os;
+          totals.b2b += chosen.score.b2b;
+          summaryLines.push("- " + chosen.label);
+        }
+
+        var winnerKey = "po";
+        if (totals.b2b >= totals.os && totals.b2b >= totals.po) {
+          winnerKey = "b2b";
+        } else if (totals.os >= totals.po && totals.os >= totals.b2b) {
+          winnerKey = "os";
+        }
+
+        var rec = recommendations[winnerKey];
+
+        document.getElementById("resBadge").textContent = rec.badge;
+        document.getElementById("resTitle").textContent = rec.title;
+        document.getElementById("resSummary").textContent = rec.summary;
+
+        var metaEl = document.getElementById("resMeta");
+        metaEl.innerHTML = "";
+        var pills = ["Kode: " + rec.code, "Kisaran: " + rec.price, rec.eta];
+        for (var p = 0; p < pills.length; p++) {
+          var span = document.createElement("span");
+          span.className = "meta-pill";
+          span.textContent = pills[p];
+          metaEl.appendChild(span);
+        }
+
+        var pointsEl = document.getElementById("resPoints");
+        pointsEl.innerHTML = "";
+        for (var k = 0; k < rec.points.length; k++) {
+          var li = document.createElement("li");
+          li.textContent = rec.points[k];
+          pointsEl.appendChild(li);
+        }
+
+        var msgText =
+          rec.code + " Assalamu'alaikum Mas Izzuddin, saya baru menyelesaikan Pemetaan 2 Menit di Gerbang Karya.\n\n" +
+          "Rekomendasi: " + rec.title + "\n" +
+          "Ringkasan kebutuhan saya:\n" + summaryLines.join("\n") + "\n\n" +
+          "Mohon info langkah lanjutnya.";
+
+        document.getElementById("resWaLink").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msgText);
+        document.getElementById("resMailLink").href =
+          "mailto:" + EMAIL_ADDR +
+          "?subject=" + encodeURIComponent(rec.code + " Hasil Pemetaan Gerbang Karya - " + rec.title) +
+          "&body=" + encodeURIComponent(msgText);
+
+        quizActive.style.display = "none";
+        quizResult.classList.add("active");
+      }
+
+      btnPrev.addEventListener("click", function () {
+        if (currentStep > 0) {
+          currentStep -= 1;
+          renderStep();
+        }
+      });
+
+      btnNext.addEventListener("click", function () {
+        if (typeof answers[currentStep] === "undefined") {
+          return;
+        }
+        if (currentStep < questions.length - 1) {
+          currentStep += 1;
+          renderStep();
+        } else {
+          showResult();
+        }
+      });
+
+      btnRestart.addEventListener("click", function () {
+        currentStep = 0;
+        answers = [];
+        quizResult.classList.remove("active");
+        quizActive.style.display = "block";
+        renderStep();
+      });
+
+      renderStep();
+    })();
+  </script>
+</body>
+</html>
