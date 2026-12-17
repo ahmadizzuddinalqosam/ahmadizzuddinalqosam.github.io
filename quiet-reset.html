@@ -225,20 +225,30 @@
       </div>
     </section>
 
+    <div id="paidBanner" class="card" style="display:none; border-left:4px solid var(--accent); background:#F0FDF4;">
+      <div class="step-label" style="color:var(--accent);">Order Confirmed</div>
+      <h3 style="margin:0 0 6px;">Thank you for ordering The Quiet Reset Field Manual ($12 USD)</h3>
+      <p style="margin:0; font-size:0.93rem; color:var(--muted);">
+        Your 32-page print-ready 6&times;9 PDF edition will be delivered directly to your PayPal email within 12 hours. For immediate delivery, forward your PayPal receipt to <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a>.
+      </p>
+    </div>
+
     <aside class="bridge">
-      <div class="step-label">Built Without Monthly SaaS Bloat</div>
-      <h3 style="margin-bottom: 8px;">Want a Zero-Subscription Solo-Ops & AI Audit System?</h3>
+      <div class="step-label">Direct Digital Edition &amp; Zero-SaaS Studio</div>
+      <h3 style="margin-bottom: 8px;">Take the Quiet Reset Offline &mdash; or Cut Your Monthly SaaS Bloat</h3>
       <p style="margin: 0 0 14px; font-size: 0.94rem; color: var(--muted);">
-        This tool runs on a single static HTML file with $0 hosting fees. If you want the complete Zero-SaaS Ops & AI Audit Kit (including 3 real before-and-after audit rubrics and Google Sheets CMS templates) or a custom build for your book or studio, explore the studio page below.
+        Prefer paper and pen? Order the <strong>32-page print-ready 6&times;9 Field Manual PDF ($12 USD)</strong> directly via PayPal or card. Running a solo practice or boutique firm? Grab the <strong>$29 Zero-SaaS Solo-Ops Kit</strong> or take our 2-minute interactive executive diagnostic.
       </p>
       <div class="actions">
-        <a href="en-studio.html" class="btn">Visit Ahmad's Zero-Server Studio</a>
-        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Zero-SaaS Solo-Ops & AI Audit Kit (2026 Edition)"><input type="hidden" name="amount" value="29.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn btn-ghost" style="width:100%;">Buy the $29 Solo-Ops Kit (PayPal / Card)</button></form>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="The Quiet Reset Field Manual (32-Page Print-Ready PDF Edition)"><input type="hidden" name="amount" value="12.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/quiet-reset.html?paid=field-manual"><button type="submit" class="btn">Buy $12 Field Manual PDF (PayPal / Card)</button></form>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Zero-SaaS Solo-Ops &amp; AI Audit Kit (2026 Edition)"><input type="hidden" name="amount" value="29.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn btn-ghost">Buy $29 Solo-Ops Kit (PayPal / Card)</button></form>
+        <a href="studio-audit.html" class="btn btn-ghost">Run 2-Min Studio Audit</a>
+        <a href="en-studio.html" class="btn btn-ghost">Visit Zero-Server Studio</a>
       </div>
     </aside>
 
     <footer>
-      Crafted by Ahmad Izzuddin Al Qosam, S.H. · Zero cookies, zero data leaves your device. · <a href="en-studio.html">Studio</a>
+      Crafted by Ahmad Izzuddin Al Qosam, S.H. · Zero cookies, zero data leaves your device. · <a href="studio-audit.html">2-Min Audit</a> · <a href="en-studio.html">Studio</a>
     </footer>
   </div>
 
@@ -408,6 +418,11 @@
       a.click();
       URL.revokeObjectURL(url);
     });
+
+    if (new URLSearchParams(window.location.search).get('paid') === 'field-manual') {
+      const pb = document.getElementById('paidBanner');
+      if (pb) pb.style.display = 'block';
+    }
   </script>
 </body>
 </html>
