@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiet Reset — 3-Minute Cognitive Noise Triage</title>
+  <meta name="description" content="A free, zero-login browser tool to clear mental overload, filter what you can actually control, and lock one concrete 24-hour action." />
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DD;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #1B3B2B;
+      --accent-hover: #132A1F;
+      --amber: #9A3412;
+      --border: #D6CFC2;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+    .brand { font-family: Georgia, serif; font-weight: 700; font-size: 1rem; color: var(--ink); }
+    .pill {
+      font-size: 0.78rem;
+      background-color: var(--surface-alt);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    h1, h2, h3 { font-family: Georgia, serif; color: var(--ink); line-height: 1.25; margin-top: 0; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 10px; }
+    .lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .step-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input[type="text"], select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+    .btn {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn:hover { background-color: var(--accent-hover); }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-ghost:hover { background-color: var(--surface-alt); }
+    .loop-list { list-style: none; padding: 0; margin: 14px 0 0; }
+    .loop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background-color: var(--surface-alt);
+      border-radius: 7px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+    .tag-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .breath-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .breath-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--surface-alt);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+      transition: transform 4s ease-in-out;
+    }
+    .breath-circle.expand { transform: scale(1.16); }
+    .result-box {
+      border-left: 4px solid var(--accent);
+      background-color: var(--surface-alt);
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .bridge {
+      background-color: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 28px;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    footer { margin-top: 32px; font-size: 0.84rem; color: var(--muted); text-align: center; }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) {
+      .input-row { grid-template-columns: 1fr; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Quiet Reset</div>
+      <span class="pill">100% Offline · Zero Login · Runs in Browser</span>
+    </header>
+
+    <h1>Clear Cognitive Noise in 3 Minutes</h1>
+    <p class="lead">
+      When too many tabs stay open in your head, analysis turns into paralysis. Dump 3 to 5 open loops below, drop what sits outside your control, and leave with one concrete action for the next 24 hours.
+    </p>
+
+    <section class="card">
+      <div class="step-label">Step 1 · Externalize the Loops</div>
+      <h2>What is draining your attention right now?</h2>
+      <div class="input-row">
+        <input type="text" id="loopText" placeholder="e.g., Unanswered client email, messy landing page, unpaid invoice..." />
+        <select id="controlSel" aria-label="Control level">
+          <option value="control">In My Control</option>
+          <option value="outside">Outside Control</option>
+        </select>
+        <select id="urgencySel" aria-label="Urgency">
+          <option value="today">Matters Today</option>
+          <option value="later">Can Wait</option>
+        </select>
+      </div>
+      <button class="btn" id="addBtn" type="button">Add Loop</button>
+      <ul class="loop-list" id="loopList"></ul>
+    </section>
+
+    <section class="card">
+      <div class="step-label">Step 2 · 60-Second Decompression</div>
+      <h2>Slow the Tempo Before Deciding</h2>
+      <div class="breath-wrap">
+        <div class="breath-circle" id="breathCircle">Ready</div>
+        <div style="flex: 1; min-width: 220px;">
+          <p style="margin: 0 0 12px; font-size: 0.93rem; color: var(--muted);">
+            Run a 60-second paced exhale (4s inhale · 4s hold · 6s exhale) with optional gentle browser-generated brown noise.
+          </p>
+          <div class="actions" style="margin-top: 0;">
+            <button class="btn" id="timerBtn" type="button">Start 60s Reset</button>
+            <button class="btn btn-ghost" id="soundBtn" type="button">Toggle Soft Rain Noise</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-label">Step 3 · One-Action Triage</div>
+      <h2>Your 24-Hour Clarity Card</h2>
+      <button class="btn" id="triageBtn" type="button">Generate My Triage Card</button>
+      <div id="resultArea" class="result-box" style="display: none;"></div>
+      <div class="actions" id="exportActions" style="display: none;">
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy Summary</button>
+        <button class="btn btn-ghost" id="dlBtn" type="button">Download .TXT Card</button>
+      </div>
+    </section>
+
+    <aside class="bridge">
+      <div class="step-label">Built Without Monthly SaaS Bloat</div>
+      <h3 style="margin-bottom: 8px;">Want a Zero-Subscription Solo-Ops & AI Audit System?</h3>
+      <p style="margin: 0 0 14px; font-size: 0.94rem; color: var(--muted);">
+        This tool runs on a single static HTML file with $0 hosting fees. If you want the complete Zero-SaaS Ops & AI Audit Kit (including 3 real before-and-after audit rubrics and Google Sheets CMS templates) or a custom build for your book or studio, explore the studio page below.
+      </p>
+      <div class="actions">
+        <a href="en-studio.html" class="btn">Visit Ahmad's Zero-Server Studio</a>
+        <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Zero-SaaS%20Solo-Ops%20%26%20AI%20Audit%20Kit%20(%2429)" class="btn btn-ghost">Get the $29 Solo-Ops Kit</a>
+      </div>
+    </aside>
+
+    <footer>
+      Crafted by Ahmad Izzuddin Al Qosam, S.H. · Zero cookies, zero data leaves your device. · <a href="en-studio.html">Studio</a>
+    </footer>
+  </div>
+
+  <script>
+    const loops = [];
+    const loopText = document.getElementById('loopText');
+    const controlSel = document.getElementById('controlSel');
+    const urgencySel = document.getElementById('urgencySel');
+    const loopList = document.getElementById('loopList');
+    const resultArea = document.getElementById('resultArea');
+    const exportActions = document.getElementById('exportActions');
+    let lastPlainSummary = '';
+
+    function renderLoops() {
+      loopList.innerHTML = '';
+      loops.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'loop-item';
+        const left = document.createElement('span');
+        left.textContent = item.text;
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.gap = '6px';
+        right.style.alignItems = 'center';
+        const chip = document.createElement('span');
+        chip.className = 'tag-chip';
+        chip.textContent = (item.control === 'control' ? 'In Control' : 'Outside Control') + ' · ' + (item.urgency === 'today' ? 'Today' : 'Later');
+        const del = document.createElement('button');
+        del.textContent = 'Remove';
+        del.type = 'button';
+        del.style.border = 'none';
+        del.style.background = 'transparent';
+        del.style.color = '#9A3412';
+        del.style.cursor = 'pointer';
+        del.style.fontWeight = '600';
+        del.onclick = () => { loops.splice(idx, 1); renderLoops(); };
+        right.appendChild(chip);
+        right.appendChild(del);
+        li.appendChild(left);
+        li.appendChild(right);
+        loopList.appendChild(li);
+      });
+    }
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      const val = loopText.value.trim();
+      if (!val) return;
+      loops.push({ text: val, control: controlSel.value, urgency: urgencySel.value });
+      loopText.value = '';
+      renderLoops();
+    });
+
+    loopText.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('addBtn').click(); }
+    });
+
+    // 60s Breathing timer
+    let timerInt = null;
+    const breathCircle = document.getElementById('breathCircle');
+    const timerBtn = document.getElementById('timerBtn');
+    timerBtn.addEventListener('click', () => {
+      if (timerInt) {
+        clearInterval(timerInt);
+        timerInt = null;
+        breathCircle.classList.remove('expand');
+        breathCircle.textContent = 'Ready';
+        timerBtn.textContent = 'Start 60s Reset';
+        return;
+      }
+      let sec = 60;
+      timerBtn.textContent = 'Stop Reset';
+      const tick = () => {
+        if (sec <= 0) {
+          clearInterval(timerInt);
+          timerInt = null;
+          breathCircle.classList.remove('expand');
+          breathCircle.textContent = 'Done';
+          timerBtn.textContent = 'Start 60s Reset';
+          return;
+        }
+        const phase = (60 - sec) % 14;
+        if (phase < 4) { breathCircle.classList.add('expand'); breathCircle.textContent = 'Inhale ' + sec + 's'; }
+        else if (phase < 8) { breathCircle.textContent = 'Hold ' + sec + 's'; }
+        else { breathCircle.classList.remove('expand'); breathCircle.textContent = 'Exhale ' + sec + 's'; }
+        sec--;
+      };
+      tick();
+      timerInt = setInterval(tick, 1000);
+    });
+
+    // Optional WebAudio brown noise
+    let audioCtx = null, noiseNode = null;
+    const soundBtn = document.getElementById('soundBtn');
+    soundBtn.addEventListener('click', () => {
+      if (noiseNode) {
+        noiseNode.disconnect();
+        noiseNode = null;
+        soundBtn.textContent = 'Toggle Soft Rain Noise';
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = audioCtx || new AC();
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const out = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        out[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = out[i];
+        out[i] *= 0.25;
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.22;
+      src.connect(gain).connect(audioCtx.destination);
+      src.start();
+      noiseNode = src;
+      soundBtn.textContent = 'Mute Soft Rain Noise';
+    });
+
+    // Generate Triage Card
+    document.getElementById('triageBtn').addEventListener('click', () => {
+      const actNow = loops.filter(x => x.control === 'control' && x.urgency === 'today');
+      const parkLater = loops.filter(x => x.control === 'control' && x.urgency === 'later');
+      const release = loops.filter(x => x.control === 'outside');
+      const primary = actNow[0] || parkLater[0] || { text: 'Take 15 minutes of screen-free rest and review tomorrow morning.' };
+
+      resultArea.style.display = 'block';
+      exportActions.style.display = 'flex';
+      resultArea.innerHTML =
+        '<p style="margin:0 0 8px;"><strong>1. One Concrete 24-Hour Action:</strong> ' + primary.text + '</p>' +
+        '<p style="margin:0 0 8px;"><strong>2. Parked for Later (' + parkLater.length + '):</strong> ' + (parkLater.map(x => x.text).join('; ') || 'None') + '</p>' +
+        '<p style="margin:0;"><strong>3. Released (Outside Control — ' + release.length + '):</strong> ' + (release.map(x => x.text).join('; ') || 'None') + '</p>';
+
+      lastPlainSummary = [
+        'QUIET RESET — 24-HOUR CLARITY CARD',
+        'Date: ' + new Date().toISOString().slice(0, 10),
+        '',
+        '1. ONE CONCRETE 24-HOUR ACTION:',
+        '- ' + primary.text,
+        '',
+        '2. PARKED FOR LATER (' + parkLater.length + '):',
+        ...(parkLater.length ? parkLater.map(x => '- ' + x.text) : ['- None']),
+        '',
+        '3. RELEASED — OUTSIDE CONTROL (' + release.length + '):',
+        ...(release.length ? release.map(x => '- ' + x.text) : ['- None']),
+      ].join('\n');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      if (!lastPlainSummary) return;
+      navigator.clipboard?.writeText(lastPlainSummary);
+      document.getElementById('copyBtn').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('copyBtn').textContent = 'Copy Summary'; }, 1600);
+    });
+
+    document.getElementById('dlBtn').addEventListener('click', () => {
+      if (!lastPlainSummary) return;
+      const blob = new Blob([lastPlainSummary], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'quiet-reset-clarity-card.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
