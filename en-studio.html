@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ahmad Izzuddin Al Qosam — Zero-Server Web & Print-Ready Book Studio</title>
-  <meta name="description" content="Fixed-scope Zero-Server Websites with Google Sheets CMS and Print-Ready Non-Fiction Book Layout + QR Web Companions. Built once, owned forever." />
+  <title>Ahmad Izzuddin Al Qosam — Idea-to-Ecosystem Book & Zero-Server Web Studio</title>
+  <meta name="description" content="Fixed-scope Zero-Server Websites, Print-Ready Non-Fiction Books, and Done-For-You Executive Idea-to-Ecosystem Production. 32 books and 7 live web hubs shipped. Built once, owned forever." />
   <style>
     :root {
       --bg: #F7F3EC;
@@ -95,8 +95,8 @@
       line-height: 1.2;
       margin-top: 0;
     }
-    h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); max-width: 18ch; margin-bottom: 18px; letter-spacing: -0.02em; }
-    .lead { font-size: 1.12rem; color: var(--muted); max-width: 62ch; margin-bottom: 28px; }
+    h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); max-width: 19ch; margin-bottom: 18px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 64ch; margin-bottom: 28px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .proof-strip {
       display: grid;
@@ -122,6 +122,27 @@
       justify-content: space-between;
     }
     .card.featured { border: 2px solid var(--accent); }
+    .card.executive {
+      background-color: var(--accent);
+      color: #F7F3EC;
+      border: 2px solid var(--accent);
+    }
+    .card.executive h3, .card.executive .price { color: #FFFFFF; }
+    .card.executive .tag { color: #FDBA74; }
+    .card.executive .turnaround, .card.executive ul { color: #E7E5E4; }
+    .btn-light {
+      display: inline-block;
+      background-color: #FFFDF9;
+      color: var(--accent);
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid #FFFDF9;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-light:hover { background-color: #EFE9DD; text-decoration: none; color: var(--accent); }
     .tag {
       font-size: 0.75rem;
       font-weight: 700;
@@ -170,19 +191,19 @@
     @media (max-width: 600px) {
       .hero { padding: 40px 0 36px; }
       section { padding: 40px 0; }
-      .btn { width: 100%; text-align: center; }
+      .btn, .btn-light { width: 100%; text-align: center; }
     }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Ahmad Izzuddin Al Qosam — Zero-Server Web & Print-Ready Book Studio",
+    "name": "Ahmad Izzuddin Al Qosam — Idea-to-Ecosystem Book & Zero-Server Web Studio",
     "url": "https://ahmadizzuddinalqosam.github.io/en-studio.html",
     "email": "ahmadizzuddinalqosam@gmail.com",
     "areaServed": "Worldwide",
-    "priceRange": "$29 - $449",
-    "description": "Fixed-scope Zero-Server Websites powered by Google Sheets CMS and Print-Ready Non-Fiction Book Layout for Amazon KDP and IngramSpark with interactive QR Web Companions."
+    "priceRange": "$29 - $3,500",
+    "description": "Done-For-You Executive Book + Authority Web Ecosystems, Fixed-Scope Zero-Server Websites powered by Google Sheets CMS, and Print-Ready Non-Fiction Book Layout. 32 print-ready books and 7 live web hubs shipped."
   }
   </script>
 </head>
@@ -191,9 +212,9 @@
     <div class="wrap nav">
       <div class="brand">Ahmad Izzuddin Al Qosam — Studio</div>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#executive">Executive Done-For-You</a>
         <a href="#packages">Fixed Packages</a>
         <a href="#calculator">SaaS Savings</a>
-        <a href="#guarantee">24h Free Sample</a>
         <a href="quiet-reset.html">Free Micro-Tool</a>
         <a href="#contact" class="btn" style="padding: 8px 16px; font-size: 0.86rem;">Request Free Sample</a>
       </nav>
@@ -203,40 +224,81 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">Independent Production Studio · Remote Worldwide</span>
-        <h1>Zero-Server Websites & Print-Ready Non-Fiction Books. Built Once, Owned Forever.</h1>
+        <span class="eyebrow">Independent Production Studio · 32 Print-Ready Books &amp; 7 Live Web Hubs Shipped</span>
+        <h1>One Raw Idea In. Complete Book, Live Web Hub &amp; Media Ecosystem Out.</h1>
         <p class="lead">
-          Stop paying $200–$600 every year for bloated website builders, and stop paying twice for cheap KDP book files that fail print preview. I build fast static sites powered by Google Sheets and publish-ready non-fiction books paired with interactive QR web companions.
+          Built for time-poor founders, executives, consultants, and authors who want finished authority assets without managing five separate freelancers or paying $200–$600/year in bloated SaaS rent. Every book, site, and interactive tool is built once and 100% owned by you.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn">Claim Your Free 24-Hour Sample</a>
-          <a href="quiet-reset.html" class="btn btn-outline">Try Live Demo: Quiet Reset Tool</a>
+          <a href="#executive" class="btn">View Executive Done-For-You ($1,500–$3,500)</a>
+          <a href="#packages" class="btn btn-outline">Quick-Turn Packages ($249–$449)</a>
         </div>
         <div class="proof-strip">
           <div class="proof-item">
-            <strong>$0 / month</strong>
-            <span>Static hosting + Google Sheets CMS you edit like a spreadsheet</span>
+            <strong>32 Books Shipped</strong>
+            <span>Complete print-ready ISO A5 &amp; KDP-spec volumes produced end-to-end</span>
           </div>
           <div class="proof-item">
-            <strong>20-Point Preflight</strong>
-            <span>Embedded fonts, gutter & bleed verified before KDP upload</span>
+            <strong>7 Live Web Hubs</strong>
+            <span>Fast static portals &amp; HTML5 tools running at $0/month hosting</span>
           </div>
           <div class="proof-item">
-            <strong>100% Source Ownership</strong>
-            <span>Full editable files delivered; zero vendor lock-in</span>
+            <strong>100% Ownership</strong>
+            <span>All source files, print PDFs, and Git repos handed over cleanly</span>
           </div>
           <div class="proof-item">
             <strong>24-Hour Preview</strong>
-            <span>See Chapter 1 or a live wireframe before you pay a cent</span>
+            <span>Review Chapter 1 or a live wireframe before committing</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="executive">
+      <div class="wrap">
+        <h2>Executive &amp; Founder Done-For-You Production</h2>
+        <p class="sec-sub">You bring a 30-minute voice dump, rough notes, or an existing framework. I handle the full production chain — print-ready book, live authority website, interactive companion tool, and launch kit — with zero vendor juggling.</p>
+        <div class="grid-2">
+          <article class="card featured">
+            <div>
+              <div class="tag">Executive Tier 1 · Single-Point Production</div>
+              <h3>Founder Book + Authority Web Sprint</h3>
+              <div class="price">$1,500</div>
+              <div class="turnaround">One-time · Delivered in 7 days · Zero retainer</div>
+              <ul>
+                <li>Raw notes or 30-minute voice brief turned into a structured, print-ready non-fiction book (KDP &amp; IngramSpark PDF + custom wraparound cover)</li>
+                <li>Dedicated fast static Authority Website + Google Sheets lead capture hosted at $0/month</li>
+                <li>1 interactive HTML5 QR Web Companion tool tailored to your book’s core framework</li>
+                <li>Full 20-Point Print Preflight + mobile/desktop verification + 100% source ownership</li>
+              </ul>
+            </div>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Executive Tier 1: Founder Book + Authority Web Sprint"><input type="hidden" name="amount" value="1500.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn" style="width:100%;">Reserve Sprint — $1,500 USD</button></form>
+          </article>
+
+          <article class="card executive">
+            <div>
+              <div class="tag">Executive Tier 2 · Flagship Turnkey Ecosystem</div>
+              <h3>Complete Idea-to-Ecosystem Studio Build</h3>
+              <div class="price">$3,500</div>
+              <div class="turnaround">One-time · Delivered in 14 days · End-to-end turnkey</div>
+              <ul>
+                <li>Everything in Founder Book + Authority Web Sprint (Print PDF, EPUB, Custom Cover, Live Hub)</li>
+                <li>Multi-market variant architecture (cross-language or cross-age adaptation blueprint ready for global KDP &amp; B2B licensing)</li>
+                <li>Custom interactive HTML5 micro-tool or companion web app + narrated audio companion assets</li>
+                <li>14-day multi-channel launch pack (social scripts, editorial outreach copy, and conversion tracking)</li>
+                <li>Direct async priority access + 2 revision rounds + complete source handover</li>
+              </ul>
+            </div>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Executive Tier 2: Complete Idea-to-Ecosystem Studio Build"><input type="hidden" name="amount" value="3500.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn-light" style="width:100%;">Reserve Flagship Build — $3,500 USD</button></form>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="packages">
       <div class="wrap">
-        <h2>Fixed-Scope Packages (No Surprise Add-Ons)</h2>
-        <p class="sec-sub">Clear deliverables, written milestones, and full source files handed over at completion. Available via Upwork escrow or direct invoice.</p>
+        <h2>Fixed-Scope Entry Packages (48h–7d Turnaround)</h2>
+        <p class="sec-sub">Fast, focused deliverables for firms and authors who want one specific problem solved cleanly before scaling to a full ecosystem.</p>
         <div class="grid-3">
           <article class="card">
             <div>
@@ -247,9 +309,9 @@
               <ul>
                 <li>Fast, mobile-first HTML5 site hosted free on GitHub or Cloudflare Pages</li>
                 <li>Live Google Sheets CMS: update prices, catalog, or links without touching code</li>
-                <li>WCAG-checked readable daylight layout (tested at 1280px & 375px)</li>
+                <li>WCAG-checked readable daylight layout (tested at 1280px &amp; 375px)</li>
                 <li>Built-in lead form connected straight to your Google Sheet</li>
-                <li>Full Git repository & plain-English handover guide</li>
+                <li>Full Git repository &amp; plain-English handover guide</li>
               </ul>
             </div>
             <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Package A: Zero-Server Website + Google Sheets CMS"><input type="hidden" name="amount" value="299.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn btn-outline" style="width:100%;">Pay $299 via PayPal / Card</button></form>
@@ -257,19 +319,18 @@
 
           <article class="card featured">
             <div>
-              <div class="tag">Package B · Most Requested</div>
-              <h3>KDP / IngramSpark Non-Fiction Layout + QR Web Companion</h3>
+              <div class="tag">Package B · Fast Fix or Book Layout</div>
+              <h3>48h Site Cleanup OR KDP Book Layout + QR</h3>
               <div class="price">$249</div>
-              <div class="turnaround">One-time · Up to 250 pages · Delivered in 5 days</div>
+              <div class="turnaround">One-time · 48h (Site Fix) or 5 days (Book Layout)</div>
               <ul>
-                <li>Print-ready PDF formatted for Amazon KDP & IngramSpark (6×9 or 5.5×8.5 in)</li>
-                <li>Clean tables, callout boxes, mirror margins, and K-only black body text</li>
-                <li>1 live HTML5 QR Web Companion page (interactive checklist or workbook) hosted at $0/mo</li>
-                <li>20-Point Preflight Report + 100% First-Pass Approval Guarantee</li>
-                <li>Full source files + 2 free proof-copy typo revision rounds</li>
+                <li><strong>Option 1 (Web Cleanup):</strong> Fix broken forms, raw filenames, 0% static counter bugs, slugs, and page speed in 48 hours</li>
+                <li><strong>Option 2 (Book Layout):</strong> Print-ready KDP/IngramSpark PDF (up to 250 pages) + 1 live HTML5 QR Web Companion</li>
+                <li>20-Point Preflight Report &amp; clean verification before handover</li>
+                <li>Full editable source files + zero monthly retainer</li>
               </ul>
             </div>
-            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Package B: KDP/IngramSpark Layout + QR Web Companion"><input type="hidden" name="amount" value="249.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn" style="width:100%;">Pay $249 via PayPal / Card</button></form>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Package B: 48h Site Cleanup or KDP Layout + QR Companion"><input type="hidden" name="amount" value="249.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn" style="width:100%;">Pay $249 via PayPal / Card</button></form>
           </article>
 
           <article class="card">
@@ -282,7 +343,7 @@
                 <li>Everything in Package B (Print PDF + EPUB + 20-Point Preflight)</li>
                 <li>Custom KDP Paperback Cover (front, spine, back) sized to exact page count</li>
                 <li>Author Landing Page + QR Web Companion + Google Sheets Reader Lead Capture</li>
-                <li>Zero monthly server fees & full ownership of every file</li>
+                <li>Zero monthly server fees &amp; full ownership of every file</li>
               </ul>
             </div>
             <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;"><input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com"><input type="hidden" name="item_name" value="Package C: Complete Non-Fiction Launch Stack"><input type="hidden" name="amount" value="449.00"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="no_shipping" value="1"><input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1"><button type="submit" class="btn btn-outline" style="width:100%;">Pay $449 via PayPal / Card</button></form>
@@ -294,7 +355,7 @@
     <section id="calculator">
       <div class="wrap">
         <h2>How Much Is Monthly SaaS Rent Costing You?</h2>
-        <p class="sec-sub">Compare 3 years of recurring site/CMS subscriptions (Webflow, SpreadSimple, Sheet2Site, or paid form builders) against a one-time Zero-Server build.</p>
+        <p class="sec-sub">Compare 3 years of recurring site/CMS subscriptions (Webflow, Squarespace, Sheet2Site, or paid form builders) against a one-time Zero-Server build.</p>
         <div class="calc-box">
           <div class="calc-controls">
             <label for="monthlyFee">Current Monthly Website + CMS + Form Subscriptions: <strong id="monthlyVal">$29/mo</strong></label>
@@ -310,7 +371,6 @@
         </div>
       </div>
     </section>
-
 
     <section id="kit">
       <div class="wrap">
@@ -335,12 +395,12 @@
           <h2>Zero-Risk 24-Hour Free Sample Protocol</h2>
           <div class="grid-2" style="margin-top: 18px;">
             <div>
-              <h3>For Non-Fiction Authors</h3>
-              <p>Send your Chapter 1 Word or Google Doc file. Within 24 hours, you receive a formatted print-ready PDF preview of Chapter 1 plus a live sample QR companion card. If the typography and layout do not meet your standard, you pay nothing.</p>
+              <h3>For Executives &amp; Non-Fiction Authors</h3>
+              <p>Send a 5-minute voice memo or Chapter 1 draft. Within 24 hours, you receive a formatted print-ready PDF preview plus a live sample QR companion card. If the typography and execution do not meet your standard, you pay nothing.</p>
             </div>
             <div>
-              <h3>For Solo Founders & Small Teams</h3>
-              <p>Share your existing Google Sheet or product list. Within 24 hours, I send a working 1-link static preview showing your sheet data rendering live on desktop and mobile. Move forward only when you see it work.</p>
+              <h3>For Solo Founders &amp; Advisory Firms</h3>
+              <p>Share your existing site URL or Google Sheet. Within 24 hours, I send a working 1-link static preview showing your fix or live sheet data rendering cleanly on desktop and mobile. Move forward only when you see it work.</p>
             </div>
           </div>
         </div>
@@ -350,10 +410,10 @@
     <section id="contact" style="border-bottom: none;">
       <div class="wrap">
         <h2>Start With a 2-Minute Message</h2>
-        <p class="sec-sub">Based in Jakarta (GMT+7), working async worldwide with clients across the US, UK, Europe, and APAC. Replies within 12 hours.</p>
+        <p class="sec-sub">Based in Jakarta (GMT+7), working async worldwide with founders and firms across the US, UK, Canada, Europe, and APAC. Replies within 12 hours.</p>
         <div class="hero-actions">
-          <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Project%20Brief%20-%20Zero-Server%20Web%20or%20Book%20Layout" class="btn">Email: ahmadizzuddinalqosam@gmail.com</a>
-          <a href="https://wa.me/6285171108518?text=Hi%20Ahmad%2C%20I%20saw%20your%20international%20studio%20page%20and%20would%20like%20to%20request%20a%20free%2024h%20sample." class="btn btn-outline">WhatsApp Direct</a>
+          <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Executive%20or%20Studio%20Brief%20-%20Ahmad%20Izzuddin%20Al%20Qosam" class="btn">Email: ahmadizzuddinalqosam@gmail.com</a>
+          <a href="https://wa.me/6285171108518?text=Hi%20Ahmad%2C%20I%20saw%20your%20international%20studio%20page%20and%20would%20like%20to%20discuss%20a%20project." class="btn btn-outline">WhatsApp Direct</a>
         </div>
       </div>
     </section>
@@ -361,7 +421,7 @@
 
   <footer>
     <div class="wrap footer-flex">
-      <div>Ahmad Izzuddin Al Qosam, S.H. · Independent Web & Publishing Studio</div>
+      <div>Ahmad Izzuddin Al Qosam, S.H. · Independent Publishing &amp; Zero-Server Web Studio</div>
       <div>
         <a href="quiet-reset.html">Quiet Reset Micro-Tool</a> ·
         <a href="index.html">Indonesian Portal</a>
