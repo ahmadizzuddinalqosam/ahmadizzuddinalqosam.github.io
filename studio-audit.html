@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Minute Studio Diagnostic — Ahmad Izzuddin Al Qosam, S.H.</title>
+  <meta name="description" content="Calculate 3-year SaaS cost leakage, score your Authority Asset Readiness (0-100), and match your project to the right Zero-SaaS web or executive book production tier." />
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DD;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #1B3B2B;
+      --accent-hover: #142C20;
+      --accent-soft: #E6EFEA;
+      --amber: #9A3412;
+      --amber-soft: #FBECE5;
+      --border: #D6CFC2;
+      --border-strong: #B8AE9D;
+      --radius: 10px;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background-color: var(--surface-alt);
+      color: var(--accent);
+    }
+    .btn-light {
+      display: inline-block;
+      background-color: #FFFDF9;
+      color: var(--accent);
+      padding: 12px 20px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1px solid #FFFDF9;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease;
+    }
+    .btn-light:hover {
+      background-color: var(--surface-alt);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.22;
+      margin-top: 0;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      max-width: 24ch;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 66ch;
+      margin: 0 0 20px;
+    }
+    .meta-strip {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-strip strong { color: var(--ink); }
+
+    /* Main Diagnostic Layout */
+    .audit-section {
+      padding: 40px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Question Cards */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .q-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .q-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--amber);
+    }
+    .q-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .q-hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    /* Slider Control */
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .slider-value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+      margin: 6px 0 12px;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      background-color: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+    .preset-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* Option Radio Grid */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .opt-label {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .opt-label:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-alt);
+    }
+    .opt-label input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .opt-label.selected {
+      border: 2px solid var(--accent);
+      background-color: var(--accent-soft);
+      padding: 12px 13px;
+    }
+    .opt-main {
+      font-weight: 600;
+      font-size: 0.91rem;
+      color: var(--ink);
+    }
+    .opt-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    /* Sticky Results Panel */
+    .results-panel {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .score-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .metric-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric-box.leak {
+      border-left: 4px solid var(--amber);
+    }
+    .metric-box.ready {
+      border-left: 4px solid var(--accent);
+    }
+    .metric-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .metric-box.leak .metric-num { color: var(--amber); }
+    .metric-box.ready .metric-num { color: var(--accent); }
+    .metric-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Meter Bar */
+    .meter-wrap {
+      margin-bottom: 16px;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      margin-bottom: 6px;
+    }
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--accent);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .meter-fill.warn { background-color: var(--amber); }
+
+    /* Sub-score Breakdown */
+    .pillar-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 0.82rem;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .pillar-item {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .pillar-item strong { color: var(--ink); }
+
+    /* Recommendation Card */
+    .rec-card {
+      background-color: var(--accent);
+      color: #F7F3EC;
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 2px solid var(--accent);
+    }
+    .rec-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FDBA74;
+      margin-bottom: 8px;
+    }
+    .rec-card h2 {
+      color: #FFFFFF;
+      font-size: 1.38rem;
+      margin-bottom: 6px;
+    }
+    .rec-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .rec-price {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .rec-turnaround {
+      font-size: 0.85rem;
+      color: #E7E5E4;
+    }
+    .rec-reason {
+      font-size: 0.91rem;
+      color: #F5F2EB;
+      margin: 0 0 14px;
+    }
+    .rec-bullets {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #E7E5E4;
+    }
+    .rec-bullets li { margin-bottom: 6px; }
+    .rec-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rec-link-secondary {
+      display: block;
+      text-align: center;
+      color: #F7F3EC;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 253, 249, 0.45);
+      border-radius: 7px;
+    }
+    .rec-link-secondary:hover {
+      background-color: rgba(255, 253, 249, 0.12);
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .utility-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .utility-row button { flex: 1; min-width: 130px; }
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* All 4 Tiers Reference Grid */
+    .tiers-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tiers-section h2 {
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      margin-bottom: 8px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+      font-size: 0.96rem;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .tier-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tier-card.is-match {
+      border: 2px solid var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 4px 14px rgba(27, 59, 43, 0.08);
+    }
+    .tier-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .tier-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .tier-price {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .tier-time {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .tier-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .match-pill {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .tier-card.is-match .match-pill { display: inline-block; }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      background-color: var(--surface);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .audit-grid { grid-template-columns: 1fr; }
+      .results-panel { position: static; }
+      .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 34px 0 26px; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .metrics-row { grid-template-columns: 1fr; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .pillar-list { grid-template-columns: 1fr; }
+      .q-card, .score-card, .rec-card { padding: 18px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2-Minute Zero-SaaS & Authority Asset Diagnostic",
+    "url": "https://ahmadizzuddinalqosam.github.io/studio-audit.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Person",
+      "name": "Ahmad Izzuddin Al Qosam, S.H.",
+      "url": "https://ahmadizzuddinalqosam.github.io/en-studio.html"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Ahmad Izzuddin Al Qosam, S.H. — Studio</div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#diagnostic">Diagnostic</a>
+        <a href="#packages">All 4 Tiers</a>
+        <a href="https://ahmadizzuddinalqosam.github.io/en-studio.html">Full Studio Page</a>
+        <a href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Studio%20Diagnostic%20Inquiry" class="btn btn-sm">Direct Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">2-Minute Executive Decision Tool · Zero-SaaS &amp; Publishing Audit</span>
+        <h1>Measure Your 3-Year SaaS Leakage and Authority Asset Readiness</h1>
+        <p class="lead">
+          Answer six operational questions to quantify recurring subscription drag, score how ready your intellectual property and web presence are for independent ownership, and identify the exact fixed-scope build that fits your timeline.
+        </p>
+        <div class="meta-strip">
+          <span><strong>100% Client-Side:</strong> Runs offline in your browser, zero data stored</span>
+          <span><strong>Currency:</strong> USD fixed scope, zero monthly retainers</span>
+          <span><strong>Studio Principal:</strong> Ahmad Izzuddin Al Qosam, S.H.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostic" class="audit-section">
+      <div class="wrap audit-grid">
+        <div class="q-list" role="form" aria-label="Six-question Studio Diagnostic">
+          <!-- Question 1 -->
+          <div class="q-card">
+            <div class="q-header">
+              <span class="q-num">Question 1 of 6 · Recurring Cost</span>
+            </div>
+            <h2 class="q-title">Monthly spend on website builders, CMS, forms, and hosting</h2>
+            <p class="q-hint">Combine recurring fees for Webflow, Squarespace, WordPress hosting, paid form builders, or landing-page subscriptions.</p>
+            <div class="slider-row">
+              <label for="q1Saas" style="font-size:0.9rem; font-weight:600; color:var(--muted);">Current monthly SaaS total</label>
+              <span class="slider-value" id="q1Display">$90 / mo</span>
+            </div>
+            <input type="range" id="q1Saas" min="0" max="500" step="10" value="90" aria-describedby="q1Display" />
+            <div class="preset-row" aria-label="Monthly spend presets">
+              <button type="button" class="preset-btn" data-saas="0">$0</button>
+              <button type="button" class="preset-btn" data-saas="30">$30/mo</button>
+              <button type="button" class="preset-btn active" data-saas="90">$90/mo</button>
+              <button type="button" class="preset-btn" data-saas="180">$180/mo</button>
+              <button type="button" class="preset-btn" data-saas="350">$350/mo</button>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="q-card">
+            <div class="q-header">
+              <span class="q-num">Question 2 of 6 · Web &amp; Lead Capture</span>
+            </div>
+            <h2 class="q-title">Condition of your current website and inquiry forms</h2>
+            <p class="q-hint">Select the statement that best reflects what a prospective client sees today.</p>
+            <div class="opt-grid" data-group="q2">
+              <label class="opt-label">
+                <input type="radio" name="q2" value="clean" />
+                <span class="opt-main">Fast, clean, and converting</span>
+                <span class="opt-sub">Forms work, pages load quickly on mobile and desktop</span>
+              </label>
+              <label class="opt-label selected">
+                <input type="radio" name="q2" value="minor" checked />
+                <span class="opt-main">Live, but cluttered or buggy</span>
+                <span class="opt-sub">Slow load times, awkward layout, or form quirks</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q2" value="broken" />
+                <span class="opt-main">Broken forms or outdated pages</span>
+                <span class="opt-sub">Raw URLs, dead buttons, or inquiries failing silently</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q2" value="none" />
+                <span class="opt-main">No dedicated authority site yet</span>
+                <span class="opt-sub">Relying solely on social profiles or PDF decks</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="q-card">
+            <div class="q-header">
+              <span class="q-num">Question 3 of 6 · Book &amp; IP Pipeline</span>
+            </div>
+            <h2 class="q-title">Status of your non-fiction book draft or core framework</h2>
+            <p class="q-hint">A finished print-ready book plus QR web companion anchors executive positioning.</p>
+            <div class="opt-grid" data-group="q3">
+              <label class="opt-label">
+                <input type="radio" name="q3" value="published" />
+                <span class="opt-main">Already published cleanly</span>
+                <span class="opt-sub">Print PDF and companion asset are live</span>
+              </label>
+              <label class="opt-label selected">
+                <input type="radio" name="q3" value="draft" checked />
+                <span class="opt-main">Stalled draft or manuscript</span>
+                <span class="opt-sub">Chapters exist in docs, waiting on layout and release</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q3" value="idea" />
+                <span class="opt-main">Proven idea in notes or audio</span>
+                <span class="opt-sub">Clear methodology, needs end-to-end book build</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q3" value="none" />
+                <span class="opt-main">No book planned right now</span>
+                <span class="opt-sub">Priority is web infrastructure and operations</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="q-card">
+            <div class="q-header">
+              <span class="q-num">Question 4 of 6 · Coordination Overhead</span>
+            </div>
+            <h2 class="q-title">How many vendors or freelancers do you coordinate?</h2>
+            <p class="q-hint">Count writers, cover designers, book typesetters, web developers, and retainers.</p>
+            <div class="opt-grid" data-group="q4">
+              <label class="opt-label">
+                <input type="radio" name="q4" value="solo" />
+                <span class="opt-main">None — I run it solo</span>
+                <span class="opt-sub">Prefer self-serve templates and direct control</span>
+              </label>
+              <label class="opt-label selected">
+                <input type="radio" name="q4" value="one_two" checked />
+                <span class="opt-main">1 to 2 specialists</span>
+                <span class="opt-sub">Manageable, with occasional handoff friction</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q4" value="three_four" />
+                <span class="opt-main">3 to 4 separate vendors</span>
+                <span class="opt-sub">Design, layout, and web work sit in silos</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q4" value="five_plus" />
+                <span class="opt-main">5+ disconnected vendors</span>
+                <span class="opt-sub">High meeting load and recurring agency retainers</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="q-card">
+            <div class="q-header">
+              <span class="q-num">Question 5 of 6 · Delivery Window</span>
+            </div>
+            <h2 class="q-title">Target timeline to ship your finished asset</h2>
+            <p class="q-hint">Choose the release window that matches your business calendar.</p>
+            <div class="opt-grid" data-group="q5">
+              <label class="opt-label">
+                <input type="radio" name="q5" value="48h" />
+                <span class="opt-main">48 hours to 5 days</span>
+                <span class="opt-sub">Urgent site repair or fast print-ready book layout</span>
+              </label>
+              <label class="opt-label selected">
+                <input type="radio" name="q5" value="14d" checked />
+                <span class="opt-main">7 to 14 days</span>
+                <span class="opt-sub">Focused sprint for book + live authority web hub</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q5" value="30d" />
+                <span class="opt-main">Within 30 days</span>
+                <span class="opt-sub">Complete multi-market book, web, and launch pack</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q5" value="diy" />
+                <span class="opt-main">Self-paced / DIY</span>
+                <span class="opt-sub">No fixed deadline; I want the manual and starter files</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Question 6 -->
+          <div class="q-card">
+            <div class="q-header">
+              <span class="q-num">Question 6 of 6 · Asset Control</span>
+            </div>
+            <h2 class="q-title">Who owns your source files, print PDFs, and web code?</h2>
+            <p class="q-hint">True Zero-SaaS ownership means your assets stay live even if you cancel every paid tool.</p>
+            <div class="opt-grid" data-group="q6">
+              <label class="opt-label">
+                <input type="radio" name="q6" value="full" />
+                <span class="opt-main">100% owned by me</span>
+                <span class="opt-sub">Stored in my own Git repo and local archive</span>
+              </label>
+              <label class="opt-label selected">
+                <input type="radio" name="q6" value="partial" checked />
+                <span class="opt-main">Split with vendors</span>
+                <span class="opt-sub">I have exports, but source files sit elsewhere</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q6" value="rented" />
+                <span class="opt-main">Locked in a SaaS platform</span>
+                <span class="opt-sub">If I stop paying monthly rent, the site goes dark</span>
+              </label>
+              <label class="opt-label">
+                <input type="radio" name="q6" value="unsure" />
+                <span class="opt-main">Not sure where files live</span>
+                <span class="opt-sub">No verified backup or handover inventory</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Results Panel -->
+        <aside class="results-panel" aria-live="polite" aria-label="Live Diagnostic Results">
+          <div class="score-card">
+            <div class="metrics-row">
+              <div class="metric-box leak">
+                <div class="metric-label">3-Year SaaS Leakage</div>
+                <div class="metric-num" id="leakOut">$3,240</div>
+                <div class="metric-note" id="leakSub">$1,080/yr in recurring rent</div>
+              </div>
+              <div class="metric-box ready">
+                <div class="metric-label">Authority Readiness</div>
+                <div class="metric-num" id="scoreOut">57 / 100</div>
+                <div class="metric-note" id="scoreBand">Moderate Friction</div>
+              </div>
+            </div>
+
+            <div class="meter-wrap">
+              <div class="meter-head">
+                <span style="font-weight:600; color:var(--ink);">Readiness Index</span>
+                <span id="meterPct" style="font-weight:700; color:var(--accent);">57%</span>
+              </div>
+              <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57" id="scoreBarTrack">
+                <div class="meter-fill" id="scoreBarFill" style="width: 57%;"></div>
+              </div>
+            </div>
+
+            <div class="pillar-list" aria-label="Score breakdown by dimension">
+              <div class="pillar-item"><span>SaaS Efficiency</span><strong id="pSaas">8 / 18</strong></div>
+              <div class="pillar-item"><span>Web &amp; Forms</span><strong id="pWeb">9 / 18</strong></div>
+              <div class="pillar-item"><span>Book &amp; IP</span><strong id="pBook">10 / 18</strong></div>
+              <div class="pillar-item"><span>Vendor Focus</span><strong id="pVendor">10 / 14</strong></div>
+              <div class="pillar-item"><span>Release Clarity</span><strong id="pTime">12 / 14</strong></div>
+              <div class="pillar-item"><span>Source Ownership</span><strong id="pOwn">9 / 18</strong></div>
+            </div>
+          </div>
+
+          <div class="rec-card" id="recCard">
+            <span class="rec-badge" id="recBadge">Recommended Match · Executive Tier 1</span>
+            <h2 id="recTitle">Founder Book + Authority Web Sprint</h2>
+            <div class="rec-price-row">
+              <span class="rec-price" id="recPrice">$1,500</span>
+              <span class="rec-turnaround" id="recTurnaround">One-time · 7-day sprint</span>
+            </div>
+            <p class="rec-reason" id="recReason">
+              You have a stalled manuscript and want a rapid release without managing multiple freelancers. One single-point sprint delivers your print-ready book, live $0/mo site, and QR companion.
+            </p>
+            <ul class="rec-bullets" id="recBullets">
+              <li>Print-ready KDP &amp; IngramSpark PDF + custom wraparound cover</li>
+              <li>Static Authority Website + Google Sheets lead capture at $0/mo</li>
+              <li>Custom HTML5 QR companion tool + 100% source file handover</li>
+            </ul>
+
+            <div class="rec-actions">
+              <form id="recPaypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" id="recItemName" value="Executive Tier 1: Founder Book + Authority Web Sprint" />
+                <input type="hidden" name="amount" id="recItemAmount" value="1500.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1" />
+                <button type="submit" class="btn-light" id="recCtaBtn" style="width:100%;">Checkout via PayPal / Card — $1,500 USD</button>
+              </form>
+              <a href="https://ahmadizzuddinalqosam.github.io/en-studio.html" class="rec-link-secondary">Inspect Full Studio Scope on en-studio.html</a>
+            </div>
+          </div>
+
+          <div class="utility-row">
+            <button type="button" class="btn btn-outline btn-sm" id="copyBtn">Copy Audit Summary</button>
+            <button type="button" class="btn btn-outline btn-sm" id="resetBtn">Reset Inputs</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="packages" class="tiers-section">
+      <div class="wrap">
+        <h2>Direct Comparison: All Four Fixed-Scope Studio Tiers</h2>
+        <p class="sec-sub">
+          Every tier is billed once in USD with zero recurring retainer. Your current diagnostic recommendation is highlighted below, and any tier can be reserved directly via PayPal or card.
+        </p>
+        <div class="tier-grid">
+          <!-- Tier 1: $29 Kit -->
+          <article class="tier-card" data-tier="kit">
+            <div>
+              <span class="match-pill">Recommended for You</span>
+              <div class="tier-tag">Self-Serve Digital Kit</div>
+              <h3>Zero-SaaS Solo-Ops &amp; AI Audit Kit</h3>
+              <div class="tier-price">$29</div>
+              <div class="tier-time">One-time · Delivered within 12 hours</div>
+              <p class="tier-desc">8-page print-ready manual, Google Sheets CMS starter CSV, 3 before-and-after audit rubrics, and 20-point preflight checklist for DIY founders.</p>
+            </div>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+              <input type="hidden" name="item_name" value="Zero-SaaS Solo-Ops &amp; AI Audit Kit (2026 Edition)" />
+              <input type="hidden" name="amount" value="29.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1" />
+              <button type="submit" class="btn btn-outline" style="width:100%;">Buy Kit — $29 USD</button>
+            </form>
+          </article>
+
+          <!-- Tier 2: $249 Fix/Layout -->
+          <article class="tier-card" data-tier="fix">
+            <div>
+              <span class="match-pill">Recommended for You</span>
+              <div class="tier-tag">Fast Fix or Book Layout</div>
+              <h3>48h Site Cleanup OR KDP Layout + QR</h3>
+              <div class="tier-price">$249</div>
+              <div class="tier-time">One-time · 48h (Web) or 5 days (Book)</div>
+              <p class="tier-desc">Repair broken forms, raw URLs, and speed bottlenecks in 48 hours, OR typeset a print-ready KDP PDF (up to 250 pages) with a live QR companion.</p>
+            </div>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+              <input type="hidden" name="item_name" value="Package B: 48h Site Cleanup or KDP Layout + QR Companion" />
+              <input type="hidden" name="amount" value="249.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1" />
+              <button type="submit" class="btn btn-outline" style="width:100%;">Book Fix / Layout — $249 USD</button>
+            </form>
+          </article>
+
+          <!-- Tier 3: $1,500 Executive Book Sprint -->
+          <article class="tier-card is-match" data-tier="sprint">
+            <div>
+              <span class="match-pill">Recommended for You</span>
+              <div class="tier-tag">Executive Tier 1</div>
+              <h3>Founder Book + Authority Web Sprint</h3>
+              <div class="tier-price">$1,500</div>
+              <div class="tier-time">One-time · Delivered in 7 days</div>
+              <p class="tier-desc">Turn notes or a 30-minute voice brief into a print-ready book, custom cover, $0/mo static Authority Website with Sheets lead capture, and QR tool.</p>
+            </div>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+              <input type="hidden" name="item_name" value="Executive Tier 1: Founder Book + Authority Web Sprint" />
+              <input type="hidden" name="amount" value="1500.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1" />
+              <button type="submit" class="btn" style="width:100%;">Reserve Sprint — $1,500 USD</button>
+            </form>
+          </article>
+
+          <!-- Tier 4: $3,500 Full Ecosystem -->
+          <article class="tier-card" data-tier="ecosystem">
+            <div>
+              <span class="match-pill">Recommended for You</span>
+              <div class="tier-tag">Executive Tier 2 · Flagship</div>
+              <h3>Complete Idea-to-Ecosystem Build</h3>
+              <div class="tier-price">$3,500</div>
+              <div class="tier-time">One-time · Delivered in 14 days</div>
+              <p class="tier-desc">Full book, EPUB, cover, live web hub, multi-market adaptation blueprint, custom interactive HTML5 tool, audio companion, and 14-day launch pack.</p>
+            </div>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" style="margin:0;">
+              <input type="hidden" name="cmd" value="_xclick" />
+              <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+              <input type="hidden" name="item_name" value="Executive Tier 2: Complete Idea-to-Ecosystem Studio Build" />
+              <input type="hidden" name="amount" value="3500.00" />
+              <input type="hidden" name="currency_code" value="USD" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/en-studio.html?paid=1" />
+              <button type="submit" class="btn btn-outline" style="width:100%;">Reserve Flagship — $3,500 USD</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-flex">
+      <div>Ahmad Izzuddin Al Qosam, S.H. · Independent Publishing &amp; Zero-Server Web Studio</div>
+      <div>
+        <a href="https://ahmadizzuddinalqosam.github.io/en-studio.html">Studio Overview</a> ·
+        <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PACKAGES = {
+        kit: {
+          key: 'kit',
+          badge: 'Recommended Match · Self-Serve Kit',
+          title: 'Zero-SaaS Solo-Ops & AI Audit Kit (2026)',
+          priceDisplay: '$29',
+          amount: '29.00',
+          turnaround: 'One-time · Delivered within 12 hours',
+          itemName: 'Zero-SaaS Solo-Ops & AI Audit Kit (2026 Edition)',
+          ctaLabel: 'Checkout via PayPal / Card — $29 USD',
+          bullets: [
+            '8-page print-ready Zero-SaaS manual and deployment checklist',
+            'Google Sheets CMS starter CSV for $0/month static sites',
+            '3 before-and-after audit rubrics + 20-point KDP/Web preflight'
+          ]
+        },
+        fix: {
+          key: 'fix',
+          badge: 'Recommended Match · Package B',
+          title: '48h Site Cleanup OR KDP Book Layout + QR',
+          priceDisplay: '$249',
+          amount: '249.00',
+          turnaround: 'One-time · 48h (Web Fix) or 5 days (Layout)',
+          itemName: 'Package B: 48h Site Cleanup or KDP Layout + QR Companion',
+          ctaLabel: 'Checkout via PayPal / Card — $249 USD',
+          bullets: [
+            'Resolve broken inquiry forms, raw URLs, and speed bugs in 48 hours',
+            'OR typeset a print-ready KDP PDF (up to 250 pp) + live QR companion',
+            '20-Point Preflight Report + 100% source ownership, zero retainer'
+          ]
+        },
+        sprint: {
+          key: 'sprint',
+          badge: 'Recommended Match · Executive Tier 1',
+          title: 'Founder Book + Authority Web Sprint',
+          priceDisplay: '$1,500',
+          amount: '1500.00',
+          turnaround: 'One-time · 7-day sprint · Zero retainer',
+          itemName: 'Executive Tier 1: Founder Book + Authority Web Sprint',
+          ctaLabel: 'Checkout via PayPal / Card — $1,500 USD',
+          bullets: [
+            'Notes or 30-minute voice brief turned into a print-ready book + cover',
+            'Dedicated static Authority Website + Google Sheets lead capture ($0/mo)',
+            'Custom HTML5 QR companion tool + complete Git and source handover'
+          ]
+        },
+        ecosystem: {
+          key: 'ecosystem',
+          badge: 'Recommended Match · Executive Tier 2',
+          title: 'Complete Idea-to-Ecosystem Studio Build',
+          priceDisplay: '$3,500',
+          amount: '3500.00',
+          turnaround: 'One-time · 14-day turnkey build',
+          itemName: 'Executive Tier 2: Complete Idea-to-Ecosystem Studio Build',
+          ctaLabel: 'Checkout via PayPal / Card — $3,500 USD',
+          bullets: [
+            'Complete print-ready book, EPUB, custom cover, and $0/mo web hub',
+            'Multi-market adaptation blueprint for global KDP and B2B licensing',
+            'Custom HTML5 interactive tool, audio companion, and 14-day launch pack'
+          ]
+        }
+      };
+
+      const SCORE_MAP = {
+        q2: { clean: 18, minor: 9, broken: 3, none: 0 },
+        q3: { published: 18, none: 14, draft: 10, idea: 5 },
+        q4: { solo: 14, one_two: 10, three_four: 5, five_plus: 1 },
+        q5: { diy: 14, '14d': 12, '48h': 10, '30d': 10 },
+        q6: { full: 18, partial: 9, rented: 3, unsure: 0 }
+      };
+
+      const saasInput = document.getElementById('q1Saas');
+      const saasDisplay = document.getElementById('q1Display');
+      const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+      const radioGroups = ['q2', 'q3', 'q4', 'q5', 'q6'];
+
+      const leakOut = document.getElementById('leakOut');
+      const leakSub = document.getElementById('leakSub');
+      const scoreOut = document.getElementById('scoreOut');
+      const scoreBand = document.getElementById('scoreBand');
+      const meterPct = document.getElementById('meterPct');
+      const scoreBarTrack = document.getElementById('scoreBarTrack');
+      const scoreBarFill = document.getElementById('scoreBarFill');
+
+      const pSaas = document.getElementById('pSaas');
+      const pWeb = document.getElementById('pWeb');
+      const pBook = document.getElementById('pBook');
+      const pVendor = document.getElementById('pVendor');
+      const pTime = document.getElementById('pTime');
+      const pOwn = document.getElementById('pOwn');
+
+      const recBadge = document.getElementById('recBadge');
+      const recTitle = document.getElementById('recTitle');
+      const recPrice = document.getElementById('recPrice');
+      const recTurnaround = document.getElementById('recTurnaround');
+      const recReason = document.getElementById('recReason');
+      const recBullets = document.getElementById('recBullets');
+      const recItemName = document.getElementById('recItemName');
+      const recItemAmount = document.getElementById('recItemAmount');
+      const recCtaBtn = document.getElementById('recCtaBtn');
+
+      const tierCards = Array.from(document.querySelectorAll('.tier-card'));
+      const copyBtn = document.getElementById('copyBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      function getRadioValue(name) {
+        const checked = document.querySelector('input[name="' + name + '"]:checked');
+        return checked ? checked.value : '';
+      }
+
+      function scoreSaas(monthly) {
+        if (monthly === 0) return 18;
+        if (monthly <= 50) return 14;
+        if (monthly <= 150) return 8;
+        return 3;
+      }
+
+      function getReadinessBand(score) {
+        if (score >= 80) return 'Strong Ownership';
+        if (score >= 55) return 'Moderate Friction';
+        if (score >= 35) return 'High Dependency Risk';
+        return 'Critical Bottleneck';
+      }
+
+      function recommendPackage(state, score, leak3yr) {
+        const hasBookNeed = state.q3 === 'draft' || state.q3 === 'idea';
+        const hasSiteIssue = state.q2 === 'broken' || state.q2 === 'minor' || state.q2 === 'none';
+        const highVendors = state.q4 === 'three_four' || state.q4 === 'five_plus';
+        const weakOwnership = state.q6 === 'rented' || state.q6 === 'unsure';
+
+        if (state.q5 === 'diy' && !highVendors && state.q2 !== 'broken') {
+          return {
+            pkg: PACKAGES.kit,
+            reason: 'You prefer a self-paced workflow without vendor overhead. Start with the $29 Zero-SaaS Solo-Ops & AI Audit Kit to deploy your own static site and preflight standards.'
+          };
+        }
+
+        if (hasBookNeed && (highVendors || state.q5 === '30d' || state.monthly >= 180 || (state.q2 === 'none' && weakOwnership))) {
+          return {
+            pkg: PACKAGES.ecosystem,
+            reason: 'With an unshipped book, ' + (highVendors ? 'multiple disconnected vendors' : '$' + leak3yr.toLocaleString('en-US') + ' in 3-year SaaS leakage') + ', and full ecosystem needs, the 14-day Flagship Build consolidates everything under one roof with 100% ownership.'
+          };
+        }
+
+        if (hasBookNeed && state.q5 === '48h' && state.q3 === 'draft' && !highVendors) {
+          return {
+            pkg: PACKAGES.fix,
+            reason: 'You already have a manuscript draft and want fast turnaround. The $249 KDP Book Layout + QR Companion gets your book print-ready in 5 days without a larger retainer.'
+          };
+        }
+
+        if (hasBookNeed) {
+          return {
+            pkg: PACKAGES.sprint,
+            reason: 'Your core intellectual property is ready to move from notes or draft into a published authority asset. The 7-day Sprint pairs your print-ready book with a $0/month static web hub.'
+          };
+        }
+
+        if (hasSiteIssue || state.q5 === '48h' || state.monthly >= 40 || weakOwnership) {
+          return {
+            pkg: PACKAGES.fix,
+            reason: 'Your immediate ROI comes from fixing web friction and cutting $' + leak3yr.toLocaleString('en-US') + ' in 3-year SaaS rent. Start with the $249 48h Site Cleanup or fixed-scope layout.'
+          };
+        }
+
+        if (score >= 72) {
+          return {
+            pkg: PACKAGES.kit,
+            reason: 'Your authority stack is already lean and well-owned. The $29 Zero-SaaS Kit gives you the 20-point audit rubric and Sheets CMS starter without paying for agency work you do not need.'
+          };
+        }
+
+        return {
+          pkg: PACKAGES.fix,
+          reason: 'A focused $249 fixed-scope sprint clears remaining technical friction and locks in clean, vendor-free source files.'
+        };
+      }
+
+      function syncRadioStyles() {
+        radioGroups.forEach(function (name) {
+          const inputs = document.querySelectorAll('input[name="' + name + '"]');
+          inputs.forEach(function (input) {
+            const label = input.closest('.opt-label');
+            if (label) {
+              label.classList.toggle('selected', input.checked);
+            }
+          });
+        });
+      }
+
+      function syncPresetStyles(monthly) {
+        presetBtns.forEach(function (btn) {
+          const val = Number(btn.getAttribute('data-saas'));
+          btn.classList.toggle('active', val === monthly);
+        });
+      }
+
+      function computeAndRender() {
+        const state = {
+          monthly: Number(saasInput.value) || 0,
+          q2: getRadioValue('q2'),
+          q3: getRadioValue('q3'),
+          q4: getRadioValue('q4'),
+          q5: getRadioValue('q5'),
+          q6: getRadioValue('q6')
+        };
+
+        const annualLeak = state.monthly * 12;
+        const leak3yr = state.monthly * 36;
+
+        const s1 = scoreSaas(state.monthly);
+        const s2 = SCORE_MAP.q2[state.q2] || 0;
+        const s3 = SCORE_MAP.q3[state.q3] || 0;
+        const s4 = SCORE_MAP.q4[state.q4] || 0;
+        const s5 = SCORE_MAP.q5[state.q5] || 0;
+        const s6 = SCORE_MAP.q6[state.q6] || 0;
+        const totalScore = s1 + s2 + s3 + s4 + s5 + s6;
+
+        saasDisplay.textContent = '$' + state.monthly.toLocaleString('en-US') + ' / mo';
+        syncPresetStyles(state.monthly);
+        syncRadioStyles();
+
+        leakOut.textContent = '$' + leak3yr.toLocaleString('en-US');
+        leakSub.textContent = '$' + annualLeak.toLocaleString('en-US') + '/yr in recurring rent';
+
+        scoreOut.textContent = totalScore + ' / 100';
+        scoreBand.textContent = getReadinessBand(totalScore);
+        meterPct.textContent = totalScore + '%';
+        scoreBarTrack.setAttribute('aria-valuenow', String(totalScore));
+        scoreBarFill.style.width = totalScore + '%';
+        scoreBarFill.classList.toggle('warn', totalScore < 55);
+
+        pSaas.textContent = s1 + ' / 18';
+        pWeb.textContent = s2 + ' / 18';
+        pBook.textContent = s3 + ' / 18';
+        pVendor.textContent = s4 + ' / 14';
+        pTime.textContent = s5 + ' / 14';
+        pOwn.textContent = s6 + ' / 18';
+
+        const rec = recommendPackage(state, totalScore, leak3yr);
+        const pkg = rec.pkg;
+
+        recBadge.textContent = pkg.badge;
+        recTitle.textContent = pkg.title;
+        recPrice.textContent = pkg.priceDisplay;
+        recTurnaround.textContent = pkg.turnaround;
+        recReason.textContent = rec.reason;
+
+        recBullets.innerHTML = '';
+        pkg.bullets.forEach(function (item) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          recBullets.appendChild(li);
+        });
+
+        recItemName.value = pkg.itemName;
+        recItemAmount.value = pkg.amount;
+        recCtaBtn.textContent = pkg.ctaLabel;
+
+        tierCards.forEach(function (card) {
+          const isMatch = card.getAttribute('data-tier') === pkg.key;
+          card.classList.toggle('is-match', isMatch);
+          const btn = card.querySelector('button[type="submit"]');
+          if (btn) {
+            btn.classList.toggle('btn-outline', !isMatch);
+          }
+        });
+
+        return { state: state, totalScore: totalScore, leak3yr: leak3yr, annualLeak: annualLeak, pkg: pkg };
+      }
+
+      saasInput.addEventListener('input', computeAndRender);
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          saasInput.value = btn.getAttribute('data-saas');
+          computeAndRender();
+        });
+      });
+
+      radioGroups.forEach(function (name) {
+        const inputs = document.querySelectorAll('input[name="' + name + '"]');
+        inputs.forEach(function (input) {
+          input.addEventListener('change', computeAndRender);
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const res = computeAndRender();
+        const summary = [
+          'Studio Diagnostic Summary — Ahmad Izzuddin Al Qosam, S.H.',
+          '--------------------------------------------------------',
+          'Monthly SaaS Spend: $' + res.state.monthly + '/mo ($' + res.leak3yr.toLocaleString('en-US') + ' over 3 years)',
+          'Authority Asset Readiness Score: ' + res.totalScore + '/100 (' + getReadinessBand(res.totalScore) + ')',
+          'Recommended Package: ' + res.pkg.title + ' (' + res.pkg.priceDisplay + ' USD)',
+          'Studio Page: https://ahmadizzuddinalqosam.github.io/en-studio.html'
+        ].join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(function () {
+            copyFeedback.textContent = 'Diagnostic summary copied to clipboard.';
+            setTimeout(function () { copyFeedback.textContent = ''; }, 3000);
+          }).catch(function () {
+            copyFeedback.textContent = 'Copy unavailable in this browser context.';
+          });
+        } else {
+          copyFeedback.textContent = 'Clipboard API unavailable in this browser.';
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        saasInput.value = '90';
+        const defaults = { q2: 'minor', q3: 'draft', q4: 'one_two', q5: '14d', q6: 'partial' };
+        Object.keys(defaults).forEach(function (name) {
+          const el = document.querySelector('input[name="' + name + '"][value="' + defaults[name] + '"]');
+          if (el) el.checked = true;
+        });
+        copyFeedback.textContent = '';
+        computeAndRender();
+      });
+
+      computeAndRender();
+    })();
+  </script>
+</body>
+</html>
