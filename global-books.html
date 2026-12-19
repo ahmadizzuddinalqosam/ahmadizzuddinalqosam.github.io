@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arah Pulang Press Global — English, Malay &amp; Bilingual E-Book Storefront</title>
+  <meta name="description" content="Official international digital bookstore of Ahmad Izzuddin Al Qosam, S.H. (Arah Pulang Press). Instant DRM-free PDF editions in English, Bahasa Melayu (MY/SG/BN), and Bilingual Arabic-English. Direct PayPal & Card USD checkout." />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/global-books.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arah Pulang Press Global — Cross-Language Digital Editions" />
+  <meta property="og:description" content="Calm clarity, disciplined execution, and zero-noise digital books in English, Bahasa Melayu, and Bilingual Arabic-English. Pay once via PayPal USD, own forever." />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DD;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #1B3B2B;
+      --accent-hover: #142C20;
+      --amber: #9A3412;
+      --border: #D6CFC2;
+      --radius: 12px;
+      --max: 1060px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 14px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700; font-size: 1.02rem; color: var(--ink);
+    }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .paid-banner {
+      display: none;
+      background: #DCFCE7; border: 1.5px solid #166534; color: #14532D;
+      border-radius: 10px; padding: 16px 20px; margin: 20px auto 0; max-width: var(--max);
+      font-size: 0.94rem;
+    }
+    .paid-banner strong { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+    .hero { padding: 54px 0 40px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink); line-height: 1.2; margin-top: 0;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); max-width: 22ch; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 66ch; margin-bottom: 24px; }
+    .lang-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .lang-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .lang-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); max-width: 64ch; margin-bottom: 28px; font-size: 0.96rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.03);
+    }
+    .card.vault {
+      background: var(--accent); color: #F7F3EC; border: 2px solid var(--accent);
+    }
+    .card.vault h3, .card.vault .price { color: #FFFFFF; }
+    .card.vault .lang-tag { background: rgba(255,255,255,0.16); color: #FDBA74; }
+    .card.vault .meta, .card.vault ul { color: #E7E5E4; }
+    .lang-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--amber); background: #F5E6DF;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .status-pill {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; margin-left: 6px;
+      padding: 2px 8px; border-radius: 999px; background: #DCFCE7; color: #166534;
+    }
+    .card.vault .status-pill { background: #FDBA74; color: #1C1917; }
+    .card h3 { font-size: 1.22rem; margin-bottom: 6px; }
+    .price { font-family: Georgia, serif; font-size: 1.9rem; font-weight: 700; color: var(--accent); margin: 6px 0 4px; }
+    .meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .card ul { padding-left: 18px; margin: 0 0 20px; font-size: 0.91rem; color: var(--ink); }
+    .card li { margin-bottom: 6px; }
+    .btn-pay {
+      width: 100%; display: inline-block; text-align: center;
+      background: var(--accent); color: #FFFFFF; padding: 12px 18px;
+      border-radius: 8px; font-weight: 700; font-size: 0.94rem;
+      border: 1px solid var(--accent); cursor: pointer; font-family: inherit;
+      transition: background-color 0.15s ease;
+    }
+    .btn-pay:hover { background: var(--accent-hover); }
+    .card.vault .btn-pay { background: #FFFDF9; color: var(--accent); border-color: #FFFDF9; }
+    .card.vault .btn-pay:hover { background: #EFE9DD; }
+    .pay-note { font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 8px; }
+    .card.vault .pay-note { color: #D6CFC2; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .step-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .step-box strong { display: block; font-family: Georgia, serif; font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .step-box p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    footer {
+      padding: 32px 0; background: var(--surface); font-size: 0.86rem; color: var(--muted);
+    }
+    .footer-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 600px) {
+      .hero { padding: 36px 0 28px; }
+      section { padding: 36px 0; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    "name": "Arah Pulang Press Global — Ahmad Izzuddin Al Qosam, S.H.",
+    "url": "https://ahmadizzuddinalqosam.github.io/global-books.html",
+    "email": "ahmadizzuddinalqosam@gmail.com",
+    "priceRange": "$9 - $59"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://ahmadizzuddinalqosam.github.io/global-books.html">Arah Pulang Press · Global Editions</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#catalog">E-Book Catalog</a>
+        <a href="quiet-reset.html">Quiet Reset Tool</a>
+        <a href="en-studio.html">Studio Services</a>
+        <a href="pesan.html">Edisi Indonesia (IDR)</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="paidBanner" class="paid-banner" role="status">
+      <strong>Payment Received — Thank You!</strong>
+      <span id="paidText">Your order is confirmed. Your DRM-free PDF file(s) will be sent directly to your PayPal email shortly. Need priority delivery right now? Forward your receipt to <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> or WhatsApp <a href="https://wa.me/6285171108518" target="_blank" rel="noopener">+62 851-7110-8518</a>.</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Arah Pulang Press · Cross-Language Digital Editions (DRM-Free PDF)</span>
+        <h1>Calm Minds, Disciplined Systems, Zero-Noise Books — In Your Language.</h1>
+        <p class="lead">
+          Direct digital editions by <strong>Ahmad Izzuddin Al Qosam, S.H.</strong> crafted for international readers, founders, and Nusantara communities in <strong>English</strong>, <strong>Bahasa Melayu (MY/SG/BN)</strong>, and <strong>Bilingual Arabic-English</strong>. One-time USD payment via PayPal or Credit/Debit Card. Own forever.
+        </p>
+        <div class="lang-tabs" role="tablist">
+          <button class="lang-btn active" type="button" onclick="filterLang('all', this)">All Editions (7)</button>
+          <button class="lang-btn" type="button" onclick="filterLang('en', this)">English (EN)</button>
+          <button class="lang-btn" type="button" onclick="filterLang('my', this)">Bahasa Melayu (MY/SG/BN)</button>
+          <button class="lang-btn" type="button" onclick="filterLang('ar', this)">Bilingual AR-EN</button>
+          <button class="lang-btn" type="button" onclick="filterLang('vault', this)">All-Language Vault</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="wrap">
+        <h2>Instant Digital Editions (USD · PayPal / Card)</h2>
+        <p class="sec-sub">Every purchase delivers clean, high-resolution, DRM-free PDF files ready for mobile, tablet, Kindle/e-reader, or home printing.</p>
+
+        <div class="grid" id="bookGrid">
+          <!-- 1. EN: Quiet Reset Field Manual -->
+          <article class="card" data-lang="en">
+            <div>
+              <span class="lang-tag">English · EN</span><span class="status-pill">Ready Now</span>
+              <h3>The Quiet Reset Field Manual</h3>
+              <div class="price">$12</div>
+              <div class="meta">32-Page KDP-Spec PDF · Practical Focus &amp; Calm Execution</div>
+              <ul>
+                <li>Complete 7-chapter field manual for cutting cognitive clutter</li>
+                <li>15-minute daily reset checklist &amp; decision filters</li>
+                <li>Crisp 6×9 print-ready &amp; tablet-ready PDF layout</li>
+              </ul>
+            </div>
+            <div>
+              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" value="The Quiet Reset Field Manual (EN 32p PDF)" />
+                <input type="hidden" name="amount" value="12.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/global-books.html?paid=quiet-reset-en" />
+                <button class="btn-pay" type="submit">Buy Now — $12 USD</button>
+              </form>
+              <div class="pay-note">Secure PayPal or Debit/Credit Card checkout</div>
+            </div>
+          </article>
+
+          <!-- 2. EN: Coming Home (01. PULANG) -->
+          <article class="card" data-lang="en">
+            <div>
+              <span class="lang-tag">English · EN</span><span class="status-pill">Ready Now</span>
+              <h3>Coming Home (01. PULANG — English Digital Edition)</h3>
+              <div class="price">$12</div>
+              <div class="meta">Flagship Volume 01 + The Six Quiet Doors · PDF Edition</div>
+              <ul>
+                <li>Full English digital adaptation of Arah Pulang's flagship book</li>
+                <li>Includes <em>The Six Quiet Doors</em> daily grounding framework</li>
+                <li>Written for overstimulated modern professionals &amp; builders</li>
+              </ul>
+            </div>
+            <div>
+              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" value="Coming Home - 01 PULANG English Digital Edition (PDF)" />
+                <input type="hidden" name="amount" value="12.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/global-books.html?paid=coming-home-en" />
+                <button class="btn-pay" type="submit">Buy Now — $12 USD</button>
+              </form>
+              <div class="pay-note">Instant PDF delivery to your PayPal email</div>
+            </div>
+          </article>
+
+          <!-- 3. EN: Complete 7-Book English Collection -->
+          <article class="card" data-lang="en">
+            <div>
+              <span class="lang-tag">English · 7-Book Pass</span><span class="status-pill">Save 53%</span>
+              <h3>Complete 7-Book Arah Pulang English Collection</h3>
+              <div class="price">$39</div>
+              <div class="meta">All 7 Titles (Vol. 01–07) + Quiet Reset Manual Included</div>
+              <ul>
+                <li>Immediate download of <em>Coming Home (Vol. 01)</em> &amp; <em>Quiet Reset</em> today</li>
+                <li>Automatic email delivery of Vol. 02–07 English editions as released</li>
+                <li>Covers mindset, breaking patterns, AI craft, governance &amp; calm architecture</li>
+              </ul>
+            </div>
+            <div>
+              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" value="Complete 7-Book Arah Pulang English Collection Pass" />
+                <input type="hidden" name="amount" value="39.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/global-books.html?paid=en-7book-collection" />
+                <button class="btn-pay" type="submit">Get 7-Book Pass — $39 USD</button>
+              </form>
+              <div class="pay-note">One-time payment · All 7 English volumes</div>
+            </div>
+          </article>
+
+          <!-- 4. MY/SG/BN: Pulang Edisi Bahasa Melayu -->
+          <article class="card" data-lang="my">
+            <div>
+              <span class="lang-tag">Bahasa Melayu · MY/SG/BN</span><span class="status-pill">Sedia Dimuat Turun</span>
+              <h3>Pulang (+ Enam Pintu Sunyi) — Edisi Bahasa Melayu</h3>
+              <div class="price">$9</div>
+              <div class="meta">Edisi Digital Serumpun Malaysia, Singapura &amp; Brunei · PDF</div>
+              <ul>
+                <li>Adaptasi penuh Bahasa Melayu baku &amp; halus karya induk <em>01. PULANG</em></li>
+                <li>Disertakan panduan praktikal <em>Enam Pintu Sunyi</em> harian</li>
+                <li>Format PDF bersih tanpa DRM — selesa dibaca di telefon &amp; tablet</li>
+              </ul>
+            </div>
+            <div>
+              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" value="Pulang Edisi Bahasa Melayu Serumpun (PDF)" />
+                <input type="hidden" name="amount" value="9.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/global-books.html?paid=pulang-my" />
+                <button class="btn-pay" type="submit">Beli Sekarang — $9 USD</button>
+              </form>
+              <div class="pay-note">Bayaran selamat PayPal / Kad Debit &amp; Kredit</div>
+            </div>
+          </article>
+
+          <!-- 5. MY/SG/BN: Koleksi 7 E-Book Bahasa Melayu -->
+          <article class="card" data-lang="my">
+            <div>
+              <span class="lang-tag">Bahasa Melayu · Koleksi 7 Buku</span><span class="status-pill">Jimat 60%</span>
+              <h3>Koleksi Lengkap 7 E-Book Arah Pulang (Bahasa Melayu)</h3>
+              <div class="price">$19</div>
+              <div class="meta">Kesemua 7 Judul Edisi Melayu + Bonus Edisi Asal Indonesia</div>
+              <ul>
+                <li>Terima serta-merta <em>Pulang (Bahasa Melayu)</em> + 7 PDF penuh Arah Pulang</li>
+                <li>Penghantaran automatik kemas kini edisi Bahasa Melayu jilid 02–07</li>
+                <li>Sesuai untuk pembaca di Malaysia, Singapura &amp; Brunei Darussalam</li>
+              </ul>
+            </div>
+            <div>
+              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" value="Koleksi Lengkap 7 E-Book Arah Pulang Bahasa Melayu" />
+                <input type="hidden" name="amount" value="19.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/global-books.html?paid=my-7book-collection" />
+                <button class="btn-pay" type="submit">Dapatkan Koleksi — $19 USD</button>
+              </form>
+              <div class="pay-note">Sekali bayar · Pemilikan kekal seumur hidup</div>
+            </div>
+          </article>
+
+          <!-- 6. AR/EN: Bilingual Arabic-English -->
+          <article class="card" data-lang="ar">
+            <div>
+              <span class="lang-tag">Bilingual · Arabic &amp; English</span><span class="status-pill">Special Edition</span>
+              <h3>Coming Home &amp; Calm Mind — Bilingual AR-EN Edition</h3>
+              <div class="price">$15</div>
+              <div class="meta">Dual-Language Reflection &amp; Clarity Reader · PDF</div>
+              <ul>
+                <li>Key chapters &amp; <em>Six Quiet Doors</em> presented in parallel Arabic &amp; English</li>
+                <li>Includes full English <em>Coming Home</em> + <em>Quiet Reset</em> manuals immediately</li>
+                <li>Designed for global Muslim professionals, educators &amp; MENA readers</li>
+              </ul>
+            </div>
+            <div>
+              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" value="Coming Home and Calm Mind Bilingual AR-EN Edition" />
+                <input type="hidden" name="amount" value="15.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/global-books.html?paid=bilingual-ar-en" />
+                <button class="btn-pay" type="submit">Buy Bilingual Edition — $15 USD</button>
+              </form>
+              <div class="pay-note">Secure PayPal or Debit/Credit Card checkout</div>
+            </div>
+          </article>
+
+          <!-- 7. ALL-LANGUAGE GLOBAL VAULT -->
+          <article class="card vault" data-lang="vault">
+            <div>
+              <span class="lang-tag">All-Access · Best Value</span><span class="status-pill">Everything Included</span>
+              <h3>All-Language Global Vault + Zero-SaaS Solo-Ops Kit</h3>
+              <div class="price">$59</div>
+              <div class="meta">ID + EN + MY + Bilingual AR-EN + Zero-SaaS Operational Templates</div>
+              <ul>
+                <li>All 7 Arah Pulang books across Indonesian, English, Malay &amp; AR-EN editions</li>
+                <li>Includes <em>The Quiet Reset Field Manual</em> (32p) &amp; <em>Solo-Ops Kit</em> ($29 value)</li>
+                <li>Lifetime updates to every new translation — pay once, own the whole library</li>
+              </ul>
+            </div>
+            <div>
+              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick" />
+                <input type="hidden" name="business" value="ahmadizzuddinalqosam@gmail.com" />
+                <input type="hidden" name="item_name" value="Arah Pulang All-Language Global Vault + Solo-Ops Kit" />
+                <input type="hidden" name="amount" value="59.00" />
+                <input type="hidden" name="currency_code" value="USD" />
+                <input type="hidden" name="no_shipping" value="1" />
+                <input type="hidden" name="return" value="https://ahmadizzuddinalqosam.github.io/global-books.html?paid=global-vault" />
+                <button class="btn-pay" type="submit">Unlock Complete Vault — $59 USD</button>
+              </form>
+              <div class="pay-note">Instant PayPal receipt · Direct founder delivery</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>How Delivery Works</h2>
+        <div class="steps">
+          <div class="step-box">
+            <strong>1. Checkout in 30 Seconds</strong>
+            <p>Click any edition above to complete a secure one-time USD payment via PayPal or any international Visa/Mastercard.</p>
+          </div>
+          <div class="step-box">
+            <strong>2. Clean DRM-Free PDF Delivery</strong>
+            <p>Your PDF files are sent directly to your PayPal email address — no locked apps, no subscriptions, no expired download links.</p>
+          </div>
+          <div class="step-box">
+            <strong>3. Direct Author Support</strong>
+            <p>Questions, bulk team licenses, or institutional orders? Email <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> directly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-flex">
+      <div><strong>Ahmad Izzuddin Al Qosam, S.H.</strong> · Arah Pulang Press · Jakarta, Indonesia</div>
+      <div>
+        <a href="pesan.html">Edisi Indonesia (IDR)</a> ·
+        <a href="quiet-reset.html">Quiet Reset Tool</a> ·
+        <a href="en-studio.html">Book &amp; Web Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterLang(lang, btn) {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll("#bookGrid .card").forEach(card => {
+        const cLang = card.getAttribute("data-lang");
+        card.style.display = (lang === "all" || cLang === lang) ? "flex" : "none";
+      });
+    }
+
+    (function checkPaidReturn() {
+      const p = new URLSearchParams(window.location.search).get("paid");
+      if (!p) return;
+      const banner = document.getElementById("paidBanner");
+      if (banner) {
+        banner.style.display = "block";
+        const label = p.replace(/-/g, " ").toUpperCase();
+        document.getElementById("paidText").innerHTML =
+          `Your PayPal payment for <strong>${label}</strong> is confirmed. Your DRM-free PDF file(s) will be sent directly to your PayPal email shortly. For immediate priority delivery, forward your receipt to <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> or WhatsApp <a href="https://wa.me/6285171108518" target="_blank" rel="noopener">+62 851-7110-8518</a>.`;
+      }
+    })();
+  </script>
+</body>
+</html>
