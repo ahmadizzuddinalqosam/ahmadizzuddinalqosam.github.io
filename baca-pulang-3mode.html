@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Baca 3-Mode Imersif — PULANG (Arah Pulang Press)</title>
+  <style>
+    :root { --bg:#FAF6F0; --card:#FFFFFF; --ink:#1E293B; --muted:#52606D; --accent:#8C5A2B; --border:#E4D7C5; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--ink); line-height:1.7; padding:24px 16px 64px; }
+    .wrap { max-width:740px; margin:0 auto; }
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:28px; }
+    .kicker { font-family: system-ui, sans-serif; font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:var(--accent); font-weight:700; }
+    h1 { font-size:32px; line-height:1.2; margin:8px 0 10px; }
+    .sub { color:var(--muted); font-size:16px; }
+    .modes { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin:24px 0; }
+    .mode-btn { background:var(--card); border:1.5px solid var(--border); border-radius:12px; padding:16px; text-align:left; cursor:pointer; transition:all .2s ease; }
+    .mode-btn.active { border-color:var(--accent); background:#F5EFE6; }
+    .mode-btn strong { display:block; font-family:system-ui, sans-serif; font-size:14px; color:var(--ink); margin-bottom:4px; }
+    .mode-btn span { font-family:system-ui, sans-serif; font-size:12.5px; color:var(--muted); display:block; line-height:1.45; }
+    .player-box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:28px; }
+    .player-box h2 { font-family:system-ui, sans-serif; font-size:15px; color:var(--accent); margin-bottom:8px; }
+    .player-box p { font-family:system-ui, sans-serif; font-size:13.5px; color:var(--muted); margin-bottom:12px; }
+    audio { width:100%; margin-top:6px; }
+    article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px 24px; }
+    article h2 { font-size:22px; margin-bottom:14px; }
+    article p { margin-bottom:16px; font-size:17px; }
+    footer { margin-top:32px; font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); text-align:center; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="kicker">Arah Pulang Press · Pendamping Resmi Buku Cetak</div>
+      <h1>Ruang Baca 3-Mode: PULANG</h1>
+      <p class="sub">Pilih suasana baca yang paling sesuai dengan kondisimu hari ini sebelum membuka Bab 1.</p>
+    </header>
+
+    <section class="modes" aria-label="Pilihan Mode Baca">
+      <button class="mode-btn active" onclick="setMode(1, this)">
+        <strong>Mode 1 · Baca Hening</strong>
+        <span>Tanpa suara latar. Cocok untuk membaca pelan di kamar atau kafe tenang.</span>
+      </button>
+      <button class="mode-btn" onclick="setMode(2, this)">
+        <strong>Mode 2 · Ambien Instrumen</strong>
+        <span>Piano akustik dan cello tenang (-18 LUFS) menemani ritme membalik halaman.</span>
+      </button>
+      <button class="mode-btn" onclick="setMode(3, this)">
+        <strong>Mode 3 · Narasi Emosional</strong>
+        <span>Suara narator hangat dipadu instrumen auto-ducking (-16 LUFS) untuk jeda malam.</span>
+      </button>
+    </section>
+
+    <section class="player-box" id="playerBox">
+      <h2 id="modeTitle">Mode 1 Aktif: Baca Hening</h2>
+      <p id="modeDesc">Audio dimatikan sepenuhnya. Silakan buka halaman pertama buku fisikmu dan beri ruang tenang bagi pikiran.</p>
+      <audio id="audioPlayer" controls style="display:none;"></audio>
+    </section>
+
+    <article>
+      <h2>Pengantar Jeda Sebelum Bab 1</h2>
+      <p>Kadang kita berlari terlalu lama sampai lupa alasan pertama mengapa kita berangkat. Kita mengejar target, memenuhi ekspektasi orang lain, lalu pulang dengan kepala yang masih penuh suara.</p>
+      <p>Halaman-halaman berikutnya disusun sebagai ruang berhenti sejenak. Tidak perlu dibaca terburu-buru dalam satu malam; cukup ambil satu bab saat hati butuh arah ulang, lalu catat satu hal kecil yang ingin kamu benahi besok pagi.</p>
+    </article>
+
+    <footer>
+      <p>Buku cetak resmi: <strong>PULANG — Ahmad Izzuddin Al Qosam, S.H.</strong> · WhatsApp: <a href="https://wa.me/6285171108518">0851-7110-8518</a></p>
+    </footer>
+  </main>
+
+  <script>
+    const modes = {
+      1: {
+        title: "Mode 1 Aktif: Baca Hening",
+        desc: "Audio dimatikan sepenuhnya. Silakan buka halaman pertama buku fisikmu dan beri ruang tenang bagi pikiran.",
+        src: ""
+      },
+      2: {
+        title: "Mode 2 Aktif: Ambien Instrumen Piano & Cello",
+        desc: "Putar instrumen tenang ini dengan volume nyaman sambil membaca buku cetakmu halaman demi halaman.",
+        src: "AP01_PULANG_Mode2_Ambien_Lyria.mp3"
+      },
+      3: {
+        title: "Mode 3 Aktif: Narasi Emosional + Auto-Ducking",
+        desc: "Dengarkan prolog yang dibacakan dengan tempo pelan sambil menyimak teks di buku fisikmu.",
+        src: "AP01_PULANG_Mode3_Narasi_Emosional_Ducking.mp3"
+      }
+    };
+    function setMode(id, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const m = modes[id];
+      document.getElementById('modeTitle').textContent = m.title;
+      document.getElementById('modeDesc').textContent = m.desc;
+      const audio = document.getElementById('audioPlayer');
+      if (m.src) {
+        audio.src = m.src;
+        audio.style.display = 'block';
+      } else {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
