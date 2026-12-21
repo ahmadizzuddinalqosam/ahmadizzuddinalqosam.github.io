@@ -32,22 +32,26 @@
     font-family: Georgia, serif; font-style: italic; font-size: 1.12rem;
     color: var(--ink); border-left: 4px solid var(--accent); padding-left: 14px; margin: 14px 0 20px;
   }
+  .audio-frame-wrap { margin: 14px 0 18px; }
+  .audio-frame {
+    width: 100%; height: 315px; border: 0; border-radius: 10px; display: block;
+    background: transparent;
+  }
+  @media (max-width: 600px) { .audio-frame { height: 375px; } }
   .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .mode-card {
     background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
   }
   .mode-card h3 { font-size: 0.9rem; color: var(--forest); margin-bottom: 6px; }
   .mode-card p { font-size: 0.85rem; color: var(--muted); }
+  .mode-link {
+    display: inline-block; margin-top: 8px; font-size: 0.8rem; font-weight: 700;
+    color: var(--forest); text-decoration: underline;
+  }
   .badge {
     display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 6px;
     background: #E8EFEA; color: var(--forest); font-size: 0.74rem; font-weight: 700;
   }
-  .audio-box {
-    margin: 14px 0 18px; padding: 14px 16px; border-radius: 10px;
-    background: #F6F1E7; border: 1px solid var(--line);
-  }
-  .audio-box audio { width: 100%; margin-top: 8px; }
-  .note { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .btn {
     display: inline-block; padding: 10px 16px; border-radius: 8px;
@@ -70,13 +74,97 @@
 </div>
 <script>
 const BOOKS = [
-  {"code":"AP01","title":"01. PULANG","subtitle":"Kembali ke Diri, Keluarga, dan Arah Hidup","pages":"48 hal ISO A5","hook":"Rumah paling tenang bukan tempat yang jauh, melainkan hati yang mau berhenti berlari.","audio_mode3":"pintu-pulang.html","audio_label":"Enam Pintu Sunyi (6 Monolog)","ost_file":"OST_AP01_PULANG_Rumah_Hati_Sendiri_DEMO_AI_V7_3.mp3","inst_file":"INST_AP01_PULANG_Mode2_Baca_Tenang_V7_5.mp3","ost_status":"Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)","book_url":"https://ahmadizzuddinalqosam.github.io/"},
-  {"code":"AP02","inst_file":"INST_AP02_MENDOBRAK_POLA_Mode2_Baca_Tenang_V7_5.mp3","title":"02. Mendobrak Sebuah Pola","subtitle":"Memutus Lingkaran Kebiasaan Lama dengan Jeda Sadar","pages":"40 hal ISO A5","hook":"Pola lama tidak patah oleh teriakan; ia patah saat kamu berani berhenti satu langkah lebih awal.","audio_mode3":"mendobrak-pola.html","audio_label":"Audio Panduan Pagi & Malam","ost_file":"OST_AP02_MENDOBRAK_POLA_Jalan_Pulang_Menuju_Diri_DEMO_AI_V7_3.mp3","ost_status":"Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)","book_url":"https://ahmadizzuddinalqosam.github.io/mendobrak-pola.html"},
-  {"code":"AP03","inst_file":"INST_AP03_SEBUAH_KECERDASAN_BUATAN_Mode2_Baca_Tenang_V7_6.mp3","title":"03. Sebuah Kecerdasan Buatan","subtitle":"Manusia Tetap di Kemudi di Tengah Era Mesin","pages":"40 hal ISO A5","hook":"Alat secanggih apa pun hanya mempercepat langkah; arah dan nurani tetap di tangan manusia.","audio_mode3":"sebuah-kecerdasan-buatan.html","audio_label":"Audio Pendamping (2 Sesi)","ost_file":"OST_AP03_SEBUAH_KECERDASAN_BUATAN_Nahkoda_yang_Hening.mp3","ost_status":"Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)","book_url":"https://ahmadizzuddinalqosam.github.io/sebuah-kecerdasan-buatan.html"},
-  {"code":"AP04","inst_file":"INST_AP04_KOMPAS_LEMBAGA_Mode2_Baca_Tenang_V7_6.mp3","title":"04. Kompas Lembaga","subtitle":"Menjaga Amanah Besar dengan Sistem yang Tenang","pages":"40 hal ISO A5","hook":"Amanah yang panjang tidak bertumpu pada satu bahu yang lelah, melainkan pada sistem yang jernih.","audio_mode3":"kompas-lembaga.html","audio_label":"Audio Pengantar Tata Kelola","ost_file":"OST_AP04_KOMPAS_LEMBAGA_Memahat_Masa_Depan.mp3","ost_status":"Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)","book_url":"https://ahmadizzuddinalqosam.github.io/kompas-lembaga.html"},
-  {"code":"AP05","inst_file":"INST_AP05_SEMESTA_KARYA_Mode2_Baca_Tenang_V7_7.mp3","title":"05. Semesta Karya","subtitle":"Satu Gagasan Mendalam Lintas Medium yang Tahan Zaman","pages":"40 hal ISO A5","hook":"Satu karya berakar jauh lebih hidup daripada seribu unggahan yang menguap dalam sehari.","audio_mode3":"semesta-karya.html","audio_label":"Audio Pendamping Semesta Karya","ost_file":"OST_AP05_SEMESTA_KARYA_Merajut_Baka_DEMO_AI_V7_3.mp3","ost_status":"Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)","book_url":"https://ahmadizzuddinalqosam.github.io/semesta-karya.html"},
-  {"code":"AP06","inst_file":"INST_AP06_DI_BALIK_KEPALA_YANG_TENANG_Mode2_Baca_Tenang_V7_8.mp3","title":"06. Di Balik Kepala yang Tenang","subtitle":"Sekat Sehat Enam Peran agar Rumah Tetap Hangat","pages":"40 hal ISO A5","hook":"Menitipkan arah yang jernih kepada rumah, bukan membawa pulang sisa panas dari luar.","audio_mode3":"kepala-tenang.html","audio_label":"4 Audio Transisi Peran","ost_file":"OST_AP06_DI_BALIK_KEPALA_YANG_TENANG_DEMO_AI_V7_4.mp3","ost_status":"Teraudit LUFS PASS (Demo AI V7.4 — Menunggu Lirik Manusia Final LRN-055)","book_url":"https://ahmadizzuddinalqosam.github.io/kepala-tenang.html"},
-  {"code":"AP07","inst_file":"INST_AP07_MENGAPA_SEMUA_INI_DIBANGUN_Mode2_Baca_Tenang_V7_8.mp3","title":"07. Mengapa Semua Ini Dibangun","subtitle":"Menjaga Hulu Alasan agar Bangunan Tahan Lintas Dekade","pages":"40 hal ISO A5","hook":"Sebelum meninggikan dinding, pastikan hulu alasanmu cukup jernih untuk menopangnya.","audio_mode3":"hulu-ke-hilir.html","audio_label":"Audit Hulu-ke-Hilir 15 Menit","ost_file":"OST_AP07_MENGAPA_SEMUA_INI_DIBANGUN_Sebelum_Batu_Bata_Disusun_DEMO_AI_V7_5.mp3","ost_status":"Teraudit LUFS PASS (Demo AI V7.5 — Menunggu Lirik Manusia Final LRN-055)","book_url":"https://ahmadizzuddinalqosam.github.io/hulu-ke-hilir.html"}
+  {
+    "code": "AP01",
+    "title": "01. PULANG",
+    "subtitle": "Kembali ke Diri, Keluarga, dan Arah Hidup",
+    "pages": "48 hal ISO A5",
+    "hook": "Rumah paling tenang bukan tempat yang jauh, melainkan hati yang mau berhenti berlari.",
+    "audio_mode3": "pintu-pulang.html",
+    "audio_label": "Enam Pintu Sunyi (6 Monolog)",
+    "audio_page": "audio-ap01.html",
+    "ost_title": "Rumah Hati Sendiri (Demo AI V7.3)",
+    "ost_status": "Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)",
+    "book_url": "https://ahmadizzuddinalqosam.github.io/"
+  },
+  {
+    "code": "AP02",
+    "title": "02. Mendobrak Sebuah Pola",
+    "subtitle": "Memutus Lingkaran Kebiasaan Lama dengan Jeda Sadar",
+    "pages": "40 hal ISO A5",
+    "hook": "Pola lama tidak patah oleh teriakan; ia patah saat kamu berani berhenti satu langkah lebih awal.",
+    "audio_mode3": "mendobrak-pola.html",
+    "audio_label": "Audio Panduan Pagi & Malam",
+    "audio_page": "audio-ap02.html",
+    "ost_title": "Jalan Pulang Menuju Diri (Demo AI V7.3)",
+    "ost_status": "Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)",
+    "book_url": "https://ahmadizzuddinalqosam.github.io/mendobrak-pola.html"
+  },
+  {
+    "code": "AP03",
+    "title": "03. Sebuah Kecerdasan Buatan",
+    "subtitle": "Manusia Tetap di Kemudi di Tengah Era Mesin",
+    "pages": "40 hal ISO A5",
+    "hook": "Alat secanggih apa pun hanya mempercepat langkah; arah dan nurani tetap di tangan manusia.",
+    "audio_mode3": "sebuah-kecerdasan-buatan.html",
+    "audio_label": "Audio Pendamping (2 Sesi)",
+    "audio_page": "audio-ap03.html",
+    "ost_title": "Nahkoda yang Hening (Demo AI V7.3)",
+    "ost_status": "Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)",
+    "book_url": "https://ahmadizzuddinalqosam.github.io/sebuah-kecerdasan-buatan.html"
+  },
+  {
+    "code": "AP04",
+    "title": "04. Kompas Lembaga",
+    "subtitle": "Menjaga Amanah Besar dengan Sistem yang Tenang",
+    "pages": "40 hal ISO A5",
+    "hook": "Amanah yang panjang tidak bertumpu pada satu bahu yang lelah, melainkan pada sistem yang jernih.",
+    "audio_mode3": "kompas-lembaga.html",
+    "audio_label": "Audio Pengantar Tata Kelola",
+    "audio_page": "audio-ap04.html",
+    "ost_title": "Memahat Masa Depan (Demo AI V7.3)",
+    "ost_status": "Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)",
+    "book_url": "https://ahmadizzuddinalqosam.github.io/kompas-lembaga.html"
+  },
+  {
+    "code": "AP05",
+    "title": "05. Semesta Karya",
+    "subtitle": "Satu Gagasan Mendalam Lintas Medium yang Tahan Zaman",
+    "pages": "40 hal ISO A5",
+    "hook": "Satu karya berakar jauh lebih hidup daripada seribu unggahan yang menguap dalam sehari.",
+    "audio_mode3": "semesta-karya.html",
+    "audio_label": "Audio Pendamping Semesta Karya",
+    "audio_page": "audio-ap05.html",
+    "ost_title": "Merajut Baka (Demo AI V7.3)",
+    "ost_status": "Teraudit LUFS PASS (Demo AI V7.3 — Menunggu Lirik Manusia Final LRN-055)",
+    "book_url": "https://ahmadizzuddinalqosam.github.io/semesta-karya.html"
+  },
+  {
+    "code": "AP06",
+    "title": "06. Di Balik Kepala yang Tenang",
+    "subtitle": "Sekat Sehat Enam Peran agar Rumah Tetap Hangat",
+    "pages": "40 hal ISO A5",
+    "hook": "Menitipkan arah yang jernih kepada rumah, bukan membawa pulang sisa panas dari luar.",
+    "audio_mode3": "kepala-tenang.html",
+    "audio_label": "4 Audio Transisi Peran",
+    "audio_page": "audio-ap06.html",
+    "ost_title": "Di Balik Kepala yang Tenang (Demo AI V7.4)",
+    "ost_status": "Teraudit LUFS PASS (Demo AI V7.4 — Menunggu Lirik Manusia Final LRN-055)",
+    "book_url": "https://ahmadizzuddinalqosam.github.io/kepala-tenang.html"
+  },
+  {
+    "code": "AP07",
+    "title": "07. Mengapa Semua Ini Dibangun",
+    "subtitle": "Menjaga Hulu Alasan agar Bangunan Tahan Lintas Dekade",
+    "pages": "40 hal ISO A5",
+    "hook": "Sebelum meninggikan dinding, pastikan hulu alasanmu cukup jernih untuk menopangnya.",
+    "audio_mode3": "hulu-ke-hilir.html",
+    "audio_label": "Audit Hulu-ke-Hilir 15 Menit",
+    "audio_page": "audio-ap07.html",
+    "ost_title": "Sebelum Batu Bata Disusun (Demo AI V7.5)",
+    "ost_status": "Teraudit LUFS PASS (Demo AI V7.5 — Menunggu Lirik Manusia Final LRN-055)",
+    "book_url": "https://ahmadizzuddinalqosam.github.io/hulu-ke-hilir.html"
+  }
 ];
 
 const params = new URLSearchParams(window.location.search);
@@ -89,22 +177,14 @@ function render() {
     `<button class="tab ${b.code === current ? 'active' : ''}" onclick="selectBook('${b.code}')">${b.code}</button>`
   ).join("");
   const b = BOOKS.find(x => x.code === current);
-  const playerHtml = b.ost_file
-    ? `<div class="audio-box">
-         <strong>Pemutar OST Resmi Buku (${b.code})</strong>
-         <audio controls preload="none" src="${b.ost_file}"></audio>
-         <div class="note">Status LRN-055: ${b.ost_status}. Trek ini adalah demo/background score berbantuan AI; rilis komersial penuh disiapkan lewat jalur Demo-to-DAW dengan lirik manusia final.</div>
-       </div>`
-    : `<div class="audio-box">
-         <strong>Pemutar OST Resmi Buku (${b.code})</strong>
-         <div class="note">Status LRN-055: ${b.ost_status}.</div>
-       </div>`;
 
   document.getElementById("panel").innerHTML = `
     <div class="brand">${b.code} · ${b.pages} · ${b.subtitle}</div>
     <h2 style="font-family:Georgia,serif;margin-top:6px;">${b.title}</h2>
     <div class="hook">“${b.hook}”</div>
-    ${playerHtml}
+    <div class="audio-frame-wrap">
+      <iframe class="audio-frame" src="${b.audio_page}?embed=1" title="Pemutar Audio ${b.code}" loading="lazy"></iframe>
+    </div>
     <div class="modes">
       <div class="mode-card">
         <h3>Mode 1 · Hening Penuh</h3>
@@ -112,17 +192,18 @@ function render() {
       </div>
       <div class="mode-card">
         <h3>Mode 2 · Baca + Instrumen</h3>
-        <p>Pendamping bacaan tenang (-18 s.d. -20 LUFS, tanpa perkusi) untuk menjaga ritme fokus tanpa lirik yang mengganggu.</p>
-        ${b.inst_file ? `<audio controls loop preload="none" src="${b.inst_file}" style="width:100%;margin-top:10px;"></audio>` : ""}
+        <p>Putar instrumen baca tenang (-18 s.d. -20 LUFS, tanpa perkusi) pada pemutar di atas untuk menjaga ritme fokus tanpa lirik.</p>
         <span class="badge">Standar LRN-058 · Loop Siap Putar</span>
       </div>
       <div class="mode-card">
         <h3>Mode 3 · Audio Pendamping</h3>
         <p>Akses monolog atau panduan khusus buku ini: <strong>${b.audio_label}</strong>.</p>
+        <a class="mode-link" href="${b.audio_mode3}">Buka Laman Pendamping &rarr;</a>
       </div>
     </div>
     <div class="actions">
-      <a class="btn" href="${b.book_url}">Buka Laman Buku</a>
+      <a class="btn" href="${b.audio_page}">Buka Pemutar Audio Layar Penuh</a>
+      <a class="btn btn-outline" href="${b.book_url}">Buka Laman Buku</a>
       <a class="btn btn-outline" href="https://ahmadizzuddinalqosam.github.io/pesan.html?produk=${b.code}">Pesan Cetak / Seri Lengkap</a>
     </div>
   `;
