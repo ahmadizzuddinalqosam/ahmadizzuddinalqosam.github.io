@@ -85,10 +85,34 @@
   }
   .stanza p { font-family: Georgia, serif; font-size: 0.92rem; line-height: 1.65; color: var(--ink); }
 
+
+.skip-link {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip-link:focus {
+  position: fixed; left: 16px; top: 16px; width: auto; height: auto; z-index: 9999;
+  clip-path: none; overflow: visible; padding: 10px 16px; background: #1E4635;
+  color: #FFFFFF; font-weight: 700; border-radius: 8px; text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+:focus-visible {
+  outline: 3px solid #8C4A27; outline-offset: 2px; border-radius: 4px;
+}
+.owned-audience-box {
+  margin-top: 22px; padding: 16px 18px; border-radius: 12px;
+  background: #F4EFE4; border: 1px solid #D6CFC2;
+}
+.owned-audience-box h2, .owned-audience-box h3 {
+  font-family: Georgia, serif; font-size: 1.05rem; color: #1E4635; margin: 0 0 6px;
+}
+.owned-audience-box p { font-size: 0.86rem; color: #4A443D; margin: 0 0 10px; }
+
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+<main id="main-content" class="wrap">
   <div class="brand">Arah Pulang Press · Pintu Ekosistem Karya V7.9 (LRN-055, LRN-058 &amp; LRN-073)</div>
   <h1>Ruang Baca 3-Mode &amp; Ekosistem Buku</h1>
   <p class="lead">Satu pindaian dari halaman penutup buku membuka pemutar OST resmi, ruang baca 3-mode, audio pendamping, serta katalog mandiri Arah Pulang Press tanpa merusak halaman cetak.</p>
@@ -97,7 +121,7 @@
   <div class="footer">
     Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang Press (Independen) · WA 0851-7110-8518 · ahmadizzuddinalqosam@gmail.com · @izzuddin29_
   </div>
-</div>
+</main>
 <script>
 const BOOKS = [
   {
