@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Pintu Ekosistem Karya &amp; Ruang Baca 3-Mode (V7.3) — Arah Pulang Press</title>
+<title>Pintu Ekosistem Karya &amp; Ruang Baca 3-Mode (V7.8) — Arah Pulang Press</title>
 <style>
   :root {
     --bg: #FAF7F0; --card: #FFFFFF; --ink: #1B1917; --muted: #5C554C;
@@ -112,8 +112,9 @@ function render() {
       </div>
       <div class="mode-card">
         <h3>Mode 2 · Baca + Instrumen</h3>
-        <p>Pendamping bacaan tenang (-18 s.d. -20 LUFS) untuk menjaga ritme fokus tanpa lirik yang mengganggu.</p>
-        <span class="badge">Standar LRN-058</span>
+        <p>Pendamping bacaan tenang (-18 s.d. -20 LUFS, tanpa perkusi) untuk menjaga ritme fokus tanpa lirik yang mengganggu.</p>
+        ${b.inst_file ? `<audio controls loop preload="none" src="${b.inst_file}" style="width:100%;margin-top:10px;"></audio>` : ""}
+        <span class="badge">Standar LRN-058 · Loop Siap Putar</span>
       </div>
       <div class="mode-card">
         <h3>Mode 3 · Audio Pendamping</h3>
