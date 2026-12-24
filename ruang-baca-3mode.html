@@ -11,17 +11,17 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Space Grotesk', sans-serif"", sans-serif;
     background: var(--bg); color: var(--ink); line-height: 1.6;
   }
   .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
   .brand { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; }
-  h1 { font-family: Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 8px 0 8px; }
+  h1 { font-family: 'EB Garamond', serif; font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 8px 0 8px; }
   .lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .tab {
     padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
-    background: var(--card); color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    background: var(--card); color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: po;
   }
   .tab.active { background: var(--forest); color: #FFFFFF; border-color: var(--forest); }
   .panel {
@@ -29,7 +29,7 @@
     padding: 24px; box-shadow: 0 4px 16px rgba(27,25,23,0.04);
   }
   .hook {
-    font-family: Georgia, serif; font-style: italic; font-size: 1.12rem;
+    font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.12rem;
     color: var(--ink); border-left: 4px solid var(--accent); padding-left: 14px; margin: 14px 0 20px;
   }
   .audio-frame-wrap { margin: 14px 0 18px; }
@@ -66,7 +66,7 @@
   }
   .lyrics-summary {
     display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--forest); list-style: none;
+    cursor: po; font-weight: 700; font-size: 0.92rem; color: var(--forest); list-style: none;
   }
   .lyrics-summary::-webkit-details-marker { display: none; }
   .lyrics-meta {
@@ -83,7 +83,7 @@
     font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--accent); margin-bottom: 4px;
   }
-  .stanza p { font-family: Georgia, serif; font-size: 0.92rem; line-height: 1.65; color: var(--ink); }
+  .stanza p { font-family: 'EB Garamond', serif; font-size: 0.92rem; line-height: 1.65; color: var(--ink); }
 
 
 .skip-link {
@@ -104,11 +104,12 @@
   background: #F4EFE4; border: 1px solid #D6CFC2;
 }
 .owned-audience-box h2, .owned-audience-box h3 {
-  font-family: Georgia, serif; font-size: 1.05rem; color: #1E4635; margin: 0 0 6px;
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; color: #1E4635; margin: 0 0 6px;
 }
 .owned-audience-box p { font-size: 0.86rem; color: #4A443D; margin: 0 0 10px; }
 
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;700&family=Syne:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -232,7 +233,7 @@ function render() {
 
   document.getElementById("panel").innerHTML = `
     <div class="brand">${b.code} · ${b.pages} · ${b.subtitle}</div>
-    <h2 style="font-family:Georgia,serif;margin-top:6px;">${b.title}</h2>
+    <h2 style="font-family: 'EB Garamond', serif;margin-top:6px;">${b.title}</h2>
     <div class="hook">“${b.hook}”</div>
     <div class="audio-frame-wrap">
       <iframe class="audio-frame" src="${b.audio_page}?embed=1" title="Pemutar Audio ${b.code}" loading="lazy"></iframe>
@@ -257,11 +258,13 @@ function render() {
     <div class="actions">
       <a class="btn" href="${b.audio_page}">Buka Pemutar Audio Layar Penuh</a>
       <a class="btn btn-outline" href="${b.book_url}">Buka Laman Buku</a>
+      <a class="btn btn-outline" href="${KOMIK_MAP[b.code] || 'https://ahmadizzuddinalqosam.github.io/komik-full-ap01-pulang.html'}">Baca Komik Full Ilustrasi (8 Hal · Balon Dialog)</a>
       <a class="btn btn-outline" href="https://ahmadizzuddinalqosam.github.io/pesan.html?produk=${b.code}">Pesan Cetak / Seri Lengkap</a>
     </div>
   `;
 }
 
+const KOMIK_MAP = {"AP01": "https://ahmadizzuddinalqosam.github.io/komik-full-ap01-pulang.html", "AP02": "https://ahmadizzuddinalqosam.github.io/komik-full-ap02-mendobrak-pola.html", "AP03": "https://ahmadizzuddinalqosam.github.io/komik-full-ap03-sebuah-kecerdasan-buatan.html", "AP04": "https://ahmadizzuddinalqosam.github.io/komik-full-ap04-kompas-lembaga.html", "AP05": "https://ahmadizzuddinalqosam.github.io/komik-full-ap05-semesta-karya.html", "AP06": "https://ahmadizzuddinalqosam.github.io/komik-full-ap06-kepala-tenang.html", "AP07": "https://ahmadizzuddinalqosam.github.io/komik-full-ap07-mengapa-semua-ini-dibangun.html"};
 function selectBook(code) {
   current = code;
   const u = new URL(window.location);
@@ -272,5 +275,7 @@ function selectBook(code) {
 }
 render();
 </script>
+
+<section style="max-width:860px;margin:1.5rem auto;padding:1rem 1.25rem;background:#FAF7F0;border:1px solid #DED5C5;border-radius:8px;"><h3 style="margin-top:0;color:#1E3A4C;font-size:1rem;">Akses Langsung Komik 6 Panel (Zero-JS · AP01–AP07)</h3><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 16px;padding-left:1.1rem;margin:0;"><li><a href="https://ahmadizzuddinalqosam.github.io/komik-full-ap01-pulang.html">AP01 — PULANG — 6 Pintu Sunyi</a></li><li><a href="https://ahmadizzuddinalqosam.github.io/komik-full-ap02-mendobrak-pola.html">AP02 — Mendobrak Sebuah Pola — 6 Panel</a></li><li><a href="https://ahmadizzuddinalqosam.github.io/komik-full-ap03-sebuah-kecerdasan-buatan.html">AP03 — Sebuah Kecerdasan Buatan — 6 Panel</a></li><li><a href="https://ahmadizzuddinalqosam.github.io/komik-full-ap04-kompas-lembaga.html">AP04 — Kompas Lembaga — 6 Panel</a></li><li><a href="https://ahmadizzuddinalqosam.github.io/komik-full-ap05-semesta-karya.html">AP05 — Semesta Karya — 6 Panel</a></li><li><a href="https://ahmadizzuddinalqosam.github.io/komik-full-ap06-kepala-tenang.html">AP06 — Di Balik Kepala yang Tenang — 6 Panel</a></li><li><a href="https://ahmadizzuddinalqosam.github.io/komik-full-ap07-mengapa-semua-ini-dibangun.html">AP07 — Mengapa Semua Ini Dibangun — 6 Panel</a></li></ul></section>
 </body>
 </html>
