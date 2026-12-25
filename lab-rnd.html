@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab RnD — Ahmad Izzuddin Al Qosam, S.H. · Arah Pulang</title>
+  <meta name="description" content="Ruang eksperimen, riset format baru, kajian nalar, dan prototipe visual lintas media di bawah ekosistem pribadi Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang." />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/lab-rnd.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #F3EDE2;
+      --surface-2: #EAE2D3;
+      --surface-card: #FFFFFF;
+      --ink: #191714;
+      --ink-2: #3A352E;
+      --muted: #5E564C;
+      --accent: #9E2626;
+      --accent-hover: #7D1C1C;
+      --gold: #8C5A2B;
+      --pine: #2F5246;
+      --line: rgba(25, 23, 20, 0.14);
+      --line-strong: rgba(25, 23, 20, 0.28);
+      --font-disp: 'Cinzel', serif;
+      --font-serif: 'EB Garamond', serif;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'Courier Prime', monospace;
+      --max-w: 1180px;
+      --pad-x: clamp(18px, 4.2vw, 52px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name {
+      font-family: var(--font-disp);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Container */
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+
+    /* Hero Dossier */
+    .hero {
+      padding: clamp(42px, 6vw, 76px) 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dossier-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .dossier-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--font-disp);
+      font-size: clamp(28px, 4.4vw, 50px);
+      line-height: 1.12;
+      margin: 0 0 16px;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .hero-lead {
+      max-width: 760px;
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--ink-2);
+      margin: 0 0 26px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Filter Bar */
+    .controls {
+      padding: 28px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-card);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .count-indicator {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Experiment Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+      padding-bottom: 48px;
+    }
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--line-strong);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card.is-hidden {
+      display: none;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+    .exp-code {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .badge {
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+    }
+    .badge-active { color: var(--pine); background: rgba(47, 82, 70, 0.08); }
+    .badge-ready  { color: var(--accent); background: rgba(158, 38, 38, 0.08); }
+    .badge-proto  { color: var(--gold); background: rgba(140, 90, 43, 0.1); }
+    .badge-archive { color: var(--muted); background: var(--surface); }
+
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.24;
+      margin: 4px 0 8px;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      font-size: 16.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .spec-list {
+      list-style: none;
+      padding: 12px 0 0;
+      margin: 0;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .spec-list li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Protocol Strip */
+    .protocol-section {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 44px 0;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-family: var(--font-disp);
+      font-size: clamp(20px, 2.8vw, 28px);
+      margin: 6px 0 8px;
+    }
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .proto-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+    .proto-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .proto-card h3 {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .proto-card p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-2);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 54px;
+    }
+    .footer-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      padding: 7px 12px;
+      background: var(--surface-card);
+    }
+    .footer-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cta-wa {
+      background: var(--accent) !important;
+      color: #FFFFFF !important;
+      border-color: var(--accent) !important;
+      font-weight: 700;
+    }
+    .cta-wa:hover {
+      background: var(--accent-hover) !important;
+    }
+    .colophon {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-name">Ahmad Izzuddin Al Qosam, S.H.</span>
+        <span class="brand-sub">Arah Pulang · Lab RnD</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Lab RnD">
+        <a href="./index.html">Beranda</a>
+        <a href="./ruang-baca-3mode.html">Ruang Baca</a>
+        <a href="./semesta-karya.html">Semesta Karya</a>
+        <a href="./kompas-lembaga.html">Kompas Lembaga</a>
+        <a href="./lab-rnd.html" class="active" aria-current="page">Lab RnD</a>
+        <a href="./profil.html">Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="dossier-kicker"><span class="dossier-dot"></span> DOSSIER EKSPERIMEN · SUB-EKOSISTEM PRIBADI ARAH PULANG</div>
+        <h1>Lab RnD</h1>
+        <p class="hero-lead">
+          Meja uji coba terbuka tempat gagasan mentah diuji sebelum naik menjadi buku, komik, atau sistem kerja permanen. Setiap eksperimen di sini berjalan di atas disiplin riset primer non-AI, tipografi independen, dan pagar batas ekosistem yang ketat.
+        </p>
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <div class="metric-label">Eksperimen Publik</div>
+            <div class="metric-val">5 Seri Terdokumentasi</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Standar Audit</div>
+            <div class="metric-val">Prinsip Utama V7.9</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Tipografi</div>
+            <div class="metric-val">100% OFL Independen</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Pagar Privasi &amp; IP</div>
+            <div class="metric-val">Firewall Pribadi Aktif</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Katalog Eksperimen Lab RnD">
+      <div class="controls">
+        <div class="filter-group" role="tablist" aria-label="Filter Kategori Eksperimen">
+          <button class="filter-btn is-active" data-filter="all" type="button">Semua (5)</button>
+          <button class="filter-btn" data-filter="kajian" type="button">Kajian &amp; Data</button>
+          <button class="filter-btn" data-filter="visual" type="button">Motion &amp; Visual</button>
+          <button class="filter-btn" data-filter="v79" type="button">Standar V7.9</button>
+        </div>
+        <div class="count-indicator" id="countLabel">Menampilkan 5 dari 5 eksperimen publik</div>
+      </div>
+
+      <div class="grid" id="expGrid">
+        <!-- RND-01 -->
+        <article class="card" data-cats="kajian v79">
+          <div>
+            <div class="card-top">
+              <span class="exp-code">RND-01 · 24 DES 2026</span>
+              <span class="badge badge-active">V7.9 Aktif</span>
+            </div>
+            <h2>Ekosistem Kajian Buzz Lightyear: Melampaui Batas</h2>
+            <p>
+              Eksperimen pemetaan satu simbol budaya populer menjadi ekosistem kajian utuh berlapis: dari riset DNA 3-lapis, karya induk, penopang lintas indra, hingga pintu distribusi terstruktur.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>Arsitektur:</strong> Struktur Fraktal 00–05 + Peta Induk</li>
+              <li><strong>Kepatuhan:</strong> Ledger, Status Antrean &amp; Manifest Fraktal</li>
+              <li><strong>Fokus Uji:</strong> Kedalaman narasi &amp; konsistensi lintas format</li>
+            </ul>
+            <div class="card-foot">
+              <span>Kategori: Kajian &amp; Nalar</span>
+              <span>Status: Audit V7.9</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RND-02 -->
+        <article class="card" data-cats="kajian visual v79">
+          <div>
+            <div class="card-top">
+              <span class="exp-code">RND-02 · 24 DES 2026</span>
+              <span class="badge badge-ready">V2 Siap Tayang</span>
+            </div>
+            <h2>Redaksi Kebijakan &amp; Politik Nasional V2</h2>
+            <p>
+              Uji coba produksi liputan opini publik berbasis data primer terverifikasi—menggabungkan infografis SVG presisi, PDF siap edar, video gerak nyata 9:16, dan audio narator terkalibrasi.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>Aset:</strong> 7 Slide Data SVG, PDF, 2 Video 9:16, Audio VO -16 LUFS</li>
+              <li><strong>Riset:</strong> Kalibrasi 17+ Sumber Non-AI &amp; Lisensi OFL</li>
+              <li><strong>Fokus Uji:</strong> Kecepatan riset fakta &amp; ketajaman visual data</li>
+            </ul>
+            <div class="card-foot">
+              <span>Kategori: Analisis Publik</span>
+              <span>Status: Paket V2 Utuh</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RND-03 -->
+        <article class="card" data-cats="visual">
+          <div>
+            <div class="card-top">
+              <span class="exp-code">RND-03 · 19 DES 2026</span>
+              <span class="badge badge-proto">Prototipe V2</span>
+            </div>
+            <h2>Motion Comic Trailer &ldquo;BARA&rdquo; V2</h2>
+            <p>
+              Eksperimen transisi dari panel ilustrasi statis menuju cuplikan gerak nyata berdurasi 24 detik—menguji ritme kamera, pencahayaan sinematik, dan ketegasan atmosfer cerita.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>Format:</strong> Video Trailer 24 Detik (MP4)</li>
+              <li><strong>Fokus Uji:</strong> Gerak kamera nyata non-Ken Burns &amp; tempo adegan</li>
+              <li><strong>Tahap Lanjut:</strong> Sinkronisasi profil Rec.709 &amp; ledger V7.9</li>
+            </ul>
+            <div class="card-foot">
+              <span>Kategori: Motion &amp; Audio</span>
+              <span>Status: Prototipe Aktif</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RND-04 -->
+        <article class="card" data-cats="kajian">
+          <div>
+            <div class="card-top">
+              <span class="exp-code">RND-04 · 22 DES 2026</span>
+              <span class="badge badge-archive">Arsip R&amp;D</span>
+            </div>
+            <h2>Carousel Prinsip Hidup Utuh</h2>
+            <p>
+              Uji coba kepadatan gagasan reflektif dalam format 4 slide pendek: menakar bagaimana satu pesan yang tak boleh ditawar tetap bernapas lega tanpa berisik dan tanpa menggurui.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>Aset:</strong> 4 Slide Visual Naratif + Naskah Caption Siap Unggah</li>
+              <li><strong>Fokus Uji:</strong> Nada suara Arah Pulang (halus, universal, menampar pelan)</li>
+              <li><strong>Peran:</strong> Tolok ukur perbandingan evolusi tata letak pra-V7.9</li>
+            </ul>
+            <div class="card-foot">
+              <span>Kategori: Refleksi Editorial</span>
+              <span>Status: Referensi Arsip</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- RND-05 -->
+        <article class="card" data-cats="visual">
+          <div>
+            <div class="card-top">
+              <span class="exp-code">RND-05 · 16 DES 2026</span>
+              <span class="badge badge-archive">Arsip R&amp;D</span>
+            </div>
+            <h2>Eksperimen Konten Hobi &amp; Riset Visual</h2>
+            <p>
+              Laboratorium awal untuk memadukan keseharian hobi dengan naskah lintas kanal, lengkap dengan lembar uji visual 10 panel (contact sheet) untuk mengevaluasi konsistensi warna dan gaya.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>Aset:</strong> Peta Induk, Riset Pasar, Naskah Lintas Kanal, Contact Sheet 10 Visual</li>
+              <li><strong>Fokus Uji:</strong> Pembacaan ritme visual &amp; daya tahan format organik</li>
+              <li><strong>Peran:</strong> Fondasi awal protokol uji visual sebelum naik ke V7.9</li>
+            </ul>
+            <div class="card-foot">
+              <span>Kategori: Laboratorium Visual</span>
+              <span>Status: Referensi Arsip</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="protocol-section" aria-label="Protokol Kerja Lab RnD">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="dossier-kicker"><span class="dossier-dot"></span> METODOLOGI LABORATORIUM</div>
+          <h2>Tiga Pagar Kerja di Balik Setiap Eksperimen</h2>
+        </div>
+        <div class="protocol-grid">
+          <div class="proto-card">
+            <div class="proto-num">01 / RISET PRIMER NON-AI</div>
+            <h3>Berpijak pada Referensi Nyata</h3>
+            <p>Setiap prototipe berangkat dari riset mendalam lintas disiplin dan arsip kriya nyata—bukan meniru gaya generik atau template instan.</p>
+          </div>
+          <div class="proto-card">
+            <div class="proto-num">02 / AUDIT DETERMINISTIK</div>
+            <h3>Terukur Sebelum Dipublikasikan</h3>
+            <p>Tipografi 100% OFL independen, kontras terbaca, audio terkalibrasi, dan pencatatan ledger dilakukan sebelum karya diangkat ke lini utama.</p>
+          </div>
+          <div class="proto-card">
+            <div class="proto-num">03 / FIREWALL EKOSISTEM</div>
+            <h3>Batas Tegas Pribadi vs Lembaga</h3>
+            <p>Halaman ini hanya menampilkan eksperimen pribadi Arah Pulang. Uji coba operasional kelembagaan tetap terisolasi di ruang arsip internal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-box">
+        <div>
+          <div class="brand-name">Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</div>
+          <p style="margin:6px 0 0; font-size:15.5px; color:var(--muted); max-width:480px;">
+            Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="./index.html">&larr; Kembali ke Beranda</a>
+          <a href="./ruang-baca-3mode.html">Ruang Baca 3-Mode</a>
+          <a href="./pesan.html">Pesan Buku</a>
+          <a class="cta-wa" href="https://wa.me/6285171108518" target="_blank" rel="noopener">WhatsApp Resmi</a>
+        </div>
+      </div>
+      <div class="colophon">
+        &copy; 2026 Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang (@arah_pulang) · Rawa Buaya, Jakarta Barat · Tipografi OFL (Cinzel, EB Garamond, Space Grotesk, Courier Prime) · 0% Font AI/Pasaran.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#expGrid .card');
+      const label = document.getElementById('countLabel');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const f = btn.getAttribute('data-filter');
+          let visible = 0;
+          cards.forEach((card) => {
+            const cats = (card.getAttribute('data-cats') || '').split(/\s+/);
+            const show = f === 'all' || cats.includes(f);
+            card.classList.toggle('is-hidden', !show);
+            if (show) visible += 1;
+          });
+          label.textContent = 'Menampilkan ' + visible + ' dari ' + cards.length + ' eksperimen publik';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
