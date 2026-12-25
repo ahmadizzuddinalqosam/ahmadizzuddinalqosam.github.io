@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</title>
   <meta name="description" content="Arah Pulang — Ruang jeda, tujuh buku cetak A5 Arah Pulang Press, Posko Pulang, dan Kompas Lembaga oleh Ahmad Izzuddin Al Qosam, S.H. di Jakarta Barat." />
@@ -1091,13 +1093,13 @@
       <h3 class="modal-title" id="modalTitle">Mau terhubung lewat mana?</h3>
       <div class="modal-topic" id="modalTopic">Topik: Sapaan Umum — Arah Pulang</div>
       <div class="contact-list">
-        <a class="contact-item" id="waLink" href="https://wa.me/6285171108518" target="_blank" rel="noopener">
+        <a class="contact-item" id="waLink" href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">
           <span>Chat via WhatsApp</span><span class="contact-sub">Paling Cepat →</span>
         </a>
-        <a class="contact-item" id="gmailLink" href="https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com" target="_blank" rel="noopener">
+        <a class="contact-item" id="gmailLink" href="https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com" target="_blank" rel="noopener noreferrer">
           <span>Buka di Gmail</span><span class="contact-sub">Email Resmi →</span>
         </a>
-        <a class="contact-item" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener">
+        <a class="contact-item" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener noreferrer">
           <span>DM Instagram @izzuddin29_</span><span class="contact-sub">Santai →</span>
         </a>
         <a class="contact-item" href="./profil.html">
@@ -1320,7 +1322,9 @@
         btn.type = 'button';
         btn.className = 'spine-btn';
         btn.setAttribute('role', 'tab');
-        btn.innerHTML = '<span>VOL. ' + b.no + '</span><strong>' + b.short + '</strong>';
+        const spNo = document.createElement('span'); spNo.textContent = 'VOL. ' + String(b.no || '');
+        const stSh = document.createElement('strong'); stSh.textContent = String(b.short || '');
+        btn.appendChild(spNo); btn.appendChild(stSh);
         btn.addEventListener('click', () => selectBook(i));
         bookTabs.appendChild(btn);
       });
@@ -1352,6 +1356,13 @@
       function esc(s) {
         return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
+      function safeUrl(u) {
+        const s = String(u || '').trim();
+        if (!s) return '';
+        if (/^(https?:\/\/|mailto:|#)/i.test(s)) return s;
+        if (/^[a-zA-Z0-9._\/?#=&%-]+$/.test(s) && !s.includes(':')) return s;
+        return '#';
+      }
 
       function renderNilai(list) {
         const wrap = document.getElementById('nilaiList');
@@ -1359,7 +1370,7 @@
         const rows = safe.length ? safe : FALLBACK_NILAI;
         wrap.innerHTML = rows.map((item, i) => (
           '<article class="nilai-row">' +
-            '<div class="nilai-roman">' + (ROMANS[i] || ('0' + (i + 1))) + '</div>' +
+            '<div class="nilai-roman">' + esc(ROMANS[i] || ('0' + (i + 1))) + '</div>' +
             '<div><h3>' + esc(item.NAMA || item.judul) + '</h3><p>' + esc(item.PRINSIP || item.deskripsi) + '</p></div>' +
           '</article>'
         )).join('');
@@ -1374,9 +1385,9 @@
           const tag = esc(item.KATEGORI || item.tag || 'KARYA');
           const desc = esc(item.RINGKASAN || item.deskripsi);
           const cta = esc(item.CTA || 'Buka');
-          const url = item.URL || item.url || '';
+          const url = safeUrl(item.URL || item.url || '');
           const action = url
-            ? '<a class="karya-cta" href="' + esc(url) + '"' + (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + cta + ' →</a>'
+            ? '<a class="karya-cta" href="' + esc(url) + '"' + (url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + cta + ' →</a>'
             : '<button class="karya-cta" type="button" data-open-contact="' + title + '">' + cta + ' →</button>';
           return '<article class="karya-cell"><div><div class="karya-tag">' + tag + '</div><h3>' + title + '</h3><p>' + desc + '</p></div>' + action + '</article>';
         }).join('');
@@ -1390,9 +1401,9 @@
         wrap.innerHTML = rows.map((item) => {
           const title = esc(item.JUDUL || item.label);
           const sub = esc(item.SUB || item.deskripsi || '');
-          const url = item.URL || item.url || '';
+          const url = safeUrl(item.URL || item.url || '');
           if (url) {
-            return '<a class="pintasan-card" href="' + esc(url) + '"' + (url.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '><strong>' + title + '</strong><span>' + sub + '</span><div class="pintasan-go">Buka Pintu →</div></a>';
+            return '<a class="pintasan-card" href="' + esc(url) + '"' + (url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '') + '><strong>' + title + '</strong><span>' + sub + '</span><div class="pintasan-go">Buka Pintu →</div></a>';
           }
           return '<button class="pintasan-card" type="button" style="text-align:left;" data-open-contact="' + esc(item.TOPIC || title) + '"><strong>' + title + '</strong><span>' + sub + '</span><div class="pintasan-go">Hubungi →</div></button>';
         }).join('');
@@ -1633,21 +1644,35 @@
   let currentData = JSON.parse(document.getElementById('apLiveFallbackData').textContent);
   let activeFilter = 'all';
 
+  function escHub(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function safeHubUrl(u) {
+    const s = String(u || '').trim();
+    if (!s) return '#';
+    if (/^(https?:\/\/|mailto:|#)/i.test(s)) return s;
+    if (/^[a-zA-Z0-9._\/?#=&%-]+$/.test(s) && !s.includes(':')) return s;
+    return '#';
+  }
+  function safeHex(c, fb) {
+    return /^#[0-9a-fA-F]{3,8}$/.test(String(c || '').trim()) ? String(c).trim() : fb;
+  }
+
   function renderHub(data) {
     if (updatedEl && data.updated_label) updatedEl.textContent = 'Pembaruan: ' + data.updated_label;
     if (auditEl) auditEl.textContent = 'Status Arsip: Terverifikasi & Siap Akses';
     if (counters && data.summary) {
       const s = data.summary;
       const items = [
-        [s.komik_full_ready + '/' + s.komik_full_total, 'Komik Full Ilustrasi'],
-        [s.buku_cetak + ' Buku', 'Seri Cetak ISO A5'],
-        [s.audio_lufs15 + ' Audio', 'Master -15 LUFS'],
-        [s.sitemap_urls + ' URL', 'Sitemap Terindeks']
+        [String(s.komik_full_ready) + '/' + String(s.komik_full_total), 'Komik Full Ilustrasi'],
+        [String(s.buku_cetak) + ' Buku', 'Seri Cetak ISO A5'],
+        [String(s.audio_lufs15) + ' Audio', 'Master -15 LUFS'],
+        [String(s.sitemap_urls) + ' URL', 'Sitemap Terindeks']
       ];
       counters.innerHTML = items.map(([val, lbl]) =>
         '<div style="background:#FFFFFF;border:1px solid #DED5C5;border-radius:10px;padding:10px 14px;">' +
-        '<div style="font-family:EB Garamond,serif;font-size:22px;font-weight:700;color:#191714;line-height:1.1;">' + val + '</div>' +
-        '<div style="font-family:Courier Prime,monospace;font-size:10.5px;color:#5E564C;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">' + lbl + '</div>' +
+        '<div style="font-family:EB Garamond,serif;font-size:22px;font-weight:700;color:#191714;line-height:1.1;">' + escHub(val) + '</div>' +
+        '<div style="font-family:Courier Prime,monospace;font-size:10.5px;color:#5E564C;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;">' + escHub(lbl) + '</div>' +
         '</div>'
       ).join('');
     }
@@ -1655,20 +1680,22 @@
     const cards = [];
     if (activeFilter === 'all' || activeFilter === 'comics') {
       (data.comics || []).forEach(c => {
+        const webUrl = safeHubUrl(c.web_url);
+        const pdfUrl = safeHubUrl(c.pdf_url);
         cards.push(
           '<article style="background:#FFFFFF;border:1px solid #DED5C5;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
             '<div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
-                '<span style="font-family:Courier Prime,monospace;font-size:11px;font-weight:700;color:' + (c.accent || '#1E3A4C') + ';">' + c.code + ' · KOMIK FULL</span>' +
-                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius: 2px;background:#E7F4EE;color:#1E6B45;">' + c.status + '</span>' +
+                '<span style="font-family:Courier Prime,monospace;font-size:11px;font-weight:700;color:' + safeHex(c.accent, '#1E3A4C') + ';">' + escHub(c.code) + ' · KOMIK FULL</span>' +
+                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius: 2px;background:#E7F4EE;color:#1E6B45;">' + escHub(c.status) + '</span>' +
               '</div>' +
-              '<h3 style="font-family:EB Garamond,serif;font-size:20px;line-height:1.2;margin:0 0 4px 0;color:#191714;">' + c.title + '</h3>' +
-              '<p style="font-size:13.5px;color:#4A453D;margin:0 0 8px 0;line-height:1.45;">' + c.subtitle + '</p>' +
-              '<div style="font-family:Courier Prime,monospace;font-size:10.5px;color:#6A5F55;">' + c.dna + '</div>' +
+              '<h3 style="font-family:EB Garamond,serif;font-size:20px;line-height:1.2;margin:0 0 4px 0;color:#191714;">' + escHub(c.title) + '</h3>' +
+              '<p style="font-size:13.5px;color:#4A453D;margin:0 0 8px 0;line-height:1.45;">' + escHub(c.subtitle) + '</p>' +
+              '<div style="font-family:Courier Prime,monospace;font-size:10.5px;color:#6A5F55;">' + escHub(c.dna) + '</div>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);">' +
-              '<a href="' + c.web_url + '" style="flex:1;text-align:center;padding:8px 10px;border-radius:7px;background:#191714;color:#FAF7F2;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">Baca Webtoon →</a>' +
-              '<a href="' + c.pdf_url + '" target="_blank" rel="noopener" style="padding:8px 10px;border-radius:7px;border:1px solid #C9BFA9;background:#FAF7F2;color:#191714;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">PDF Drive</a>' +
+              '<a href="' + escHub(webUrl) + '" style="flex:1;text-align:center;padding:8px 10px;border-radius:7px;background:#191714;color:#FAF7F2;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">Baca Webtoon →</a>' +
+              '<a href="' + escHub(pdfUrl) + '" target="_blank" rel="noopener noreferrer" style="padding:8px 10px;border-radius:7px;border:1px solid #C9BFA9;background:#FAF7F2;color:#191714;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">PDF Drive</a>' +
             '</div>' +
           '</article>'
         );
@@ -1679,19 +1706,20 @@
         const isLive = p.status === 'LIVE';
         const pillBg = isLive ? '#E7F4EE' : '#FDF3E1';
         const pillFg = isLive ? '#1E6B45' : '#8C5A2B';
-        const ext = p.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+        const pUrl = safeHubUrl(p.url);
+        const ext = pUrl.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
         cards.push(
           '<article style="background:#FAF7F2;border:1px solid #D8CEBC;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
             '<div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
-                '<span style="font-family:Courier Prime,monospace;font-size:11px;font-weight:700;color:#9E2626;">' + p.code + ' · EKOSISTEM</span>' +
-                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius: 2px;background:' + pillBg + ';color:' + pillFg + ';">' + p.status + '</span>' +
+                '<span style="font-family:Courier Prime,monospace;font-size:11px;font-weight:700;color:#9E2626;">' + escHub(p.code) + ' · EKOSISTEM</span>' +
+                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius: 2px;background:' + pillBg + ';color:' + pillFg + ';">' + escHub(p.status) + '</span>' +
               '</div>' +
-              '<h3 style="font-family:EB Garamond,serif;font-size:19px;line-height:1.2;margin:0 0 5px 0;color:#191714;">' + p.title + '</h3>' +
-              '<p style="font-size:13.5px;color:#4A453D;margin:0;line-height:1.45;">' + p.desc + '</p>' +
+              '<h3 style="font-family:EB Garamond,serif;font-size:19px;line-height:1.2;margin:0 0 5px 0;color:#191714;">' + escHub(p.title) + '</h3>' +
+              '<p style="font-size:13.5px;color:#4A453D;margin:0 0 8px 0;line-height:1.45;">' + escHub(p.desc) + '</p>' +
             '</div>' +
             '<div style="padding-top:8px;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);">' +
-              '<a href="' + p.url + '"' + ext + ' style="display:inline-block;padding:8px 12px;border-radius:7px;background:#9E2626;color:#FFFFFF;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">' + p.cta + ' →</a>' +
+              '<a href="' + escHub(pUrl) + '"' + ext + ' style="display:inline-block;padding:8px 12px;border-radius:7px;background:#9E2626;color:#FFFFFF;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">' + escHub(p.cta) + ' →</a>' +
             '</div>' +
           '</article>'
         );
