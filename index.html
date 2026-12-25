@@ -81,13 +81,13 @@
     }
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; color: inherit; background: none; border: none; cursor: po; touch-action: manipulation; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; touch-action: manipulation; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
     /* Reading Hairline */
     .read-bar {
       position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
-      background: var(--accent); z-index: 140; po-events: none;
+      background: var(--accent); z-index: 140; pointer-events: none;
     }
 
     /* Adaptive Topbar (Shifts seamlessly between dark & sunlit acts) */
@@ -119,10 +119,10 @@
       width: 9px; height: 9px; border-radius: 50%; background: #9E2626;
       box-shadow: 0 0 0 3px rgba(184, 50, 50, 0.25);
     }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links { display: flex; align-items: center; gap: 13px; flex-wrap: nowrap; }
     .nav-links a {
-      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
-      text-transform: uppercase; opacity: 0.74; transition: opacity 0.2s;
+      font-family: var(--font-mono); font-size: 9.8px; letter-spacing: 0.08em;
+      text-transform: uppercase; white-space: nowrap; opacity: 0.78; transition: opacity 0.2s;
     }
     .nav-links a:hover { opacity: 1; }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -321,7 +321,7 @@
       width: min(268px, 68vw); aspect-ratio: 148 / 210;
       position: relative; transform-style: preserve-3d;
       transition: transform 0.72s var(--ease);
-      cursor: po;
+      cursor: pointer;
     }
     .book-3d-wrap.is-flipped { transform: rotateY(180deg); }
     .book-face {
@@ -337,8 +337,8 @@
     .book-face img { width: 100%; height: 100%; object-fit: cover; }
     /* Mika Clear Plastic Sheen */
     .mika-sheen {
-      position: absolute; inset: 0; po-events: none;
-      background-color: #FAF7F2; background-image: linear-gradient(120deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.06) 28%, transparent 52%, rgba(255,255,255,0.16) 100%);
+      position: absolute; inset: 0; pointer-events: none;
+      background-color: transparent; background-image: linear-gradient(120deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.06) 28%, transparent 52%, rgba(255,255,255,0.16) 100%);
       border-left: 10px solid rgba(25, 23, 20, 0.14);
       box-shadow: inset 0 0 0 2px rgba(25, 23, 20, 0.28);
     }
@@ -583,7 +583,7 @@
       background: #191714; color: #FAF7F2;
       padding: 10px 18px; border-radius: 2px;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-      visibility: hidden; po-events: none; z-index: 260;
+      visibility: hidden; pointer-events: none; z-index: 260;
       transition: opacity 0.25s, transform 0.25s;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -871,9 +871,9 @@
         <div class="exhibition-head">
           <div>
             <span class="eyebrow">Act 02 · Arah Pulang Press (Cetak Terbatas ISO A5)</span>
-            <h2 class="act-title">Meja Enam <em>Buku Nyata</em></h2>
+            <h2 class="act-title">Meja Tujuh <em>Buku Nyata</em></h2>
           </div>
-          <div class="plate-counter" id="plateCounter">PLATE 01 / 06 · SAMPUL MIKA BENING</div>
+          <div class="plate-counter" id="plateCounter">PLATE 01 / 07 · SAMPUL MIKA BENING</div>
         </div>
 
         <div class="book-stage">
@@ -1119,7 +1119,7 @@
       'use strict';
       const CMS_URL = 'https://script.google.com/macros/s/AKfycbx83owSgSvLJ7yYzlV8fGsEjZvr-hrslmaUU4-yRFoKm-cWNi2GNrrurRIVFLRVpEeQ/exec';
       const WA_BASE = 'https://wa.me/6285171108518?text=';
-      const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+      const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
       const BOOKS = [
         {
@@ -1249,7 +1249,7 @@
         } catch (e) {}
       }
       updateClock();
-      setval(updateClock, 30000);
+      setInterval(updateClock, 30000);
 
       // 3. 3-Second Hold-to-Pause Ritual
       const pauseBtn = document.getElementById('pauseBtn');
@@ -1472,7 +1472,7 @@
       const stillLbl = document.getElementById('stillnessLabel');
       let audioCtx = null, stillNodes = [], stillTimer = null, stillLeft = 60;
       function stopStillness() {
-        if (stillTimer) { clearval(stillTimer); stillTimer = null; }
+        if (stillTimer) { clearInterval(stillTimer); stillTimer = null; }
         stillNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
         stillNodes = [];
         if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
@@ -1505,7 +1505,7 @@
         stillBtn.classList.add('is-playing');
         stillBtn.setAttribute('aria-pressed', 'true');
         stillLbl.textContent = 'Hening Berjalan · ' + stillLeft + ' dtk (Ketuk untuk Berhenti)';
-        stillTimer = setval(() => {
+        stillTimer = setInterval(() => {
           stillLeft--;
           if (stillLeft <= 0) { stopStillness(); return; }
           stillLbl.textContent = 'Hening Berjalan · ' + stillLeft + ' dtk (Ketuk untuk Berhenti)';
