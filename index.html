@@ -94,7 +94,7 @@
       background: rgba(250, 247, 242, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(25, 23, 20, 0.12);
+      box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
       color: #191714;
       transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
     }
@@ -127,13 +127,13 @@
     .nav-profil {
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 7px 12px; border-radius: 999px;
+      padding: 7px 12px; border-radius: 2px;
       border: 1px solid currentColor; opacity: 0.85; white-space: nowrap;
       transition: opacity 0.2s;
     }
     .nav-profil:hover { opacity: 1; }
     .btn-nav-cta {
-      padding: 7px 15px; border-radius: 999px;
+      padding: 7px 15px; border-radius: 2px;
       background: #9E2626; color: #FFFFFF;
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
@@ -174,7 +174,7 @@
     .dispatch-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding-bottom: 18px; margin-bottom: clamp(22px, 4vw, 42px);
-      border-bottom: 1px solid rgba(25, 23, 20, 0.22);
+      box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
       text-transform: uppercase; color: #3A352E;
     }
@@ -229,7 +229,7 @@
     }
     .pause-trigger {
       display: inline-flex; align-items: center; gap: 14px;
-      padding: 12px 18px; border-radius: 999px;
+      padding: 12px 18px; border-radius: 2px;
       border: 1px solid rgba(25, 23, 20, 0.28);
       background: rgba(250, 247, 242, 0.94);
       color: #191714; user-select: none; -webkit-user-select: none;
@@ -293,7 +293,7 @@
     .exhibition-head {
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
       gap: 18px; padding-bottom: 24px; margin-bottom: clamp(28px, 4.5vw, 48px);
-      border-bottom: 1px solid var(--line-strong);
+      box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
     }
     .plate-counter {
       font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
@@ -413,11 +413,11 @@
     .sticky-note {
       margin-top: 18px; font-size: 15px; color: var(--ink-2); line-height: 1.75; max-width: 38ch;
     }
-    .nilai-ledger { border-top: 1px solid var(--line); }
+    .nilai-ledger { box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08); }
     .nilai-row {
       display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px;
       padding: clamp(22px, 3vw, 32px) 0;
-      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
     }
     .nilai-roman {
       font-family: var(--font-serif); font-style: italic; font-size: 2.2rem;
@@ -451,7 +451,7 @@
     .posko-spread {
       display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: clamp(20px, 3.5vw, 40px); margin-top: 28px; margin-bottom: clamp(44px, 6vw, 72px);
-      padding-bottom: clamp(36px, 5vw, 56px); border-bottom: 1px solid var(--line-strong);
+      padding-bottom: clamp(36px, 5vw, 56px); box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
       align-items: center;
     }
     .posko-photos {
@@ -470,14 +470,14 @@
     /* Broadsheet Hairline Grid for 6 Jalur Karya (Live CMS) */
     .karya-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--line-strong);
+      box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);
       border-left: 1px solid var(--line);
     }
     .karya-cell {
       padding: clamp(20px, 2.8vw, 28px);
       background: var(--surface);
       border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
       display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
       transition: background 0.2s;
     }
@@ -495,7 +495,7 @@
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
       display: inline-flex; align-items: center; gap: 6px; padding-top: 10px;
-      border-top: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);
     }
     .karya-cta:hover { color: var(--accent); }
     .cms-meta {
@@ -508,7 +508,7 @@
        ========================================================================= */
     #pintu-terhubung {
       background: #FAF7F2; color: #191714;
-      border-top: 1px solid rgba(25, 23, 20, 0.12);
+      box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);
     }
     .pintasan-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
@@ -529,7 +529,7 @@
     }
 
     .colophon {
-      padding-top: 28px; border-top: 1px solid rgba(25, 23, 20, 0.14);
+      padding-top: 28px; box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
       text-transform: uppercase; color: #5E564C;
@@ -579,7 +579,7 @@
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
       background: #191714; color: #FAF7F2;
-      padding: 10px 18px; border-radius: 999px;
+      padding: 10px 18px; border-radius: 2px;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       visibility: hidden; po-events: none; z-index: 260;
       transition: opacity 0.25s, transform 0.25s;
@@ -611,7 +611,7 @@
     .topbar, .topbar.is-light {
       background: rgba(250, 247, 242, 0.94) !important;
       color: #191714 !important;
-      border-bottom: 1px solid rgba(25, 23, 20, 0.12) !important;
+      box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
     }
     .modal-box {
       box-shadow: 0 24px 60px rgba(25, 23, 20, 0.16) !important;
@@ -620,8 +620,8 @@
     /* Portal Lintas-Indra Section (Act 03B) */
     .act-transmedia {
       background: #FAF7F2;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);
+      box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);
       padding: clamp(64px, 8vw, 108px) 0;
     }
     .tm-header {
@@ -638,7 +638,7 @@
     }
     .stillness-pill {
       display: inline-flex; align-items: center; gap: 10px;
-      padding: 11px 18px; border-radius: 999px;
+      padding: 11px 18px; border-radius: 2px;
       border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink);
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
@@ -685,13 +685,13 @@
     .tm-footer-bar {
       margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 14px;
-      padding-top: 18px; border-top: 1px solid var(--line);
+      padding-top: 18px; box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);
     }
     .portal-direct-links {
       display: flex; flex-wrap: wrap; gap: 10px;
     }
     .portal-chip {
-      padding: 9px 15px; border-radius: 999px;
+      padding: 9px 15px; border-radius: 2px;
       border: 1px solid var(--line-strong); background: #F3EDE2; color: var(--ink);
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
@@ -706,7 +706,7 @@
     
     .temporal-whisper {
       display: inline-flex; align-items: center; gap: 8px;
-      margin-bottom: 14px; padding: 6px 13px; border-radius: 999px;
+      margin-bottom: 14px; padding: 6px 13px; border-radius: 2px;
       background: rgba(140, 90, 43, 0.09); border: 1px solid rgba(140, 90, 43, 0.24);
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
       letter-spacing: 0.06em; color: #5E4323;
@@ -732,7 +732,7 @@
     .coauthor-desc { font-size: 0.92rem; color: var(--ink-2); margin-bottom: 14px; line-height: 1.6; }
     .coauthor-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .preset-chip {
-      padding: 6px 11px; border-radius: 999px;
+      padding: 6px 11px; border-radius: 2px;
       border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink);
       font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em;
     }
@@ -746,7 +746,7 @@
     .coauthor-input:focus { outline: 2px solid #8C5A2B; border-color: #8C5A2B; background: #FFFFFF; }
     .coauthor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
     .btn-download-card {
-      padding: 11px 18px; border-radius: 999px; background: #9E2626; color: #FFFFFF !important;
+      padding: 11px 18px; border-radius: 2px; background: #9E2626; color: #FFFFFF !important;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.09em; text-transform: uppercase;
     }
@@ -767,7 +767,7 @@
     }
     .coauthor-preview-foot {
       font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #5E564C; border-top: 1px solid rgba(25,23,20,0.12);
+      text-transform: uppercase; color: #5E564C; box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);
       padding-top: 8px; display: flex; justify-content: space-between;
     }
 
@@ -841,7 +841,7 @@
             </p>
             <div class="hero-cta-row">
               <a class="btn-primary" href="#meja-buku">Lihat 7 Buku Cetak →</a>
-            <a class="btn-ghost" href="#galeri-komik-live" style="border:1.5px solid #9E2626;color:#9E2626;padding:11px 18px;border-radius:999px;font-family:'Courier Prime',monospace;font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">7 Komik &amp; Proyek Live ↓</a>
+            <a class="btn-ghost" href="#galeri-komik-live" style="border:1.5px solid #9E2626;color:#9E2626;padding:11px 18px;border-radius: 2px;font-family:'Courier Prime',monospace;font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">7 Komik &amp; Proyek Live ↓</a>
               <a class="btn-outline" href="./profil.html">Lihat Profil &amp; Rekam Jejak</a>
             </div>
           </div>
@@ -1543,32 +1543,32 @@
       if (dlBtn) {
         dlBtn.addEventListener('click', () => {
           const text = (coInput && coInput.value.trim()) || 'Berlari cepat tidak pernah menggantikan arah.';
-          const canvas = document.createElement('canvas');
-          canvas.width = 1080; canvas.height = 1350;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#FAF7F2'; ctx.fillRect(0, 0, 1080, 1350);
-          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 36; ctx.strokeRect(18, 18, 1044, 1314);
-          ctx.strokeStyle = '#C9BFA9'; ctx.lineWidth = 2; ctx.strokeRect(56, 56, 968, 1238);
-          ctx.fillStyle = '#8C5A2B'; ctx.font = '600 24px monospace';
-          ctx.fillText('◇  ARAH PULANG · CATATAN JEDA', 110, 150);
-          ctx.fillStyle = '#191714'; ctx.font = "italic 54px 'EB Garamond', serif";
-          const words = ('“' + text + '”').split(' ');
-          let line = '', y = 440;
-          for (let i = 0; i < words.length; i++) {
-            const test = line + words[i] + ' ';
-            if (ctx.measureText(test).width > 860 && i > 0) {
-              ctx.fillText(line.trim(), 110, y); line = words[i] + ' '; y += 78;
-            } else { line = test; }
+          const safeText = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const words = ('“' + safeText + '”').split(/\s+/);
+          const lines = [];
+          let cur = '';
+          for (const w of words) {
+            if ((cur + ' ' + w).trim().length > 30 && cur) { lines.push(cur.trim()); cur = w; }
+            else { cur = (cur + ' ' + w).trim(); }
           }
-          ctx.fillText(line.trim(), 110, y);
-          ctx.strokeStyle = 'rgba(25,23,20,0.16)'; ctx.beginPath(); ctx.moveTo(110, 1140); ctx.lineTo(970, 1140); ctx.stroke();
-          ctx.fillStyle = '#5E564C'; ctx.font = '600 22px monospace';
-          ctx.fillText('AHMADIZZUDDINALQOSAM.GITHUB.IO', 110, 1200);
-          ctx.fillText(todayLabel.toUpperCase(), 760, 1200);
+          if (cur) lines.push(cur.trim());
+          const tspans = lines.map((ln, idx) => '<tspan x="110" dy="' + (idx === 0 ? 0 : 76) + '">' + ln + '</tspan>').join('');
+          const svgDoc = '<?xml version="1.0" encoding="UTF-8"?>'
+            + '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">'
+            + '<rect width="1080" height="1350" fill="#FAF7F2"/>'
+            + '<rect x="36" y="36" width="1008" height="1278" fill="none" stroke="#C9BFA9" stroke-width="2"/>'
+            + '<text x="110" y="150" fill="#8C5A2B" font-family="Courier Prime, monospace" font-size="24" font-weight="700" letter-spacing="3">ARAH PULANG · CATATAN JEDA</text>'
+            + '<text x="110" y="440" fill="#191714" font-family="EB Garamond, serif" font-style="italic" font-size="54">' + tspans + '</text>'
+            + '<text x="110" y="1200" fill="#5E564C" font-family="Courier Prime, monospace" font-size="22" font-weight="700">AHMADIZZUDDINALQOSAM.GITHUB.IO</text>'
+            + '<text x="970" y="1200" text-anchor="end" fill="#5E564C" font-family="Courier Prime, monospace" font-size="22" font-weight="700">' + todayLabel.toUpperCase() + '</text>'
+            + '</svg>';
+          const blob = new Blob([svgDoc], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.download = 'kartu-refleksi-arah-pulang.png';
-          a.href = canvas.toDataURL('image/png');
+          a.download = 'kartu-refleksi-arah-pulang.svg';
+          a.href = url;
           a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
       }
 
@@ -1589,7 +1589,7 @@
   </script>
 
 <section id="galeri-komik-live" aria-label="Pintasan Live Komik Full Ilustrasi dan Proyek Berjalan Arah Pulang" style="max-width:1120px;margin:3.5rem auto 4rem;padding:2.2rem clamp(18px,3.5vw,36px);background:#F6F1E7;border:1.5px solid #D8CEBC;border-radius:14px;color:#191714;">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1.5px solid rgba(25,23,20,0.14);padding-bottom:16px;margin-bottom:20px;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;box-shadow: inset 0 -1px 0 rgba(25, 23, 20, 0.08);padding-bottom:16px;margin-bottom:20px;">
     <div>
       <div style="font-family:'Courier Prime',monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#9E2626;margin-bottom:6px;">
         <span id="apLiveDot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#1E6B45;margin-right:6px;vertical-align:middle;"></span>
@@ -1607,14 +1607,14 @@
   <div id="apLiveCounters" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px;"></div>
 
   <div role="tablist" aria-label="Filter Proyek Live" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
-    <button type="button" class="ap-live-tab is-active" data-filter="all" style="padding:8px 15px;border-radius:999px;border:1.5px solid #191714;background:#191714;color:#FAF7F2;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;">Semua (11)</button>
-    <button type="button" class="ap-live-tab" data-filter="comics" style="padding:8px 15px;border-radius:999px;border:1.5px solid #C9BFA9;background:#FFFFFF;color:#191714;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;">7 Komik Full Ilustrasi</button>
-    <button type="button" class="ap-live-tab" data-filter="projects" style="padding:8px 15px;border-radius:999px;border:1.5px solid #C9BFA9;background:#FFFFFF;color:#191714;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;">Ekosistem &amp; Proyek Berjalan</button>
+    <button type="button" class="ap-live-tab is-active" data-filter="all" style="padding:8px 15px;border-radius: 2px;border:1.5px solid #191714;background:#191714;color:#FAF7F2;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;">Semua (11)</button>
+    <button type="button" class="ap-live-tab" data-filter="comics" style="padding:8px 15px;border-radius: 2px;border:1.5px solid #C9BFA9;background:#FFFFFF;color:#191714;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;">7 Komik Full Ilustrasi</button>
+    <button type="button" class="ap-live-tab" data-filter="projects" style="padding:8px 15px;border-radius: 2px;border:1.5px solid #C9BFA9;background:#FFFFFF;color:#191714;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;">Ekosistem &amp; Proyek Berjalan</button>
   </div>
 
   <div id="apLiveGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;"></div>
 
-  <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(25,23,20,0.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-family:'Courier Prime',monospace;font-size:11.5px;color:#5E564C;">
+  <div style="margin-top:18px;padding-top:14px;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-family:'Courier Prime',monospace;font-size:11.5px;color:#5E564C;">
     <span id="apLiveAuditBadge">Status Arsip: Terverifikasi &amp; Siap Akses</span>
     <a href="./ruang-baca-3mode.html" style="color:#9E2626;font-weight:700;text-decoration:underline;">Masuk Ruang Baca 3-Mode Lengkap →</a>
   </div>
@@ -1656,17 +1656,17 @@
     if (activeFilter === 'all' || activeFilter === 'comics') {
       (data.comics || []).forEach(c => {
         cards.push(
-          '<article style="background:#FFFFFF;border:1px solid #DED5C5;border-top:3.5px solid ' + (c.accent || '#1E3A4C') + ';border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
+          '<article style="background:#FFFFFF;border:1px solid #DED5C5;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
             '<div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
                 '<span style="font-family:Courier Prime,monospace;font-size:11px;font-weight:700;color:' + (c.accent || '#1E3A4C') + ';">' + c.code + ' · KOMIK FULL</span>' +
-                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:#E7F4EE;color:#1E6B45;">' + c.status + '</span>' +
+                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius: 2px;background:#E7F4EE;color:#1E6B45;">' + c.status + '</span>' +
               '</div>' +
               '<h3 style="font-family:EB Garamond,serif;font-size:20px;line-height:1.2;margin:0 0 4px 0;color:#191714;">' + c.title + '</h3>' +
               '<p style="font-size:13.5px;color:#4A453D;margin:0 0 8px 0;line-height:1.45;">' + c.subtitle + '</p>' +
               '<div style="font-family:Courier Prime,monospace;font-size:10.5px;color:#6A5F55;">' + c.dna + '</div>' +
             '</div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid #EFE9DD;">' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);">' +
               '<a href="' + c.web_url + '" style="flex:1;text-align:center;padding:8px 10px;border-radius:7px;background:#191714;color:#FAF7F2;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">Baca Webtoon →</a>' +
               '<a href="' + c.pdf_url + '" target="_blank" rel="noopener" style="padding:8px 10px;border-radius:7px;border:1px solid #C9BFA9;background:#FAF7F2;color:#191714;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">PDF Drive</a>' +
             '</div>' +
@@ -1681,16 +1681,16 @@
         const pillFg = isLive ? '#1E6B45' : '#8C5A2B';
         const ext = p.url.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
         cards.push(
-          '<article style="background:#FAF7F2;border:1px solid #D8CEBC;border-top:3.5px solid #9E2626;border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
+          '<article style="background:#FAF7F2;border:1px solid #D8CEBC;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
             '<div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
                 '<span style="font-family:Courier Prime,monospace;font-size:11px;font-weight:700;color:#9E2626;">' + p.code + ' · EKOSISTEM</span>' +
-                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:' + pillBg + ';color:' + pillFg + ';">' + p.status + '</span>' +
+                '<span style="font-family:Courier Prime,monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius: 2px;background:' + pillBg + ';color:' + pillFg + ';">' + p.status + '</span>' +
               '</div>' +
               '<h3 style="font-family:EB Garamond,serif;font-size:19px;line-height:1.2;margin:0 0 5px 0;color:#191714;">' + p.title + '</h3>' +
               '<p style="font-size:13.5px;color:#4A453D;margin:0;line-height:1.45;">' + p.desc + '</p>' +
             '</div>' +
-            '<div style="padding-top:8px;border-top:1px solid #E5DCCB;">' +
+            '<div style="padding-top:8px;box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.08);">' +
               '<a href="' + p.url + '"' + ext + ' style="display:inline-block;padding:8px 12px;border-radius:7px;background:#9E2626;color:#FFFFFF;font-family:Space Grotesk,sans-serif;font-size:12px;font-weight:700;text-decoration:none;">' + p.cta + ' →</a>' +
             '</div>' +
           '</article>'
