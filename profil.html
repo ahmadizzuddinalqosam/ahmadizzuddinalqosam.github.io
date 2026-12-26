@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Profil &amp; Rekam Jejak — Ahmad Izzuddin Al Qosam, S.H. (Arah Pulang)</title>
   <meta name="description" content="Lampiran resmi & rekam jejak terverifikasi Ahmad Izzuddin Al Qosam, S.H. — Founder Arah Pulang, Kepala Bidang Pendidikan Yayasan Pondok Pesantren Modern Al-Jairy, dan Pembina Tahsin Majelis Ta'lim Al Muttaqin." />
@@ -110,7 +111,7 @@
       position: sticky; top: 0; z-index: 100;
       background: rgba(250, 247, 242, 0.94);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(25, 23, 20, 0.12);
+      box-shadow: 0 1px 0 rgba(25, 23, 20, 0.12);
       color: var(--ink);
       transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
     }
@@ -135,7 +136,7 @@
     }
     .nav-links a:hover { opacity: 1; }
     .btn-contact-nav {
-      padding: 7px 15px; border-radius: 999px; background: #9E2626; color: #FFFFFF;
+      padding: 7px 15px; border-radius: 6px; background: #9E2626; color: #FFFFFF;
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
     }
@@ -156,7 +157,7 @@
 
     /* ACT 01: OBSIDIAN MONOGRAPH COVER */
     .dossier-strip {
-      border-bottom: 1px solid rgba(25, 23, 20, 0.12); background: var(--surface-card);
+      box-shadow: 0 1px 0 rgba(25, 23, 20, 0.12); background: var(--surface-card);
     }
     .dossier-strip-inner {
       max-width: var(--max-w); margin: 0 auto; padding: 10px var(--pad-x);
@@ -203,7 +204,7 @@
       border-radius: 10px; overflow: hidden;
     }
     .plate-bar {
-      padding: 9px 14px; border-bottom: 1px solid rgba(25, 23, 20, 0.12);
+      padding: 9px 14px; box-shadow: 0 1px 0 rgba(25, 23, 20, 0.12);
       font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
       text-transform: uppercase; color: #8C5A2B;
     }
@@ -214,8 +215,8 @@
     .stats-ledger {
       margin-top: clamp(36px, 5vw, 56px);
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid rgba(25, 23, 20, 0.22);
-      border-bottom: 1px solid rgba(25, 23, 20, 0.22);
+      box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.22);
+      box-shadow: 0 1px 0 rgba(25, 23, 20, 0.22);
     }
     .stat-cell { padding: 22px 18px; border-right: 1px solid rgba(25, 23, 20, 0.12); }
     .stat-cell:last-child { border-right: none; }
@@ -234,26 +235,26 @@
     }
     .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
-      padding: 8px 13px; border-radius: 999px;
+      padding: 8px 13px; border-radius: 6px;
       border: 1px solid var(--line-strong); background: var(--surface);
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
     }
     .filter-btn.active { background: #12110F; border-color: #12110F; color: #FFFFFF; }
     .proof-toggle {
-      padding: 8px 14px; border-radius: 999px;
+      padding: 8px 14px; border-radius: 6px;
       border: 1px solid #9E1F21; background: var(--surface); color: #9E1F21;
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
     }
     .proof-toggle.active { background: #9E1F21; color: #FFFFFF; }
 
-    .ledger-list { border-top: 1.5px solid #12110F; }
+    .ledger-list { box-shadow: inset 0 1.5px 0 #12110F; }
     .ledger-row {
       display: grid; grid-template-columns: minmax(0, 0.32fr) minmax(0, 0.68fr);
       gap: clamp(18px, 4vw, 52px);
       padding: clamp(26px, 4vw, 40px) 0;
-      border-bottom: 1px solid var(--line-strong);
+      box-shadow: 0 1px 0 var(--line-strong);
     }
     .ledger-row.hidden { display: none; }
     .ledger-index {
@@ -283,7 +284,7 @@
     .ext-link:hover { border-color: #9E1F21; color: #9E1F21; }
 
     body.proof-on [data-proof] {
-      background: rgba(158, 31, 33, 0.12); border-bottom: 2px solid #9E1F21;
+      background: rgba(158, 31, 33, 0.12); box-shadow: 0 2px 0 #9E1F21;
       padding: 1px 4px; border-radius: 3px;
     }
 
@@ -306,7 +307,7 @@
       font-weight: 500; line-height: 1.1; margin-bottom: 26px;
     }
     .ethics-list { display: flex; flex-direction: column; gap: 18px; }
-    .ethics-item { padding-top: 16px; border-top: 1px solid currentColor; border-top-color: rgba(128,128,128,0.25); }
+    .ethics-item { padding-top: 16px; box-shadow: inset 0 1px 0 currentColor; border-top-color: rgba(128,128,128,0.25); }
     .ethics-item h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
     .split-do .ethics-item p { font-size: 14.2px; color: #2E2B25; line-height: 1.65; }
     .split-dont .ethics-item p { font-size: 14.2px; color: #3A352E; line-height: 1.65; }
@@ -339,7 +340,7 @@
     .bio-len { font-family: var(--font-mono); font-size: 10px; color: #5E564C; }
     .bio-body { font-size: 14.5px; color: #3A352E; line-height: 1.75; }
 
-    footer { background: var(--bg); border-top: 1px solid rgba(25, 23, 20, 0.12); padding: 30px 0 38px; }
+    footer { background: var(--bg); box-shadow: inset 0 1px 0 rgba(25, 23, 20, 0.12); padding: 30px 0 38px; }
     .footer-inner {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #5E564C;
@@ -369,7 +370,7 @@
     .contact-sub { font-family: var(--font-mono); font-size: 10.5px; color: #5E564C; font-weight: 500; }
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: #191714; color: #FAF7F2; padding: 10px 18px; border-radius: 999px;
+      background: #191714; color: #FAF7F2; padding: 10px 18px; border-radius: 6px;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600; opacity: 0; pointer-events: none; z-index: 260;
       transition: opacity 0.25s, transform 0.25s;
     }
@@ -379,7 +380,7 @@
       .hero-grid, .ledger-row, .split-ethics, .human-grid, .bio-grid { grid-template-columns: 1fr; }
       .stats-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat-cell:nth-child(2) { border-right: none; }
-      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid rgba(25, 23, 20, 0.12); }
+      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { box-shadow: 0 1px 0 rgba(25, 23, 20, 0.12); }
       .nav-links { display: none; }
     }
     @media (max-width: 400px) {
@@ -395,8 +396,8 @@
     /* V19: Interactive Harry Beck Topology Map (100% Daylight) */
     .act-topology {
       background: #F3EDE2;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 var(--line);
+      box-shadow: 0 1px 0 var(--line);
       padding: clamp(44px, 6vw, 76px) 0;
     }
     .topo-card {
@@ -408,7 +409,7 @@
     }
     .topo-head {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+      gap: 10px; margin-bottom: 18px; padding-bottom: 12px; box-shadow: 0 1px 0 var(--line);
     }
     .topo-title {
       font-family: var(--font-serif); font-size: clamp(1.5rem, 2.8vw, 2.1rem);
@@ -423,7 +424,7 @@
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
     }
     .topo-pill {
-      padding: 8px 14px; border-radius: 999px;
+      padding: 8px 14px; border-radius: 6px;
       border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink);
       font-family: var(--font-mono); font-size: 11px; font-weight: 500;
       letter-spacing: 0.05em; transition: all 0.2s var(--ease);
@@ -441,7 +442,7 @@
     .topo-detail a {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
-      color: #9E2626; border-bottom: 1px solid #9E2626; padding-bottom: 2px;
+      color: #9E2626; box-shadow: 0 1px 0 #9E2626; padding-bottom: 2px;
     }
 
     /* V19: Portal Lintas-Indra Strip (Utuh & Berfungsi Penuh) */
@@ -464,7 +465,7 @@
     .portal-bridge-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-portal-ochre {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 18px; border-radius: 999px;
+      padding: 11px 18px; border-radius: 6px;
       background: #8C5A2B; color: #FFFFFF !important;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.09em; text-transform: uppercase;
@@ -472,7 +473,7 @@
     .btn-portal-ochre:hover { background: #70451E; }
     .btn-portal-ghost {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 16px; border-radius: 999px;
+      padding: 11px 16px; border-radius: 6px;
       border: 1px solid var(--line-strong); background: #FAF7F2; color: var(--ink) !important;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
@@ -499,7 +500,7 @@
       font-family: var(--font-sans); font-size: 0.92rem;
     }
     .mc-coauthor-btn {
-      padding: 10px 16px; border-radius: 999px; background: #9E2626; color: #FFFFFF !important;
+      padding: 10px 16px; border-radius: 6px; background: #9E2626; color: #FFFFFF !important;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
     }
@@ -524,7 +525,7 @@
     .cv-tab {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 8px 14px; border-radius: 999px;
+      padding: 8px 14px; border-radius: 6px;
       border: 1px solid var(--line-strong); background: var(--surface-card); color: var(--ink-2);
       transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
@@ -725,8 +726,8 @@
               </ul>
               <div class="ledger-links">
                 <a class="ext-link" href="./index.html#meja-buku">Lihat 7 Buku 3D →</a>
-                <a class="ext-link" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20ATS%20(ID%20PDF)%20resmi." target="_blank" rel="noopener">CV Versi ATS (PDF) ↗</a>
-                <a class="ext-link" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20Kreatif%20(ID%20PDF)%20resmi." target="_blank" rel="noopener">CV Versi Kreatif (PDF) ↗</a>
+                <a class="ext-link" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20ATS%20(ID%20PDF)%20resmi." target="_blank" rel="noopener noreferrer">CV Versi ATS (PDF) ↗</a>
+                <a class="ext-link" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20Kreatif%20(ID%20PDF)%20resmi." target="_blank" rel="noopener noreferrer">CV Versi Kreatif (PDF) ↗</a>
               </div>
             </div>
           </article>
@@ -746,8 +747,8 @@
                 <li><strong>Tata Kelola Wali Murid:</strong> Memimpin kepanitiaan Penerimaan Murid Baru (SPMB) yang tertib dan terukur.</li>
               </ul>
               <div class="ledger-links">
-                <a class="ext-link" href="https://aljairy.sch.id" target="_blank" rel="noopener" data-proof>aljairy.sch.id ↗</a>
-                <a class="ext-link" href="https://www.instagram.com/aljairy.official/" target="_blank" rel="noopener">@aljairy.official ↗</a>
+                <a class="ext-link" href="https://aljairy.sch.id" target="_blank" rel="noopener noreferrer" data-proof>aljairy.sch.id ↗</a>
+                <a class="ext-link" href="https://www.instagram.com/aljairy.official/" target="_blank" rel="noopener noreferrer">@aljairy.official ↗</a>
               </div>
             </div>
           </article>
@@ -767,7 +768,7 @@
                 <li><strong>18+ Seri Buku Pembinaan &amp; 4 Game Edukasi Anak:</strong> Modul cetak A5 dan permainan bebas iklan.</li>
               </ul>
               <div class="ledger-links">
-                <a class="ext-link" href="https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" target="_blank" rel="noopener" data-proof>Portal Live Al Muttaqin ↗</a>
+                <a class="ext-link" href="https://ahmadizzuddinalqosam.github.io/Al-Muttaqin-Family-Ecosystem/" target="_blank" rel="noopener noreferrer" data-proof>Portal Live Al Muttaqin ↗</a>
               </div>
             </div>
           </article>
@@ -780,10 +781,10 @@
             <div>
               <h3 class="ledger-title">Jejaring Organisasi &amp; Ruang Dialog Masyarakat</h3>
               <ul class="ledger-bullets">
-                <li><strong data-proof>Pembina — Organisasi Pemuda Moresco 05</strong> (Ketua Umum 2018–2023) · <a href="https://www.instagram.com/moresco_05/" target="_blank" rel="noopener">@moresco_05</a></li>
-                <li><strong data-proof>Anggota — Halqoturrohmah Indonesia</strong> (MC Talkshow 2026) · <a href="https://www.instagram.com/halqoturrohmah_/" target="_blank" rel="noopener">@halqoturrohmah_</a></li>
-                <li><strong data-proof>Founder — FOSMAJA UIN SMH Banten</strong> (Wakil Ketua Umum 2019–2022) · <a href="https://www.instagram.com/fosmaja_official/" target="_blank" rel="noopener">@fosmaja_official</a></li>
-                <li><strong data-proof>Founder — Tongkrongan Pemuda Pergerakan</strong> &amp; <em>Ngopi &amp; Ngebuku</em> · <a href="https://www.instagram.com/tongkrongan_pemuda_pergerakan/" target="_blank" rel="noopener">@tongkrongan_pemuda_pergerakan</a></li>
+                <li><strong data-proof>Pembina — Organisasi Pemuda Moresco 05</strong> (Ketua Umum 2018–2023) · <a href="https://www.instagram.com/moresco_05/" target="_blank" rel="noopener noreferrer">@moresco_05</a></li>
+                <li><strong data-proof>Anggota — Halqoturrohmah Indonesia</strong> (MC Talkshow 2026) · <a href="https://www.instagram.com/halqoturrohmah_/" target="_blank" rel="noopener noreferrer">@halqoturrohmah_</a></li>
+                <li><strong data-proof>Founder — FOSMAJA UIN SMH Banten</strong> (Wakil Ketua Umum 2019–2022) · <a href="https://www.instagram.com/fosmaja_official/" target="_blank" rel="noopener noreferrer">@fosmaja_official</a></li>
+                <li><strong data-proof>Founder — Tongkrongan Pemuda Pergerakan</strong> &amp; <em>Ngopi &amp; Ngebuku</em> · <a href="https://www.instagram.com/tongkrongan_pemuda_pergerakan/" target="_blank" rel="noopener noreferrer">@tongkrongan_pemuda_pergerakan</a></li>
               </ul>
               <div class="ledger-links">
                 <button class="ext-link" type="button" id="openContactForum">Undang Forum / Kolaborasi →</button>
@@ -835,7 +836,7 @@
               Di luar meja tulis, forum diskusi, dan tata kelola lembaga, Izzuddin menjalani keseharian sederhana sebagai suami dan ayah di Jakarta Barat. Seluruh karya <strong>Arah Pulang Press</strong> tumbuh dari dukungan penuh keluarga inti—istri, orang tua (<strong>Abi &amp; Umi</strong>), dan saudara-saudara yang menjadi pembaca kritis pertama sebelum sebuah naskah keluar ke publik.
             </p>
             <p>
-              Agar kepala tetap membumi, ia senang menepi sejenak ke ruang terbuka, aktif bersepeda untuk mobilitas kerja dan jarak dekat bersama semangat <a href="https://www.instagram.com/pedaloglek26/" target="_blank" rel="noopener">Komunitas Pedal Oglek</a>, serta menjaga silaturahmi seni tradisi bersama <a href="https://www.instagram.com/laskar_marimas_jakarta/" target="_blank" rel="noopener">Tim Marawis LMJ</a>—akar seni musik Islami yang pernah membawanya melatih di beberapa madrasah dan meraih apresiasi Terbaik I Kategori Seni Musik Islami dari Suku Dinas Kebudayaan Jakarta Barat. Di waktu luang, ia juga senang mengoprek kendaraan harian di komunitas riding &amp; modifikasi hingga menata <strong>aquascape</strong>.
+              Agar kepala tetap membumi, ia senang menepi sejenak ke ruang terbuka, aktif bersepeda untuk mobilitas kerja dan jarak dekat bersama semangat <a href="https://www.instagram.com/pedaloglek26/" target="_blank" rel="noopener noreferrer">Komunitas Pedal Oglek</a>, serta menjaga silaturahmi seni tradisi bersama <a href="https://www.instagram.com/laskar_marimas_jakarta/" target="_blank" rel="noopener noreferrer">Tim Marawis LMJ</a>—akar seni musik Islami yang pernah membawanya melatih di beberapa madrasah dan meraih apresiasi Terbaik I Kategori Seni Musik Islami dari Suku Dinas Kebudayaan Jakarta Barat. Di waktu luang, ia juga senang mengoprek kendaraan harian di komunitas riding &amp; modifikasi hingga menata <strong>aquascape</strong>.
             </p>
           </div>
         </div>
@@ -907,8 +908,8 @@
               <p class="bio-body">Format satu kolom murni tanpa foto, tabel tata letak, atau elemen grafis agar terbaca sempurna oleh sistem seleksi otomatis (ATS), tim HRD, lembaga pendidikan formal, maupun pengajuan administrasi resmi.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-              <a class="btn-primary" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20CV%20ATS%20Indonesia%20(PDF)." target="_blank" rel="noopener">Minta CV ATS ID via WA ↗</a>
-              <a class="btn-outline" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20ATS%20(ID%20PDF)%20resmi." target="_blank" rel="noopener">Buka di Drive ↗</a>
+              <a class="btn-primary" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20CV%20ATS%20Indonesia%20(PDF)." target="_blank" rel="noopener noreferrer">Minta CV ATS ID via WA ↗</a>
+              <a class="btn-outline" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20ATS%20(ID%20PDF)%20resmi." target="_blank" rel="noopener noreferrer">Buka di Drive ↗</a>
             </div>
           </div>
 
@@ -921,8 +922,8 @@
               <p class="bio-body">Edisi visual terang (100% Daylight Ivory) yang memuat potret otentik dan peta topologi 4 jalur karya menuju 1 poros nyata. Ideal untuk panitia acara, kolaborasi lintas lembaga, penerbit, dan pembaca publik.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-              <a class="btn-primary" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20CV%20Kreatif%20Indonesia%20(PDF)." target="_blank" rel="noopener">Minta CV Kreatif ID via WA ↗</a>
-              <a class="btn-outline" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20Kreatif%20(ID%20PDF)%20resmi." target="_blank" rel="noopener">Buka di Drive ↗</a>
+              <a class="btn-primary" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20CV%20Kreatif%20Indonesia%20(PDF)." target="_blank" rel="noopener noreferrer">Minta CV Kreatif ID via WA ↗</a>
+              <a class="btn-outline" href="https://wa.me/6285171108518?text=Halo%20Mas%20Ahmad%2C%20saya%20ingin%20meminta%20berkas%20CV%20Kreatif%20(ID%20PDF)%20resmi." target="_blank" rel="noopener noreferrer">Buka di Drive ↗</a>
             </div>
           </div>
 
@@ -935,7 +936,7 @@
               <p class="bio-body">Clean, machine-parseable English resume with zero photos, graphics, or layout tables—calibrated for international HR teams, global NGOs, scholarship committees, and automated applicant tracking systems.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-              <a class="btn-primary" href="https://wa.me/6285171108518?text=Hello%20Ahmad%2C%20I%20would%20like%20to%20request%20your%20ATS%20CV%20(EN%20PDF)." target="_blank" rel="noopener">Request ATS CV (EN) ↗</a>
+              <a class="btn-primary" href="https://wa.me/6285171108518?text=Hello%20Ahmad%2C%20I%20would%20like%20to%20request%20your%20ATS%20CV%20(EN%20PDF)." target="_blank" rel="noopener noreferrer">Request ATS CV (EN) ↗</a>
               <a class="btn-outline" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Request%20ATS%20CV%20EN">Request via Email ↗</a>
             </div>
           </div>
@@ -949,7 +950,7 @@
               <p class="bio-body">100% Daylight Ivory editorial dossier featuring an authentic stage portrait and a 4-track work topology map. Designed for international conference hosts, publishers, and cross-border institutional partners.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-              <a class="btn-primary" href="https://wa.me/6285171108518?text=Hello%20Ahmad%2C%20I%20would%20like%20to%20request%20your%20Creative%20CV%20(EN%20PDF)." target="_blank" rel="noopener">Request Creative CV (EN) ↗</a>
+              <a class="btn-primary" href="https://wa.me/6285171108518?text=Hello%20Ahmad%2C%20I%20would%20like%20to%20request%20your%20Creative%20CV%20(EN%20PDF)." target="_blank" rel="noopener noreferrer">Request Creative CV (EN) ↗</a>
               <a class="btn-outline" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Request%20Creative%20CV%20EN">Request via Email ↗</a>
             </div>
           </div>
@@ -978,9 +979,9 @@
       <div class="modal-kicker">Pilih Jalur Kontak</div>
       <h3 class="modal-title" id="contactTitle">Mau menghubungi lewat mana?</h3>
       <div class="contact-list">
-        <a class="contact-item" href="https://wa.me/6285171108518" target="_blank" rel="noopener"><span>Chat via WhatsApp</span><span class="contact-sub">Paling Cepat →</span></a>
-        <a class="contact-item" href="https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com" target="_blank" rel="noopener"><span>Buka di Gmail</span><span class="contact-sub">Email Resmi →</span></a>
-        <a class="contact-item" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener"><span>DM Instagram @izzuddin29_</span><span class="contact-sub">Santai →</span></a>
+        <a class="contact-item" href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer"><span>Chat via WhatsApp</span><span class="contact-sub">Paling Cepat →</span></a>
+        <a class="contact-item" href="https://mail.google.com/mail/?view=cm&to=ahmadizzuddinalqosam@gmail.com" target="_blank" rel="noopener noreferrer"><span>Buka di Gmail</span><span class="contact-sub">Email Resmi →</span></a>
+        <a class="contact-item" href="https://www.instagram.com/izzuddin29_/" target="_blank" rel="noopener noreferrer"><span>DM Instagram @izzuddin29_</span><span class="contact-sub">Santai →</span></a>
         <a class="contact-item" href="mailto:ahmadizzuddinalqosam@gmail.com"><span>Aplikasi Email Bawaan</span><span class="contact-sub">Mail / Outlook</span></a>
         <button class="contact-item" type="button" id="copyEmailBtn"><span>Salin Email</span><span class="contact-sub">ahmadizzuddinalqosam@gmail.com</span></button>
       </div>
