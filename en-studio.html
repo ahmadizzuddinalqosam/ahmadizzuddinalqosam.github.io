@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ahmad Izzuddin Al Qosam — Idea-to-Ecosystem Book & Zero-Server Web Studio</title>
   <meta name="description" content="Fixed-scope Zero-Server Websites, Print-Ready Non-Fiction Books, and Done-For-You Executive Idea-to-Ecosystem Production. 32 books and 7 live web hubs shipped. Built once, owned forever." />
@@ -33,7 +34,7 @@
     a:hover { text-decoration: underline; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
     header {
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border);
       background-color: var(--surface);
       position: sticky;
       top: 0;
@@ -78,7 +79,7 @@
     .btn-outline:hover { background-color: var(--surface-alt); color: var(--accent); }
     .hero {
       padding: 64px 0 48px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border);
     }
     .eyebrow {
       display: inline-block;
@@ -104,11 +105,11 @@
       gap: 14px;
       margin-top: 40px;
       padding-top: 28px;
-      border-top: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--border);
     }
     .proof-item strong { display: block; font-size: 1.25rem; color: var(--accent); font-family:'EB Garamond', serif; }
     .proof-item span { font-size: 0.88rem; color: var(--muted); }
-    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 56px 0; box-shadow: 0 1px 0 var(--border); }
     h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 12px; }
     .sec-sub { color: var(--muted); max-width: 64ch; margin-bottom: 32px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
@@ -209,7 +210,7 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
+  <header><img src="./favicon.png" alt="Arah Pulang" width="24" height="24" style="display:inline-block;vertical-align:middle;margin-right:8px;border-radius:4px;" />
     <div class="wrap nav">
       <div class="brand">Ahmad Izzuddin Al Qosam — Studio</div>
       <nav class="nav-links" aria-label="Primary">
