@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Pintu Ekosistem Karya &amp; Ruang Baca 3-Mode — Arah Pulang Press</title>
 <style>
@@ -20,7 +21,7 @@
   .lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .tab {
-    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line);
     background: var(--card); color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer;
   }
   .tab.active { background: var(--forest); color: #FFFFFF; border-color: var(--forest); }
@@ -58,7 +59,7 @@
     background: var(--forest); color: #FFFFFF; text-decoration: none; font-size: 0.85rem; font-weight: 700;
   }
   .btn-outline { background: transparent; color: var(--forest); border: 1px solid var(--forest); }
-  .footer { margin-top: 28px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .footer { margin-top: 28px; font-size: 0.82rem; color: var(--muted); box-shadow: inset 0 1px 0 var(--line); padding-top: 14px; }
 
   .lyrics-box {
     margin-top: 14px; padding: 14px 16px; border-radius: 10px;
@@ -111,7 +112,7 @@
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;700&family=Syne:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body><img src="./favicon.png" alt="Arah Pulang" width="24" height="24" style="display:inline-block;vertical-align:middle;margin-right:8px;border-radius:4px;" />
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 <main id="main-content" class="wrap">
   <div class="brand">Arah Pulang Press · Pintu Ekosistem Karya &amp; Ruang Baca 3-Mode</div>
