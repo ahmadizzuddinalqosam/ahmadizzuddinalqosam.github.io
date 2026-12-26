@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pemesanan Resmi Buku Cetak &amp; E-Book PDF — Ahmad Izzuddin Al Qosam, S.H. | Arah Pulang Press</title>
 <meta name="description" content="Pemesanan resmi 7 buku edisi cetak terbatas dan 7 E-Book PDF instan Arah Pulang Press karya Ahmad Izzuddin Al Qosam, S.H. Tersedia juga edisi lintas bahasa (Inggris, Melayu, Arab-Inggris).">
@@ -39,7 +40,7 @@
   .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
   .topbar {
     display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
+    padding-bottom: 16px; box-shadow: 0 1px 0 var(--line); margin-bottom: 22px;
     flex-wrap: wrap; gap: 10px;
   }
   .brand { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); text-decoration: none; }
@@ -48,13 +49,13 @@
   .nav-back:hover { color: var(--accent); }
   .global-pill {
     font-size: 0.8rem; font-weight: 700; color: #FFFFFF; background: var(--forest);
-    padding: 6px 13px; border-radius: 999px; text-decoration: none;
+    padding: 6px 13px; border-radius: 6px; text-decoration: none;
   }
   .global-pill:hover { opacity: 0.92; }
   .kicker {
     display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
     text-transform: uppercase; color: var(--accent); background: #F5E6DF;
-    padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    padding: 4px 12px; border-radius: 6px; margin-bottom: 12px;
   }
   h1 {
     font-family: 'EB Garamond', serif;
@@ -74,13 +75,13 @@
   }
   h2 {
     font-family:'EB Garamond', serif; font-size: 1.25rem; color: var(--navy);
-    margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    margin-bottom: 14px; padding-bottom: 8px; box-shadow: 0 1px 0 var(--line);
   }
   .tabs {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
   }
   .tab-btn {
-    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+    padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line);
     background: var(--paper); color: var(--muted); font-size: 0.82rem; font-weight: 700;
     cursor: pointer; font-family: inherit;
   }
@@ -95,7 +96,7 @@
   .cat-header.bundle { color: var(--navy); background: #EAEFF4; }
   .item-row {
     display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    padding: 12px 10px; border-bottom: 1px solid rgba(28,32,30,0.08); border-radius: 10px;
+    padding: 12px 10px; box-shadow: 0 1px 0 rgba(28,32,30,0.08); border-radius: 10px;
   }
   .item-row.selected { background: #FAF4EE; }
   .item-row:last-child { border-bottom: none; }
@@ -103,7 +104,7 @@
   .item-title { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
   .badge {
     display: inline-block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    letter-spacing: 0.05em; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: middle;
   }
   .badge-pdf { background: #DCFCE7; color: #166534; }
   .badge-print { background: #FDE8E1; color: #9A3412; }
@@ -134,7 +135,7 @@
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+    padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 0.92rem;
     cursor: pointer; border: 1.5px solid transparent; text-decoration: none; font-family: inherit;
   }
   .btn-primary { background: var(--accent); color: #FFFFFF; }
@@ -145,7 +146,7 @@
   }
   footer {
     margin-top: 32px; text-align: center; font-size: 0.83rem; color: var(--muted);
-    padding-top: 18px; border-top: 1px solid var(--line);
+    padding-top: 18px; box-shadow: inset 0 1px 0 var(--line);
   }
   @media (max-width: 600px) {
     .item-row { flex-wrap: wrap; }
@@ -182,7 +183,7 @@
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 <main id="main-content" class="wrap">
   <div class="topbar">
-    <a class="brand" href="https://ahmadizzuddinalqosam.github.io/">Ahmad Izzuddin Al Qosam, S.H. · Arah Pulang Press</a>
+    <a class="brand" href="https://ahmadizzuddinalqosam.github.io/"><img src="./favicon.png" alt="Arah Pulang" width="24" height="24" style="display:inline-block;vertical-align:middle;margin-right:8px;border-radius:4px;" />Ahmad Izzuddin Al Qosam, S.H. · Arah Pulang Press</a>
     <div class="top-links">
       <a class="nav-back" href="ruang-baca-3mode.html">Ruang Baca 3-Mode &amp; OST</a>
         <a class="global-pill" href="global-books.html">Global &amp; Cross-Language (USD) →</a>
