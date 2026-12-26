@@ -45,8 +45,8 @@
   <style>
     
     :root {
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Cormorant Garamond', 'EB Garamond', serif;
+      --font-sans: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --max-w: 1180px;
@@ -633,6 +633,7 @@
 }
 
 </style>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -1102,7 +1103,7 @@
         });
       }
     
-      // V3.1 Jiwa 1: Lantern Temporal Status
+      // Jiwa 1: Lantern Temporal Status
       (function initPpLantern() {
         const h = new Date().getHours();
         const el = document.getElementById('ppLanternText');
@@ -1113,7 +1114,7 @@
         else el.textContent = 'Malam di Posko · Lampu singgah menyala untuk siapa pun yang lelah berpura-pura.';
       })();
 
-      // V3.1 Jiwa 2: Peracik Meja Posko 90 Menit (Organik — Tanpa Kartu PNG)
+      // Jiwa 2: Peracik Meja Posko 90 Menit (Organik — Tanpa Kartu PNG)
       const PP_TOPICS = {
         pulang: {
           title: 'PULANG — Berhenti Berlari di Arah yang Keliru',
@@ -1247,7 +1248,7 @@
         });
       }
 
-      // V3.1 Jiwa 3: Hidden Craft 94%+ Scroll
+      // Jiwa 3: Hidden Craft 94%+ Scroll
       const ppSeal = document.getElementById('ppHiddenSeal');
       if (ppSeal) {
         const checkPp = () => {
