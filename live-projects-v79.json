@@ -22,7 +22,6 @@
       "status": "LIVE",
       "badge": "8 Hal · Balon Dialog · QR ECC-H 30%",
       "web_url": "./komik-full-ap01-pulang.html",
-      "pdf_url": "https://drive.google.com/file/d/1CX2cApeXKGWFXuON4r6xusuFKpEzSKSF/view?usp=drivesdk",
       "book_url": "./pintu-pulang.html"
     },
     {
@@ -34,7 +33,6 @@
       "status": "LIVE",
       "badge": "8 Hal · Balon Dialog · QR ECC-H 30%",
       "web_url": "./komik-full-ap02-mendobrak-pola.html",
-      "pdf_url": "https://drive.google.com/file/d/1995mFl2inMSpvfy088DKx9-3bRu0hlEz/view?usp=drivesdk",
       "book_url": "./mendobrak-pola.html"
     },
     {
@@ -46,7 +44,6 @@
       "status": "LIVE",
       "badge": "8 Hal · Balon Dialog · QR ECC-H 30%",
       "web_url": "./komik-full-ap03-sebuah-kecerdasan-buatan.html",
-      "pdf_url": "https://drive.google.com/file/d/1mf5Rf7YAJ52QX5a_mBM-hO4MkTv38Iho/view?usp=drivesdk",
       "book_url": "./sebuah-kecerdasan-buatan.html"
     },
     {
@@ -58,7 +55,6 @@
       "status": "LIVE",
       "badge": "8 Hal · Balon Dialog · QR ECC-H 30%",
       "web_url": "./komik-full-ap04-kompas-lembaga.html",
-      "pdf_url": "https://drive.google.com/file/d/1eZZqtIPx4hF6TFd3_MgE5zQSz4pG1j_a/view?usp=drivesdk",
       "book_url": "./kompas-lembaga.html"
     },
     {
@@ -70,7 +66,6 @@
       "status": "LIVE",
       "badge": "8 Hal · Balon Dialog · QR ECC-H 30%",
       "web_url": "./komik-full-ap05-semesta-karya.html",
-      "pdf_url": "https://drive.google.com/file/d/1p2FYMDPOqOByRx5SgQFNKp8o823Es0Gq/view?usp=drivesdk",
       "book_url": "./semesta-karya.html"
     },
     {
@@ -82,7 +77,6 @@
       "status": "LIVE",
       "badge": "8 Hal · Balon Dialog · QR ECC-H 30%",
       "web_url": "./komik-full-ap06-kepala-tenang.html",
-      "pdf_url": "https://drive.google.com/file/d/1XxEOAt1OqlCR1_AWONRFoy9ly3__S_QU/view?usp=drivesdk",
       "book_url": "./kepala-tenang.html"
     },
     {
@@ -94,7 +88,6 @@
       "status": "LIVE",
       "badge": "8 Hal · Balon Dialog · QR ECC-H 30%",
       "web_url": "./komik-full-ap07-mengapa-semua-ini-dibangun.html",
-      "pdf_url": "https://drive.google.com/file/d/1xvhnXh7_tTOFAEExztIfIzesL_SDGzxT/view?usp=drivesdk",
       "book_url": "./hulu-ke-hilir.html"
     }
   ],
@@ -112,8 +105,8 @@
       "title": "Brosur B2B Kompas Lembaga (6 Bagian · V7.9)",
       "desc": "Proposal resmi tata kelola Rapi SDM, Rapi Admin, & Rapi Buku/Web berstandar LRN-112 dengan tipografi OFL.",
       "status": "LIVE",
-      "url": "https://drive.google.com/file/d/1UGNDaHk1qRv90lmg4hWQDHQyKLnNnVsj/view?usp=drivesdk",
-      "cta": "Lihat Brosur PDF"
+      "url": "./kompas-lembaga.html",
+      "cta": "Lihat Kompas Lembaga"
     },
     {
       "code": "GLOBAL-EN",
