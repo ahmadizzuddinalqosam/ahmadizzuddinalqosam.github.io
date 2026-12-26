@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kompas Lembaga — Tata Kelola SDM, Admin, Buku &amp; Web | Ahmad Izzuddin Al Qosam, S.H.</title>
   <meta name="description" content="Kompas Lembaga oleh Ahmad Izzuddin Al Qosam, S.H. (Arah Pulang): kerangka kerja tata kelola Rapi SDM, Rapi Admin, dan Rapi Buku & Web tanpa birokrasi berbelit." />
@@ -145,7 +146,7 @@
       background: rgba(252, 251, 248, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(20, 61, 52, 0.14);
+      box-shadow: 0 1px 0 rgba(20, 61, 52, 0.14);
       color: var(--ink);
       transition: background-color 0.32s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease);
     }
@@ -177,7 +178,7 @@
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-pill-link {
       font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 8px 12px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.78;
+      padding: 8px 12px; border-radius: 6px; border: 1px solid currentColor; opacity: 0.78;
       min-height: 36px; display: inline-flex; align-items: center;
       transition: opacity 0.2s var(--ease);
     }
@@ -185,7 +186,7 @@
     .btn-nav-cta {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 9px 15px; border-radius: 999px; min-height: 38px;
+      padding: 9px 15px; border-radius: 6px; min-height: 38px;
       background: #B83232; color: var(--accent-ink);
       transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
     }
@@ -205,7 +206,7 @@
     /* Buttons */
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 14px 24px; min-height: 48px; border-radius: 999px;
+      padding: 14px 24px; min-height: 48px; border-radius: 6px;
       background: var(--accent-btn); color: var(--accent-ink);
       font-family: var(--font-mono); font-size: 12px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -215,7 +216,7 @@
 
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 13px 22px; min-height: 48px; border-radius: 999px;
+      padding: 13px 22px; min-height: 48px; border-radius: 6px;
       border: 1px solid var(--line-strong); color: var(--ink);
       font-family: var(--font-mono); font-size: 12px; font-weight: 500;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -231,7 +232,7 @@
       background:
         radial-gradient(circle at 82% 20%, rgba(223, 176, 98, 0.08), transparent 44%),
         linear-gradient(180deg, #FCFBF8 0%, #EFF4F2 100%);
-      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 var(--line);
     }
     .hero-grid {
       display: grid;
@@ -244,7 +245,7 @@
       font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--muted);
       padding-bottom: 18px; margin-bottom: 24px;
-      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 var(--line);
     }
     .hero-spec-meta strong { color: var(--gold); font-weight: 600; }
     .hero-title {
@@ -282,7 +283,7 @@
     .book-flip-btn {
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--gold); padding: 6px 11px; border-radius: 999px;
+      color: var(--gold); padding: 6px 11px; border-radius: 6px;
       border: 1px solid rgba(223, 176, 98, 0.38); min-height: 32px;
       transition: background-color 0.2s var(--ease);
     }
@@ -306,7 +307,7 @@
     .book-caption {
       font-size: 13px; color: var(--muted); line-height: 1.55;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding-top: 12px; border-top: 1px solid var(--line);
+      padding-top: 12px; box-shadow: inset 0 1px 0 var(--line);
     }
     .book-caption strong { color: var(--ink); font-weight: 600; }
 
@@ -319,7 +320,7 @@
       gap: clamp(20px, 4vw, 56px);
       align-items: end;
       padding-bottom: clamp(28px, 4vw, 44px);
-      border-bottom: 1px solid var(--line-strong);
+      box-shadow: 0 1px 0 var(--line-strong);
       margin-bottom: clamp(32px, 4.5vw, 52px);
     }
     .sec-title {
@@ -339,7 +340,7 @@
       grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.15fr);
       gap: clamp(18px, 3.2vw, 44px);
       padding: clamp(28px, 4vw, 46px) 0;
-      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 var(--line);
       align-items: start;
     }
     .module-code {
@@ -365,7 +366,7 @@
       color: var(--accent); font-family: var(--font-mono); font-weight: 600;
     }
     .module-deliverable {
-      margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-strong);
+      margin-top: 16px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line-strong);
       font-family: var(--font-mono); font-size: 11.5px; color: var(--ink);
       letter-spacing: 0.04em;
     }
@@ -436,12 +437,12 @@
     .diag-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
     .diag-bar-row { font-family: var(--font-mono); font-size: 11px; color: #28423B; }
     .diag-bar-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
-    .diag-track { height: 6px; border-radius: 999px; background: rgba(20, 61, 52, 0.14); overflow: hidden; }
-    .diag-fill { height: 100%; width: 0%; background: #E25B5B; border-radius: 999px; transition: width 0.35s var(--ease); }
+    .diag-track { height: 6px; border-radius: 6px; background: rgba(20, 61, 52, 0.14); overflow: hidden; }
+    .diag-fill { height: 100%; width: 0%; background: #E25B5B; border-radius: 6px; transition: width 0.35s var(--ease); }
     .diag-actions { display: flex; flex-direction: column; gap: 10px; }
     .diag-wa-btn {
       width: 100%; display: inline-flex; align-items: center; justify-content: center;
-      padding: 13px 18px; min-height: 46px; border-radius: 999px;
+      padding: 13px 18px; min-height: 46px; border-radius: 6px;
       background: #B83232; color: var(--accent-ink);
       font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -450,7 +451,7 @@
     .diag-wa-btn:hover { background: #CC3D3D; }
     .diag-copy-btn {
       width: 100%; display: inline-flex; align-items: center; justify-content: center;
-      padding: 11px 18px; min-height: 42px; border-radius: 999px;
+      padding: 11px 18px; min-height: 42px; border-radius: 6px;
       border: 1px solid rgba(243, 238, 229, 0.28); color: var(--ink);
       font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
       transition: border-color 0.2s var(--ease);
@@ -483,7 +484,7 @@
     }
     .step-cell {
       padding: 26px 24px;
-      border-top: 2px solid var(--line-strong);
+      box-shadow: inset 0 2px 0 var(--line-strong);
       background: var(--surface);
       border-radius: 0 0 12px 12px;
     }
@@ -503,14 +504,14 @@
        ========================================================================= */
     .footer {
       background: var(--bg); color: var(--ink);
-      border-top: 1px solid rgba(20, 61, 52, 0.14);
+      box-shadow: inset 0 1px 0 rgba(20, 61, 52, 0.14);
       padding: clamp(56px, 7vw, 88px) 0 40px;
     }
     .footer-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       gap: 32px; align-items: end;
-      padding-bottom: 36px; border-bottom: 1px solid rgba(20, 61, 52, 0.14);
+      padding-bottom: 36px; box-shadow: 0 1px 0 rgba(20, 61, 52, 0.14);
     }
     .footer-title {
       font-family: var(--font-serif); font-size: clamp(30px, 4vw, 48px);
@@ -598,7 +599,7 @@
     /* Kompas Lembaga */
     .kl-temporal {
       display: inline-flex; align-items: center; gap: 8px;
-      margin-bottom: 14px; padding: 6px 13px; border-radius: 999px;
+      margin-bottom: 14px; padding: 6px 13px; border-radius: 6px;
       background: rgba(223, 176, 98, 0.12); border: 1px solid rgba(223, 176, 98, 0.32);
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: #8A5D12;
     }
@@ -641,13 +642,13 @@
     }
     .kl-co-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .kl-btn-gold {
-      padding: 10px 18px; border-radius: 999px; background: #8A5D12; color: #FFFFFF !important;
+      padding: 10px 18px; border-radius: 6px; background: #8A5D12; color: #FFFFFF !important;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
     }
     .kl-btn-gold:hover { background: #E9C179; }
     .kl-btn-ghost {
-      padding: 10px 16px; border-radius: 999px;
+      padding: 10px 16px; border-radius: 6px;
       border: 1px solid rgba(20, 61, 52, 0.34); color: #143D34 !important; background: #FFFFFF;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
@@ -665,7 +666,7 @@
     .kl-portal-strip a {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase; color: #8A5D12;
-      border-bottom: 1px solid #DFB062; padding-bottom: 2px; white-space: nowrap;
+      box-shadow: 0 1px 0 #DFB062; padding-bottom: 2px; white-space: nowrap;
     }
 
     /* Jiwa 3: Hidden Craft Drafting Seal */
@@ -681,11 +682,11 @@
   
     /* Kompas Lembaga */
     html, body { background: #FCFBF8 !important; color: #143D34 !important; }
-    .topbar, header.topbar { background: rgba(252, 251, 248, 0.94) !important; border-bottom: 1px solid rgba(20, 61, 52, 0.14) !important; }
+    .topbar, header.topbar { background: rgba(252, 251, 248, 0.94) !important; box-shadow: 0 1px 0 rgba(20, 61, 52, 0.14) !important; }
     .btn-primary, .cta-primary, button.btn-primary { background: #143D34 !important; color: #FCFBF8 !important; border-color: #143D34 !important; }
     .btn-primary:hover, .cta-primary:hover { background: #1D5246 !important; color: #FCFBF8 !important; }
     .modal-card { background: #FCFBF8 !important; color: #143D34 !important; border: 1px solid rgba(20, 61, 52, 0.22) !important; }
-    .footer { background: #EFF4F2 !important; color: #143D34 !important; border-top: 1px solid rgba(20, 61, 52, 0.16) !important; }
+    .footer { background: #EFF4F2 !important; color: #143D34 !important; box-shadow: inset 0 1px 0 rgba(20, 61, 52, 0.16) !important; }
     input, textarea, select { background: #FFFFFF !important; color: #143D34 !important; border-color: rgba(20, 61, 52, 0.25) !important; }
 
   
