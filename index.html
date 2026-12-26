@@ -163,7 +163,7 @@
     }
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1;
-      background-color: #FAF7F2;
+      background: linear-gradient(180deg, rgba(250,247,242,0.18) 0%, rgba(250,247,242,0.68) 100%);
       background-image:
         linear-gradient(180deg, rgba(250, 247, 242, 0.86) 0%, rgba(250, 247, 242, 0.62) 38%, rgba(250, 247, 242, 0.90) 78%, #FAF7F2 100%),
         linear-gradient(90deg, rgba(250, 247, 242, 0.88) 0%, rgba(250, 247, 242, 0.45) 55%, rgba(250, 247, 242, 0.72) 100%);
@@ -1278,8 +1278,8 @@
         holdStart = performance.now();
         holdRaf = requestAnimationFrame(tickHold);
       }
-      pauseBtn.addEventListener('podown', startHold);
-      ['poup', 'poleave', 'pocancel'].forEach((ev) => pauseBtn.addEventListener(ev, resetHold));
+      pauseBtn.addEventListener('pointerdown', startHold);
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => pauseBtn.addEventListener(ev, resetHold));
 
       // 4. 3D Mika Book Exhibition
       const bookTabs = document.getElementById('bookTabs');
@@ -1338,14 +1338,14 @@
       book3d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); } });
       document.getElementById('bookFlipBtn').addEventListener('click', toggleFlip);
 
-      book3d.addEventListener('pomove', (e) => {
+      book3d.addEventListener('pointermove', (e) => {
         if (book3d.classList.contains('is-flipped') || e.poType === 'touch') return;
         const r = book3d.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
         book3d.style.transform = 'rotateY(' + (x * 18).toFixed(1) + 'deg) rotateX(' + (-y * 12).toFixed(1) + 'deg)';
       });
-      book3d.addEventListener('poleave', () => {
+      book3d.addEventListener('pointerleave', () => {
         if (!book3d.classList.contains('is-flipped')) book3d.style.transform = '';
       });
 
@@ -1641,7 +1641,8 @@
   const auditEl = document.getElementById('apLiveAuditBadge');
   if (!grid) return;
 
-  let currentData = JSON.parse(document.getElementById('apLiveFallbackData').textContent);
+  const _apFbEl = document.querySelector('#apLiveFallbackData');
+let currentData = _apFbEl ? JSON.parse(_apFbEl.textContent) : { comics: [], running_projects: [] };
   let activeFilter = 'all';
 
   function escHub(s) {
