@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mengapa Semua Ini Dibangun — Audit Hulu-ke-Hilir 15 Menit | Arah Pulang Press</title>
   <meta name="description" content="Ruang praktik interaktif buku ketujuh Arah Pulang Press: Mengapa Semua Ini Dibangun karya Ahmad Izzuddin Al Qosam, S.H. — Audit Hulu-ke-Hilir 15 Menit, Timer 2 Menit, dan Peta 6 Lapisan." />
@@ -21,7 +22,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --slate: #161E24;
@@ -38,7 +39,7 @@
       --muted: #52616D;
       --line: rgba(22, 30, 36, 0.14);
       --line-strong: rgba(22, 30, 36, 0.28);
-      --font-display: 'Fraunces', 'EB Garamond', serif;
+      --font-display: 'Cinzel', 'EB Garamond', serif;
       --font-serif: 'EB Garamond', serif;
       --font-sans: 'Space Grotesk', sans-serif;
     }
@@ -66,7 +67,7 @@
       position: sticky; top: 0; z-index: 50;
       background-color: #161E24;
       color: #F8F5EE;
-      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 2px 0 var(--gold);
     }
     .topbar-inner {
       max-width: 1080px; margin: 0 auto; padding: 12px 20px;
@@ -87,7 +88,7 @@
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a {
       font-size: 0.78rem; font-weight: 600; color: #D7DEE3; white-space: nowrap;
-      padding: 4px 2px; border-bottom: 2px solid transparent; transition: color 0.15s;
+      padding: 4px 2px; box-shadow: 0 2px 0 transparent; transition: color 0.15s;
     }
     .nav-links a:hover { color: #F8F5EE; border-bottom-color: var(--gold-light); }
     .nav-links a.nav-cta {
@@ -100,7 +101,7 @@
     .hero {
       padding: 48px 0 54px;
       background-color: var(--cream);
-      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 var(--line);
     }
     .hero-grid {
       display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.75fr);
@@ -110,7 +111,7 @@
       display: inline-block;
       font-size: 0.74rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--gold-dark); background-color: #EFE5D4;
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+      padding: 5px 12px; border-radius: 6px; margin-bottom: 16px;
     }
     h1 {
       font-family: var(--font-display);
@@ -156,7 +157,7 @@
     }
 
     /* SECTIONS */
-    section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+    section { padding: 52px 0; box-shadow: 0 1px 0 var(--line); }
     .sec-kicker {
       font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--gold-dark); margin-bottom: 8px;
@@ -171,8 +172,8 @@
     .river-band {
       background-color: #161E24;
       color: #F8F5EE;
-      border-top: 3px solid var(--gold);
-      border-bottom: 3px solid var(--gold);
+      box-shadow: inset 0 3px 0 var(--gold);
+      box-shadow: 0 3px 0 var(--gold);
     }
     .river-band h2 { color: #F8F5EE; }
     .river-band .sec-kicker { color: var(--gold-light); }
@@ -211,7 +212,7 @@
     .audit-title { font-weight: 700; font-size: 0.96rem; color: var(--slate); }
     .audit-val {
       font-weight: 700; font-size: 0.88rem; color: var(--gold-dark);
-      background-color: #F5ECDC; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+      background-color: #F5ECDC; padding: 2px 9px; border-radius: 6px; white-space: nowrap;
     }
     .audit-q { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
     .score-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -228,11 +229,11 @@
     .result-panel {
       position: sticky; top: 74px;
       background-color: #161E24; color: #F8F5EE;
-      border-radius: 12px; padding: 22px; border-top: 4px solid var(--gold);
+      border-radius: 12px; padding: 22px; box-shadow: inset 0 4px 0 var(--gold);
     }
     .res-score-row {
       display: flex; align-items: baseline; justify-content: space-between;
-      border-bottom: 1px solid rgba(248, 245, 238, 0.16); padding-bottom: 12px; margin-bottom: 14px;
+      box-shadow: 0 1px 0 rgba(248, 245, 238, 0.16); padding-bottom: 12px; margin-bottom: 14px;
     }
     .res-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
     .res-max { font-size: 0.85rem; color: #C5CFD6; }
@@ -248,8 +249,8 @@
     }
     .bars { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
     .bar-row { display: grid; grid-template-columns: 78px 1fr 24px; align-items: center; gap: 8px; font-size: 0.75rem; color: #D7DEE3; }
-    .bar-track { height: 7px; background-color: #263440; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background-color: var(--gold-light); border-radius: 999px; transition: width 0.25s ease; }
+    .bar-track { height: 7px; background-color: #263440; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background-color: var(--gold-light); border-radius: 6px; transition: width 0.25s ease; }
 
     /* TIMER 2 MENIT */
     .timer-box {
@@ -294,7 +295,7 @@
     /* FOOTER CTA */
     .cta-panel {
       background-color: #161E24; color: #F8F5EE;
-      border-radius: 14px; padding: 30px 26px; border-top: 4px solid var(--gold);
+      border-radius: 14px; padding: 30px 26px; box-shadow: inset 0 4px 0 var(--gold);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
     }
     .cta-panel h2 { color: #F8F5EE; margin-bottom: 6px; }
@@ -482,7 +483,7 @@
         </div>
         <div class="btn-row">
           <a class="btn btn-gold" href="./pesan.html?produk=AP07">Pesan Buku ke-7 (Rp49.000)</a>
-          <a class="btn btn-outline" style="border-color:#F8F5EE; color:#F8F5EE;" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%20Press%2C%20saya%20ingin%20memesan%20Buku%20ke-7%20Mengapa%20Semua%20Ini%20Dibangun." target="_blank" rel="noopener">Tanya via WhatsApp</a>
+          <a class="btn btn-outline" style="border-color:#F8F5EE; color:#F8F5EE;" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%20Press%2C%20saya%20ingin%20memesan%20Buku%20ke-7%20Mengapa%20Semua%20Ini%20Dibangun." target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
         </div>
       </div>
     </div>
