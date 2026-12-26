@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Posko Pulang — Ruang Jeda &amp; Dialog Nalar | Ahmad Izzuddin Al Qosam, S.H.</title>
   <meta name="description" content="Posko Pulang adalah ruang singgah, bedah buku cetak, dan dialog reflektif dari gerakan Arah Pulang oleh Ahmad Izzuddin Al Qosam, S.H. di Jakarta Barat." />
@@ -120,7 +121,7 @@
       background: rgba(251, 247, 240, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(35, 31, 28, 0.14);
+      box-shadow: 0 1px 0 rgba(35, 31, 28, 0.14);
       color: var(--ink);
       transition: background-color 0.32s var(--ease), color 0.32s var(--ease), border-color 0.32s var(--ease);
     }
@@ -150,7 +151,7 @@
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-pill-link {
       font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 8px 12px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.78;
+      padding: 8px 12px; border-radius: 6px; border: 1px solid currentColor; opacity: 0.78;
       min-height: 36px; display: inline-flex; align-items: center;
       transition: opacity 0.2s var(--ease);
     }
@@ -158,7 +159,7 @@
     .btn-nav-cta {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 9px 15px; border-radius: 999px; min-height: 38px;
+      padding: 9px 15px; border-radius: 6px; min-height: 38px;
       background: #B83232; color: var(--accent-ink);
       transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
     }
@@ -177,7 +178,7 @@
 
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 14px 24px; min-height: 48px; border-radius: 999px;
+      padding: 14px 24px; min-height: 48px; border-radius: 6px;
       background: var(--accent-btn); color: var(--accent-ink);
       font-family: var(--font-mono); font-size: 12px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -187,7 +188,7 @@
 
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 13px 22px; min-height: 48px; border-radius: 999px;
+      padding: 13px 22px; min-height: 48px; border-radius: 6px;
       border: 1px solid var(--line-strong); color: var(--ink);
       font-family: var(--font-mono); font-size: 12px; font-weight: 500;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -205,7 +206,7 @@
       padding: clamp(128px, 16vw, 180px) 0 clamp(68px, 9vw, 112px);
       background-color: var(--bg);
       overflow: hidden;
-      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 var(--line);
     }
     .hero-bg {
       position: absolute; inset: 0; z-index: 0;
@@ -248,7 +249,7 @@
       gap: clamp(20px, 3vw, 40px);
       margin-top: clamp(32px, 4.5vw, 52px);
       padding-top: clamp(28px, 4vw, 42px);
-      border-top: 1px solid var(--line-strong);
+      box-shadow: inset 0 1px 0 var(--line-strong);
     }
     .arc-step-num {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
@@ -326,7 +327,7 @@
     }
     .breath-btn {
       width: 100%; position: relative; overflow: hidden;
-      padding: 15px 18px; min-height: 52px; border-radius: 999px;
+      padding: 15px 18px; min-height: 52px; border-radius: 6px;
       border: 1px solid var(--line-strong);
       background: var(--bg); color: var(--ink);
       font-family: var(--font-mono); font-size: 12px; font-weight: 600;
@@ -377,7 +378,7 @@
     .letter-actions { display: flex; flex-direction: column; gap: 10px; }
     .letter-wa {
       width: 100%; display: inline-flex; align-items: center; justify-content: center;
-      padding: 14px 18px; min-height: 48px; border-radius: 999px;
+      padding: 14px 18px; min-height: 48px; border-radius: 6px;
       background: #9E2626; color: var(--accent-ink);
       font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -386,7 +387,7 @@
     .letter-wa:hover { background: #7E1C1C; }
     .letter-alt {
       width: 100%; display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 18px; min-height: 44px; border-radius: 999px;
+      padding: 12px 18px; min-height: 44px; border-radius: 6px;
       border: 1px solid rgba(20, 19, 17, 0.28); color: #141311;
       font-family: var(--font-mono); font-size: 11px; font-weight: 500;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -402,7 +403,7 @@
       gap: clamp(24px, 4vw, 48px);
       align-items: center;
       padding-top: clamp(40px, 5vw, 64px);
-      border-top: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 var(--line);
     }
     .still-photo-frame {
       border-radius: 14px; overflow: hidden;
@@ -414,13 +415,13 @@
     /* Footer & Modal */
     .footer {
       background: var(--bg); color: var(--ink);
-      border-top: 1px solid rgba(35, 31, 28, 0.14);
+      box-shadow: inset 0 1px 0 rgba(35, 31, 28, 0.14);
       padding: clamp(56px, 7vw, 84px) 0 40px;
     }
     .footer-grid {
       display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
       gap: 32px; align-items: end;
-      padding-bottom: 34px; border-bottom: 1px solid rgba(35, 31, 28, 0.14);
+      padding-bottom: 34px; box-shadow: 0 1px 0 rgba(35, 31, 28, 0.14);
     }
     .footer-title {
       font-family: var(--font-serif); font-size: clamp(30px, 4vw, 46px);
@@ -501,7 +502,7 @@
     
     .pp-lantern {
       display: inline-flex; align-items: center; gap: 9px;
-      margin-bottom: 14px; padding: 6px 14px; border-radius: 999px;
+      margin-bottom: 14px; padding: 6px 14px; border-radius: 6px;
       background: rgba(223, 176, 98, 0.11); border: 1px solid rgba(223, 176, 98, 0.30);
       font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: #B44A2A;
     }
@@ -536,13 +537,13 @@
     .pp-textarea:focus { outline: 2px solid #DFB062; border-color: #B44A2A; }
     .pp-co-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
     .pp-btn-lantern {
-      padding: 10px 18px; border-radius: 999px; background: #B44A2A; color: #FFFFFF !important;
+      padding: 10px 18px; border-radius: 6px; background: #B44A2A; color: #FFFFFF !important;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
     }
     .pp-btn-lantern:hover { background: #E9C179; }
     .pp-btn-still {
-      padding: 10px 16px; border-radius: 999px;
+      padding: 10px 16px; border-radius: 6px;
       border: 1px solid rgba(35, 31, 28, 0.34); color: #231F1C !important; background: #FFFFFF;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
@@ -564,7 +565,7 @@
     .pp-portal-strip a {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase; color: #B44A2A;
-      border-bottom: 1px solid #DFB062; padding-bottom: 2px; white-space: nowrap;
+      box-shadow: 0 1px 0 #DFB062; padding-bottom: 2px; white-space: nowrap;
     }
     .pp-hidden-seal {
       max-width: 720px; margin: 26px auto 0; padding: 16px 20px;
@@ -578,13 +579,13 @@
   
     
     html, body { background: #FBF7F0 !important; color: #231F1C !important; }
-    .topbar, header.topbar { background: rgba(251, 247, 240, 0.94) !important; border-bottom: 1px solid rgba(35, 31, 28, 0.13) !important; }
+    .topbar, header.topbar { background: rgba(251, 247, 240, 0.94) !important; box-shadow: 0 1px 0 rgba(35, 31, 28, 0.13) !important; }
     .hero { background-color: #FBF7F0; background: linear-gradient(180deg, rgba(251,247,240,0.88) 0%, rgba(243,236,225,0.96) 100%) !important; color: #231F1C !important; }
     .hero::before, .hero-bg { opacity: 0.22 !important; }
     .btn-primary, .cta-primary, button.btn-primary { background: #B44A2A !important; color: #FCF9F5 !important; border-color: #B44A2A !important; }
     .btn-primary:hover, .cta-primary:hover { background: #963B20 !important; color: #FCF9F5 !important; }
     .modal-card { background: #FBF7F0 !important; color: #231F1C !important; border: 1px solid rgba(35, 31, 28, 0.2) !important; }
-    .footer { background: #F3ECE1 !important; color: #231F1C !important; border-top: 1px solid rgba(35, 31, 28, 0.14) !important; }
+    .footer { background: #F3ECE1 !important; color: #231F1C !important; box-shadow: inset 0 1px 0 rgba(35, 31, 28, 0.14) !important; }
     input, textarea, select { background: #FFFFFF !important; color: #231F1C !important; border-color: rgba(35, 31, 28, 0.22) !important; }
 
   
@@ -843,7 +844,7 @@
             <div style="font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.16em; color:#8C4E12; font-weight:600;">◇ RUNDOWN MEJA POSKO · 90 MENIT</div>
             <div id="ppRundownTitle" style="font-family:var(--font-serif); font-size:1.25rem; font-weight:600; color:#231F1C; line-height:1.3;">PULANG — Berhenti Berlari di Arah yang Keliru</div>
             <div id="ppRundownBody" style="font-size:0.84rem; color:#3F3731; line-height:1.6; white-space:pre-line;"></div>
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9.5px; color:#5A5047; border-top:1px solid rgba(35,31,28,0.14); padding-top:10px;">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9.5px; color:#5A5047; box-shadow: inset 0 1px 0 rgba(35,31,28,0.14); padding-top:10px;">
               <span>TANPA PANGGUNG · TANPA GELAR</span>
               <span id="ppRundownMeta">Forum Sedang</span>
             </div>
