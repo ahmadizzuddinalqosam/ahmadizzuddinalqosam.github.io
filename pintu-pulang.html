@@ -724,7 +724,7 @@
       }
     }
   
-      /* V3.1 Temporal Craft, Co-Authorship & Hidden Craft (Daylight Warm Ivory) */
+      /* Temporal Craft, Co-Authorship & Hidden Craft (Daylight Warm Ivory) */
       .ritual-bar {
         display: flex;
         flex-wrap: wrap;
@@ -1547,7 +1547,7 @@
       }
 
 
-      /* V3.1 Temporal Craft: Circadian Greeting */
+      /* Temporal Craft: Circadian Greeting */
       function initCircadian() {
         const el = document.getElementById("circadianText");
         if (!el) return;
@@ -1565,7 +1565,7 @@
         el.textContent = msg;
       }
 
-      /* V3.1 Hidden Craft: Quiet 6-Door localStorage Tracker */
+      /* Hidden Craft: Quiet 6-Door localStorage Tracker */
       const TRAIL_KEY = "arah_pulang_six_doors_v1";
       function getVisitedDoors() {
         try {
@@ -1596,7 +1596,7 @@
         }
       }
 
-      /* V3.1 Co-Authorship: Client-Side Canvas PNG Reflection Card */
+      /* Co-Authorship: Client-Side Canvas PNG Reflection Card */
       function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
         const words = text.split(/\s+/);
         let line = "";
@@ -1655,11 +1655,11 @@
 
           // Kicker & Door Identity
           ctx.fillStyle = "#8C5A2B";
-          ctx.font = "600 22px Inter, -apple-system, sans-serif";
+          ctx.font = "600 22px 'Space Grotesk', sans-serif";
           ctx.fillText("KARTU REFLEKSI · " + currentDoor.kicker.toUpperCase(), 116, 152);
 
           ctx.fillStyle = "#1F1C18";
-          ctx.font = "600 46px Georgia, serif";
+          ctx.font = "600 46px 'EB Garamond', serif";
           let y = wrapCanvasText(ctx, currentDoor.title, 116, 222, 848, 58, 2);
 
           // Divider
@@ -1672,7 +1672,7 @@
 
           // Question prompt
           ctx.fillStyle = "#5A5247";
-          ctx.font = "italic 27px Georgia, serif";
+          ctx.font = "italic 27px 'EB Garamond', serif";
           y = wrapCanvasText(ctx, "“" + currentDoor.question + "”", 116, y + 72, 848, 40, 4);
 
           // Reader's own answer panel
@@ -1684,26 +1684,26 @@
           ctx.strokeRect(116, boxTop, 848, 430);
 
           ctx.fillStyle = "#8C5A2B";
-          ctx.font = "600 18px Inter, sans-serif";
+          ctx.font = "600 18px 'Space Grotesk', sans-serif";
           ctx.fillText("CATATAN PRIBADI PEMBACA", 156, boxTop + 52);
 
           ctx.fillStyle = "#1F1C18";
-          ctx.font = "400 32px Georgia, serif";
+          ctx.font = "400 32px 'EB Garamond', serif";
           wrapCanvasText(ctx, text, 156, boxTop + 112, 768, 48, 6);
 
           // Signature & Date
           const sigName = (author && author.value.trim()) ? author.value.trim() : "Pembaca Arah Pulang";
           const todayStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
           ctx.fillStyle = "#4A443B";
-          ctx.font = "600 22px Inter, sans-serif";
+          ctx.font = "600 22px 'Space Grotesk', sans-serif";
           ctx.fillText("— " + sigName + " · " + todayStr, 156, boxTop + 392);
 
           // Footer colophon
           ctx.fillStyle = "#665E52";
-          ctx.font = "500 20px Inter, sans-serif";
+          ctx.font = "500 20px 'Space Grotesk', sans-serif";
           ctx.fillText("Enam Pintu Sunyi · Pendamping Buku PULANG — Arah Pulang Press", 116, 1212);
           ctx.fillStyle = "#8C5A2B";
-          ctx.font = "600 22px Georgia, serif";
+          ctx.font = "600 22px 'EB Garamond', serif";
           ctx.fillText("◇ ◈ ◆", 900, 1212);
 
           const link = document.createElement("a");
