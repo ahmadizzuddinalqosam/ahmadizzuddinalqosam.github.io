@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arah Pulang Press Global — English, Malay &amp; Bilingual E-Book Storefront</title>
   <meta name="description" content="Official international digital bookstore of Ahmad Izzuddin Al Qosam, S.H. (Arah Pulang Press). Instant DRM-free PDF editions in English, Bahasa Melayu (MY/SG/BN), and Bilingual Arabic-English. Direct PayPal & Card USD checkout." />
@@ -36,7 +37,7 @@
     a:hover { text-decoration: underline; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
     header {
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border);
       background-color: var(--surface);
       position: sticky; top: 0; z-index: 20;
     }
@@ -58,7 +59,7 @@
       font-size: 0.94rem;
     }
     .paid-banner strong { display: block; font-size: 1.02rem; margin-bottom: 4px; }
-    .hero { padding: 54px 0 40px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 54px 0 40px; box-shadow: 0 1px 0 var(--border); }
     .eyebrow {
       display: inline-block; font-size: 0.76rem; font-weight: 700;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px;
@@ -71,12 +72,12 @@
     .lead { font-size: 1.06rem; color: var(--muted); max-width: 66ch; margin-bottom: 24px; }
     .lang-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .lang-btn {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border);
       background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.85rem;
       cursor: pointer; font-family: inherit;
     }
     .lang-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 48px 0; box-shadow: 0 1px 0 var(--border); }
     h2 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); margin-bottom: 10px; }
     .sec-sub { color: var(--muted); max-width: 64ch; margin-bottom: 28px; font-size: 0.96rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 20px; }
@@ -94,11 +95,11 @@
     .lang-tag {
       display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
       text-transform: uppercase; color: var(--amber); background: #F5E6DF;
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+      padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
     }
     .status-pill {
       display: inline-block; font-size: 0.7rem; font-weight: 700; margin-left: 6px;
-      padding: 2px 8px; border-radius: 999px; background: #DCFCE7; color: #166534;
+      padding: 2px 8px; border-radius: 6px; background: #DCFCE7; color: #166534;
     }
     .card.vault .status-pill { background: #FDBA74; color: #1C1917; }
     .card h3 { font-size: 1.22rem; margin-bottom: 6px; }
@@ -173,7 +174,7 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="https://ahmadizzuddinalqosam.github.io/global-books.html">Arah Pulang Press · Global Editions</a>
+      <a class="brand" href="https://ahmadizzuddinalqosam.github.io/global-books.html"><img src="./favicon.png" alt="Arah Pulang" width="24" height="24" style="display:inline-block;vertical-align:middle;margin-right:8px;border-radius:4px;" />Arah Pulang Press · Global Editions</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#catalog">E-Book Catalog</a>
         <a href="ruang-baca-3mode.html">3-Mode Audio Room</a>
@@ -187,7 +188,7 @@
   <div class="wrap">
     <div id="paidBanner" class="paid-banner" role="status">
       <strong>Payment Received — Thank You!</strong>
-      <span id="paidText">Your order is confirmed. Your DRM-free PDF file(s) will be sent directly to your PayPal email shortly. Need priority delivery right now? Forward your receipt to <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> or WhatsApp <a href="https://wa.me/6285171108518" target="_blank" rel="noopener">+62 851-7110-8518</a>.</span>
+      <span id="paidText">Your order is confirmed. Your DRM-free PDF file(s) will be sent directly to your PayPal email shortly. Need priority delivery right now? Forward your receipt to <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> or WhatsApp <a href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">+62 851-7110-8518</a>.</span>
     </div>
   </div>
 
@@ -464,7 +465,7 @@
         banner.style.display = "block";
         const label = p.replace(/-/g, " ").toUpperCase();
         document.getElementById("paidText").innerHTML =
-          `Your PayPal payment for <strong>${label}</strong> is confirmed. Your DRM-free PDF file(s) will be sent directly to your PayPal email shortly. For immediate priority delivery, forward your receipt to <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> or WhatsApp <a href="https://wa.me/6285171108518" target="_blank" rel="noopener">+62 851-7110-8518</a>.`;
+          `Your PayPal payment for <strong>${label}</strong> is confirmed. Your DRM-free PDF file(s) will be sent directly to your PayPal email shortly. For immediate priority delivery, forward your receipt to <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a> or WhatsApp <a href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">+62 851-7110-8518</a>.`;
       }
     })();
   </script>
