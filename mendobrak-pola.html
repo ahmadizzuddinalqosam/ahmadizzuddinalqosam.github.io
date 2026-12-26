@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mendobrak Sebuah Pola — Pendamping Audio &amp; 30-Day Friction Breaker | Arah Pulang</title>
   <meta name="description" content="Ruang praktik buku Mendobrak Sebuah Pola &amp; Seni Menikmati Ketidaknyamanan karya Ahmad Izzuddin Al Qosam, S.H. — Audio Panduan Pagi &amp; Malam, 30-Day Friction Breaker Tracker, dan Kotak Jeda &amp; Reset Batin (7 Jangkar).">
@@ -65,7 +66,7 @@
       z-index: 60;
       background: rgba(246, 244, 238, 0.96);
       backdrop-filter: blur(6px);
-      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 0 var(--border);
     }
 
     .topbar-inner {
@@ -118,7 +119,7 @@
       text-transform: uppercase;
       white-space: nowrap;
       padding: 4px 2px;
-      border-bottom: 2px solid transparent;
+      box-shadow: 0 2px 0 transparent;
       transition: border-color 0.15s, color 0.15s;
     }
 
@@ -149,14 +150,14 @@
     .fracture-rule {
       width: 100%;
       border: 0;
-      border-top: 2px dashed var(--vermilion);
+      box-shadow: inset 0 2px 0 var(--vermilion);
       margin: 0;
     }
 
     /* HERO */
     .hero {
       padding: 44px 0 52px;
-      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 0 var(--border);
     }
 
     .hero-meta {
@@ -167,7 +168,7 @@
       gap: 8px;
       padding-bottom: 12px;
       margin-bottom: 28px;
-      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 0 var(--border);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
@@ -328,7 +329,7 @@
     /* SECTION HEADERS */
     .sec {
       padding: 56px 0;
-      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 0 var(--border);
     }
 
     .sec-head {
@@ -392,7 +393,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      border-bottom: 1px dashed var(--border-soft);
+      box-shadow: 0 1px 0 var(--border-soft);
       padding-bottom: 10px;
     }
 
@@ -506,7 +507,7 @@
 
     /* 5 CHAPTERS INDEX */
     .chapter-list {
-      border-top: 2px solid var(--ink);
+      box-shadow: inset 0 2px 0 var(--ink);
     }
 
     .chapter-row {
@@ -514,7 +515,7 @@
       grid-template-columns: 72px minmax(0, 1.1fr) minmax(0, 1.4fr);
       gap: 18px;
       padding: 16px 12px;
-      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 1px 0 var(--border-soft);
       background: rgba(255, 255, 255, 0.72);
       align-items: baseline;
     }
@@ -642,7 +643,7 @@
     tbody td {
       padding: 9px 8px;
       text-align: center;
-      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 1px 0 var(--border-soft);
       border-right: 1px solid rgba(17, 17, 17, 0.08);
       font-size: 13px;
     }
@@ -748,7 +749,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      border-bottom: 1px dashed var(--border-soft);
+      box-shadow: 0 1px 0 var(--border-soft);
       padding-bottom: 8px;
     }
 
