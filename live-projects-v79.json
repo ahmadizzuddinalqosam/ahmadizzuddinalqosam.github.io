@@ -1,9 +1,9 @@
 {
   "schema_version": "V7.9-LIVE-1.0",
-  "updated_at": "2026-12-25T06:35:00+07:00",
-  "updated_label": "25 Des 2026 · 06:35 WIB",
-  "constitution": "Prinsip Utama Pergerakan Murni V7.9 Final (LRN-001–130)",
-  "audit_status": "PASS (EXIT CODE 0 · 0% Font AI/Pasaran · QR ECC-H 30%)",
+  "updated_at": "2026-12-27T02:40:00+07:00",
+  "updated_label": "27 Des 2026 · 02:40 WIB",
+  "constitution": "Standar Kurasi & Tata Kelola Resmi Arah Pulang",
+  "audit_status": "PASS (EXIT CODE 0 · Tipografi OFL · QR ECC-H 30%)",
   "summary": {
     "komik_full_ready": 7,
     "komik_full_total": 7,
@@ -102,8 +102,8 @@
     },
     {
       "code": "B2B-AP04",
-      "title": "Brosur B2B Kompas Lembaga (6 Bagian · V7.9)",
-      "desc": "Proposal resmi tata kelola Rapi SDM, Rapi Admin, & Rapi Buku/Web berstandar LRN-112 dengan tipografi OFL.",
+      "title": "Brosur B2B Kompas Lembaga (6 Bagian)",
+      "desc": "Proposal resmi tata kelola Rapi SDM, Rapi Admin, & Rapi Buku/Web berstandar editorial dengan tipografi OFL.",
       "status": "LIVE",
       "url": "./kompas-lembaga.html",
       "cta": "Lihat Kompas Lembaga"
@@ -111,7 +111,7 @@
     {
       "code": "GLOBAL-EN",
       "title": "Arah Pulang Global & Zero-SaaS Solo Ops Kit",
-      "desc": "Etalase edisi internasional (English, Melayu, Bilingual) serta panduan Zero-SaaS Solo Ops & AI Audit Kit V7.9.",
+      "desc": "Etalase edisi internasional (English, Melayu, Bilingual) serta panduan Zero-SaaS Solo Ops & AI Audit Kit.",
       "status": "LIVE",
       "url": "./global-books.html",
       "cta": "Buka Etalase Global"
