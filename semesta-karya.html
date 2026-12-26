@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dari Satu Gagasan Menjadi Semesta Karya — Ahmad Izzuddin Al Qosam, S.H. | Arah Pulang</title>
 <meta name="description" content="Buku dan ruang belajar mengubah satu gagasan menjadi semesta karya lintas medium karya Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang Press.">
@@ -40,7 +41,7 @@ body {
 }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 .topbar {
-  border-bottom: 1px solid var(--line); padding: 14px 0;
+  box-shadow: 0 1px 0 var(--line); padding: 14px 0;
   background: rgba(246, 242, 234, 0.94); position: sticky; top: 0; z-index: 40;
   backdrop-filter: blur(8px);
 }
@@ -58,7 +59,7 @@ body {
 .nav-links a:hover { color: var(--navy); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 0.9rem;
+  border-radius: 6px; padding: 11px 20px; font-weight: 700; font-size: 0.9rem;
   text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: 0.2s ease;
   font-family: inherit;
 }
@@ -73,7 +74,7 @@ body {
   display: inline-block; font-family:'IBM Plex Mono', monospace; font-size: 0.75rem;
   font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--terra); border: 1px solid rgba(184,90,58,0.4);
-  padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+  padding: 5px 12px; border-radius: 6px; margin-bottom: 16px;
 }
 .hero-grid {
   display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center;
@@ -93,10 +94,10 @@ h1 em { color: var(--navy); font-style: italic; }
 .hero-photo img { width: 100%; height: 360px; object-fit: cover; object-position: center 20%; display: block; }
 .hero-cap {
   padding: 12px 16px; font-family:'IBM Plex Mono', monospace; font-size: 0.76rem;
-  color: var(--muted); border-top: 1px solid var(--line); display: flex; justify-content: space-between;
+  color: var(--muted); box-shadow: inset 0 1px 0 var(--line); display: flex; justify-content: space-between;
 }
 
-section { padding: 48px 0; border-top: 1px solid var(--line); }
+section { padding: 48px 0; box-shadow: inset 0 1px 0 var(--line); }
 h2 {
   font-family:'Cormorant Garamond', 'EB Garamond', serif;
   font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; color: var(--ink); margin-bottom: 10px;
@@ -149,7 +150,7 @@ h2 {
 /* 3 OFFICIAL PATHWAYS */
 .path-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 .path-card {
-  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--navy);
+  background: var(--card); border: 1px solid var(--line); box-shadow: inset 0 4px 0 var(--navy);
   border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
 }
 .path-card.terra { border-top-color: var(--terra); }
@@ -175,7 +176,7 @@ h2 {
 .modal-opt:hover { border-color: var(--navy); color: var(--navy); }
 
 footer {
-  border-top: 1.5px solid var(--ink); padding: 30px 0 42px 0; font-size: 0.88rem; color: var(--muted);
+  box-shadow: inset 0 1.5px 0 var(--ink); padding: 30px 0 42px 0; font-size: 0.88rem; color: var(--muted);
 }
 .foot-flex { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
 .qr-mini { width: 92px; height: 92px; border: 1px solid var(--line); border-radius: 8px; padding: 4px; background: #FFF; }
@@ -423,11 +424,11 @@ footer {
     <h3>Pilih Jalur yang Paling Nyaman</h3>
     <p style="font-size:0.9rem;color:var(--muted);">Sampaikan langsung apakah kamu ingin memesan buku cetak, menanyakan lisensi sistem, atau mengajukan layanan studio.</p>
     <div class="modal-opts">
-      <a class="modal-opt" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%2C%20saya%20tertarik%20dengan%20Semesta%20Karya%20(Buku%20%2F%20Sistem%20%2F%20Layanan%20Studio)." target="_blank" rel="noopener">1. WhatsApp Langsung — Pemesanan Buku &amp; Sistem</a>
-      <a class="modal-opt" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%2C%20saya%20ingin%20ajukan%20konsultasi%20Layanan%20Studio%20Semesta%20Karya." target="_blank" rel="noopener">2. WhatsApp Langsung — Konsultasi Layanan Studio</a>
+      <a class="modal-opt" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%2C%20saya%20tertarik%20dengan%20Semesta%20Karya%20(Buku%20%2F%20Sistem%20%2F%20Layanan%20Studio)." target="_blank" rel="noopener noreferrer">1. WhatsApp Langsung — Pemesanan Buku &amp; Sistem</a>
+      <a class="modal-opt" href="https://wa.me/6285171108518?text=Halo%20Arah%20Pulang%2C%20saya%20ingin%20ajukan%20konsultasi%20Layanan%20Studio%20Semesta%20Karya." target="_blank" rel="noopener noreferrer">2. WhatsApp Langsung — Konsultasi Layanan Studio</a>
       <a class="modal-opt" href="mailto:ahmadizzuddinalqosam@gmail.com?subject=Semesta%20Karya%20%E2%80%94%20Arah%20Pulang">3. Kirim Surat Elektronik (ahmadizzuddinalqosam@gmail.com)</a>
-      <a class="modal-opt" href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener">4. Pesan Langsung Instagram (@izzuddin29_)</a>
-      <a class="modal-opt" href="https://ahmadizzuddinalqosam.github.io/" target="_blank" rel="noopener">5. Kembali ke Beranda Utama Arah Pulang</a>
+      <a class="modal-opt" href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">4. Pesan Langsung Instagram (@izzuddin29_)</a>
+      <a class="modal-opt" href="https://ahmadizzuddinalqosam.github.io/" target="_blank" rel="noopener noreferrer">5. Kembali ke Beranda Utama Arah Pulang</a>
     </div>
     <button class="btn btn-outline" style="width:100%;" onclick="closeModal()">Tutup</button>
   </div>
