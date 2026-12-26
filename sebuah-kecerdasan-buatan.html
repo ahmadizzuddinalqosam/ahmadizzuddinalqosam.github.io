@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sebuah Kecerdasan Buatan — Audio Manifesto &amp; Cek Mandiri Sindrom AI | Arah Pulang</title>
   <meta name="description" content="Pendamping resmi buku Sebuah Kecerdasan Buatan karya Ahmad Izzuddin Al Qosam, S.H. — Narasi Audio Manifesto, 6 Pilar Filsafat AI, Cek Mandiri Sindrom AI (10 Pertanyaan), dan Timer Jeda Tanpa Layar 5 Menit.">
@@ -65,7 +66,7 @@
       z-index: 60;
       background: rgba(17, 19, 23, 0.96);
       color: var(--white);
-      border-bottom: 2px solid var(--amber);
+      box-shadow: 0 2px 0 var(--amber);
       backdrop-filter: blur(6px);
     }
 
@@ -117,7 +118,7 @@
       white-space: nowrap;
       color: #CBD5E1;
       padding: 4px 2px;
-      border-bottom: 2px solid transparent;
+      box-shadow: 0 2px 0 transparent;
       transition: color 0.15s, border-color 0.15s;
     }
 
@@ -152,7 +153,7 @@
       background-size: 22px 22px;
       color: var(--white);
       padding: 44px 0 56px;
-      border-bottom: 3px solid var(--amber);
+      box-shadow: 0 3px 0 var(--amber);
       position: relative;
       overflow: hidden;
     }
@@ -165,7 +166,7 @@
       gap: 8px;
       padding-bottom: 12px;
       margin-bottom: 30px;
-      border-bottom: 1px solid var(--obsidian-line);
+      box-shadow: 0 1px 0 var(--obsidian-line);
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
@@ -343,7 +344,7 @@
     /* SECTIONS ON LOG PAPER */
     .sec {
       padding: 56px 0;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border);
     }
 
     .sec-head {
@@ -389,7 +390,7 @@
     .audio-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--obsidian);
+      box-shadow: inset 0 3px 0 var(--obsidian);
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -408,7 +409,7 @@
       align-items: center;
       font-family: var(--font-mono);
       font-size: 12px;
-      border-bottom: 1px solid var(--log-paper);
+      box-shadow: 0 1px 0 var(--log-paper);
       padding-bottom: 8px;
     }
 
@@ -527,13 +528,13 @@
     .quiz-box {
       background: var(--white);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--obsidian);
+      box-shadow: inset 0 3px 0 var(--obsidian);
       padding: 24px;
     }
 
     .q-item {
       padding: 16px 0;
-      border-bottom: 1px solid var(--log-paper);
+      box-shadow: 0 1px 0 var(--log-paper);
     }
 
     .q-item:last-of-type { border-bottom: none; }
@@ -626,7 +627,7 @@
     }
 
     .rem-list {
-      border-top: 2px solid var(--obsidian);
+      box-shadow: inset 0 2px 0 var(--obsidian);
     }
 
     .rem-row {
@@ -634,7 +635,7 @@
       grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1.5fr);
       gap: 16px;
       padding: 16px 12px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border);
       background: var(--white);
       align-items: baseline;
     }
@@ -663,7 +664,7 @@
     .order-band {
       background: var(--obsidian);
       color: var(--white);
-      border-top: 3px solid var(--amber);
+      box-shadow: inset 0 3px 0 var(--amber);
       padding: 38px 28px;
       margin: 48px 0;
       display: flex;
