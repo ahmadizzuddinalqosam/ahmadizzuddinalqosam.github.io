@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gerbang Karya &amp; Solusi — Ahmad Izzuddin Al Qosam, S.H.</title>
   <meta name="description" content="Pemetaan kebutuhan 2 menit untuk memilih paket Buku Cetak, Maha Karya Studio OS, atau Kompas Lembaga B2B dari Ahmad Izzuddin Al Qosam, S.H. - Arah Pulang.">
@@ -66,7 +67,7 @@
     /* Header */
     .topbar {
       background-color: var(--bg-page);
-      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
+      border-bottom: 1px solid var(--border-hairline);
       position: sticky;
       top: 0;
       z-index: 40;
@@ -121,7 +122,7 @@
       background-color: var(--accent-forest);
       color: #FFFFFF;
       padding: 9px 16px;
-      border-radius: 6px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       transition: background-color 0.2s ease;
@@ -135,7 +136,7 @@
     /* Hero */
     .hero {
       padding: 56px 0 44px;
-      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .eyebrow {
@@ -147,7 +148,7 @@
       color: var(--accent-rust);
       background-color: var(--bg-accent-soft);
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 999px;
       margin-bottom: 18px;
     }
 
@@ -255,12 +256,12 @@
       display: flex;
       flex-direction: column;
       padding-bottom: 12px;
-      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .proof-item:last-child {
       padding-bottom: 0;
-      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
+      border-bottom: none;
     }
 
     .proof-num {
@@ -319,7 +320,7 @@
     /* Diagnostic Quiz */
     .quiz-section {
       background-color: var(--bg-muted);
-      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .quiz-shell {
@@ -345,7 +346,7 @@
       flex: 1;
       height: 8px;
       background-color: var(--bg-muted);
-      border-radius: 6px;
+      border-radius: 999px;
       overflow: hidden;
     }
 
@@ -353,7 +354,7 @@
       height: 100%;
       width: 25%;
       background-color: var(--accent-rust);
-      border-radius: 6px;
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
@@ -439,7 +440,7 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 999px;
       margin-bottom: 12px;
     }
 
@@ -461,7 +462,7 @@
     .meta-pill {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 6px;
+      border-radius: 999px;
       padding: 5px 12px;
       font-size: 13px;
       font-weight: 600;
@@ -562,7 +563,7 @@
     th, td {
       padding: 14px 16px;
       text-align: left;
-      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
+      border-bottom: 1px solid var(--border-hairline);
       vertical-align: top;
     }
 
@@ -574,7 +575,7 @@
     }
 
     tr:last-child td {
-      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
+      border-bottom: none;
     }
 
     /* Process & Policy */
@@ -600,7 +601,7 @@
     /* Footer */
     footer {
       background-color: var(--bg-muted);
-      box-shadow: inset 0 1px 0 rgba(128,128,128,0.16);
+      border-top: 1px solid var(--border-hairline);
       padding: 36px 0;
       font-size: 14px;
       color: var(--ink-secondary);
@@ -673,7 +674,7 @@
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Pintu Resmi Pemesanan &amp; Kemitraan 2026</span>
-          <h1><img src="https://ahmadizzuddinalqosam.github.io/favicon.png" alt="Arah Pulang" width="28" height="28" style="height:28px;width:auto;vertical-align:middle;border-radius:6px;margin-right:8px;" />Pilih Jalur Karya yang Tepat untuk Diri, Keluarga, atau Lembaga Anda</h1>
+          <h1>Pilih Jalur Karya yang Tepat untuk Diri, Keluarga, atau Lembaga Anda</h1>
           <p class="hero-lead">
             Halaman ini memetakan kebutuhan Anda dalam dua menit ke jalur yang paling sesuai: seri buku cetak siap baca, sistem kerja mandiri Maha Karya Studio OS, atau penataan lembaga lewat Kompas Lembaga dan cetak kolektif.
           </p>
