@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peta Semesta Karya — Buku AP05 | Arah Pulang</title>
   <style>
@@ -48,7 +49,7 @@
       align-items: center;
       gap: 12px;
       padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
       margin-bottom: 28px;
       flex-wrap: wrap;
     }
@@ -69,7 +70,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 8px 14px;
       font-size: 0.8125rem;
       font-weight: 600;
@@ -81,7 +82,7 @@
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
+      box-shadow: inset 0 1px 0 rgba(128,128,128,0.16);
       border-radius: var(--radius);
       padding: 28px;
       box-shadow: var(--shadow);
@@ -150,7 +151,7 @@
       background: var(--surface-alt);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 7px 14px;
       font-size: 0.825rem;
       font-weight: 600;
@@ -315,7 +316,7 @@
       font-size: 0.75rem;
       font-weight: 700;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 6px;
       background: var(--ochre-soft);
       color: var(--ochre);
       margin-bottom: 8px;
@@ -398,7 +399,7 @@
     .wa-btn:hover { background: var(--accent-hover); }
 
     footer {
-      border-top: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(128,128,128,0.16);
       padding-top: 20px;
       display: flex;
       justify-content: space-between;
@@ -452,7 +453,7 @@
 
     <section class="hero">
       <p class="hero-kicker">Pemetaan Ekosistem 4 Lapis &amp; Rencana 14 Hari</p>
-      <h1>Peta Semesta Karya</h1>
+      <h1><img src="https://ahmadizzuddinalqosam.github.io/favicon.png" alt="Arah Pulang" width="28" height="28" style="height:28px;width:auto;vertical-align:middle;border-radius:6px;margin-right:8px;" />Peta Semesta Karya</h1>
       <p>Satu gagasan yang jernih tidak perlu berhenti sebagai catatan lepas. Masukkan satu gagasan inti Anda untuk melihat bagaimana ia bertumbuh dari Hulu ke Buku Induk, Lintas Medium, hingga Gravitasi Nilai disertai rencana kerja 14 hari.</p>
     </section>
 
