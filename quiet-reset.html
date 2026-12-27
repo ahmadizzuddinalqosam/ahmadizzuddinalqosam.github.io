@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://www.paypal.com; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quiet Reset — 3-Minute Cognitive Noise Triage</title>
   <meta name="description" content="A free, zero-login browser tool to clear mental overload, filter what you can actually control, and lock one concrete 24-hour action." />
@@ -383,10 +384,19 @@
 
       resultArea.style.display = 'block';
       exportActions.style.display = 'flex';
-      resultArea.innerHTML =
-        '<p style="margin:0 0 8px;"><strong>1. One Concrete 24-Hour Action:</strong> ' + primary.text + '</p>' +
-        '<p style="margin:0 0 8px;"><strong>2. Parked for Later (' + parkLater.length + '):</strong> ' + (parkLater.map(x => x.text).join('; ') || 'None') + '</p>' +
-        '<p style="margin:0;"><strong>3. Released (Outside Control — ' + release.length + '):</strong> ' + (release.map(x => x.text).join('; ') || 'None') + '</p>';
+      resultArea.textContent = '';
+      const addSummaryRow = (label, value, mb) => {
+        const p = document.createElement('p');
+        p.style.margin = mb ? '0 0 8px' : '0';
+        const st = document.createElement('strong');
+        st.textContent = label + ' ';
+        p.appendChild(st);
+        p.appendChild(document.createTextNode(value));
+        resultArea.appendChild(p);
+      };
+      addSummaryRow('1. One Concrete 24-Hour Action:', primary.text, true);
+      addSummaryRow('2. Parked for Later (' + parkLater.length + '):', parkLater.map(x => x.text).join('; ') || 'None', true);
+      addSummaryRow('3. Released (Outside Control — ' + release.length + '):', release.map(x => x.text).join('; ') || 'None', false);
 
       lastPlainSummary = [
         'QUIET RESET — 24-HOUR CLARITY CARD',
