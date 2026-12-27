@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemberitahuan Privasi &amp; Keamanan Data (UU PDP &amp; GDPR) — Ahmad Izzuddin Al Qosam, S.H. | Arah Pulang</title>
+  <meta name="description" content="Pemberitahuan Privasi resmi (Bahasa Indonesia &amp; English) sesuai UU PDP RI No. 27 Tahun 2022 dan prinsip GDPR untuk situs ahmadizzuddinalqosam.github.io." />
+  <link rel="canonical" href="https://ahmadizzuddinalqosam.github.io/privasi.html" />
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DD;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #1B3B2B;
+      --navy: #1B2A4A;
+      --amber: #9A3412;
+      --border: #D6CFC2;
+      --radius: 10px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand { font-family: var(--serif); font-weight: 700; font-size: 1rem; color: var(--navy); text-decoration: none; }
+    .lang-bar { display: flex; gap: 8px; }
+    .lang-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    h1, h2 { font-family: var(--serif); color: var(--navy); line-height: 1.25; }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.4rem); margin-bottom: 10px; }
+    h2 { font-size: 1.28rem; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    p { margin-bottom: 12px; font-size: 0.96rem; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 8px; font-size: 0.95rem; }
+    .notice-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 0.93rem;
+    }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="index.html" class="brand">Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</a>
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" id="btn-id" onclick="setLang('id')">Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English (GDPR)</button>
+      </div>
+    </header>
+
+    <!-- INDONESIAN VERSION -->
+    <main id="panel-id" class="lang-panel active">
+      <span class="eyebrow">Kepatuhan UU PDP RI No. 27 Tahun 2022</span>
+      <h1>Pemberitahuan Privasi &amp; Perlindungan Data Pribadi</h1>
+      <p class="meta">Berlaku Efektif: 27 Desember 2026 · Pengendali Data: Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang (Jakarta Barat, Indonesia)</p>
+
+      <div class="card">
+        <div class="notice-box">
+          <strong>Prinsip Dasar Tanpa Pelacak:</strong> Situs statis ini (<code>ahmadizzuddinalqosam.github.io</code>) <strong>tidak memasang cookie pelacakan iklan</strong>, tidak memakai Google Analytics, dan tidak memasang Meta Pixel. Anda dapat membaca dan menjelajah tanpa dipantau.
+        </div>
+
+        <h2>1. Data yang Kami Kumpulkan (Hanya Saat Anda Menghubungi Kami)</h2>
+        <p>Kami hanya menerima data pribadi apabila Anda secara sadar dan sukarela mengirimkannya melalui WhatsApp resmi, Email, formulir pemesanan buku/konsultasi, atau pembayaran PayPal:</p>
+        <ul>
+          <li><strong>Data Identitas &amp; Kontak:</strong> Nama, nomor WhatsApp, alamat email, dan alamat pengiriman (khusus pembelian buku cetak fisik).</li>
+          <li><strong>Data Transaksi &amp; Dukungan:</strong> Bukti transfer atau konfirmasi PayPal (diklasifikasikan sebagai data keuangan sensitif yang dijaga terbatas). Kami tidak pernah meminta NIK/KTP atau PIN perbankan untuk pembelian buku biasa.</li>
+        </ul>
+
+        <h2>2. Tujuan Penggunaan &amp; Dasar Pemrosesan</h2>
+        <ul>
+          <li>Memproses pengiriman buku cetak fisik, pengiriman berkas e-book PDF, pelaksanaan konsultasi/layanan B2B <em>Kompas Lembaga</em>, atau pencatatan tanda terima dukungan sukarela.</li>
+          <li>Kami <strong>tidak pernah menjual, menyewakan, atau membagikan</strong> data Anda kepada pihak ketiga di luar kebutuhan kurir pengiriman fisik atau kewajiban hukum yang sah.</li>
+        </ul>
+
+        <h2>3. Masa Simpan &amp; Penghapusan Data</h2>
+        <ul>
+          <li>Alamat pengiriman fisik pembeli buku dihapus secara berkala maksimal <strong>90 hari</strong> setelah paket diterima dengan baik.</li>
+          <li>Catatan transaksi ringkas (tanpa rincian alamat rumah) disimpan semata untuk kebutuhan pembukuan akuntansi dan kewajiban perpajakan sesuai peraturan perundang-undangan.</li>
+        </ul>
+
+        <h2>4. Infrastruktur &amp; Transfer Data Lintas Batas</h2>
+        <p>Situs ini di-host menggunakan <strong>GitHub Pages</strong>, korespondensi &amp; arsip kerja menggunakan <strong>Google Workspace</strong>, dan pembayaran internasional menggunakan <strong>PayPal</strong>. Penyedia infrastruktur tersebut memproses data pada server lintas negara sesuai standar keamanan dan kebijakan privasi masing-masing.</p>
+
+        <h2>5. Hak Subjek Data &amp; Notifikasi Insiden (3 × 24 Jam)</h2>
+        <p>Sesuai <strong>UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi</strong>, Anda berhak mengakses, memperbaiki, menarik persetujuan, atau meminta penghapusan data pribadi Anda kapan saja. Permintaan akan ditindaklanjuti paling lambat <strong>3 × 24 jam</strong>. Apabila terjadi kegagalan perlindungan data, kami berkomitmen menyampaikan pemberitahuan tertulis maksimal <strong>3 × 24 jam</strong> kepada pihak terdampak dan otoritas pengawas PDP.</p>
+
+        <h2>6. Verifikasi Keamanan Pembayaran &amp; Anti-Penipuan</h2>
+        <p>Seluruh transaksi resmi, pemesanan buku, maupun dukungan sukarela hanya melalui kontak resmi di bawah ini. Selalu pastikan nama penerima rekening/QRIS sesuai atas nama resmi sebelum mengonfirmasi transfer.</p>
+
+        <h2>7. Ruang Dukungan Sukarela &amp; Kontak Resmi Pengendali Data</h2>
+        <p>Apabila gagasan kami bermanfaat, Anda bebas dan dipersilakan untuk berdonasi secara sukarela tanpa harus membeli produk apa pun guna mendukung operasional pengembangan gagasan, penulisan buku, dan karya selanjutnya. Untuk permintaan privasi, masukan, kritik, atau dukungan sukarela, hubungi:</p>
+        <ul>
+          <li><strong>Email Resmi:</strong> <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a></li>
+          <li><strong>WhatsApp Resmi:</strong> <a href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">0851-7110-8518</a></li>
+          <li><strong>Instagram:</strong> <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">@izzuddin29_</a></li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- ENGLISH VERSION (GDPR) -->
+    <main id="panel-en" class="lang-panel">
+      <span class="eyebrow">GDPR &amp; Indonesian UU PDP No. 27/2022 Notice</span>
+      <h1>Privacy &amp; Data Protection Notice</h1>
+      <p class="meta">Effective Date: December 27, 2026 · Data Controller: Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang (West Jakarta, Indonesia)</p>
+
+      <div class="card">
+        <div class="notice-box">
+          <strong>Zero-Tracking Architecture:</strong> This static website (<code>ahmadizzuddinalqosam.github.io</code>) sets <strong>zero advertising or analytics cookies</strong>, uses no Google Analytics, no Meta Pixel, and loads no third-party tracking scripts or external font CDNs on this page.
+        </div>
+
+        <h2>1. Data We Collect (Voluntary Contact &amp; Orders Only)</h2>
+        <ul>
+          <li><strong>Contact &amp; Delivery Details:</strong> Name, email address, WhatsApp number, and shipping address (only when you initiate an email, WhatsApp message, consultation request, or physical book order).</li>
+          <li><strong>Payment Confirmations:</strong> PayPal transaction confirmation details used solely to deliver DRM-free PDF editions or studio deliverables. We never store your credit card numbers.</li>
+        </ul>
+
+        <h2>2. Purpose, Retention &amp; Third-Party Processors</h2>
+        <ul>
+          <li>Your information is used strictly to fulfill your requested book, digital file, consulting scope, or voluntary support acknowledgment. We never sell or rent personal data.</li>
+          <li>Physical shipping addresses are purged within <strong>90 days</strong> after confirmed delivery; minimal accounting summaries are retained only as required by applicable tax law.</li>
+          <li>Infrastructure providers: <strong>GitHub Pages</strong> (static hosting; standard server access logs), <strong>Google Workspace</strong> (email/records), and <strong>PayPal</strong> (international checkout).</li>
+        </ul>
+
+        <h2>3. Your Rights (Access, Rectification, Erasure)</h2>
+        <p>You may request access, correction, withdrawal of consent, or erasure of your personal data at any time. Requests are processed within <strong>72 hours (3 × 24 hours)</strong>. In the event of a personal data breach, affected individuals and competent authorities will be notified within 72 hours.</p>
+
+        <h2>4. Voluntary Support &amp; Data Controller Contact</h2>
+        <p>Readers who find value in our work are free to offer voluntary support without purchasing any product to sustain ongoing research, book writing, and independent works. For privacy requests, feedback, or support inquiries:</p>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:ahmadizzuddinalqosam@gmail.com">ahmadizzuddinalqosam@gmail.com</a></li>
+          <li><strong>WhatsApp:</strong> <a href="https://wa.me/6285171108518" target="_blank" rel="noopener noreferrer">+62 851-7110-8518</a></li>
+          <li><strong>Instagram:</strong> <a href="https://instagram.com/izzuddin29_" target="_blank" rel="noopener noreferrer">@izzuddin29_</a></li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <p><strong>Ahmad Izzuddin Al Qosam, S.H. — Arah Pulang</strong> · “Jika bermanfaat, kabarkan kepada sesama. Jika ada kurangnya, kabarkan kepada kami.”</p>
+      <p style="margin-top:6px;"><a href="index.html">Beranda</a> · <a href="pesan.html">Pesan Buku</a> · <a href="global-books.html">Global Books</a></p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const idPanel = document.getElementById('panel-id');
+      const enPanel = document.getElementById('panel-en');
+      const btnId = document.getElementById('btn-id');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'en') {
+        idPanel.classList.remove('active');
+        enPanel.classList.add('active');
+        btnId.classList.remove('active');
+        btnEn.classList.add('active');
+        document.documentElement.lang = 'en';
+      } else {
+        enPanel.classList.remove('active');
+        idPanel.classList.add('active');
+        btnEn.classList.remove('active');
+        btnId.classList.add('active');
+        document.documentElement.lang = 'id';
+      }
+    }
+    (function initLang() {
+      const p = new URLSearchParams(window.location.search).get('lang');
+      if (p === 'en') setLang('en');
+    })();
+  </script>
+</body>
+</html>
