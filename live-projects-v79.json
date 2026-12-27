@@ -1,7 +1,7 @@
 {
   "schema_version": "V7.9-LIVE-1.0",
-  "updated_at": "2026-12-27T02:40:00+07:00",
-  "updated_label": "27 Des 2026 · 02:40 WIB",
+  "updated_at": "2026-12-27T15:16:00+07:00",
+  "updated_label": "27 Des 2026 · 15:16 WIB",
   "constitution": "Standar Kurasi & Tata Kelola Resmi Arah Pulang",
   "audit_status": "PASS (EXIT CODE 0 · Tipografi OFL · QR ECC-H 30%)",
   "summary": {
@@ -92,6 +92,14 @@
     }
   ],
   "running_projects": [
+    {
+      "code": "KBL-2026-01",
+      "title": "Melampaui Batas, Memijak Bumi (Kajian Budaya Pop Buzz Lightyear)",
+      "desc": "Ekosistem kajian budaya pop mandiri: Hub Lapis 3, Ruang Baca 3-Mode + OST & Narasi, dan Web-Game Gravitasi Deckbuilder (DOM/CSS).",
+      "status": "LIVE",
+      "url": "./kajian-buzz-lightyear.html",
+      "cta": "Buka Hub KBL-2026-01"
+    },
     {
       "code": "HUB-3M",
       "title": "Ruang Baca 3-Mode + Audio OST -15 LUFS",
