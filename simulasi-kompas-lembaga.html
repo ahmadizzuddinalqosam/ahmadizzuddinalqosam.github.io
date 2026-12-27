@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulasi Kompas Lembaga — Buku AP04 | Arah Pulang</title>
   <style>
@@ -52,7 +53,7 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
       margin-bottom: 28px;
       flex-wrap: wrap;
     }
@@ -75,7 +76,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 8px 14px;
       font-size: 0.8125rem;
       font-weight: 600;
@@ -141,14 +142,14 @@
       width: 100%;
       height: 8px;
       background: var(--surface-alt);
-      border-radius: 999px;
+      border-radius: 6px;
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
       background: var(--accent);
-      border-radius: 999px;
+      border-radius: 6px;
       transition: width 0.25s ease;
     }
 
@@ -189,7 +190,7 @@
       font-size: 0.75rem;
       font-weight: 700;
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
     }
@@ -318,7 +319,7 @@
       gap: 24px;
       align-items: center;
       padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
       margin-bottom: 22px;
     }
     .score-ring {
@@ -359,7 +360,7 @@
       font-size: 0.8125rem;
       font-weight: 700;
       padding: 4px 12px;
-      border-radius: 999px;
+      border-radius: 6px;
       margin-bottom: 8px;
     }
     .status-low { background: var(--danger-soft); color: var(--danger); }
@@ -401,13 +402,13 @@
       width: 100%;
       height: 8px;
       background: var(--border);
-      border-radius: 999px;
+      border-radius: 6px;
       overflow: hidden;
     }
     .mini-bar-fill {
       height: 100%;
       background: var(--accent);
-      border-radius: 999px;
+      border-radius: 6px;
     }
     .mini-bar-fill.teal { background: var(--teal); }
 
@@ -478,7 +479,7 @@
     .wa-btn:hover { background: #163E3B; }
 
     footer {
-      border-top: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(128,128,128,0.16);
       padding-top: 20px;
       display: flex;
       justify-content: space-between;
@@ -530,7 +531,7 @@
 
     <section class="hero">
       <p class="hero-kicker">Diagnosis Cepat Tata Kelola &amp; Arus Kas</p>
-      <h1>Simulasi Kompas Lembaga</h1>
+      <h1><img src="https://ahmadizzuddinalqosam.github.io/favicon.png" alt="Arah Pulang" width="28" height="28" style="height:28px;width:auto;vertical-align:middle;border-radius:6px;margin-right:8px;" />Simulasi Kompas Lembaga</h1>
       <p>Ukur tingkat ketertiban tata kelola dan kesehatan arus kas lembaga melalui 8 indikator utama. Jawab sesuai kondisi nyata hari ini untuk mendapatkan skor kesiapan serta 1 langkah perbaikan paling mendesak.</p>
     </section>
 
