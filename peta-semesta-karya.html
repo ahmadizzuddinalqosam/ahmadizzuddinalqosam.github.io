@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peta Semesta Karya — Buku AP05 | Arah Pulang</title>
   <style>
@@ -684,16 +685,17 @@
           const box = document.createElement('div');
           box.className = 'phase-box';
           textLines.push(ph.tag + ' — ' + ph.title);
+          const escHtml = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
           const listHtml = ph.days.map(function (d, idx) {
             textLines.push('  - ' + d);
             const id = 'chk-' + ph.tag.replace(/\W+/g, '') + '-' + idx;
-            return '<li class="day-item"><input type="checkbox" id="' + id + '"><label for="' + id + '"><span>' + d + '</span></label></li>';
+            return '<li class="day-item"><input type="checkbox" id="' + id + '"><label for="' + id + '"><span>' + escHtml(d) + '</span></label></li>';
           }).join('');
           textLines.push('');
 
           box.innerHTML =
-            '<span class="phase-tag">' + ph.tag + '</span>' +
-            '<h4>' + ph.title + '</h4>' +
+            '<span class="phase-tag">' + escHtml(ph.tag) + '</span>' +
+            '<h4>' + escHtml(ph.title) + '</h4>' +
             '<ul class="day-list">' + listHtml + '</ul>';
           planGrid.appendChild(box);
         });
