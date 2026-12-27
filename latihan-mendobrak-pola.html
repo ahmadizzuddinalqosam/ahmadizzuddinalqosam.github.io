@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>30-Day Friction Breaker — Seni Menikmati Ketidaknyamanan</title>
   <style>
@@ -208,7 +209,7 @@
         const sc = row.c.filter(Boolean).length;
         const tr = document.createElement("tr");
         let checks = row.c.map((v, ci) => `<td><input type="checkbox" ${v ? "checked" : ""} onchange="toggleCheck(${idx},${ci},this.checked)"></td>`).join("");
-        tr.innerHTML = `<td><strong>H-${idx+1}</strong></td>${checks}<td><span class="score-pill" id="sc-${idx}">${sc}/5</span></td><td><input type="text" value="${(row.note || "").replace(/"/g, '&quot;')}" placeholder="Kemenangan kecil hari ini..." oninput="updateNote(${idx},this.value)"></td>`;
+        tr.innerHTML = `<td><strong>H-${idx+1}</strong></td>${checks}<td><span class="score-pill" id="sc-${idx}">${sc}/5</span></td><td><input type="text" value="${String(row.note || "").replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')}" placeholder="Kemenangan kecil hari ini..." oninput="updateNote(${idx},this.value)"></td>`;
         tb.appendChild(tr);
       });
       updateStats();
