@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pemesanan Resmi Buku Cetak &amp; E-Book PDF — Ahmad Izzuddin Al Qosam, S.H. | Arah Pulang Press</title>
 <meta name="description" content="Pemesanan resmi 7 buku edisi cetak terbatas dan 7 E-Book PDF instan Arah Pulang Press karya Ahmad Izzuddin Al Qosam, S.H. Tersedia juga edisi lintas bahasa (Inggris, Melayu, Arab-Inggris).">
@@ -401,7 +402,7 @@ function updateSummary() {
 function sendWA() {
   const { chosen, text } = buildOrderMessage();
   if (!chosen.length) { alert("Silakan pilih minimal 1 buku atau e-book terlebih dahulu."); return; }
-  window.open("https://wa.me/6285171108518?text=" + encodeURIComponent(text), "_blank");
+  window.open("https://wa.me/6285171108518?text=" + encodeURIComponent(text, "_blank", "noopener,noreferrer"), "_blank");
 }
 
 function sendEmail() {
