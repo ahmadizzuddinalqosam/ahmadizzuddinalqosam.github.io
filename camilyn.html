@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://sheets.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.aladhan.com https://ahmadizzuddinalqosam.github.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Camilyn — Es Krim Roti Rumahan | PO &amp; Mitra Kantin Jakarta Barat</title>
   <meta name="description" content="Camilyn Es Krim Roti Rumahan di Rawa Buaya, Jakarta Barat. Roti lembut isi es krim beku padat bersegel OPP heat-seal higienis. Pesan PO keluarga atau daftar titip jual kantin." />
@@ -48,7 +49,7 @@
       top: 0;
       z-index: 40;
       background: rgba(250, 247, 242, 0.96);
-      border-bottom: 2px solid var(--crust);
+      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
     }
     .topbar-inner {
       display: flex;
@@ -100,7 +101,7 @@
     /* Hero */
     .hero {
       padding: 34px 0 40px;
-      border-bottom: 2px solid var(--crust);
+      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 28px;
@@ -192,7 +193,7 @@
     /* Sections */
     .section {
       padding: 38px 0;
-      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
     }
     .sec-title {
       font-family: var(--font-serif);
@@ -372,10 +373,10 @@
       display: flex;
       justify-content: space-between;
       padding: 7px 0;
-      border-bottom: 1px solid rgba(41, 94, 71, 0.2);
+      box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16);
       font-size: 14.5px;
     }
-    .sim-row:last-of-type { border-bottom: none; }
+    .sim-row:last-of-type { box-shadow: inset 0 -1px 0 rgba(128,128,128,0.16); }
     .sim-big {
       font-family: var(--font-mono);
       font-size: 24px;
@@ -434,7 +435,7 @@
         <a href="#foto-asli">Foto Asli</a>
         <a href="#menu-po">Pesan PO</a>
         <a href="#mitra-kantin">Mitra Kantin</a>
-        <a href="https://wa.me/6285183108906" target="_blank" rel="noopener" class="nav-cta">WhatsApp</a>
+        <a href="https://wa.me/6285183108906" target="_blank" rel="noopener noreferrer" class="nav-cta">WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -448,7 +449,7 @@
         <div class="btn-row">
           <a href="#menu-po" class="btn btn-primary">Susun Pesanan PO</a>
           <a href="#mitra-kantin" class="btn btn-outline">Hitung Margin Kantin</a>
-          <a href="https://www.instagram.com/camiiiiilyn/" target="_blank" rel="noopener" class="btn btn-outline">IG @camiiiiilyn</a>
+          <a href="https://www.instagram.com/camiiiiilyn/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">IG @camiiiiilyn</a>
         </div>
         <div class="hero-facts">Jadwal PO: Rabu &amp; Sabtu sore · Antar ber-ice gel · WA 0851-8310-8906</div>
       </div>
@@ -536,7 +537,7 @@
             <div style="font-size:12.5px; color:var(--sage); font-weight:700; margin-top:10px;">ESTIMASI LABA MITRA / BULAN (22 HARI):</div>
             <div class="sim-big" id="simBulanan">Rp1.320.000</div>
           </div>
-          <a href="#" id="b2bWaBtn" target="_blank" rel="noopener" class="btn btn-sage">Ajukan Uji Coba 15–20 Pcs via WA</a>
+          <a href="#" id="b2bWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-sage">Ajukan Uji Coba 15–20 Pcs via WA</a>
         </div>
       </div>
     </section>
