@@ -1,16 +1,16 @@
 {
-  "schema_version": "V7.9-LIVE-1.0",
-  "updated_at": "2026-12-27T15:16:00+07:00",
-  "updated_label": "27 Des 2026 · 15:16 WIB",
+  "schema_version": "1.0",
+  "updated_at": "2026-12-27T20:35:00+07:00",
+  "updated_label": "27 Des 2026 · 20:35 WIB",
   "constitution": "Standar Kurasi & Tata Kelola Resmi Arah Pulang",
-  "audit_status": "PASS (EXIT CODE 0 · Tipografi OFL · QR ECC-H 30%)",
+  "audit_status": "Terverifikasi · Tipografi OFL · QR ECC-H 30%",
   "summary": {
     "komik_full_ready": 7,
     "komik_full_total": 7,
     "buku_cetak": 7,
     "audio_lufs15": 16,
     "video_rec709": 4,
-    "sitemap_urls": 64
+    "sitemap_urls": 79
   },
   "comics": [
     {
@@ -123,14 +123,7 @@
       "status": "LIVE",
       "url": "./global-books.html",
       "cta": "Buka Etalase Global"
-    },
-    {
-      "code": "BATCH-3B",
-      "title": "Batch 3B · Upgrade Font OFL 7 Buku Cetak A5",
-      "desc": "Antrean berikutnya: sinkronisasi font 100% OFL untuk 7 buku cetak A5 & 2 sampul cetak sebelum kunci rilis.",
-      "status": "ANTREAN BERIKUTNYA",
-      "url": "./pesan.html",
-      "cta": "Lihat Katalog Buku Cetak"
     }
-  ]
+  ],
+  "edition": "Arah Pulang Press · Katalog Resmi"
 }
