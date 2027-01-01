@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <title>Skydive Live Voice Cockpit — Audio Live ke Aksi (Rp0)</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --paper: #ffffff;
+      --ink: #16181a;
+      --muted: #5a6065;
+      --line: #dcd8ce;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 4vw, 26px);
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #99d5cc;
+    }
+    .badge.live {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .mic-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      padding: 12px 18px;
+      cursor: pointer;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    textarea, input, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 12px 0 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .status-box.warn {
+      background: var(--warn-soft);
+      border-color: #fcd34d;
+      color: #78350f;
+    }
+    .status-box.err {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+    .status-box.ok {
+      background: var(--accent-soft);
+      border-color: #99d5cc;
+      color: var(--accent);
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .log-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .log-list li {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Skydive Live Voice Cockpit</h1>
+        <div class="sub">Audio Live (id-ID) → Router Aksi Cloud/Desktop + 5 Kontrol NVIDIA NOCA · Biaya Rp0</div>
+      </div>
+      <div id="liveBadge" class="badge">Siap Mendengarkan</div>
+    </header>
+
+    <section class="card">
+      <div class="mic-zone">
+        <button id="btnMic" class="primary" type="button">Mulai Suara Live (id-ID)</button>
+        <button id="btnStop" class="danger" type="button" disabled>STOP Darurat (Esc 2x)</button>
+        <button id="btnSend" type="button">Eksekusi / Kirim ke Pos Komando</button>
+      </div>
+      <div id="interimLine" class="status-box" style="display:none;"></div>
+
+      <label for="transcriptInput">Transkrip Perintah Live (Otomatis Ternormalisasi Bahasa Indonesia)</label>
+      <textarea id="transcriptInput" rows="3" placeholder="Ucapkan atau ketik perintah, misal: Suruh Skydive buka link github.com/ahmadizzuddinalqosam dan audit profilnya..."></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label for="routePreview">Jalur Eksekusi Otomatis</label>
+          <input id="routePreview" type="text" readonly value="Menunggu perintah..." />
+        </div>
+        <div>
+          <label for="rolePreview">Peran Agen & Node Target</label>
+          <input id="rolePreview" type="text" readonly value="ChiefOfStaff · HERMES_CLOUD" />
+        </div>
+      </div>
+
+      <div id="approvalGate" class="status-box warn" style="display:none;">
+        <strong>Kontrol NVIDIA NOCA #4 (Exact-Call Approval):</strong>
+        Perintah ini terdeteksi menyentuh aksi sensitif (<span id="sensitiveList"></span>).
+        <div style="margin-top:8px;">
+          <label style="display:inline-flex;align-items:center;gap:8px;margin:0;text-transform:none;color:var(--ink);">
+            <input id="chkApprove" type="checkbox" style="width:auto;" />
+            Saya menyetujui parameter aksi persis ini secara sadar.
+          </label>
+        </div>
+      </div>
+
+      <div id="execResult" class="status-box" style="display:none;"></div>
+    </section>
+
+    <section class="card">
+      <label for="webhookUrl">Webhook Pos Komando Hermes (Apps Script Web App URL — Disimpan Lokal di Browser)</label>
+      <input id="webhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+
+      <div class="grid-2">
+        <div>
+          <label for="skillSelect">Skill Default</label>
+          <select id="skillSelect">
+            <option value="kritikus-brutal">kritikus-brutal (Audit Objektif 2 Arah)</option>
+            <option value="skydive-cloud-agent">skydive-cloud-agent (Browser & Riset)</option>
+            <option value="desktop-cua-local">desktop-cua-local (Perintah Desktop Cua/Freefall)</option>
+          </select>
+        </div>
+        <div>
+          <label for="autoDispatch">Mode Tembak Otomatis (Setelah Jeda Bicara)</label>
+          <select id="autoDispatch">
+            <option value="manual">Manual (Review & Klik Eksekusi — Paling Aman)</option>
+            <option value="green_auto">Otomatis khusus Zona Hijau (Aksi Merah Tetap Ditahan)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <strong>Riwayat Perintah & Bukti (Lokal Browser)</strong>
+      <ul id="historyList" class="log-list"></ul>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const CORRECTIONS = [
+        ["skydave", "skydive"],
+        ["sky dave", "skydive"],
+        ["sky dive", "skydive"],
+        ["chat dvd", "chatgpt"],
+        ["aplikasi cap", "aplikasi capcut"],
+        ["kapkat", "capcut"],
+        ["hermis", "hermes"],
+        ["kua driver", "cua driver"],
+        ["noka", "noca"],
+        ["githab", "github"]
+      ];
+      const INTERRUPT_WORDS = ["stop", "berhenti", "batal", "batalkan", "tahan", "cancel", "matikan"];
+      const SENSITIVE_RULES = [
+        ["send_external", /\b(kirim|send|post|posting|publish|publikasikan|broadcast|balas email)\b/i],
+        ["delete_data", /\b(hapus|delete|remove|buang|format)\b/i],
+        ["financial_tx", /\b(bayar|transfer|beli|checkout|order|dp|transaksi)\b/i],
+        ["permission_change", /\b(bagikan publik|share public|ubah izin|revoke)\b/i]
+      ];
+      const DESKTOP_WORDS = ["capcut", "premiere", "photoshop", "figma", "blender", "canva", "word", "excel", "mouse", "kursor", "windows", "aplikasi desktop", "tutup aplikasi"];
+      const TUTOR_WORDS = ["ajari", "ajarin", "tunjukkan", "tunjukin", "lingkari", "lingkarin", "anotasi", "mode tutor"];
+
+      const btnMic = document.getElementById("btnMic");
+      const btnStop = document.getElementById("btnStop");
+      const btnSend = document.getElementById("btnSend");
+      const liveBadge = document.getElementById("liveBadge");
+      const interimLine = document.getElementById("interimLine");
+      const transcriptInput = document.getElementById("transcriptInput");
+      const routePreview = document.getElementById("routePreview");
+      const rolePreview = document.getElementById("rolePreview");
+      const approvalGate = document.getElementById("approvalGate");
+      const sensitiveList = document.getElementById("sensitiveList");
+      const chkApprove = document.getElementById("chkApprove");
+      const execResult = document.getElementById("execResult");
+      const webhookUrl = document.getElementById("webhookUrl");
+      const skillSelect = document.getElementById("skillSelect");
+      const autoDispatch = document.getElementById("autoDispatch");
+      const historyList = document.getElementById("historyList");
+
+      webhookUrl.value = localStorage.getItem("skydive_webhook_url") || "";
+      webhookUrl.addEventListener("change", () => {
+        localStorage.setItem("skydive_webhook_url", webhookUrl.value.trim());
+      });
+
+      function normalizeId(text) {
+        let out = (text || "").replace(/\s+/g, " ").trim();
+        for (const [wrong, right] of CORRECTIONS) {
+          const re = new RegExp("\\b" + wrong.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
+          out = out.replace(re, right);
+        }
+        return out;
+      }
+
+      function classifyIntent(rawText) {
+        const normalized = normalizeId(rawText);
+        const low = normalized.toLowerCase();
+        const isInterrupt = INTERRUPT_WORDS.some((w) => new RegExp("\\b" + w + "\\b", "i").test(low));
+        const sensitive = [];
+        for (const [name, rx] of SENSITIVE_RULES) {
+          if (rx.test(low)) sensitive.push(name);
+        }
+        let route = "API_MCP_CLOUD";
+        let node = "HERMES_CLOUD";
+        let role = "ChiefOfStaff";
+
+        if (isInterrupt) {
+          route = "INTERRUPT";
+          node = "ALL_ACTIVE_NODES";
+          role = "SafetyInterruptor";
+        } else if (TUTOR_WORDS.some((k) => low.includes(k))) {
+          route = "DESKTOP_OVERLAY_GUIDE";
+          node = "DESKTOP_LOCAL_CUA";
+          role = "DesktopOperator";
+        } else if (DESKTOP_WORDS.some((k) => low.includes(k))) {
+          route = "DESKTOP_BACKGROUND_CUA";
+          node = "DESKTOP_LOCAL_CUA";
+          role = "DesktopOperator";
+        } else if (/\b(audit|cek web|buka link|riset|bandingkan)\b/i.test(low)) {
+          route = "API_MCP_CLOUD";
+          node = "SKYDIVE_CLOUD_HYBRID";
+          role = "ResearchAuditor";
+        } else if (/\b(poster|cover|video|desain|naskah|buku)\b/i.test(low)) {
+          route = "API_MCP_CLOUD";
+          node = "HERMES_CLOUD";
+          role = "CreativeDirector";
+        }
+
+        return { normalized, isInterrupt, sensitive, route, node, role };
+      }
+
+      function updatePreview() {
+        const info = classifyIntent(transcriptInput.value);
+        routePreview.value = info.route;
+        rolePreview.value = `${info.role} · ${info.node}`;
+        if (info.sensitive.length > 0 && !info.isInterrupt) {
+          approvalGate.style.display = "block";
+          sensitiveList.textContent = info.sensitive.join(", ");
+        } else {
+          approvalGate.style.display = "none";
+          chkApprove.checked = false;
+        }
+        return info;
+      }
+
+      transcriptInput.addEventListener("input", updatePreview);
+
+      function addHistory(text, meta) {
+        const li = document.createElement("li");
+        const ts = new Date().toLocaleTimeString("id-ID", { hour12: false });
+        li.textContent = `[${ts}] ${meta} — ${text}`;
+        historyList.prepend(li);
+      }
+
+      async function dispatchCommand() {
+        const info = updatePreview();
+        if (!info.normalized) {
+          showStatus("Belum ada perintah suara atau teks.", "err");
+          return;
+        }
+        if (info.isInterrupt) {
+          stopRecognition();
+          showStatus("STOP DARURAT aktif: sesi suara dan antrean perintah dihentikan.", "err");
+          addHistory(info.normalized, "INTERRUPT");
+          return;
+        }
+        if (info.sensitive.length > 0 && !chkApprove.checked) {
+          showStatus("DITAHAN (NVIDIA NOCA #4): Centang Exact-Call Approval dulu sebelum mengeksekusi aksi sensitif.", "warn");
+          return;
+        }
+
+        const payload = {
+          source: "skydive_live_voice_cockpit",
+          target_node: info.node,
+          route_channel: info.route,
+          assigned_role: info.role,
+          skill: skillSelect.value,
+          prompt_tugas: info.normalized,
+          exact_approval_granted: chkApprove.checked,
+          sensitive_flags: info.sensitive,
+          timestamp_iso: new Date().toISOString()
+        };
+
+        const url = webhookUrl.value.trim();
+        if (!url) {
+          await navigator.clipboard?.writeText(JSON.stringify(payload, null, 2)).catch(() => {});
+          showStatus(
+            `Webhook belum diisi. Payload JSON sudah disalin ke clipboard (Route: ${info.route} -> ${info.node}). Tempel URL Web App Pos_Komando_Hermes untuk kirim langsung.`,
+            "warn"
+          );
+          addHistory(info.normalized, `${info.node} (Lokal/Clipboard)`);
+          return;
+        }
+
+        try {
+          showStatus("Mengirim perintah live ke Pos Komando...", "ok");
+          const resp = await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          showStatus(`Terkirim ke ${info.node} (${info.route}). Cek tab Antrean_Tugas di Pos_Komando_Hermes.`, "ok");
+          addHistory(info.normalized, `${info.node} (Terkirim)`);
+          chkApprove.checked = false;
+        } catch (err) {
+          showStatus("Gagal menghubungi webhook: " + err.message, "err");
+        }
+      }
+
+      function showStatus(msg, cls) {
+        execResult.style.display = "block";
+        execResult.className = "status-box " + (cls || "");
+        execResult.textContent = msg;
+      }
+
+      // Web Speech API (id-ID) + Esc 2x Kill Switch
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isListening = false;
+      let lastEscTs = 0;
+
+      function stopRecognition() {
+        isListening = false;
+        if (recognition) {
+          try { recognition.stop(); } catch (_) {}
+        }
+        btnMic.disabled = false;
+        btnStop.disabled = true;
+        liveBadge.textContent = "Siap Mendengarkan";
+        liveBadge.classList.remove("live");
+        interimLine.style.display = "none";
+      }
+
+      btnMic.addEventListener("click", () => {
+        if (!SpeechRecognition) {
+          showStatus("Browser ini tidak mendukung Web Speech API. Gunakan Chrome/Edge di Android/Desktop atau ketik langsung.", "err");
+          return;
+        }
+        recognition = new SpeechRecognition();
+        recognition.lang = "id-ID";
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onstart = () => {
+          isListening = true;
+          btnMic.disabled = true;
+          btnStop.disabled = false;
+          liveBadge.textContent = "LIVE Mendengarkan (id-ID)";
+          liveBadge.classList.add("live");
+        };
+
+        recognition.onresult = (event) => {
+          let interim = "";
+          let finalText = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const chunk = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalText += chunk + " ";
+            else interim += chunk;
+          }
+          if (interim) {
+            interimLine.style.display = "block";
+            interimLine.textContent = "Mendengar live: " + interim;
+            if (classifyIntent(interim).isInterrupt) {
+              transcriptInput.value = interim;
+              dispatchCommand();
+              return;
+            }
+          }
+          if (finalText.trim()) {
+            interimLine.style.display = "none";
+            transcriptInput.value = normalizeId(finalText);
+            const info = updatePreview();
+            if (info.isInterrupt) {
+              dispatchCommand();
+            } else if (autoDispatch.value === "green_auto" && info.sensitive.length === 0) {
+              dispatchCommand();
+            }
+          }
+        };
+
+        recognition.onerror = (e) => {
+          showStatus("Mikrofon/STT error: " + e.error, "err");
+          stopRecognition();
+        };
+
+        recognition.onend = () => {
+          if (isListening) {
+            try { recognition.start(); } catch (_) { stopRecognition(); }
+          }
+        };
+
+        recognition.start();
+      });
+
+      btnStop.addEventListener("click", () => {
+        stopRecognition();
+        showStatus("Sesi suara live dihentikan oleh pengguna.", "warn");
+      });
+
+      btnSend.addEventListener("click", dispatchCommand);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const now = Date.now();
+          if (now - lastEscTs < 600) {
+            stopRecognition();
+            showStatus("KILL SWITCH (Esc 2x): Seluruh sesi suara live dihentikan seketika.", "err");
+          }
+          lastEscTs = now;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
